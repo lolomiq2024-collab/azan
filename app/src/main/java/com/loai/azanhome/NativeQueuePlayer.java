@@ -1,6 +1,7 @@
 package com.loai.azanhome;
 
 import android.app.Activity;
+import android.media.audiofx.LoudnessEnhancer;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
@@ -15,6 +16,7 @@ import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.common.VideoSize;
 import androidx.media3.datasource.DefaultHttpDataSource;
+import androidx.media3.exoplayer.DefaultLoadControl;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
 
@@ -37,6 +39,8 @@ final class NativeQueuePlayer {
 
     private static final int MAX_FAILURES = 5;
     private static final long SEEK_MS = 10_000;
+    /** رفع الصوت فوق المستوى الطبيعي بالميلي-ديسيبل (1000 = +10dB). زِده للمزيد، وخفّضه إن ظهر تشويش. */
+    private static final int BOOST_MB = 1000;
     private static final String USER_AGENT =
             "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36";
 
@@ -52,6 +56,7 @@ final class NativeQueuePlayer {
     private final TextView status;
 
     private ExoPlayer player;
+    private LoudnessEnhancer booster;
     private int index = -1;
     private int gen = 0;          // يُبطل نتائج الطلبات القديمة
     private int retried = 0;
@@ -237,9 +242,15 @@ final class NativeQueuePlayer {
                 .setAllowCrossProtocolRedirects(true)
                 .setConnectTimeoutMs(15_000)
                 .setReadTimeoutMs(20_000);
+        // ذاكرة تخزين أكبر (30–120 ثانية) تقلّل التعليق عند تذبذب الشبكة
+        DefaultLoadControl load = new DefaultLoadControl.Builder()
+                .setBufferDurationsMs(30_000, 120_000, 2_500, 5_000)
+                .build();
         player = new ExoPlayer.Builder(activity)
                 .setMediaSourceFactory(new DefaultMediaSourceFactory(http))
+                .setLoadControl(load)
                 .build();
+        boost(player.getAudioSessionId());
         player.setVideoSurfaceView(surface);
         player.addListener(new Player.Listener() {
             @Override
@@ -260,6 +271,11 @@ final class NativeQueuePlayer {
             }
 
             @Override
+            public void onAudioSessionIdChanged(int audioSessionId) {
+                boost(audioSessionId);
+            }
+
+            @Override
             public void onVideoSizeChanged(VideoSize size) {
                 videoW = size.width;
                 videoH = size.height;
@@ -267,6 +283,25 @@ final class NativeQueuePlayer {
                 fit();
             }
         });
+    }
+
+    /** يرفع الصوت فوق الحد الطبيعي. إن لم يدعمه الجهاز يبقى الصوت عادياً. */
+    private void boost(int sessionId) {
+        if (booster != null) {
+            try {
+                booster.release();
+            } catch (Exception ignored) {
+            }
+            booster = null;
+        }
+        if (sessionId <= 0) return;
+        try {
+            booster = new LoudnessEnhancer(sessionId);
+            booster.setTargetGain(BOOST_MB);
+            booster.setEnabled(true);
+        } catch (Exception e) {
+            booster = null;
+        }
     }
 
     /** يلائم الفيديو أبعاد الشاشة كاملاً دون قص أو تمطيط (قد تظهر حواف سوداء). */
@@ -385,6 +420,13 @@ final class NativeQueuePlayer {
         gen++;
         ui.removeCallbacksAndMessages(null);
         io.shutdownNow();
+        if (booster != null) {
+            try {
+                booster.release();
+            } catch (Exception ignored) {
+            }
+            booster = null;
+        }
         if (player != null) {
             player.release();
             player = null;
