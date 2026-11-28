@@ -37,15 +37,17 @@ final class YoutubeSource {
     static final class Stream {
         final String url;
         final long expiresAt;
+        final int height;     // 0 إن كانت غير معروفة (HLS)
 
-        Stream(String url, long expiresAt) {
+        Stream(String url, long expiresAt, int height) {
             this.url = url;
             this.expiresAt = expiresAt;
+            this.height = height;
         }
     }
 
     private static final int MAX_EPISODES = 300;
-    private static final int MAX_HEIGHT = 720;
+    private static final int MAX_HEIGHT = 480;
     private static final long MAX_AGE_MS = 5L * 3600_000L;
     private static final Pattern EXPIRE = Pattern.compile("[?&]expire=(\\d+)");
     private static final Pattern DIGITS = Pattern.compile("(\\d+)");
@@ -83,7 +85,7 @@ final class YoutubeSource {
         return out;
     }
 
-    /** رابط بث مباشر (فيديو وصوت معاً) بأعلى جودة حتى 720p، وإلا HLS. */
+    /** رابط بث مباشر (فيديو وصوت معاً) بأعلى جودة حتى 480p، وإلا الأقل فوقها، وإلا HLS. */
     static Stream resolve(Context context, String videoUrl) throws Exception {
         init(context);
         StreamInfo info = StreamInfo.getInfo(ServiceList.YouTube, videoUrl);
@@ -105,7 +107,7 @@ final class YoutubeSource {
 
         String url = best != null ? best.getContent() : info.getHlsUrl();
         if (url == null || url.isEmpty()) throw new IOException("لا يوجد رابط بث متاح لهذا الفيديو");
-        return new Stream(url, expiry(url));
+        return new Stream(url, expiry(url), best != null ? bestHeight : 0);
     }
 
     private static int height(VideoStream v) {

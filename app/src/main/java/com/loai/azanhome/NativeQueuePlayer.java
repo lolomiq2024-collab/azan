@@ -39,6 +39,9 @@ final class NativeQueuePlayer {
 
     private static final int MAX_FAILURES = 5;
     private static final long SEEK_MS = 10_000;
+    /** يبدأ تجهيز رابط الحلقة التالية بعد هذه المدة من بدء الحلقة الحالية، كي لا يزاحم الفيديو في بدايتها. */
+    private static final long PREFETCH_DELAY_MS = 40_000;
+    private static final long INFO_MS = 8_000;
     /** رفع الصوت فوق المستوى الطبيعي بالميلي-ديسيبل (1000 = +10dB). زِده للمزيد، وخفّضه إن ظهر تشويش. */
     private static final int BOOST_MB = 1000;
     private static final String USER_AGENT =
@@ -54,9 +57,17 @@ final class NativeQueuePlayer {
     private final FrameLayout view;
     private final SurfaceView surface;
     private final TextView status;
+    private final TextView info;      // سطر الجودة المؤقت
 
     private ExoPlayer player;
     private LoudnessEnhancer booster;
+    private Runnable pendingPrefetch;
+    private final Runnable hideInfo = new Runnable() {
+        @Override
+        public void run() {
+            info.setVisibility(View.GONE);
+        }
+    };
     private int index = -1;
     private int gen = 0;          // يُبطل نتائج الطلبات القديمة
     private int retried = 0;
@@ -92,6 +103,18 @@ final class NativeQueuePlayer {
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
                 Gravity.CENTER);
         view.addView(status, sp);
+
+        info = new TextView(activity);
+        info.setTextColor(0xFFFFFFFF);
+        info.setTextSize(16);
+        info.setPadding(20, 8, 20, 8);
+        info.setBackgroundColor(0x99000000);
+        info.setVisibility(View.GONE);
+        FrameLayout.LayoutParams ip = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP | Gravity.RIGHT);
+        ip.setMargins(0, 24, 24, 0);
+        view.addView(info, ip);
 
         view.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> fit());
     }
@@ -189,7 +212,20 @@ final class NativeQueuePlayer {
         } else {
             player.setPlayWhenReady(!lifePaused);
         }
-        prefetch(i + 1);
+        schedulePrefetch(i + 1);
+    }
+
+    /** يؤجّل تجهيز الحلقة التالية 40 ثانية بعد بدء الحالية؛ أي تغيير في التشغيل يلغي الموعد القديم. */
+    private void schedulePrefetch(final int i) {
+        if (pendingPrefetch != null) ui.removeCallbacks(pendingPrefetch);
+        pendingPrefetch = null;
+        if (single || i >= items.size()) return;
+        final int g = gen;
+        pendingPrefetch = () -> {
+            pendingPrefetch = null;
+            if (g == gen && !destroyed) prefetch(i);
+        };
+        ui.postDelayed(pendingPrefetch, PREFETCH_DELAY_MS);
     }
 
     private void prefetch(int i) {
@@ -258,6 +294,7 @@ final class NativeQueuePlayer {
                 if (state == Player.STATE_READY) {
                     failures = 0;
                     hide();
+                    showQuality();
                 } else if (state == Player.STATE_BUFFERING) {
                     show("جارٍ التحميل…");
                 } else if (state == Player.STATE_ENDED) {
@@ -281,8 +318,18 @@ final class NativeQueuePlayer {
                 videoH = size.height;
                 pixelRatio = size.pixelWidthHeightRatio > 0 ? size.pixelWidthHeightRatio : 1f;
                 fit();
+                if (info.getVisibility() == View.VISIBLE) showQuality();
             }
         });
+    }
+
+    /** يعرض جودة الفيديو الفعلية (ارتفاع الصورة) لثوانٍ في زاوية الشاشة. */
+    private void showQuality() {
+        if (videoH <= 0) return;
+        info.setText(videoH + "p");
+        info.setVisibility(View.VISIBLE);
+        ui.removeCallbacks(hideInfo);
+        ui.postDelayed(hideInfo, INFO_MS);
     }
 
     /** يرفع الصوت فوق الحد الطبيعي. إن لم يدعمه الجهاز يبقى الصوت عادياً. */
