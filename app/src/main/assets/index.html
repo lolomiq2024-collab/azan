@@ -317,6 +317,7 @@ var TILES=[
  {id:'kahf',t:'سورة الكهف',s:'مشاري العفاسي',c:['#1aa5ab','#0d6c78'],k:'audio',
   src:['https://server8.mp3quran.net/afs/018.mp3','https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/018.mp3','http://server8.mp3quran.net/afs/018.mp3']},
  {id:'movies',t:'أفلام ومسلسلات',s:'يوتيوب',c:['#a2909d','#6b596a'],k:'movies'},
+ {id:'extract',t:'تشغيل من رابط',s:'الصق رابط صفحة الفيديو',c:['#3e8fd0','#1d4f86'],k:'extract'},
  {id:'radios',t:'الإذاعات',s:'بث مباشر',c:['#b43fcb','#681a8c'],k:'radios'},
  {id:'iptv',t:'IPTV',s:'بث مباشر • أفلام • مسلسلات',c:['#e0457b','#8a1c4f'],k:'iptv'},
  {id:'quran',t:'القرآن الكريم',s:'بصوت القراء',c:['#14937f','#0b5560'],k:'quran'},
@@ -735,6 +736,7 @@ function openTile(i){
   if(t.k==='audio'){openPlayer(t);}
   else if(t.k==='video'){openVideo(t);}
   else if(t.k==='movies'){openMovies();}
+  else if(t.k==='extract'){openExtract();}
   else if(t.k==='adhkar'){openAdhkar(t.set);}
   else if(t.k==='quran'){openQuran();}
   else if(t.k==='duroos'){openDuroos('menu');}
@@ -748,6 +750,12 @@ function openMovies(){
   if(!window.HomeBridge||!window.HomeBridge.openMovies)return;
   if(A&&!A.paused){try{A.pause();}catch(e){}}
   window.HomeBridge.openMovies();
+}
+/* تشغيل من رابط: نافذة أصلية تطلب رابط الصفحة ثم تستخرج الفيديو وتشغّله */
+function openExtract(){
+  if(!window.HomeBridge||!window.HomeBridge.openExtractor)return;
+  if(A&&!A.paused){try{A.pause();}catch(e){}}
+  window.HomeBridge.openExtractor();
 }
 function openPlayer(t){
   scr='player';plT=t;

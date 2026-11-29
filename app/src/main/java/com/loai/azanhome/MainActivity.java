@@ -1,6 +1,15 @@
 package com.loai.azanhome;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import android.text.InputType;
+import android.widget.EditText;
+import org.json.JSONArray;
 import android.app.role.RoleManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -111,6 +120,12 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void openMovies() {
             runOnUiThread(() -> showMovies());
+        }
+
+        /** «تشغيل من رابط»: يطلب رابط صفحة، يستخرج منها رابط الفيديو ويشغّله. */
+        @JavascriptInterface
+        public void openExtractor() {
+            runOnUiThread(() -> askExtractUrl());
         }
 
         /** بداية الأذان: يتوقف الفيديو وتظهر شاشة الأذان. */
@@ -270,6 +285,79 @@ public class MainActivity extends Activity {
             }
         } catch (Exception ignored) {
         }
+    }
+
+    // ---------- تشغيل من رابط (مستخرج الروابط) ----------
+
+    private LinkExtractor extractor;
+    private AlertDialog extractDialog;
+
+    /** نافذة إدخال رابط صفحة الفيديو. تُملأ تلقائياً بآخر رابط أو بما في الحافظة. */
+    private void askExtractUrl() {
+        if (extractor != null || playerOpen || adhanActive) return;
+        SharedPreferences sp = getSharedPreferences("extract", MODE_PRIVATE);
+        String initial = sp.getString("last", "");
+        try {
+            ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip().getItemCount() > 0) {
+                CharSequence c = cm.getPrimaryClip().getItemAt(0).getText();
+                if (c != null && c.toString().trim().startsWith("http")) initial = c.toString().trim();
+            }
+        } catch (Throwable ignored) {
+        }
+        final EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        input.setHint("https://...");
+        input.setText(initial);
+        input.setSelection(input.getText().length());
+        input.setTextDirection(View.TEXT_DIRECTION_LTR);
+        final AlertDialog d = new AlertDialog.Builder(this)
+                .setTitle("تشغيل من رابط صفحة")
+                .setMessage("الصق رابط صفحة الفيديو، وسيُستخرج رابط البث ويُشغَّل")
+                .setView(input)
+                .setPositiveButton("تشغيل", null)
+                .setNegativeButton("إلغاء", null)
+                .create();
+        d.setOnShowListener(x -> d.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String u = input.getText().toString().trim();
+            if (!u.startsWith("http://") && !u.startsWith("https://")) {
+                toast("أدخل رابطاً يبدأ بـ http أو https");
+                return;
+            }
+            sp.edit().putString("last", u).apply();
+            d.dismiss();
+            startExtract(u);
+        }));
+        d.show();
+    }
+
+    private void startExtract(final String pageUrl) {
+        if (web == null) return;
+        extractDialog = new AlertDialog.Builder(this)
+                .setTitle("جارٍ استخراج رابط الفيديو")
+                .setMessage("قد يستغرق حتى دقيقة…")
+                .setNegativeButton("إلغاء", (dlg, w) -> {
+                    if (extractor != null) extractor.cancel();
+                    extractor = null;
+                })
+                .setCancelable(false)
+                .create();
+        extractDialog.show();
+        extractor = new LinkExtractor(this, root, pageUrl, (entries, status) -> {
+            extractor = null;
+            if (extractDialog != null) {
+                extractDialog.dismiss();
+                extractDialog = null;
+            }
+            if (entries.isEmpty()) {
+                toast("تعذّر العثور على رابط فيديو: " + status);
+                return;
+            }
+            String host = Uri.parse(pageUrl).getHost();
+            openPlayer(host == null ? "فيديو" : host, new JSONArray(entries).toString());
+        });
+        extractor.start();
     }
 
     private void showMovies() {
