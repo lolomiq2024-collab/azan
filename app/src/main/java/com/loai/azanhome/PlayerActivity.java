@@ -258,11 +258,7 @@ public class PlayerActivity extends Activity {
         }
         ExoPlayer p = new ExoPlayer.Builder(this, renderers)
                 .setMediaSourceFactory(new DefaultMediaSourceFactory(http))
-                .setLoadControl(new DefaultLoadControl.Builder()
-                        .setBufferDurationsMs(20000, 40000, 2500, 5000)
-                        .setTargetBufferBytes(16 * 1024 * 1024)
-                        .setPrioritizeTimeOverSizeThresholds(false)
-                        .build())
+                .setLoadControl(loadControl())
                 .build();
         p.setTrackSelectionParameters(p.getTrackSelectionParameters().buildUpon()
                 .setMaxVideoSize((maxHeight * 16 + 8) / 9, maxHeight).build());
@@ -325,6 +321,22 @@ public class PlayerActivity extends Activity {
             }
         });
         return p;
+    }
+
+    /**
+     * البث المباشر كما كان. أما «تشغيل من رابط» (VOD وseries) فيُحمَّل مسبقاً حتى دقيقتين تقريباً
+     * (ضمن 24 ميغابايت)، وبعد أي تعليق ينتظر 15 ثانية قبل الاستئناف، فيقلّ التقطيع المتكرر.
+     */
+    private DefaultLoadControl loadControl() {
+        DefaultLoadControl.Builder b = new DefaultLoadControl.Builder();
+        if (nativeOnly) {
+            b.setBufferDurationsMs(30000, 120000, 3000, 15000)
+                    .setTargetBufferBytes(24 * 1024 * 1024);
+        } else {
+            b.setBufferDurationsMs(20000, 40000, 2500, 5000)
+                    .setTargetBufferBytes(16 * 1024 * 1024);
+        }
+        return b.setPrioritizeTimeOverSizeThresholds(false).build();
     }
 
     private void enableLenientSsl() {
