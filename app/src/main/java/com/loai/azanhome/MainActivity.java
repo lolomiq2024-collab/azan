@@ -125,7 +125,7 @@ public class MainActivity extends Activity {
         /** «تشغيل من رابط»: يطلب رابط صفحة، يستخرج منها رابط الفيديو ويشغّله. */
         @JavascriptInterface
         public void openExtractor() {
-            runOnUiThread(() -> askExtractUrl());
+            runOnUiThread(() -> showExtractMenu());
         }
 
         /** بداية الأذان: يتوقف الفيديو وتظهر شاشة الأذان. */
@@ -292,6 +292,45 @@ public class MainActivity extends Activity {
     private LinkExtractor extractor;
     private AlertDialog extractDialog;
 
+    /** قائمة ثابتة من assets/extract_list.json: [{"title":"..","url":"https://.."}]. */
+    private void showExtractMenu() {
+        if (extractor != null || playerOpen || adhanActive) return;
+        final List<String> titles = new java.util.ArrayList<>();
+        final List<String> urls = new java.util.ArrayList<>();
+        try (java.io.InputStream in = getAssets().open("extract_list.json")) {
+            java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[4096];
+            int n;
+            while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+            JSONArray arr = new JSONArray(bos.toString("UTF-8"));
+            for (int i = 0; i < arr.length(); i++) {
+                org.json.JSONObject o = arr.getJSONObject(i);
+                String t = o.optString("title", "").trim();
+                String u = o.optString("url", "").trim();
+                if (!t.isEmpty() && u.startsWith("http")) {
+                    titles.add(t);
+                    urls.add(u);
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        if (titles.isEmpty()) {
+            askExtractUrl();
+            return;
+        }
+        String[] items = new String[titles.size() + 1];
+        items[0] = "✏  إدخال رابط يدوي";
+        for (int i = 0; i < titles.size(); i++) items[i + 1] = titles.get(i);
+        new AlertDialog.Builder(this)
+                .setTitle("تشغيل من رابط")
+                .setItems(items, (dlg, which) -> {
+                    if (which == 0) askExtractUrl();
+                    else startExtract(urls.get(which - 1), titles.get(which - 1));
+                })
+                .setNegativeButton("إغلاق", null)
+                .show();
+    }
+
     /** نافذة إدخال رابط صفحة الفيديو. تُملأ تلقائياً بآخر رابط أو بما في الحافظة. */
     private void askExtractUrl() {
         if (extractor != null || playerOpen || adhanActive) return;
@@ -327,12 +366,12 @@ public class MainActivity extends Activity {
             }
             sp.edit().putString("last", u).apply();
             d.dismiss();
-            startExtract(u);
+            startExtract(u, null);
         }));
         d.show();
     }
 
-    private void startExtract(final String pageUrl) {
+    private void startExtract(final String pageUrl, final String title) {
         if (web == null) return;
         extractDialog = new AlertDialog.Builder(this)
                 .setTitle("جارٍ استخراج رابط الفيديو")
@@ -355,7 +394,8 @@ public class MainActivity extends Activity {
                 return;
             }
             String host = Uri.parse(pageUrl).getHost();
-            openPlayer(host == null ? "فيديو" : host, new JSONArray(entries).toString());
+            openPlayer(title != null ? title : (host == null ? "فيديو" : host),
+                    new JSONArray(entries).toString());
         });
         extractor.start();
     }
