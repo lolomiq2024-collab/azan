@@ -90,7 +90,7 @@ public class MainActivity extends Activity {
             }).start();
         }
 
-        private String httpGet(String url) throws Exception {
+        String httpGet(String url) throws Exception {
             java.net.HttpURLConnection c = null;
             try {
                 c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
@@ -292,17 +292,59 @@ public class MainActivity extends Activity {
     private LinkExtractor extractor;
     private AlertDialog extractDialog;
 
-    /** قائمة ثابتة من assets/extract_list.json: [{"title":"..","url":"https://.."}]. */
+    /** القائمة تُقرأ من GitHub عند كل فتح (فلا حاجة لإعادة البناء)، وإلا من آخر نسخة محفوظة، وإلا من النسخة المرفقة. */
+    private static final String[] EXTRACT_LIST_URLS = {
+            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/main/channels/extract_list.json",
+            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/extractor-player/channels/extract_list.json"
+    };
+    private boolean extractLoading = false;
+
     private void showExtractMenu() {
-        if (extractor != null || playerOpen || adhanActive) return;
-        final List<String> titles = new java.util.ArrayList<>();
-        final List<String> urls = new java.util.ArrayList<>();
+        if (extractor != null || playerOpen || adhanActive || extractLoading) return;
+        extractLoading = true;
+        toast("جارٍ تحميل القائمة…");
+        new Thread(() -> {
+            final String json = loadExtractList();
+            runOnUiThread(() -> {
+                extractLoading = false;
+                if (web != null) showExtractMenu(json);
+            });
+        }).start();
+    }
+
+    private String loadExtractList() {
+        SharedPreferences sp = getSharedPreferences("extract", MODE_PRIVATE);
+        for (String url : EXTRACT_LIST_URLS) {
+            try {
+                String txt = new HomeBridge().httpGet(url);
+                if (txt != null) {
+                    new JSONArray(txt);   // يتأكد أنها قائمة صالحة
+                    sp.edit().putString("list", txt).apply();
+                    return txt;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        String cached = sp.getString("list", null);
+        if (cached != null) return cached;
         try (java.io.InputStream in = getAssets().open("extract_list.json")) {
             java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
             byte[] buf = new byte[4096];
             int n;
             while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
-            JSONArray arr = new JSONArray(bos.toString("UTF-8"));
+            return bos.toString("UTF-8");
+        } catch (Exception e) {
+            return "[]";
+        }
+    }
+
+    /** يعرض القائمة: [{"title":"..","url":"https://.."}] */
+    private void showExtractMenu(String json) {
+        if (extractor != null || playerOpen || adhanActive) return;
+        final List<String> titles = new java.util.ArrayList<>();
+        final List<String> urls = new java.util.ArrayList<>();
+        try {
+            JSONArray arr = new JSONArray(json);
             for (int i = 0; i < arr.length(); i++) {
                 org.json.JSONObject o = arr.getJSONObject(i);
                 String t = o.optString("title", "").trim();
