@@ -33,7 +33,7 @@
             "episode_number": 4,
             "title": "جزيرة الضباب - الموسم 1 - الحلقة 4",
             "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/185083/105552/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D8%84%D8%AD%D9%84%D9%82%D8%A9-4"
+            "page_url": "https://akwam.ss/watch/185083/105552/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4"
           },
           {
             "episode_number": 5,
@@ -134,6 +134,3 @@
     ]
   }
 ]
-```[cite: 2]
-
-انسخ هذا المحتوى إلى ملف `series_list.json` في مشروعك، وإذا كان التطبيق يعتمد على حقلي `tmdb` أو `type` لظهور المسلسلات، فهذا الدمج يغطيهما بالكامل.
