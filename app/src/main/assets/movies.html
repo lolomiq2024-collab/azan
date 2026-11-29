@@ -7,19 +7,21 @@
 <title>أفلام ومسلسلات</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;background:#0f1720;color:#eef3f8;font-family:system-ui,sans-serif}
+  body{margin:0;background:#0f1720;color:#eef3f8;font-family:sans-serif}
   main{max-width:960px;margin:auto;padding:16px}
-  h1{font-size:1.4rem;margin:0 0 12px}
+  h1{font-size:22px;margin:0 0 12px}
   button{font:inherit;color:inherit;background:#1d2b3a;border:2px solid transparent;border-radius:10px;padding:12px;cursor:pointer}
-  button:focus-visible{outline:3px solid #6cc4ff}
+  button:focus{outline:3px solid #6cc4ff}
   button[aria-current="true"]{border-color:#6cc4ff}
-  #stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
-  #stage iframe{width:100%;height:100%;border:0}
-  #adhan{position:absolute;inset:0;display:grid;place-items:center;background:#000d;font-size:1.5rem}
+  #stage{position:relative;height:0;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden}
+  #player,#stage iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  #adhan{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;background:rgba(0,0,0,.87);font-size:24px}
   [hidden]{display:none!important}
-  #controls{display:flex;gap:8px;margin:10px 0}
+  #controls{margin:10px 0}
+  #controls button{margin-left:8px}
   #status{min-height:1.5em;margin:8px 0}
-  #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  #list{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  #list button{width:150px;margin:0 0 8px 8px}
 </style>
 </head>
 <body>
@@ -37,43 +39,79 @@
   <div id="list"></div>
 </main>
 <script>
-"use strict";
-const CATALOG_URL = "https://raw.githubusercontent.com/lolomiq2024-collab/yt-playlists/main/playlists.json";
-const $ = (id) => document.getElementById(id);
-let player, ready = false, selected = null, interrupted = false, resumeAfter = false;
+/* مكتوبة بجافاسكربت قديم (ES5) كي تعمل على WebView قديم (أندرويد 5 / كروم 39) */
+var CATALOG_URL = "https://raw.githubusercontent.com/lolomiq2024-collab/yt-playlists/main/playlists.json";
+function $(id) { return document.getElementById(id); }
+var player, ready = false, selected = null, interrupted = false, resumeAfter = false;
 
-const say = (text) => { $("status").textContent = text; };
+function say(text) { $("status").textContent = text; }
 
 function toEntry(raw) {
-  if (!raw || typeof raw.name !== "string" || !raw.name.trim()) return null;
+  if (!raw || typeof raw.name !== "string" || !raw.name.replace(/\s+/g, "")) return null;
   if (typeof raw.id === "string" && /^[\w-]+$/.test(raw.id)) return { name: raw.name, list: raw.id };
   if (typeof raw.video === "string" && /^[\w-]{11}$/.test(raw.video)) return { name: raw.name, video: raw.video };
   return null;
 }
 
-async function loadCatalog() {
+function failCatalog() {
+  say("تعذر تحميل القائمة. تحقق من الاتصال.");
+  $("retry").hidden = false;
+}
+
+function addButton(list, entry) {
+  var button = document.createElement("button");
+  button.textContent = entry.name;
+  button.onclick = function () { openEntry(entry, button); };
+  list.appendChild(button);
+}
+
+function showCatalog(txt) {
+  var entries = [], arr, i, e, list = $("list");
+  try {
+    arr = JSON.parse(txt).playlists || [];
+    for (i = 0; i < arr.length; i++) {
+      e = toEntry(arr[i]);
+      if (e) entries.push(e);
+    }
+  } catch (err) {
+    failCatalog();
+    return;
+  }
+  list.innerHTML = "";
+  for (i = 0; i < entries.length; i++) addButton(list, entries[i]);
+  say(entries.length ? "اختر مسلسلاً أو فيلماً" : "القائمة فارغة");
+}
+
+/* يردّ بها التطبيق بعد تحميل القائمة (نص JSON، أو null عند الفشل) */
+window.__catalog = function (txt) {
+  if (txt) showCatalog(txt); else failCatalog();
+};
+
+function loadCatalog() {
   $("retry").hidden = true;
   say("جارٍ تحميل القائمة…");
+  /* التطبيق يحمّلها بنفسه: WebView القديم لا يثق بشهادة GitHub */
+  if (window.MoviesBridge && window.MoviesBridge.loadCatalog) {
+    window.MoviesBridge.loadCatalog();
+    return;
+  }
+  var x = new XMLHttpRequest();
+  x.onreadystatechange = function () {
+    if (x.readyState !== 4) return;
+    if (x.status === 200) showCatalog(x.responseText); else failCatalog();
+  };
   try {
-    const response = await fetch(CATALOG_URL, { cache: "no-cache" });
-    if (!response.ok) throw new Error(response.status);
-    const entries = (await response.json()).playlists.map(toEntry).filter(Boolean);
-    $("list").replaceChildren(...entries.map((entry) => {
-      const button = document.createElement("button");
-      button.textContent = entry.name;
-      button.onclick = () => open(entry, button);
-      return button;
-    }));
-    say(entries.length ? "اختر مسلسلاً أو فيلماً" : "القائمة فارغة");
-  } catch {
-    say("تعذر تحميل القائمة. تحقق من الاتصال.");
-    $("retry").hidden = false;
+    x.open("GET", CATALOG_URL, true);
+    x.send();
+  } catch (err) {
+    failCatalog();
   }
 }
 
-function open(entry, button) {
+function openEntry(entry, button) {
+  var items = $("list").children, i;
   selected = entry;
-  for (const item of $("list").children) item.removeAttribute("aria-current");
+  for (i = 0; i < items.length; i++) items[i].removeAttribute("aria-current");
   button.setAttribute("aria-current", "true");
   $("viewer").hidden = false;
   $("prev").hidden = $("next").hidden = !entry.list;
@@ -81,27 +119,31 @@ function open(entry, button) {
   if (interrupted) resumeAfter = true;
   if (ready) start();
   else loadPlayer();
-  scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo(0, 0);
 }
 
-// أثناء الأذان نجهّز الاختيار دون تشغيله.
+/* أثناء الأذان نجهّز الاختيار دون تشغيله. */
 function start() {
+  var options;
   if (selected.list) {
-    const options = { list: selected.list, listType: "playlist" };
-    interrupted ? player.cuePlaylist(options) : player.loadPlaylist(options);
+    options = { list: selected.list, listType: "playlist" };
+    if (interrupted) player.cuePlaylist(options); else player.loadPlaylist(options);
   } else {
-    interrupted ? player.cueVideoById(selected.video) : player.loadVideoById(selected.video);
+    if (interrupted) player.cueVideoById(selected.video); else player.loadVideoById(selected.video);
   }
 }
 
 function loadPlayer() {
-  if (window.YT?.Player) return createPlayer();
+  if (window.YT && window.YT.Player) return createPlayer();
   if ($("api")) return;
-  const script = document.createElement("script");
+  var script = document.createElement("script");
   script.id = "api";
   script.src = "https://www.youtube.com/iframe_api";
-  script.onerror = () => { script.remove(); say("تعذر تحميل مشغّل يوتيوب. اضغط على الاسم للمحاولة."); };
-  document.head.append(script);
+  script.onerror = function () {
+    if (script.parentNode) script.parentNode.removeChild(script);
+    say("تعذر تحميل مشغّل يوتيوب. اضغط على الاسم للمحاولة.");
+  };
+  document.head.appendChild(script);
 }
 
 window.onYouTubeIframeAPIReady = createPlayer;
@@ -111,30 +153,30 @@ function createPlayer() {
   player = new YT.Player("player", {
     playerVars: { playsinline: 1, rel: 0 },
     events: {
-      onReady: () => { ready = true; start(); },
-      onStateChange: ({ data }) => {
-        if (interrupted && data === YT.PlayerState.PLAYING) {
+      onReady: function () { ready = true; start(); },
+      onStateChange: function (e) {
+        if (interrupted && e.data === YT.PlayerState.PLAYING) {
           resumeAfter = true;
           player.pauseVideo();
         }
       },
-      onError: () => say("تعذر تشغيل هذا الفيديو. جرّب «التالي» أو اختر غيره."),
-    },
+      onError: function () { say("تعذر تشغيل هذا الفيديو. جرّب «التالي» أو اختر غيره."); }
+    }
   });
 }
 
-// يستدعيهما تطبيق الأذان.
-window.adhanStart = () => {
+/* يستدعيهما تطبيق الأذان. */
+window.adhanStart = function () {
   if (interrupted) return;
   interrupted = true;
   $("adhan").hidden = false;
   if (!ready) { resumeAfter = selected !== null; return; }
-  const state = player.getPlayerState();
+  var state = player.getPlayerState();
   resumeAfter = state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING;
   player.pauseVideo();
 };
 
-window.adhanEnd = () => {
+window.adhanEnd = function () {
   if (!interrupted) return;
   interrupted = false;
   $("adhan").hidden = true;
@@ -142,8 +184,8 @@ window.adhanEnd = () => {
   resumeAfter = false;
 };
 
-$("prev").onclick = () => ready && !interrupted && player.previousVideo();
-$("next").onclick = () => ready && !interrupted && player.nextVideo();
+$("prev").onclick = function () { if (ready && !interrupted) player.previousVideo(); };
+$("next").onclick = function () { if (ready && !interrupted) player.nextVideo(); };
 $("retry").onclick = loadCatalog;
 loadCatalog();
 </script>

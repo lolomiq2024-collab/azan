@@ -53,6 +53,8 @@ final class MoviesPage {
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
 
+        web.addJavascriptInterface(new CatalogBridge(), "MoviesBridge");
+
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -104,6 +106,59 @@ final class MoviesPage {
                     + "<p>تعذر فتح صفحة الأفلام</p></body>";
         }
         web.loadDataWithBaseURL(ORIGIN, html, "text/html", "utf-8", null);
+    }
+
+    private static final String CATALOG_URL =
+            "https://raw.githubusercontent.com/lolomiq2024-collab/yt-playlists/main/playlists.json";
+
+    /**
+     * يحمّل التطبيق القائمة بنفسه (مع جذور ISRG الإضافية) ويعيدها للصفحة عبر window.__catalog،
+     * وإن تعذّر يعيد القائمة المرفقة assets/playlists.json. WebView القديم لا يثق بشهادة GitHub.
+     */
+    private final class CatalogBridge {
+        @android.webkit.JavascriptInterface
+        public void loadCatalog() {
+            new Thread(() -> {
+                String t = fetchCatalog();
+                if (t == null) t = readAsset("playlists.json");
+                final String call = "window.__catalog&&window.__catalog("
+                        + (t == null ? "null" : quote(t)) + ");";
+                activity.runOnUiThread(() -> {
+                    if (!destroyed) web.evaluateJavascript(call, null);
+                });
+            }).start();
+        }
+    }
+
+    private static String quote(String s) {
+        return org.json.JSONObject.quote(s)
+                .replace(String.valueOf((char) 0x2028), "\\u2028")
+                .replace(String.valueOf((char) 0x2029), "\\u2029");
+    }
+
+    private String fetchCatalog() {
+        java.net.HttpURLConnection c = null;
+        try {
+            c = (java.net.HttpURLConnection) new java.net.URL(CATALOG_URL).openConnection();
+            Tls.apply(activity, c);
+            c.setConnectTimeout(8000);
+            c.setReadTimeout(15000);
+            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 10) AzanHome");
+            if (c.getResponseCode() != 200) return null;
+            InputStream in = c.getInputStream();
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+            in.close();
+            String txt = bos.toString("UTF-8");
+            new org.json.JSONObject(txt);   // يتأكد أنه JSON صالح
+            return txt;
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            if (c != null) c.disconnect();
+        }
     }
 
     private String readAsset(String name) {
