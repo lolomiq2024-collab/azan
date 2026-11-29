@@ -1884,12 +1884,15 @@ var IPV_COL=[['#b43fcb','#681a8c'],['#2c66da','#12399a'],['#e0457b','#8a1c4f'],[
 var IPTOP=[
  {id:'ip_live',t:'Live',who:'قنوات بث مباشر',k:'video',live:1,unit:'قسم',c:['#e0457b','#8a1c4f'],items:IPTV},
  {id:'ip_mov2',t:'أفلام',who:'أفلام عند الطلب',k:'video',live:0,unit:'قسم',c:['#b43fcb','#681a8c'],items:IPMOV},
- {id:'ip_ser',t:'مسلسلات',who:'مسلسلات عند الطلب',k:'video',live:0,unit:'قسم',c:['#2c66da','#12399a'],items:IPSER}
+ {id:'ip_ser',t:'مسلسلات',who:'مسلسلات عند الطلب',k:'video',live:0,unit:'قسم',c:['#2c66da','#12399a'],items:IPSER},
+ /* نسخة من بلاطة «تشغيل من رابط» */
+ {id:'ip_vod',t:'VOD',who:'تشغيل من رابط',k:'extract',c:['#3e8fd0','#1d4f86'],items:[]}
 ];
 function dTitle(){
   return DS===IPTOP?'IPTV':(DS===IPTV?'Live':(DS===IPMOV?'أفلام':(DS===IPSER?'مسلسلات':'دروس إسلامية')));
 }
 function ipTop(j){
+  if(IPTOP[j].k==='extract'){openExtract();return;}
   if(j===0){openDuroos('menu',0,IPTV);ipLoad();return;}
   var ds=(j===1)?IPMOV:IPSER;
   ipvLoad(j===1?'movies':'series');
@@ -2308,7 +2311,7 @@ function openDuroos(view,sel,ds){
     h+='<div id="dm">';
     for(i=0;i<DS.length;i++){
       d=DS[i];
-      h+='<div class="dcard" id="dc'+i+'" style="background:linear-gradient(135deg,'+rgba(d.c[0],.5)+','+rgba(d.c[1],.5)+')"><div class="dt">'+d.t+'</div><div class="dw">'+d.who+'</div><div class="dn">'+(d.items.length?(d.items.length+' '+d.unit):(DS===IPTV?ipMsg():(DS===IPTOP?'لا توجد روابط بعد':('0 '+d.unit))))+'</div></div>';
+      h+='<div class="dcard" id="dc'+i+'" style="background:linear-gradient(135deg,'+rgba(d.c[0],.5)+','+rgba(d.c[1],.5)+')"><div class="dt">'+d.t+'</div><div class="dw">'+d.who+'</div><div class="dn">'+(d.items.length?(d.items.length+' '+d.unit):(DS===IPTV?ipMsg():(DS===IPTOP?(d.k==='extract'?'اضغط للفتح':'لا توجد روابط بعد'):('0 '+d.unit))))+'</div></div>';
     }
     h+='</div>';
   }else{
