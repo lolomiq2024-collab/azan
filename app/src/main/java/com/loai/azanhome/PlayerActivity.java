@@ -74,6 +74,8 @@ public class PlayerActivity extends Activity {
     private static final String TAG = "AzanPlayer";
     private static final String PREFS = "player";
     private static final long STALL_MS = 15000;
+    /** مهلة التحميل في «تشغيل من رابط» (VOD وseries): خوادمها أبطأ، ويُعاد التحميل بعد كل تقديم أو ترجيع. */
+    private static final long STALL_VIDEO_MS = 60000;
     /** خطوة التقديم والترجيع، وأقل فاصل بين خطوتين عند الضغط المطوّل. */
     private static final long SEEK_STEP_MS = 10000;
     private static final long SEEK_REPEAT_MS = 400;
@@ -365,7 +367,7 @@ public class PlayerActivity extends Activity {
         ui.removeCallbacks(stall);
         if (player != null && player.getPlayWhenReady()
                 && player.getPlaybackState() != Player.STATE_READY) {
-            ui.postDelayed(stall, STALL_MS);
+            ui.postDelayed(stall, nativeOnly ? STALL_VIDEO_MS : STALL_MS);
         }
     }
 

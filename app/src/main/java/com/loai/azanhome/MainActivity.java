@@ -530,8 +530,8 @@ public class MainActivity extends Activity {
         d.show();
     }
 
-    /** أعلى ارتفاع للفيديو في بلاطة series (480 أو 360) كي تعمل على الشاشات القديمة. */
-    private static final int SERIES_MAX_HEIGHT = 480;
+    /** أعلى ارتفاع للفيديو في بلاطة series (720 أو 480 أو 360 حسب الشاشة). */
+    private static final int SERIES_MAX_HEIGHT = 720;
 
     private void startExtract(final String pageUrl, final String title) {
         startExtract(pageUrl, title, 0);
