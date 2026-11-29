@@ -1883,8 +1883,6 @@ var IPMOV=[],IPSER=[],ipvLd={movies:0,series:0};
 var IPV_COL=[['#b43fcb','#681a8c'],['#2c66da','#12399a'],['#e0457b','#8a1c4f'],['#14937f','#0b5560'],['#c98a2c','#7a4510'],['#1f9d55','#0d5c33']];
 var IPTOP=[
  {id:'ip_live',t:'Live',who:'قنوات بث مباشر',k:'video',live:1,unit:'قسم',c:['#e0457b','#8a1c4f'],items:IPTV},
- {id:'ip_mov2',t:'أفلام',who:'أفلام عند الطلب',k:'video',live:0,unit:'قسم',c:['#b43fcb','#681a8c'],items:IPMOV},
- {id:'ip_ser',t:'مسلسلات',who:'مسلسلات عند الطلب',k:'video',live:0,unit:'قسم',c:['#2c66da','#12399a'],items:IPSER},
  /* نسخة من بلاطة «تشغيل من رابط» */
  {id:'ip_vod',t:'VOD',who:'تشغيل من رابط',k:'extract',c:['#3e8fd0','#1d4f86'],items:[]}
 ];
@@ -1893,10 +1891,7 @@ function dTitle(){
 }
 function ipTop(j){
   if(IPTOP[j].k==='extract'){openExtract();return;}
-  if(j===0){openDuroos('menu',0,IPTV);ipLoad();return;}
-  var ds=(j===1)?IPMOV:IPSER;
-  ipvLoad(j===1?'movies':'series');
-  if(ds.length){openDuroos('menu',0,ds);}
+  openDuroos('menu',0,IPTV);ipLoad();
 }
 function ipvParse(txt){
   var L=txt.split(/\r?\n/),i,j,m,g,n,u,ln,map={},ord=[],out=[],G;
@@ -2387,7 +2382,7 @@ function dNext(){
 function routeDuroos(k){
   var n;
   if(dv==='menu'){
-    if(k==='back'){if(DS===IPTV||DS===IPMOV||DS===IPSER){openDuroos('menu',DS===IPTV?0:(DS===IPMOV?1:2),IPTOP);}else{back();}}
+    if(k==='back'){if(DS===IPTV||DS===IPMOV||DS===IPSER){openDuroos('menu',0,IPTOP);}else{back();}}
     else if(k==='ok'){if(DS===IPTOP){ipTop(dsel);}else if(DS===IPTV&&dv==='menu'&&!DS[dsel].items.length){ipLoad();ipRefresh();}else{di=0;openDuroos('list',dsel);}}
     else if(k==='right'&&dsel>0){dsel--;dPaint();}
     else if(k==='left'&&dsel<DS.length-1){dsel++;dPaint();}
