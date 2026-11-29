@@ -153,6 +153,7 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 #vdG{position:absolute;top:15px;left:0;width:1800px;display:flex;flex-wrap:wrap;direction:rtl}
 .vdc{position:relative;width:250px;height:380px;margin:0 25px 40px;border-radius:22px;overflow:hidden;background:#173a60;border:5px solid rgba(255,255,255,0);box-shadow:0 14px 36px rgba(0,0,0,.55)}
 .vdc.fc{-webkit-transform:scale(1.07);transform:scale(1.07);border-color:#fff}
+.vdc.vdn{opacity:.35}
 .vdc img,#vdP img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
 .vdx{position:absolute;top:110px;left:0;right:0;text-align:center;font-size:80px;opacity:.7}
 .vdt{position:absolute;bottom:0;left:0;right:0;padding:12px 10px;text-align:center;font-size:22px;line-height:1.35;max-height:84px;overflow:hidden;background:rgba(3,8,18,.82)}
@@ -746,6 +747,7 @@ function back(){
   if(scr==='home')return;
   if(scr==='vod'){
     if(VD.view==='info'){VD.view='grid';vodRender();return;}
+    if(VD.stack&&VD.stack.length){vodUp();return;}
     if(VD.iptv){openDuroos('menu',VD.kind==='series'?2:1,IPTOP);return;}
   }
   if(scr==='video'){closeVideo();if(vRet){vRet=0;openDuroos('list',dsel);return;}}
@@ -774,7 +776,7 @@ function openMovies(){
 }
 /* ================= تشغيل من رابط / VOD: شبكة بوسترات ومعلومات TMDB =================
    القائمة channels/extract_list.json، ومعلومات الأفلام channels/vod_meta.json (تولّدها GitHub). */
-var VD={id:0,items:[],sel:0,top:0,view:'load',iptv:0,kind:'vod'};
+var VD={id:0,items:[],sel:0,top:0,view:'load',iptv:0,kind:'vod',stack:[],head:''};
 /* kind='series' هي بلاطة series: النظام نفسه بقائمتها channels/series_list.json ومعلوماتها channels/series_meta.json */
 function openExtract(kind){
   var ser=(kind==='series');
@@ -782,7 +784,7 @@ function openExtract(kind){
   if(A&&!A.paused){try{A.pause();}catch(e){}}
   VD.iptv=(scr==='duroos'&&DS===IPTOP)?1:0;
   VD.kind=ser?'series':'vod';
-  scr='vod';VD.view='load';VD.items=[];VD.sel=0;VD.top=0;VD.id++;
+  scr='vod';VD.view='load';VD.items=[];VD.sel=0;VD.top=0;VD.id++;VD.stack=[];VD.head='';
   vodRender();
   if(ser){window.HomeBridge.loadSeries(VD.id);}else{window.HomeBridge.loadVod(VD.id);}
 }
@@ -793,9 +795,12 @@ window.__vod=function(id,listTxt,metaTxt){
   try{meta=JSON.parse(metaTxt)||{};}catch(e){}
   for(i=0;i<list.length;i++){
     o=list[i]||{};t=String(o.title||'').replace(/^\s+|\s+$/g,'');u=String(o.url||'').replace(/^\s+|\s+$/g,'');
-    if(!t||u.indexOf('http')!==0)continue;
+    if(!t)continue;
     ty=(o.type||(VD.kind==='series'?'tv':'movie'))==='tv'?'tv':'movie';
     m=o.tmdb?meta[ty+':'+o.tmdb]:null;
+    /* مسلسل بمواسم وحلقات: seasons[].episodes[] وفي كل حلقة page_url */
+    if(o.seasons&&o.seasons.length){out.push({t:t,seasons:o.seasons,m:m||null});continue;}
+    if(u.indexOf('http')!==0)continue;
     out.push({t:t,u:u,m:m||null});
   }
   VD.items=out;VD.view='grid';VD.sel=out.length>1?1:0;
@@ -820,13 +825,13 @@ function vodRender(){
        (m.title&&m.title!==it.t?'<div id="vdN">'+vodEsc(m.title)+'</div>':'')+
        '<div id="vdL">'+vodEsc(line.join('  •  '))+'</div><div id="vdO">'+vodEsc(m.overview||'لا يوجد وصف.')+'</div><div id="vdB">▶ تشغيل</div></div>';
   }else{
-    h+='<div id="vdH">'+(VD.kind==='series'?'series':(VD.iptv?'VOD':'تشغيل من رابط'))+'</div>';
+    h+='<div id="vdH">'+vodEsc(VD.head||(VD.kind==='series'?'series':(VD.iptv?'VOD':'تشغيل من رابط')))+'</div>';
     if(VD.view==='load'){h+='<div id="vdW">جارٍ تحميل القائمة…</div>';}
     else{
       h+='<div id="vdV"><div id="vdG">';
       for(i=0;i<VD.items.length;i++){
         it=VD.items[i];
-        h+='<div class="vdc" id="vd'+i+'"><div class="vdx">'+(it.manual?'✏':'▶')+'</div>'+vodImg(it.m)+'<div class="vdt">'+vodEsc(it.t)+'</div></div>';
+        h+='<div class="vdc'+((it.ep&&!it.u)?' vdn':'')+'" id="vd'+i+'"><div class="vdx">'+(it.manual?'✏':((it.seasons||it.eps)?'☰':'▶'))+'</div>'+vodImg(it.m)+'<div class="vdt">'+vodEsc(it.t)+'</div></div>';
       }
       h+='</div></div>';
     }
@@ -844,11 +849,36 @@ function vodPaint(){
   var i,row=Math.floor(VD.sel/6),g=$('vdG');
   if(row<VD.top){VD.top=row;}else if(row>VD.top+1){VD.top=row-1;}
   if(g){g.style.webkitTransform=g.style.transform='translateY('+(-VD.top*420)+'px)';}
-  for(i=0;i<VD.items.length;i++){if($('vd'+i)){$('vd'+i).className='vdc'+(i===VD.sel?' fc':'');}}
+  for(i=0;i<VD.items.length;i++){if($('vd'+i)){$('vd'+i).className='vdc'+((VD.items[i].ep&&!VD.items[i].u)?' vdn':'')+(i===VD.sel?' fc':'');}}
 }
 function vodPlay(){
   var it=VD.items[VD.sel];
-  if(window.HomeBridge&&window.HomeBridge.playExtract){window.HomeBridge.playExtract(it.u,it.t);}
+  if(!it)return;
+  if(it.seasons||it.eps){vodDown(it);return;}
+  if(!it.u)return;
+  if(window.HomeBridge&&window.HomeBridge.playExtract){window.HomeBridge.playExtract(it.u,it.pt||it.t);}
+}
+/* مسلسل -> مواسمه، وموسم -> حلقاته (الحلقة بلا page_url تظهر باهتة ولا تُشغَّل) */
+function vodDown(it){
+  var i,a,e,pu,items=[];
+  VD.stack.push({items:VD.items,sel:VD.sel,top:VD.top,head:VD.head});
+  if(it.seasons){
+    for(i=0;i<it.seasons.length;i++){a=it.seasons[i]||{};items.push({t:'الموسم '+(a.season_number||(i+1)),eps:a.episodes||[],ser:it.t});}
+    VD.head=it.t;
+  }else{
+    for(i=0;i<it.eps.length;i++){
+      e=it.eps[i]||{};pu=String(e.page_url||'').replace(/^\s+|\s+$/g,'');
+      items.push({t:'الحلقة '+(e.episode_number||(i+1)),u:/^https?:\/\//.test(pu)?pu:'',pt:String(e.title||''),ep:1});
+    }
+    VD.head=it.ser+' - '+it.t;
+  }
+  VD.items=items;VD.sel=0;VD.top=0;VD.view='grid';
+  vodRender();
+}
+function vodUp(){
+  var s=VD.stack.pop();
+  VD.items=s.items;VD.sel=s.sel;VD.top=s.top;VD.head=s.head;VD.view='grid';
+  vodRender();
 }
 function vodOk(){
   var it=VD.items[VD.sel];
