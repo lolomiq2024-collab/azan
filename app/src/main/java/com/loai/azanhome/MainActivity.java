@@ -133,6 +133,17 @@ public class MainActivity extends Activity {
             }).start();
         }
 
+        /** بلاطة series: نسخة من VOD بقائمتها ومعلوماتها الخاصة، وتعيد النتيجة عبر window.__vod نفسها. */
+        @JavascriptInterface
+        public void loadSeries(final int id) {
+            new Thread(() -> {
+                final String list = loadRemote("series_list.json", "slist", false);
+                final String meta = loadRemote("series_meta.json", "smeta", true);
+                runOnUiThread(() -> js("if(window.__vod){window.__vod(" + id + ","
+                        + jsString(list) + "," + jsString(meta) + ");}"));
+            }).start();
+        }
+
         /** يستخرج رابط الفيديو من الصفحة ويشغّله. */
         @JavascriptInterface
         public void playExtract(final String url, final String title) {

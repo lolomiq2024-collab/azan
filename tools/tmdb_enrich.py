@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""يقرأ channels/extract_list.json ويجلب من TMDB معلومات العناصر التي فيها "tmdb"،
-ويكتبها في channels/vod_meta.json. المفتاح من متغير البيئة TMDB_API_KEY (مفتاح v3 أو رمز v4)."""
+"""يقرأ قوائم channels ويجلب من TMDB معلومات العناصر التي فيها "tmdb":
+extract_list.json (بلاطة VOD) -> vod_meta.json، وseries_list.json (بلاطة series) -> series_meta.json.
+المفتاح من متغير البيئة TMDB_API_KEY (مفتاح v3 أو رمز v4)."""
 import json
 import os
 import sys
@@ -8,8 +9,13 @@ import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIST = os.path.join(ROOT, "channels", "extract_list.json")
-META = os.path.join(ROOT, "channels", "vod_meta.json")
+CHANNELS = os.path.join(ROOT, "channels")
+
+# (ملف القائمة، ملف المعلومات، النوع الافتراضي عند غياب "type" في العنصر)
+SETS = [
+    ("extract_list.json", "vod_meta.json", "movie"),
+    ("series_list.json", "series_meta.json", "tv"),
+]
 
 
 def fetch(key, kind, ident, language):
@@ -40,14 +46,21 @@ def describe(key, kind, ident):
     }
 
 
-def main():
+def process(key, list_name, meta_name, default_kind):
+    """يعالج قائمة واحدة. يعيد True عند وجود خطأ يستوجب فشل المهمة."""
+    list_path = os.path.join(CHANNELS, list_name)
+    meta_path = os.path.join(CHANNELS, meta_name)
     try:
-        with open(LIST, encoding="utf-8") as f:
+        with open(list_path, encoding="utf-8") as f:
             items = json.load(f)
+    except OSError:
+        print("::notice::لا يوجد channels/%s، تُخطّى." % list_name)
+        return False
     except ValueError as e:
-        sys.exit("::error file=channels/extract_list.json::ملف القائمة ليس JSON صالحاً: %s" % e)
+        print("::error file=channels/%s::ملف القائمة ليس JSON صالحاً: %s" % (list_name, e))
+        return True
     try:
-        with open(META, encoding="utf-8") as f:
+        with open(meta_path, encoding="utf-8") as f:
             old = json.load(f)
     except (OSError, ValueError):
         old = {}
@@ -56,16 +69,15 @@ def main():
     for item in items:
         if not item.get("tmdb"):
             continue
-        kind = "tv" if item.get("type") == "tv" else "movie"
+        kind = "tv" if (item.get("type") or default_kind) == "tv" else "movie"
         try:
             wanted.append((kind, int(item["tmdb"])))
         except (TypeError, ValueError):
             print("::warning::رقم tmdb غير صحيح: %r" % item["tmdb"])
 
-    key = os.environ.get("TMDB_API_KEY", "").strip()
     if wanted and not key:
-        print("::warning::السر TMDB_API_KEY غير مضاف، فلم تُجلب المعلومات.")
-        return
+        print("::warning::السر TMDB_API_KEY غير مضاف، فلم تُجلب معلومات %s." % list_name)
+        return False
 
     meta, failed = {}, 0
     for kind, ident in wanted:
@@ -78,12 +90,24 @@ def main():
             if name in old:
                 meta[name] = old[name]
 
-    with open(META, "w", encoding="utf-8") as f:
+    with open(meta_path, "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=2, sort_keys=True)
         f.write("\n")
-    print("عناصر بمعلومات: %d، تعذّر: %d" % (len(meta), failed))
+    print("%s: عناصر بمعلومات: %d، تعذّر: %d" % (meta_name, len(meta), failed))
     if wanted and failed == len(wanted):
-        sys.exit("::error::تعذّر جلب كل العناصر، تحقق من المفتاح والأرقام.")
+        print("::error::تعذّر جلب كل عناصر %s، تحقق من المفتاح والأرقام." % list_name)
+        return True
+    return False
+
+
+def main():
+    key = os.environ.get("TMDB_API_KEY", "").strip()
+    bad = False
+    for list_name, meta_name, default_kind in SETS:
+        if process(key, list_name, meta_name, default_kind):
+            bad = True
+    if bad:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

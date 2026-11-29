@@ -116,5 +116,10 @@ By Loai.miqdadi
 
 3. بعد الحفظ تُنشئ GitHub الملف `channels/vod_meta.json` ويقرأه التطبيق دون إعادة بناء.
 
+### بلاطة series
+نسخة من بلاطة VOD بجانبها في قائمة IPTV، بقائمتها الخاصة `channels/series_list.json` ومعلوماتها `channels/series_meta.json`. الصيغة نفسها، والنوع الافتراضي فيها `tv`:
+
+       {"title": "اسم المسلسل", "tmdb": 1399, "url": "https://..."}
+
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 

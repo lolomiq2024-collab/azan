@@ -746,7 +746,7 @@ function back(){
   if(scr==='home')return;
   if(scr==='vod'){
     if(VD.view==='info'){VD.view='grid';vodRender();return;}
-    if(VD.iptv){openDuroos('menu',1,IPTOP);return;}
+    if(VD.iptv){openDuroos('menu',VD.kind==='series'?2:1,IPTOP);return;}
   }
   if(scr==='video'){closeVideo();if(vRet){vRet=0;openDuroos('list',dsel);return;}}
   scr='home';$('screen').className='';$('veil').className='';$('screen').innerHTML='';
@@ -774,24 +774,28 @@ function openMovies(){
 }
 /* ================= تشغيل من رابط / VOD: شبكة بوسترات ومعلومات TMDB =================
    القائمة channels/extract_list.json، ومعلومات الأفلام channels/vod_meta.json (تولّدها GitHub). */
-var VD={id:0,items:[],sel:0,top:0,view:'load',iptv:0};
-function openExtract(){
-  if(!window.HomeBridge||!window.HomeBridge.loadVod)return;
+var VD={id:0,items:[],sel:0,top:0,view:'load',iptv:0,kind:'vod'};
+/* kind='series' هي بلاطة series: النظام نفسه بقائمتها channels/series_list.json ومعلوماتها channels/series_meta.json */
+function openExtract(kind){
+  var ser=(kind==='series');
+  if(!window.HomeBridge||!(ser?window.HomeBridge.loadSeries:window.HomeBridge.loadVod))return;
   if(A&&!A.paused){try{A.pause();}catch(e){}}
   VD.iptv=(scr==='duroos'&&DS===IPTOP)?1:0;
+  VD.kind=ser?'series':'vod';
   scr='vod';VD.view='load';VD.items=[];VD.sel=0;VD.top=0;VD.id++;
   vodRender();
-  window.HomeBridge.loadVod(VD.id);
+  if(ser){window.HomeBridge.loadSeries(VD.id);}else{window.HomeBridge.loadVod(VD.id);}
 }
 window.__vod=function(id,listTxt,metaTxt){
   if(scr!=='vod'||id!==VD.id)return;
-  var list=[],meta={},i,o,u,t,m,out=[{manual:1,t:'إدخال رابط يدوي'}];
+  var list=[],meta={},i,o,u,t,m,ty,out=[{manual:1,t:'إدخال رابط يدوي'}];
   try{list=JSON.parse(listTxt)||[];}catch(e){}
   try{meta=JSON.parse(metaTxt)||{};}catch(e){}
   for(i=0;i<list.length;i++){
     o=list[i]||{};t=String(o.title||'').replace(/^\s+|\s+$/g,'');u=String(o.url||'').replace(/^\s+|\s+$/g,'');
     if(!t||u.indexOf('http')!==0)continue;
-    m=o.tmdb?meta[(o.type==='tv'?'tv':'movie')+':'+o.tmdb]:null;
+    ty=(o.type||(VD.kind==='series'?'tv':'movie'))==='tv'?'tv':'movie';
+    m=o.tmdb?meta[ty+':'+o.tmdb]:null;
     out.push({t:t,u:u,m:m||null});
   }
   VD.items=out;VD.view='grid';VD.sel=out.length>1?1:0;
@@ -816,7 +820,7 @@ function vodRender(){
        (m.title&&m.title!==it.t?'<div id="vdN">'+vodEsc(m.title)+'</div>':'')+
        '<div id="vdL">'+vodEsc(line.join('  •  '))+'</div><div id="vdO">'+vodEsc(m.overview||'لا يوجد وصف.')+'</div><div id="vdB">▶ تشغيل</div></div>';
   }else{
-    h+='<div id="vdH">'+(VD.iptv?'VOD':'تشغيل من رابط')+'</div>';
+    h+='<div id="vdH">'+(VD.kind==='series'?'series':(VD.iptv?'VOD':'تشغيل من رابط'))+'</div>';
     if(VD.view==='load'){h+='<div id="vdW">جارٍ تحميل القائمة…</div>';}
     else{
       h+='<div id="vdV"><div id="vdG">';
@@ -1992,13 +1996,16 @@ var IPV_COL=[['#b43fcb','#681a8c'],['#2c66da','#12399a'],['#e0457b','#8a1c4f'],[
 var IPTOP=[
  {id:'ip_live',t:'Live',who:'قنوات بث مباشر',k:'video',live:1,unit:'قسم',c:['#e0457b','#8a1c4f'],items:IPTV},
  /* نسخة من بلاطة «تشغيل من رابط» */
- {id:'ip_vod',t:'VOD',who:'تشغيل من رابط',k:'extract',c:['#3e8fd0','#1d4f86'],items:[]}
+ {id:'ip_vod',t:'VOD',who:'تشغيل من رابط',k:'extract',c:['#3e8fd0','#1d4f86'],items:[]},
+ /* بلاطة series: نسخة من بلاطة VOD بقائمتها الخاصة */
+ {id:'ip_series',t:'series',who:'مسلسلات من رابط',k:'extractS',c:['#8a4fd0','#4a1f86'],items:[]}
 ];
 function dTitle(){
   return DS===IPTOP?'IPTV':(DS===IPTV?'Live':(DS===IPMOV?'أفلام':(DS===IPSER?'مسلسلات':'دروس إسلامية')));
 }
 function ipTop(j){
   if(IPTOP[j].k==='extract'){openExtract();return;}
+  if(IPTOP[j].k==='extractS'){openExtract('series');return;}
   openDuroos('menu',0,IPTV);ipLoad();
 }
 function ipvParse(txt){
@@ -2414,7 +2421,7 @@ function openDuroos(view,sel,ds){
     h+='<div id="dm">';
     for(i=0;i<DS.length;i++){
       d=DS[i];
-      h+='<div class="dcard" id="dc'+i+'" style="background:linear-gradient(135deg,'+rgba(d.c[0],.5)+','+rgba(d.c[1],.5)+')"><div class="dt">'+d.t+'</div><div class="dw">'+d.who+'</div><div class="dn">'+(d.items.length?(d.items.length+' '+d.unit):(DS===IPTV?ipMsg():(DS===IPTOP?(d.k==='extract'?'اضغط للفتح':'لا توجد روابط بعد'):('0 '+d.unit))))+'</div></div>';
+      h+='<div class="dcard" id="dc'+i+'" style="background:linear-gradient(135deg,'+rgba(d.c[0],.5)+','+rgba(d.c[1],.5)+')"><div class="dt">'+d.t+'</div><div class="dw">'+d.who+'</div><div class="dn">'+(d.items.length?(d.items.length+' '+d.unit):(DS===IPTV?ipMsg():(DS===IPTOP?((d.k==='extract'||d.k==='extractS')?'اضغط للفتح':'لا توجد روابط بعد'):('0 '+d.unit))))+'</div></div>';
     }
     h+='</div>';
   }else{
