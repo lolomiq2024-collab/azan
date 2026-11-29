@@ -1,0 +1,38 @@
+name: TMDB info
+
+# عند تعديل قائمة VOD: تجلب البوسترات والمعلومات وتحفظها في channels/vod_meta.json
+on:
+  push:
+    branches: [ extractor-player ]
+    paths:
+      - 'channels/extract_list.json'
+      - 'tools/tmdb_enrich.py'
+      - '.github/workflows/tmdb.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tmdb-info
+  cancel-in-progress: false
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: extractor-player
+      - name: Fetch posters and details
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python3 tools/tmdb_enrich.py
+      - name: Save changes
+        run: |
+          if git diff --quiet -- channels/vod_meta.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "تحديث معلومات VOD من TMDB" channels/vod_meta.json
+          git pull --rebase origin extractor-player
+          git push origin HEAD:extractor-player

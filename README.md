@@ -108,3 +108,13 @@ By Loai.miqdadi
     pip install -r tools/requirements.txt
     python tools/extractor.py "رابط الصفحة" --show --wait 15
 
+## بوسترات ومعلومات VOD من TMDB
+1. أنشئ مفتاح API من إعدادات حسابك في themoviedb.org، وأضفه سراً في GitHub باسم `TMDB_API_KEY` (لا تضعه في الملفات).
+2. أضف للعنصر في `channels/extract_list.json` رقمه من عنوان صفحته، ونوعه `movie` أو `tv`:
+
+       {"title": "Big Buck Bunny", "tmdb": 10378, "type": "movie", "url": "https://..."}
+
+3. بعد الحفظ تُنشئ GitHub الملف `channels/vod_meta.json` ويقرأه التطبيق دون إعادة بناء.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+

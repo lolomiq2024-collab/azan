@@ -147,6 +147,23 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 #qrF{position:absolute;bottom:60px;left:0;right:0;text-align:center;font-size:23px;opacity:.7}
 
 /* ===== دروس إسلامية ===== */
+#vdH{position:absolute;top:70px;left:0;right:0;text-align:center;font-size:60px;font-weight:700;text-shadow:0 4px 18px rgba(0,0,0,.8)}
+#vdW{position:absolute;top:480px;left:0;right:0;text-align:center;font-size:36px}
+#vdV{position:absolute;top:175px;left:60px;width:1800px;height:850px;overflow:hidden}
+#vdG{position:absolute;top:15px;left:0;width:1800px;display:flex;flex-wrap:wrap;direction:rtl}
+.vdc{position:relative;width:250px;height:380px;margin:0 25px 40px;border-radius:22px;overflow:hidden;background:#173a60;border:5px solid rgba(255,255,255,0);box-shadow:0 14px 36px rgba(0,0,0,.55)}
+.vdc.fc{-webkit-transform:scale(1.07);transform:scale(1.07);border-color:#fff}
+.vdc img,#vdP img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.vdx{position:absolute;top:110px;left:0;right:0;text-align:center;font-size:80px;opacity:.7}
+.vdt{position:absolute;bottom:0;left:0;right:0;padding:12px 10px;text-align:center;font-size:22px;line-height:1.35;max-height:84px;overflow:hidden;background:rgba(3,8,18,.82)}
+#vdP{position:absolute;top:140px;left:150px;width:520px;height:780px;border-radius:30px;overflow:hidden;background:#173a60;box-shadow:0 20px 60px rgba(0,0,0,.65)}
+#vdI{position:absolute;top:140px;left:750px;width:1020px;direction:rtl;text-align:right}
+#vdT{font-size:58px;font-weight:700;line-height:1.3;max-height:152px;overflow:hidden}
+#vdN{font-size:30px;opacity:.8;margin-top:6px;unicode-bidi:plaintext}
+#vdL{font-size:28px;color:#e8d58a;margin-top:22px}
+#vdO{font-size:30px;line-height:1.7;margin-top:28px;height:357px;overflow:hidden}
+#vdB{display:inline-block;margin-top:34px;padding:20px 80px;border-radius:50px;border:5px solid #fff;background:#1d6fb8;font-size:36px;font-weight:700}
+#vdA{position:absolute;bottom:42px;left:0;right:0;text-align:center;font-size:18px;opacity:.75;direction:ltr}
 #dm{position:absolute;top:250px;left:48px;width:1824px;display:flex;flex-wrap:wrap;justify-content:center;direction:rtl}
 .dcard{width:560px;height:210px;margin:0 20px 22px;border-radius:60px;padding:26px 52px;text-align:right;border:5px solid rgba(255,255,255,0);box-shadow:0 18px 50px rgba(0,0,0,.55);display:flex;flex-direction:column;justify-content:center;-webkit-transition:-webkit-transform .15s;transition:transform .15s}
 .dcard .dt{font-size:40px;font-weight:700;line-height:1.3;text-shadow:0 3px 10px rgba(0,0,0,.4)}
@@ -727,6 +744,10 @@ function frame(inner){
 }
 function back(){
   if(scr==='home')return;
+  if(scr==='vod'){
+    if(VD.view==='info'){VD.view='grid';vodRender();return;}
+    if(VD.iptv){openDuroos('menu',1,IPTOP);return;}
+  }
   if(scr==='video'){closeVideo();if(vRet){vRet=0;openDuroos('list',dsel);return;}}
   scr='home';$('screen').className='';$('veil').className='';$('screen').innerHTML='';
   paintHome();
@@ -751,11 +772,98 @@ function openMovies(){
   if(A&&!A.paused){try{A.pause();}catch(e){}}
   window.HomeBridge.openMovies();
 }
-/* تشغيل من رابط: نافذة أصلية تطلب رابط الصفحة ثم تستخرج الفيديو وتشغّله */
+/* ================= تشغيل من رابط / VOD: شبكة بوسترات ومعلومات TMDB =================
+   القائمة channels/extract_list.json، ومعلومات الأفلام channels/vod_meta.json (تولّدها GitHub). */
+var VD={id:0,items:[],sel:0,top:0,view:'load',iptv:0};
 function openExtract(){
-  if(!window.HomeBridge||!window.HomeBridge.openExtractor)return;
+  if(!window.HomeBridge||!window.HomeBridge.loadVod)return;
   if(A&&!A.paused){try{A.pause();}catch(e){}}
-  window.HomeBridge.openExtractor();
+  VD.iptv=(scr==='duroos'&&DS===IPTOP)?1:0;
+  scr='vod';VD.view='load';VD.items=[];VD.sel=0;VD.top=0;VD.id++;
+  vodRender();
+  window.HomeBridge.loadVod(VD.id);
+}
+window.__vod=function(id,listTxt,metaTxt){
+  if(scr!=='vod'||id!==VD.id)return;
+  var list=[],meta={},i,o,u,t,m,out=[{manual:1,t:'إدخال رابط يدوي'}];
+  try{list=JSON.parse(listTxt)||[];}catch(e){}
+  try{meta=JSON.parse(metaTxt)||{};}catch(e){}
+  for(i=0;i<list.length;i++){
+    o=list[i]||{};t=String(o.title||'').replace(/^\s+|\s+$/g,'');u=String(o.url||'').replace(/^\s+|\s+$/g,'');
+    if(!t||u.indexOf('http')!==0)continue;
+    m=o.tmdb?meta[(o.type==='tv'?'tv':'movie')+':'+o.tmdb]:null;
+    out.push({t:t,u:u,m:m||null});
+  }
+  VD.items=out;VD.view='grid';VD.sel=out.length>1?1:0;
+  vodRender();
+};
+function vodEsc(s){return String(s===undefined||s===null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function vodImg(m){
+  if(!m||String(m.poster||'').indexOf('https://image.tmdb.org/')!==0)return '';
+  return '<img src="'+vodEsc(m.poster)+'" alt="" onerror="this.style.display=\'none\'">';
+}
+function vodRender(){
+  var h='<div id="qbg"></div><div id="qsh"></div>',i,it,m,line=[],tm=0;
+  for(i=0;i<VD.items.length;i++){if(VD.items[i].m){tm=1;}}
+  if(VD.view==='info'){
+    it=VD.items[VD.sel];m=it.m;
+    if(m.year){line.push(m.year);}
+    if(m.rating){line.push('★ '+m.rating);}
+    if(m.runtime){line.push(m.runtime+' دقيقة');}
+    if(m.seasons){line.push('المواسم: '+m.seasons);}
+    if(m.genres){line.push(m.genres);}
+    h+='<div id="vdP">'+vodImg(m)+'</div><div id="vdI"><div id="vdT">'+vodEsc(it.t)+'</div>'+
+       (m.title&&m.title!==it.t?'<div id="vdN">'+vodEsc(m.title)+'</div>':'')+
+       '<div id="vdL">'+vodEsc(line.join('  •  '))+'</div><div id="vdO">'+vodEsc(m.overview||'لا يوجد وصف.')+'</div><div id="vdB">▶ تشغيل</div></div>';
+  }else{
+    h+='<div id="vdH">'+(VD.iptv?'VOD':'تشغيل من رابط')+'</div>';
+    if(VD.view==='load'){h+='<div id="vdW">جارٍ تحميل القائمة…</div>';}
+    else{
+      h+='<div id="vdV"><div id="vdG">';
+      for(i=0;i<VD.items.length;i++){
+        it=VD.items[i];
+        h+='<div class="vdc" id="vd'+i+'"><div class="vdx">'+(it.manual?'✏':'▶')+'</div>'+vodImg(it.m)+'<div class="vdt">'+vodEsc(it.t)+'</div></div>';
+      }
+      h+='</div></div>';
+    }
+  }
+  if(tm){h+='<div id="vdA">This product uses the TMDB API but is not endorsed or certified by TMDB.</div>';}
+  frame(h);
+  $('qbg').innerHTML=qScene();
+  if(VD.view==='info'){$('vdB').onclick=vodPlay;}
+  else if(VD.view==='grid'){
+    for(i=0;i<VD.items.length;i++){(function(j){$('vd'+j).onclick=function(){VD.sel=j;vodPaint();vodOk();};})(i);}
+    vodPaint();
+  }
+}
+function vodPaint(){
+  var i,row=Math.floor(VD.sel/6),g=$('vdG');
+  if(row<VD.top){VD.top=row;}else if(row>VD.top+1){VD.top=row-1;}
+  if(g){g.style.webkitTransform=g.style.transform='translateY('+(-VD.top*420)+'px)';}
+  for(i=0;i<VD.items.length;i++){if($('vd'+i)){$('vd'+i).className='vdc'+(i===VD.sel?' fc':'');}}
+}
+function vodPlay(){
+  var it=VD.items[VD.sel];
+  if(window.HomeBridge&&window.HomeBridge.playExtract){window.HomeBridge.playExtract(it.u,it.t);}
+}
+function vodOk(){
+  var it=VD.items[VD.sel];
+  if(!it)return;
+  if(it.manual){window.HomeBridge.askExtractUrl();}
+  else if(it.m){VD.view='info';vodRender();}
+  else{vodPlay();}
+}
+function routeVod(k){
+  var n=VD.items.length;
+  if(k==='back'){back();return;}
+  if(VD.view==='info'){if(k==='ok'){vodPlay();}return;}
+  if(VD.view!=='grid')return;
+  if(k==='ok'){vodOk();return;}
+  if(k==='right'&&VD.sel>0){VD.sel--;}
+  else if(k==='left'&&VD.sel<n-1){VD.sel++;}
+  else if(k==='up'&&VD.sel>=6){VD.sel-=6;}
+  else if(k==='down'&&Math.floor(VD.sel/6)<Math.floor((n-1)/6)){VD.sel=Math.min(n-1,VD.sel+6);}
+  vodPaint();
 }
 function openPlayer(t){
   scr='player';plT=t;
@@ -2545,6 +2653,8 @@ function route(k){
     else if((k==='up'||k==='down')&&vTile&&vTile.live&&window.HomeBridge){vSwitch();}
     else if(k==='up'){vSeek(60);}
     else if(k==='down'){vSeek(-60);}
+  }else if(scr==='vod'){
+    routeVod(k);
   }else if(scr==='duroos'){
     routeDuroos(k);
   }else if(scr==='quran'){

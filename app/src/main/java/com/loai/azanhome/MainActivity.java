@@ -122,10 +122,30 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> showMovies());
         }
 
-        /** «تشغيل من رابط»: يطلب رابط صفحة، يستخرج منها رابط الفيديو ويشغّله. */
+        /** «تشغيل من رابط» و VOD: يعيد القائمة ومعلومات TMDB للصفحة عبر window.__vod(id, list, meta). */
         @JavascriptInterface
-        public void openExtractor() {
-            runOnUiThread(() -> showExtractMenu());
+        public void loadVod(final int id) {
+            new Thread(() -> {
+                final String list = loadRemote("extract_list.json", "list", false);
+                final String meta = loadRemote("vod_meta.json", "meta", true);
+                runOnUiThread(() -> js("if(window.__vod){window.__vod(" + id + ","
+                        + jsString(list) + "," + jsString(meta) + ");}"));
+            }).start();
+        }
+
+        /** يستخرج رابط الفيديو من الصفحة ويشغّله. */
+        @JavascriptInterface
+        public void playExtract(final String url, final String title) {
+            runOnUiThread(() -> {
+                if (extractor != null || playerOpen || adhanActive) return;
+                if (url != null && url.startsWith("http")) startExtract(url, title);
+            });
+        }
+
+        /** نافذة إدخال رابط يدوي. */
+        @JavascriptInterface
+        public void askExtractUrl() {
+            runOnUiThread(() -> MainActivity.this.askExtractUrl());
         }
 
         /** بداية الأذان: يتوقف الفيديو وتظهر شاشة الأذان. */
@@ -292,85 +312,44 @@ public class MainActivity extends Activity {
     private LinkExtractor extractor;
     private AlertDialog extractDialog;
 
-    /** القائمة تُقرأ من GitHub عند كل فتح (فلا حاجة لإعادة البناء)، وإلا من آخر نسخة محفوظة، وإلا من النسخة المرفقة. */
-    private static final String[] EXTRACT_LIST_URLS = {
-            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/main/channels/extract_list.json",
-            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/extractor-player/channels/extract_list.json"
+    /** ملفات channels/ تُقرأ من GitHub عند كل فتح (فلا حاجة لإعادة البناء)، وإلا من آخر نسخة محفوظة، وإلا من النسخة المرفقة. */
+    private static final String[] CHANNELS_URLS = {
+            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/main/channels/",
+            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/extractor-player/channels/"
     };
-    private boolean extractLoading = false;
 
-    private void showExtractMenu() {
-        if (extractor != null || playerOpen || adhanActive || extractLoading) return;
-        extractLoading = true;
-        toast("جارٍ تحميل القائمة…");
-        new Thread(() -> {
-            final String json = loadExtractList();
-            runOnUiThread(() -> {
-                extractLoading = false;
-                if (web != null) showExtractMenu(json);
-            });
-        }).start();
-    }
-
-    private String loadExtractList() {
+    private String loadRemote(String file, String key, boolean isObject) {
         SharedPreferences sp = getSharedPreferences("extract", MODE_PRIVATE);
-        for (String url : EXTRACT_LIST_URLS) {
+        for (String base : CHANNELS_URLS) {
             try {
-                String txt = new HomeBridge().httpGet(url);
+                String txt = new HomeBridge().httpGet(base + file);
                 if (txt != null) {
-                    new JSONArray(txt);   // يتأكد أنها قائمة صالحة
-                    sp.edit().putString("list", txt).apply();
+                    // يتأكد أن الملف صالح قبل حفظه
+                    if (isObject) new org.json.JSONObject(txt); else new JSONArray(txt);
+                    sp.edit().putString(key, txt).apply();
                     return txt;
                 }
             } catch (Throwable ignored) {
             }
         }
-        String cached = sp.getString("list", null);
+        String cached = sp.getString(key, null);
         if (cached != null) return cached;
-        try (java.io.InputStream in = getAssets().open("extract_list.json")) {
+        try (java.io.InputStream in = getAssets().open(file)) {
             java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
             byte[] buf = new byte[4096];
             int n;
             while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
             return bos.toString("UTF-8");
         } catch (Exception e) {
-            return "[]";
+            return isObject ? "{}" : "[]";
         }
     }
 
-    /** يعرض القائمة: [{"title":"..","url":"https://.."}] */
-    private void showExtractMenu(String json) {
-        if (extractor != null || playerOpen || adhanActive) return;
-        final List<String> titles = new java.util.ArrayList<>();
-        final List<String> urls = new java.util.ArrayList<>();
-        try {
-            JSONArray arr = new JSONArray(json);
-            for (int i = 0; i < arr.length(); i++) {
-                org.json.JSONObject o = arr.getJSONObject(i);
-                String t = o.optString("title", "").trim();
-                String u = o.optString("url", "").trim();
-                if (!t.isEmpty() && u.startsWith("http")) {
-                    titles.add(t);
-                    urls.add(u);
-                }
-            }
-        } catch (Exception ignored) {
-        }
-        if (titles.isEmpty()) {
-            askExtractUrl();
-            return;
-        }
-        String[] items = new String[titles.size() + 1];
-        items[0] = "✏  إدخال رابط يدوي";
-        for (int i = 0; i < titles.size(); i++) items[i + 1] = titles.get(i);
-        new AlertDialog.Builder(this)
-                .setTitle("تشغيل من رابط")
-                .setItems(items, (dlg, which) -> {
-                    if (which == 0) askExtractUrl();
-                    else startExtract(urls.get(which - 1), titles.get(which - 1));
-                })
-                .setNegativeButton("إغلاق", null)
-                .show();
+    /** نص آمن للإدراج داخل JavaScript (محركات WebView القديمة ترفض U+2028 و U+2029 داخل النصوص). */
+    private static String jsString(String s) {
+        return org.json.JSONObject.quote(s)
+                .replace(String.valueOf((char) 0x2028), "\\u2028")
+                .replace(String.valueOf((char) 0x2029), "\\u2029");
     }
 
     /** نافذة إدخال رابط صفحة الفيديو. تُملأ تلقائياً بآخر رابط أو بما في الحافظة. */
