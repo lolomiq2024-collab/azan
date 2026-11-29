@@ -167,6 +167,15 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** بلاطة series: مثل playExtract لكن بجودة لا تتجاوز SERIES_MAX_HEIGHT (للشاشات القديمة). */
+        @JavascriptInterface
+        public void playSeries(final String url, final String title) {
+            runOnUiThread(() -> {
+                if (extractor != null || playerOpen || adhanActive) return;
+                if (url != null && url.startsWith("http")) startExtract(url, title, SERIES_MAX_HEIGHT);
+            });
+        }
+
         /** نافذة إدخال رابط يدوي. */
         @JavascriptInterface
         public void askExtractUrl() {
@@ -521,7 +530,15 @@ public class MainActivity extends Activity {
         d.show();
     }
 
+    /** أعلى ارتفاع للفيديو في بلاطة series (480 أو 360) كي تعمل على الشاشات القديمة. */
+    private static final int SERIES_MAX_HEIGHT = 480;
+
     private void startExtract(final String pageUrl, final String title) {
+        startExtract(pageUrl, title, 0);
+    }
+
+    /** maxHeight > 0: يُفضَّل الرابط الأعلى جودة دون هذا الارتفاع، ويُحدَّد به سقف المشغّل. */
+    private void startExtract(final String pageUrl, final String title, final int maxHeight) {
         if (web == null) return;
         extractDialog = new AlertDialog.Builder(this)
                 .setTitle("جارٍ استخراج رابط الفيديو")
@@ -533,7 +550,7 @@ public class MainActivity extends Activity {
                 .setCancelable(false)
                 .create();
         extractDialog.show();
-        extractor = new LinkExtractor(this, root, pageUrl, (entries, status) -> {
+        extractor = new LinkExtractor(this, root, pageUrl, maxHeight, (entries, status) -> {
             extractor = null;
             if (extractDialog != null) {
                 extractDialog.dismiss();
@@ -545,7 +562,7 @@ public class MainActivity extends Activity {
             }
             String host = Uri.parse(pageUrl).getHost();
             openPlayer(title != null ? title : (host == null ? "فيديو" : host),
-                    new JSONArray(entries).toString(), true);
+                    new JSONArray(entries).toString(), true, maxHeight);
         });
         extractor.start();
     }
@@ -576,11 +593,16 @@ public class MainActivity extends Activity {
     }
 
     private void openPlayer(String title, String urlsJson, boolean nativeOnly) {
+        openPlayer(title, urlsJson, nativeOnly, 0);
+    }
+
+    private void openPlayer(String title, String urlsJson, boolean nativeOnly, int maxHeight) {
         if (playerOpen) return;
         Intent i = new Intent(this, PlayerActivity.class);
         i.putExtra(PlayerActivity.EXTRA_TITLE, title);
         i.putExtra(PlayerActivity.EXTRA_URLS, urlsJson);
         i.putExtra(PlayerActivity.EXTRA_NATIVE_ONLY, nativeOnly);
+        if (maxHeight > 0) i.putExtra(PlayerActivity.EXTRA_MAX_HEIGHT, maxHeight);
         try {
             startActivityForResult(i, REQ_PLAYER);
             playerOpen = true;

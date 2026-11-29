@@ -70,6 +70,7 @@ final class LinkExtractor {
     private final ViewGroup host;
     private final String pageUrl;
     private final Callback callback;
+    private final int maxHeight;
     private final Handler ui = new Handler(Looper.getMainLooper());
 
     private WebView web;
@@ -88,9 +89,15 @@ final class LinkExtractor {
     private final Runnable timeout = () -> finish("انتهت المهلة دون العثور على رابط");
 
     LinkExtractor(Activity activity, ViewGroup host, String pageUrl, Callback callback) {
+        this(activity, host, pageUrl, 0, callback);
+    }
+
+    /** maxHeight > 0: عند وجود عدة روابط بجودات مختلفة يُقدَّم الأعلى جودة دون هذا الارتفاع. */
+    LinkExtractor(Activity activity, ViewGroup host, String pageUrl, int maxHeight, Callback callback) {
         this.activity = activity;
         this.host = host;
         this.pageUrl = pageUrl;
+        this.maxHeight = maxHeight;
         this.callback = callback;
     }
 
@@ -284,12 +291,50 @@ final class LinkExtractor {
         for (String u : urls) if (isMaster(u)) sorted.add(u);
         for (String u : urls) if (!sorted.contains(u) && u.toLowerCase(Locale.ROOT).contains(".m3u8")) sorted.add(u);
         for (String u : urls) if (!sorted.contains(u)) sorted.add(u);
+        if (maxHeight > 0) sorted = byQuality(sorted);
         List<String> out = new ArrayList<>();
         for (String u : sorted) {
             String ref = found.get(u);
             out.add(u + "|hdr:ref=" + Uri.encode(ref == null ? pageUrl : ref)
                     + "&ua=" + Uri.encode(userAgent));
         }
+        return out;
+    }
+
+    private static final Pattern QUALITY = Pattern.compile("(?<![0-9])(2160|1440|1080|720|576|480|360|240)(?![0-9])");
+
+    /** الارتفاع المذكور في مسار الرابط (مثل 480 أو 720p)، أو 0 إن لم يُذكر. */
+    private static int heightOf(String u) {
+        String path = u;
+        int q = path.indexOf('?');
+        if (q > 0) path = path.substring(0, q);
+        Matcher m = QUALITY.matcher(path.toLowerCase(Locale.ROOT));
+        int h = 0;
+        while (m.find()) h = Integer.parseInt(m.group(1));
+        return h;
+    }
+
+    /**
+     * ترتيب لسقف الجودة: master أولاً (المشغّل يختار منه دون السقف)، ثم الروابط المعلنة جودتها دون السقف
+     * من الأعلى للأدنى (480 قبل 360)، ثم غير المعلنة، وأخيراً الأعلى من السقف كاحتياط.
+     */
+    private List<String> byQuality(List<String> in) {
+        List<String> master = new ArrayList<>();
+        List<String> within = new ArrayList<>();
+        List<String> unknown = new ArrayList<>();
+        List<String> above = new ArrayList<>();
+        for (String u : in) {
+            int h = heightOf(u);
+            if (isMaster(u)) master.add(u);
+            else if (h == 0) unknown.add(u);
+            else if (h <= maxHeight) within.add(u);
+            else above.add(u);
+        }
+        java.util.Collections.sort(within, (a, b) -> heightOf(b) - heightOf(a));   // ثابت: يحفظ ترتيب المتساوي
+        List<String> out = new ArrayList<>(master);
+        out.addAll(within);
+        out.addAll(unknown);
+        out.addAll(above);
         return out;
     }
 

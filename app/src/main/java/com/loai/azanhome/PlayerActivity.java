@@ -66,6 +66,8 @@ public class PlayerActivity extends Activity {
     static final String EXTRA_ERROR = "error";
     /** «تشغيل من رابط»: المشغّل المدمج وحده، بلا رجوع إلى WebView. */
     static final String EXTRA_NATIVE_ONLY = "native_only";
+    /** أعلى ارتفاع للفيديو بالبكسل (الافتراضي 480). تحدده بلاطة series للشاشات القديمة. */
+    static final String EXTRA_MAX_HEIGHT = "max_height";
     /** ملف يبقى موجوداً إن انهارت عملية المشغّل أثناء التشغيل، ومحتواه الرابط. */
     static final String CRASH_MARKER = "playing.url";
 
@@ -97,6 +99,7 @@ public class PlayerActivity extends Activity {
     private int index = 0;
     private boolean asHls = false;
     private boolean nativeOnly = false;
+    private int maxHeight = 480;
     private boolean dead = false;
     private boolean sslFailed = false;
     private long lastSeekAt = 0;
@@ -156,6 +159,7 @@ public class PlayerActivity extends Activity {
         title = getIntent().getStringExtra(EXTRA_TITLE);
         if (title == null) title = "";
         nativeOnly = getIntent().getBooleanExtra(EXTRA_NATIVE_ONLY, false);
+        maxHeight = getIntent().getIntExtra(EXTRA_MAX_HEIGHT, 480);
         loadUrls(getIntent().getStringExtra(EXTRA_URLS));
         if (urls.isEmpty()) {
             fail("لا يوجد رابط لهذه القناة");
@@ -259,7 +263,7 @@ public class PlayerActivity extends Activity {
                         .build())
                 .build();
         p.setTrackSelectionParameters(p.getTrackSelectionParameters().buildUpon()
-                .setMaxVideoSize(854, 480).build());
+                .setMaxVideoSize((maxHeight * 16 + 8) / 9, maxHeight).build());
         p.addListener(new Player.Listener() {
             @Override public void onPlaybackStateChanged(int state) {
                 if (p != player) return;

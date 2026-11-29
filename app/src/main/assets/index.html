@@ -870,7 +870,8 @@ function vodPlay(){
   if(!it)return;
   if(it.seasons||it.eps){vodDown(it);return;}
   if(!it.u)return;
-  if(window.HomeBridge&&window.HomeBridge.playExtract){window.HomeBridge.playExtract(it.u,it.pt||it.t);}
+  if(VD.kind==='series'&&window.HomeBridge&&window.HomeBridge.playSeries){window.HomeBridge.playSeries(it.u,it.pt||it.t);}
+  else if(window.HomeBridge&&window.HomeBridge.playExtract){window.HomeBridge.playExtract(it.u,it.pt||it.t);}
 }
 /* مسلسل -> مواسمه، وموسم -> حلقاته (الحلقة بلا page_url تظهر باهتة ولا تُشغَّل) */
 function vodDown(it){
