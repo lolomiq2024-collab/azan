@@ -288,6 +288,22 @@ public class MainActivity extends Activity {
                 recreate();   // إن انهارت عملية العرض نعيد التشغيل بدل الإغلاق
                 return true;
             }
+
+            /** بوسترات TMDB يحمّلها التطبيق نفسه: بعض الأجهزة القديمة لا يثق WebView فيها بشهادة الموقع. */
+            @Override
+            public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view,
+                    android.webkit.WebResourceRequest request) {
+                android.net.Uri u = request.getUrl();
+                if (u != null && "https".equals(u.getScheme()) && POSTER_HOST.equals(u.getHost())
+                        && "GET".equalsIgnoreCase(request.getMethod())) {
+                    Poster p = loadPoster(u.toString());
+                    if (p != null) {
+                        return new android.webkit.WebResourceResponse(p.type, null,
+                                new java.io.ByteArrayInputStream(p.data));
+                    }
+                }
+                return super.shouldInterceptRequest(view, request);
+            }
         });
 
         web.loadUrl(START_URL);
@@ -354,6 +370,94 @@ public class MainActivity extends Activity {
         } catch (Exception e) {
             return isObject ? "{}" : "[]";
         }
+    }
+
+    // ---------- بوسترات TMDB ----------
+
+    private static final String POSTER_HOST = "image.tmdb.org";
+
+    private static final class Poster {
+        final byte[] data;
+        final String type;
+
+        Poster(byte[] data, String type) {
+            this.data = data;
+            this.type = type;
+        }
+    }
+
+    private final android.util.LruCache<String, Poster> posterCache =
+            new android.util.LruCache<String, Poster>(4 * 1024 * 1024) {
+                @Override
+                protected int sizeOf(String key, Poster value) {
+                    return value.data.length;
+                }
+            };
+
+    /**
+     * يحمّل البوستر بالاتصال نفسه الذي تُحمَّل به القوائم (مع جذور ISRG الإضافية).
+     * إن رفض الجهاز شهادة الموقع تُعاد المحاولة بقبولها لهذا المضيف وحده (صور عامة).
+     */
+    private Poster loadPoster(String url) {
+        Poster cached = posterCache.get(url);
+        if (cached != null) return cached;
+        for (int attempt = 0; attempt < 2; attempt++) {
+            java.net.HttpURLConnection c = null;
+            try {
+                c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                if (attempt == 0) {
+                    Tls.apply(this, c);
+                } else if (c instanceof javax.net.ssl.HttpsURLConnection) {
+                    javax.net.ssl.HttpsURLConnection h = (javax.net.ssl.HttpsURLConnection) c;
+                    javax.net.ssl.SSLContext ctx = javax.net.ssl.SSLContext.getInstance("TLS");
+                    ctx.init(null, new javax.net.ssl.TrustManager[]{new javax.net.ssl.X509TrustManager() {
+                        @Override
+                        public void checkClientTrusted(java.security.cert.X509Certificate[] chain, String type) {
+                        }
+
+                        @Override
+                        public void checkServerTrusted(java.security.cert.X509Certificate[] chain, String type) {
+                        }
+
+                        @Override
+                        public java.security.cert.X509Certificate[] getAcceptedIssuers() {
+                            return new java.security.cert.X509Certificate[0];
+                        }
+                    }}, null);
+                    h.setSSLSocketFactory(ctx.getSocketFactory());
+                    h.setHostnameVerifier((host, session) -> POSTER_HOST.equals(host));
+                }
+                c.setConnectTimeout(8000);
+                c.setReadTimeout(15000);
+                c.setInstanceFollowRedirects(true);
+                c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 10) AzanHome");
+                if (c.getResponseCode() != 200) return null;
+                java.io.InputStream in = c.getInputStream();
+                java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                byte[] buf = new byte[8192];
+                int n;
+                int total = 0;
+                while ((n = in.read(buf)) > 0 && total < 3000000) {
+                    bo.write(buf, 0, n);
+                    total += n;
+                }
+                in.close();
+                String type = c.getContentType();
+                if (type == null || !type.startsWith("image/")) type = "image/jpeg";
+                int semi = type.indexOf(';');
+                if (semi > 0) type = type.substring(0, semi);
+                Poster p = new Poster(bo.toByteArray(), type);
+                posterCache.put(url, p);
+                return p;
+            } catch (javax.net.ssl.SSLException e) {
+                // رفض الجهاز الشهادة: تُجرَّب الطريقة الثانية
+            } catch (Throwable t) {
+                return null;
+            } finally {
+                if (c != null) c.disconnect();
+            }
+        }
+        return null;
     }
 
     /** نص آمن للإدراج داخل JavaScript (محركات WebView القديمة ترفض U+2028 و U+2029 داخل النصوص). */
