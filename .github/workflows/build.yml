@@ -3,6 +3,8 @@ name: Build APK
 on:
   push:
     branches: [ main, master, Tg, Tg-backup, youtube-movies, youtube-movies-android5, extractor-player ]
+    # تعديل قائمة «تشغيل من رابط» وحدها لا يحتاج APK جديداً: التطبيق يجلبها من GitHub
+    paths-ignore: [ 'channels/extract_list.json' ]
   workflow_dispatch:
 
 jobs:
