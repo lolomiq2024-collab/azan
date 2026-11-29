@@ -809,8 +809,22 @@ window.__vod=function(id,listTxt,metaTxt){
 function vodEsc(s){return String(s===undefined||s===null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function vodImg(m){
   if(!m||String(m.poster||'').indexOf('https://image.tmdb.org/')!==0)return '';
-  return '<img src="'+vodEsc(m.poster)+'" alt="" onerror="this.style.display=\'none\'">';
+  return '<img src="'+vodEsc(m.poster)+'" data-u="'+vodEsc(m.poster)+'" alt="" onerror="vodImgErr(this)">';
 }
+/* WebView قديم (39) قد يفشل في تحميل البوستر: يحمّله التطبيق ويعيده كصورة مضمّنة عبر window.__poster */
+function vodImgErr(im){
+  var u=im.getAttribute('data-u');
+  if(im.getAttribute('data-f')||!u||!window.HomeBridge||!window.HomeBridge.posterFallback){im.style.display='none';return;}
+  im.setAttribute('data-f','1');
+  im.style.visibility='hidden';
+  window.HomeBridge.posterFallback(u);
+}
+window.__poster=function(u,data){
+  var l=document.getElementsByTagName('img'),i;
+  for(i=0;i<l.length;i++){
+    if(l[i].getAttribute('data-u')===u){l[i].style.display='';l[i].style.visibility='';l[i].src=data;}
+  }
+};
 function vodRender(){
   var h='<div id="qbg"></div><div id="qsh"></div>',i,it,m,line=[],tm=0;
   for(i=0;i<VD.items.length;i++){if(VD.items[i].m){tm=1;}}

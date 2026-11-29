@@ -144,6 +144,20 @@ public class MainActivity extends Activity {
             }).start();
         }
 
+        /** احتياطي البوستر: يعيده كصورة مضمّنة عبر window.__poster(url, data) حين يفشل WebView في تحميله. */
+        @JavascriptInterface
+        public void posterFallback(final String url) {
+            if (url == null || !url.startsWith("https://" + POSTER_HOST + "/")) return;
+            new Thread(() -> {
+                Poster p = MainActivity.this.loadPoster(url);
+                if (p == null) return;
+                final String data = "data:" + p.type + ";base64,"
+                        + android.util.Base64.encodeToString(p.data, android.util.Base64.NO_WRAP);
+                runOnUiThread(() -> js("if(window.__poster){window.__poster(" + jsString(url) + ","
+                        + jsString(data) + ");}"));
+            }).start();
+        }
+
         /** يستخرج رابط الفيديو من الصفحة ويشغّله. */
         @JavascriptInterface
         public void playExtract(final String url, final String title) {
