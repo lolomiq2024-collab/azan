@@ -38,6 +38,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -71,6 +72,9 @@ public class PlayerActivity extends Activity {
     private static final String TAG = "AzanPlayer";
     private static final String PREFS = "player";
     private static final long STALL_MS = 15000;
+    /** خطوة التقديم والترجيع، وأقل فاصل بين خطوتين عند الضغط المطوّل. */
+    private static final long SEEK_STEP_MS = 10000;
+    private static final long SEEK_REPEAT_MS = 400;
     /** يفصل الرابط عن ترويساته: url|hdr:ua=..&ref=.. */
     private static final String HDR = "|hdr:";
     private static final String USER_AGENT = "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 "
@@ -95,6 +99,7 @@ public class PlayerActivity extends Activity {
     private boolean nativeOnly = false;
     private boolean dead = false;
     private boolean sslFailed = false;
+    private long lastSeekAt = 0;
     /** رمز آخر خطأ، يظهر في رسالة الفشل لمعرفة السبب. */
     private String lastError = "";
     /** وضع متساهل مع شهادات HTTPS (للأجهزة القديمة التي تنقصها شهادات الجذر). يُفعَّل عند أول خطأ SSL ويُلغى عند إغلاق المشغّل. */
@@ -420,6 +425,25 @@ public class PlayerActivity extends Activity {
         }
     }
 
+    /** تقديم/ترجيع الفيديو (غير الحي) في «تشغيل من رابط»: VOD وseries. */
+    private void seekBy(long deltaMs) {
+        if (!nativeOnly || dead || player == null || player.isCurrentMediaItemLive()) return;
+        if (player.getPlaybackState() == Player.STATE_IDLE) return;
+        long duration = player.getDuration();
+        long pos = player.getCurrentPosition() + deltaMs;
+        if (pos < 0) pos = 0;
+        if (duration != C.TIME_UNSET && pos > duration - 1000) pos = Math.max(0, duration - 1000);
+        player.seekTo(pos);
+        show(title + "\n" + clock(pos) + (duration != C.TIME_UNSET ? " / " + clock(duration) : ""), true);
+    }
+
+    private static String clock(long ms) {
+        long s = Math.max(0, ms) / 1000;
+        long h = s / 3600, m = (s % 3600) / 60, x = s % 60;
+        return h > 0 ? String.format(Locale.US, "%d:%02d:%02d", h, m, x)
+                : String.format(Locale.US, "%d:%02d", m, x);
+    }
+
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
@@ -427,6 +451,19 @@ public class PlayerActivity extends Activity {
                 || k == KeyEvent.KEYCODE_NUMPAD_ENTER || k == KeyEvent.KEYCODE_SPACE
                 || k == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) {
             if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) toggle();
+            return true;
+        }
+        if (nativeOnly && (k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_MEDIA_REWIND
+                || k == KeyEvent.KEYCODE_DPAD_RIGHT || k == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD)) {
+            if (e.getAction() == KeyEvent.ACTION_DOWN) {
+                long now = android.os.SystemClock.uptimeMillis();
+                // الضغط المطوّل يكرّر التقديم كل ٤٠٠ مللي ثانية تقريباً
+                if (e.getRepeatCount() == 0 || now - lastSeekAt >= SEEK_REPEAT_MS) {
+                    lastSeekAt = now;
+                    boolean back = k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_MEDIA_REWIND;
+                    seekBy(back ? -SEEK_STEP_MS : SEEK_STEP_MS);
+                }
+            }
             return true;
         }
         if (!nativeOnly && (k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_DPAD_DOWN)) {
