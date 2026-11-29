@@ -1,58 +1,139 @@
-[{
-  "series_id": "5943",
-  "title": "جزيرة الضباب",
-  "tmdb": 314098,
-  "type": "tv",
-  "series_page_url": "https://akwam.ss/series/5943/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8",
-  "poster": "https://example.com/poster.jpg",
-  "description": "مسلسل جزيرة الضباب بجميع أجزائه وحلقاته.",
-  "seasons": [
-    {
-      "season_number": 1,
-      "episodes": [
-        {
-          "episode_number": 1,
-          "title": "جزيرة الضباب - الموسم 1 - الحلقة 1",
-          "duration": "45:00",
-          "page_url": "https://akwam.ss/watch/184259/104845/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1"
-        },
-        {
-          "episode_number": 2,
-          "title": "جزيرة الضباب - الموسم 1 - الحلقة 2",
-          "duration": "45:00",
-          "page_url": "https://akwam.ss/watch/184741/105236/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2"
-        },
-        {
-          "episode_number": 3,
-          "title": "جزيرة الضباب - الموسم 1 - الحلقة 3",
-          "duration": "45:00",
-          "page_url": "https://akwam.ss/watch/184738/105237/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3"
-        },
-        {
-          "episode_number": 4,
-          "title": "جزيرة الضباب - الموسم 1 - الحلقة 4",
-          "duration": "45:00",
-          "page_url": "https://akwam.ss/watch/185083/105552/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4"
-        },
-        {
-          "episode_number": 5,
-          "title": "جزيرة الضباب - الموسم 1 - الحلقة 5",
-          "duration": "45:00",
-          "page_url": "https://akwam.ss/watch/185369/105778/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5"
-        },
-        {
-          "episode_number": 6,
-          "title": "جزيرة الضباب - الموسم 1 - الحلقة 6",
-          "duration": "45:00",
-          "page_url": "https://akwam.ss/watch/185808/106148/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6"
-        },
-        {
-          "episode_number": 7,
-          "title": "جزيرة الضباب - الموسم 1 - الحلقة 7",
-          "duration": "45:00",
-          "page_url": "https://akwam.ss/watch/185809/106149/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7"
-        }
-      ]
-    }
-  ]
-}]
+[
+  {
+    "series_id": "5943",
+    "title": "جزيرة الضباب",
+    "tmdb": 314098,
+    "type": "tv",
+    "series_page_url": "https://akwam.ss/series/5943/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8",
+    "poster": "https://example.com/poster.jpg",
+    "description": "مسلسل جزيرة الضباب بجميع أجزائه وحلقاته.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "جزيرة الضباب - الموسم 1 - الحلقة 1",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/184259/104845/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1"
+          },
+          {
+            "episode_number": 2,
+            "title": "جزيرة الضباب - الموسم 1 - الحلقة 2",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/184741/105236/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2"
+          },
+          {
+            "episode_number": 3,
+            "title": "جزيرة الضباب - الموسم 1 - الحلقة 3",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/184738/105237/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3"
+          },
+          {
+            "episode_number": 4,
+            "title": "جزيرة الضباب - الموسم 1 - الحلقة 4",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/185083/105552/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D8%84%D8%AD%D9%84%D9%82%D8%A9-4"
+          },
+          {
+            "episode_number": 5,
+            "title": "جزيرة الضباب - الموسم 1 - الحلقة 5",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/185369/105778/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5"
+          },
+          {
+            "episode_number": 6,
+            "title": "جزيرة الضباب - الموسم 1 - الحلقة 6",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/185808/106148/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6"
+          },
+          {
+            "episode_number": 7,
+            "title": "جزيرة الضباب - الموسم 1 - الحلقة 7",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/185809/106149/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series_id": "5105",
+    "title": "المحامية",
+    "tmdb": 299984,
+    "type": "tv",
+    "series_page_url": "https://akwam.ss/series/5105/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9#series-episodes",
+    "poster": "https://img-akwam.dl365s.com/uploads/T1KL8.webp",
+    "description": "تكرس المحامية مها التي حرمها طليقها من طفليهما، حياتها للدفاع عن حقوق النساء… إلى أن يتورط ابنها في قضية تحرش، لتجد نفسها في صراع بين العدالة والأمومة.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "المحامية - الموسم 1 - الحلقة 1",
+            "duration": "42:00",
+            "page_url": "https://akwam.ss/watch/165880/89524/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1"
+          },
+          {
+            "episode_number": 2,
+            "title": "المحامية - الموسم 1 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://akwam.ss/watch/165881/89525/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2"
+          },
+          {
+            "episode_number": 3,
+            "title": "المحامية - الموسم 1 - الحلقة 3",
+            "duration": "42:00",
+            "page_url": "https://akwam.ss/watch/166080/89639/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3"
+          },
+          {
+            "episode_number": 4,
+            "title": "المحامية - الموسم 1 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://akwam.ss/watch/166081/89640/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4"
+          },
+          {
+            "episode_number": 5,
+            "title": "المحامية - الموسم 1 - الحلقة 5",
+            "duration": "42:00",
+            "page_url": "https://akwam.ss/watch/166310/89800/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5"
+          },
+          {
+            "episode_number": 6,
+            "title": "المحامية - الموسم 1 - الحلقة 6",
+            "duration": "42:00",
+            "page_url": "https://akwam.ss/watch/166311/89801/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6"
+          },
+          {
+            "episode_number": 7,
+            "title": "المحامية - الموسم 1 - الحلقة 7",
+            "duration": "42:00",
+            "page_url": "https://akwam.ss/watch/166558/89988/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7"
+          },
+          {
+            "episode_number": 8,
+            "title": "المحامية - الموسم 1 - الحلقة 8",
+            "duration": "42:00",
+            "page_url": "https://akwam.ss/watch/166559/89989/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8"
+          },
+          {
+            "episode_number": 9,
+            "title": "المحامية - الموسم 1 - الحلقة 9",
+            "duration": "42:00",
+            "page_url": "https://akwam.ss/watch/166822/90182/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-9"
+          },
+          {
+            "episode_number": 10,
+            "title": "المحامية - الموسم 1 - الحلقة 10",
+            "duration": "42:00",
+            "page_url": "https://akwam.ss/watch/166823/90183/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-10"
+          }
+        ]
+      }
+    ]
+  }
+]
+```[cite: 2]
+
+انسخ هذا المحتوى إلى ملف `series_list.json` في مشروعك، وإذا كان التطبيق يعتمد على حقلي `tmdb` أو `type` لظهور المسلسلات، فهذا الدمج يغطيهما بالكامل.
