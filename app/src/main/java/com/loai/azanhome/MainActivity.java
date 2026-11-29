@@ -437,7 +437,7 @@ public class MainActivity extends Activity {
             }
             String host = Uri.parse(pageUrl).getHost();
             openPlayer(title != null ? title : (host == null ? "فيديو" : host),
-                    new JSONArray(entries).toString());
+                    new JSONArray(entries).toString(), true);
         });
         extractor.start();
     }
@@ -464,10 +464,15 @@ public class MainActivity extends Activity {
     }
 
     private void openPlayer(String title, String urlsJson) {
+        openPlayer(title, urlsJson, false);
+    }
+
+    private void openPlayer(String title, String urlsJson, boolean nativeOnly) {
         if (playerOpen) return;
         Intent i = new Intent(this, PlayerActivity.class);
         i.putExtra(PlayerActivity.EXTRA_TITLE, title);
         i.putExtra(PlayerActivity.EXTRA_URLS, urlsJson);
+        i.putExtra(PlayerActivity.EXTRA_NATIVE_ONLY, nativeOnly);
         try {
             startActivityForResult(i, REQ_PLAYER);
             playerOpen = true;

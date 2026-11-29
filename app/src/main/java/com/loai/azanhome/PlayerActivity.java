@@ -63,6 +63,8 @@ public class PlayerActivity extends Activity {
     /** نتيجة: فلتشغّل الصفحة القناة بمشغّل WebView (بعد الفشل أو بطلب المستخدم). */
     static final int RESULT_USE_WEB = RESULT_FIRST_USER;
     static final String EXTRA_ERROR = "error";
+    /** «تشغيل من رابط»: المشغّل المدمج وحده، بلا رجوع إلى WebView. */
+    static final String EXTRA_NATIVE_ONLY = "native_only";
     /** ملف يبقى موجوداً إن انهارت عملية المشغّل أثناء التشغيل، ومحتواه الرابط. */
     static final String CRASH_MARKER = "playing.url";
 
@@ -90,6 +92,7 @@ public class PlayerActivity extends Activity {
     private String title = "";
     private int index = 0;
     private boolean asHls = false;
+    private boolean nativeOnly = false;
     private boolean dead = false;
     private boolean sslFailed = false;
     /** رمز آخر خطأ، يظهر في رسالة الفشل لمعرفة السبب. */
@@ -147,6 +150,7 @@ public class PlayerActivity extends Activity {
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         title = getIntent().getStringExtra(EXTRA_TITLE);
         if (title == null) title = "";
+        nativeOnly = getIntent().getBooleanExtra(EXTRA_NATIVE_ONLY, false);
         loadUrls(getIntent().getStringExtra(EXTRA_URLS));
         if (urls.isEmpty()) {
             fail("لا يوجد رابط لهذه القناة");
@@ -258,12 +262,16 @@ public class PlayerActivity extends Activity {
                     ui.removeCallbacks(stall);
                     dead = false;
                     prefs.edit().putString("ok_" + title, urls.get(index)).apply();
-                    show(title + "\n▲ ▼ : مشغّل WebView", true);
+                    show(nativeOnly ? title : title + "\n▲ ▼ : مشغّل WebView", true);
                 } else if (state == Player.STATE_BUFFERING) {
                     show(title + "\nجارٍ التحميل…", false);
                     armStall();
                 } else if (state == Player.STATE_ENDED) {
-                    next();   // البث المباشر لا ينتهي
+                    if (nativeOnly && !p.isCurrentMediaItemLive()) {
+                        finish();   // انتهى الفيديو
+                    } else {
+                        next();   // البث المباشر لا ينتهي
+                    }
                 }
             }
 
@@ -364,6 +372,8 @@ public class PlayerActivity extends Activity {
         if (isFinishing()) return;
         if (index + 1 < urls.size()) {
             open(index + 1);
+        } else if (nativeOnly) {
+            fail("تعذّر التشغيل: " + lastError + "\nاضغط «موافق» لإعادة المحاولة");
         } else {
             useWeb(lastError);   // فشلت كل الروابط: جرّب مشغّل WebView
         }
@@ -401,7 +411,8 @@ public class PlayerActivity extends Activity {
                 player.pause();
                 show(title + "\nمتوقف مؤقتاً ❚❚", false);
             } else {
-                player.seekToDefaultPosition();   // العودة إلى البث الحي
+                // البث الحي يعود إلى اللحظة الحالية، والفيديو يكمل من موضع التوقف
+                if (!nativeOnly || player.isCurrentMediaItemLive()) player.seekToDefaultPosition();
                 player.play();
                 show(title, true);
                 armStall();
@@ -418,7 +429,7 @@ public class PlayerActivity extends Activity {
             if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) toggle();
             return true;
         }
-        if (k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_DPAD_DOWN) {
+        if (!nativeOnly && (k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_DPAD_DOWN)) {
             if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) useWeb("");
             return true;
         }
