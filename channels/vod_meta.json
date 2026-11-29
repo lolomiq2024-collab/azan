@@ -19,25 +19,25 @@
     "title": "أرنب كبير",
     "year": "2008"
   },
-  "movie:1124322": {
+  "movie:1084660": {
     "genres": "كوميديا، دراما",
-    "overview": "After a year of no success, a wannabe rock band hires a documentary to follow them around for a week.",
-    "poster": "https://image.tmdb.org/t/p/w500/hNSm0yctMHHJN5ujsckjDIqo0cu.jpg",
-    "rating": "10.0",
-    "runtime": 17,
+    "overview": "يتناول العمل قصة المهندس إبراهيم الروبي الذي تتعرض زوجته لأزمة ضخمة يلجأ بعدها للهروب من المدينة والابتعاد إلى مكان منعزل، ويعيش لسنوات ولكنه يعود مجددا بسبب ظروف طارئة على حياته،  مما يجعله يتعرض لكثير من المواقف الصعبة التي تغير مسارات حياته ويعود شبح  الأزمة القديمة لمطاردته وزوجته.",
+    "poster": "https://image.tmdb.org/t/p/w500/rHRWYBrc3xcgjiaserPhpkUUEZe.jpg",
+    "rating": "6.9",
+    "runtime": 104,
     "seasons": 0,
-    "title": "The Quarter Life Dolphins",
+    "title": "بيت الروبي",
     "year": "2023"
   },
-  "movie:1216969": {
-    "genres": "",
-    "overview": "Do you dare to sample their forbidden fruit? It's the things you can't have that you want the most like these six blonde bombshells! But you can still watch them do the very things you've dreamed about: hard 'n' fast doggy with Alexis Texas and her award winning ass, Briana Blair teasing you with her shapely body before dropping to her knees, and tasting Teagan's sweet pussy on your lips!",
-    "poster": "https://image.tmdb.org/t/p/w500/7ocs8vGT5E1hpIRP2yjWkHke02x.jpg",
-    "rating": "",
-    "runtime": 124,
+  "movie:1197989": {
+    "genres": "كوميديا، دراما",
+    "overview": "تضطر الظروف الشاب ماجد إلى تغيير حياته من الرفاهية إلى الانتقال من مدرسته الخاصة إلى مدرسة حكومية. مع مرور الوقت، يكتسب احترام زملائه بفضل مهاراته الاستثنائية في لعبة كرة القدم. ينضم إلى فريق المدرسة في مسابقة بهدف الفوز بجائزة كبيرة.",
+    "poster": "https://image.tmdb.org/t/p/w500/axSYk7WkvRgVdNFWgzgV4CLn7qA.jpg",
+    "rating": "6.8",
+    "runtime": 117,
     "seasons": 0,
-    "title": "Forbidden",
-    "year": "2011"
+    "title": "الحريفة",
+    "year": "2024"
   },
   "movie:1233413": {
     "genres": "رعب، حركة، إثارة",
@@ -58,6 +58,16 @@
     "seasons": 0,
     "title": "قلب الوحش",
     "year": "2026"
+  },
+  "movie:1282417": {
+    "genres": "دراما، رومنسية",
+    "overview": "تدور الأحداث حول شابة وشاب تربطهما علاقة صداقة قوية منذ الطفولة، ويواجهان معًا العديد من المواقف والمشكلات المختلفة مع أصدقاءهما وأسرتيهما، لكن تحدث فجأة بعض المتغيرات في علاقتهما، وتتوالى الأحداث.",
+    "poster": "https://image.tmdb.org/t/p/w500/vJ9598K1QL8nTYzWgKyw80e6snX.jpg",
+    "rating": "6.3",
+    "runtime": 100,
+    "seasons": 0,
+    "title": "الهوى سلطان",
+    "year": "2024"
   },
   "movie:1288445": {
     "genres": "حركة، إثارة",
@@ -139,16 +149,6 @@
     "title": "أفاتار: أسلوب المياه",
     "year": "2022"
   },
-  "movie:968591": {
-    "genres": "دراما",
-    "overview": "",
-    "poster": "https://image.tmdb.org/t/p/w500/c0DMHiuG9bYR8TfBaS5qIT8LtsK.jpg",
-    "rating": "",
-    "runtime": 0,
-    "seasons": 0,
-    "title": "純白的聲音",
-    "year": "2006"
-  },
   "movie:969681": {
     "genres": "خيال علمي، حركة، مغامرة",
     "overview": "بينما يواصل \"بيتر باركر\" حماية المدينة بصفته \"الرجل العنكبوت\" في عالمٍ لم يعد يتذكره أحد، يجد نفسه وحيدًا وهو يشاهد أصدقاءه القدامى يمضون في حياتهم من دونه. ومع تصاعد الضغوط، يبدأ بالتغير بطريقة قد تعجز قواه عن كبحها. لكن هذا التحول قد يكون أمله الوحيد لمواجهة تهديدٍ غامض وخطير يلوح في الأفق، عدو يمتلك قوة مرعبة لا يستطيع أحد حتى رؤيته، ويهدد المدينة وكل من يهتم \"بيتر\" لأمرهم.",
@@ -158,5 +158,15 @@
     "seasons": 0,
     "title": "سبايدر-مان: يوم جديد",
     "year": "2026"
+  },
+  "movie:969880": {
+    "genres": "رومنسية",
+    "overview": "تتناول الأحداث حياة رجل يخوض قصتي حب، ويتخبط في حياته بين فتاتين، ويُظهر اختلاف مدى صدق التعبير عن الحب بين الرجل والمرأة.",
+    "poster": "https://image.tmdb.org/t/p/w500/pHbBczTzMf73RIntnpU6fq5Bam8.jpg",
+    "rating": "5.0",
+    "runtime": 103,
+    "seasons": 0,
+    "title": "بحبك",
+    "year": "2022"
   }
 }
