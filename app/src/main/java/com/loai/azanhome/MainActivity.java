@@ -55,6 +55,10 @@ public class MainActivity extends Activity {
     private static final int REQ_HOME_ROLE = 11;
     private boolean playerOpen = false;
     private long roleAskedAt = 0;
+    /** القناة المفتوحة في المشغّل المدمج: {الاسم، الروابط}. تبقى null لغير البث المباشر. */
+    private String[] liveNow;
+    /** القناة التي أغلقها الأذان وتُعاد بعد انتهائه. */
+    private String[] liveResume;
 
     /** جسر بين الصفحة والتطبيق: يُعرَّف في الصفحة باسم window.HomeBridge. */
     public class HomeBridge {
@@ -158,6 +162,18 @@ public class MainActivity extends Activity {
             }).start();
         }
 
+        /** احتياطي شعار القناة: يجلبه التطبيق (مع جذور ISRG الإضافية، دون تعطيل التحقق من الشهادة)
+         *  ويعيده كصورة مضمّنة عبر window.__logo(url, data)، أو data = null عند الفشل. */
+        @JavascriptInterface
+        public void logoFallback(final String url) {
+            if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) return;
+            logoPool.execute(() -> {
+                final String data = loadLogo(url);
+                runOnUiThread(() -> js("if(window.__logo){window.__logo(" + jsString(url) + ","
+                        + (data == null ? "null" : jsString(data)) + ");}"));
+            });
+        }
+
         /** يستخرج رابط الفيديو من الصفحة ويشغّله. */
         @JavascriptInterface
         public void playExtract(final String url, final String title) {
@@ -203,6 +219,7 @@ public class MainActivity extends Activity {
                     pageFocus(false);
                     movies.release();
                 }
+                resumeLive();
             });
         }
 
@@ -238,7 +255,11 @@ public class MainActivity extends Activity {
         /** يغلق المشغّل (مثلاً عند الأذان). */
         @JavascriptInterface
         public void stopVideo() {
-            runOnUiThread(() -> { if (playerOpen) finishActivity(REQ_PLAYER); });
+            runOnUiThread(() -> {
+                if (!playerOpen) return;
+                if (liveNow != null) liveResume = liveNow;
+                finishActivity(REQ_PLAYER);
+            });
         }
 
         @JavascriptInterface
@@ -483,6 +504,52 @@ public class MainActivity extends Activity {
         return null;
     }
 
+    // ---------- شعارات القنوات ----------
+
+    private final java.util.concurrent.ExecutorService logoPool =
+            java.util.concurrent.Executors.newFixedThreadPool(3);
+
+    /** يعيد الشعار مصغّراً بصيغة data:image/png، أو null. */
+    private String loadLogo(String url) {
+        java.net.HttpURLConnection c = null;
+        try {
+            c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+            Tls.apply(this, c);
+            c.setConnectTimeout(8000);
+            c.setReadTimeout(10000);
+            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 10) AzanHome");
+            if (c.getResponseCode() != 200) return null;
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            try (java.io.InputStream in = c.getInputStream()) {
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                    bo.write(buf, 0, n);
+                    if (bo.size() > 3000000) return null;
+                }
+            }
+            byte[] raw = bo.toByteArray();
+            android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            android.graphics.BitmapFactory.decodeByteArray(raw, 0, raw.length, o);
+            if (o.outWidth <= 0 || o.outHeight <= 0) return null;   // ليست صورة يعرفها الجهاز
+            o.inSampleSize = 1;
+            while (Math.max(o.outWidth, o.outHeight) / (o.inSampleSize * 2) >= 300) o.inSampleSize *= 2;
+            o.inJustDecodeBounds = false;
+            android.graphics.Bitmap bmp = android.graphics.BitmapFactory.decodeByteArray(raw, 0, raw.length, o);
+            if (bmp == null) return null;
+            java.io.ByteArrayOutputStream png = new java.io.ByteArrayOutputStream();
+            bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, png);
+            bmp.recycle();
+            return "data:image/png;base64,"
+                    + android.util.Base64.encodeToString(png.toByteArray(), android.util.Base64.NO_WRAP);
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            if (c != null) c.disconnect();
+        }
+    }
+
     /** نص آمن للإدراج داخل JavaScript (محركات WebView القديمة ترفض U+2028 و U+2029 داخل النصوص). */
     private static String jsString(String s) {
         return org.json.JSONObject.quote(s)
@@ -606,9 +673,20 @@ public class MainActivity extends Activity {
         try {
             startActivityForResult(i, REQ_PLAYER);
             playerOpen = true;
+            liveNow = nativeOnly ? null : new String[]{title, urlsJson};
         } catch (Exception e) {
             toast("تعذّر فتح المشغّل");
         }
+    }
+
+    /** يعيد فتح القناة التي أغلقها الأذان. */
+    private void resumeLive() {
+        if (liveResume == null || adhanActive) return;
+        // المشغّل السابق لم يُغلق بعد: تُعاد المحاولة من onResume
+        if (playerOpen) return;
+        String[] channel = liveResume;
+        liveResume = null;
+        openPlayer(channel[0], channel[1]);
     }
 
     @Override
@@ -730,6 +808,8 @@ public class MainActivity extends Activity {
                 js("if(window.nativeVideoCrashed){nativeVideoCrashed();}");
             }
         }
+        // انتهى الأذان قبل أن يُغلق المشغّل
+        resumeLive();
         // تحديث حالة صفوف الإعدادات بعد العودة من إعدادات النظام
         js("if(typeof scr!=='undefined'&&scr==='settings'){renderSettings();}");
     }
@@ -777,6 +857,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        logoPool.shutdownNow();
         if (movies != null) {
             movies.destroy();
             movies = null;
