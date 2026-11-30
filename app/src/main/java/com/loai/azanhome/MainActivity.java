@@ -55,10 +55,10 @@ public class MainActivity extends Activity {
     private static final int REQ_HOME_ROLE = 11;
     private boolean playerOpen = false;
     private long roleAskedAt = 0;
-    /** القناة المفتوحة في المشغّل المدمج: {الاسم، الروابط}. تبقى null لغير البث المباشر. */
-    private String[] liveNow;
-    /** القناة التي أغلقها الأذان وتُعاد بعد انتهائه. */
-    private String[] liveResume;
+    /** ما يعرضه المشغّل المدمج الآن (بث مباشر أو فيلم أو حلقة). */
+    private Playback playingNow;
+    /** ما أغلقه الأذان أو أجّله، ويُفتح بعد انتهائه. */
+    private Playback pending;
 
     /** جسر بين الصفحة والتطبيق: يُعرَّف في الصفحة باسم window.HomeBridge. */
     public class HomeBridge {
@@ -207,7 +207,7 @@ public class MainActivity extends Activity {
                     pageFocus(false);
                     movies.release();
                 }
-                resumeLive();
+                resumePending();
             });
         }
 
@@ -245,7 +245,11 @@ public class MainActivity extends Activity {
         public void stopVideo() {
             runOnUiThread(() -> {
                 if (!playerOpen) return;
-                if (liveNow != null) liveResume = liveNow;
+                if (playingNow != null) {
+                    pending = playingNow;
+                    pending.resume = true;
+                    pending.fresh = false;   // قد تنتهي صلاحية الرابط أثناء الأذان
+                }
                 finishActivity(REQ_PLAYER);
             });
         }
@@ -546,8 +550,13 @@ public class MainActivity extends Activity {
         startExtract(pageUrl, title, 0);
     }
 
-    /** maxHeight > 0: يُفضَّل الرابط الأعلى جودة دون هذا الارتفاع، ويُحدَّد به سقف المشغّل. */
     private void startExtract(final String pageUrl, final String title, final int maxHeight) {
+        startExtract(pageUrl, title, maxHeight, false);
+    }
+
+    /** maxHeight > 0: يُفضَّل الرابط الأعلى جودة دون هذا الارتفاع، ويُحدَّد به سقف المشغّل. */
+    private void startExtract(final String pageUrl, final String title, final int maxHeight,
+            final boolean resume) {
         if (web == null) return;
         extractDialog = new AlertDialog.Builder(this)
                 .setTitle("جارٍ استخراج رابط الفيديو")
@@ -570,8 +579,11 @@ public class MainActivity extends Activity {
                 return;
             }
             String host = Uri.parse(pageUrl).getHost();
-            openPlayer(title != null ? title : (host == null ? "فيديو" : host),
-                    new JSONArray(entries).toString(), true, maxHeight);
+            Playback p = new Playback(title != null ? title : (host == null ? "فيديو" : host),
+                    new JSONArray(entries).toString(), true, maxHeight, pageUrl);
+            p.resume = resume;
+            p.fresh = true;
+            openPlayer(p);
         });
         extractor.start();
     }
@@ -597,38 +609,63 @@ public class MainActivity extends Activity {
         if (on) web.requestFocus();
     }
 
+    /** ما يلزم لإعادة فتح المشغّل بعد الأذان. */
+    private static final class Playback {
+        final String title;
+        final String urls;
+        final boolean nativeOnly;
+        final int maxHeight;
+        /** صفحة الفيديو في «تشغيل من رابط»، أو null للبث المباشر. */
+        final String pageUrl;
+        /** يتابع من الموضع المحفوظ. */
+        boolean resume;
+        /** الروابط مستخرجة الآن، فلا يُعاد استخراجها إن فشلت (يمنع التكرار بلا نهاية). */
+        boolean fresh;
+
+        Playback(String title, String urls, boolean nativeOnly, int maxHeight, String pageUrl) {
+            this.title = title;
+            this.urls = urls;
+            this.nativeOnly = nativeOnly;
+            this.maxHeight = maxHeight;
+            this.pageUrl = pageUrl;
+        }
+    }
+
     private void openPlayer(String title, String urlsJson) {
-        openPlayer(title, urlsJson, false);
+        openPlayer(new Playback(title, urlsJson, false, 0, null));
     }
 
-    private void openPlayer(String title, String urlsJson, boolean nativeOnly) {
-        openPlayer(title, urlsJson, nativeOnly, 0);
-    }
-
-    private void openPlayer(String title, String urlsJson, boolean nativeOnly, int maxHeight) {
+    private void openPlayer(Playback p) {
         if (playerOpen) return;
+        // جهز الرابط أثناء الأذان: يُفتح بعد انتهائه
+        if (adhanActive) {
+            pending = p;
+            return;
+        }
         Intent i = new Intent(this, PlayerActivity.class);
-        i.putExtra(PlayerActivity.EXTRA_TITLE, title);
-        i.putExtra(PlayerActivity.EXTRA_URLS, urlsJson);
-        i.putExtra(PlayerActivity.EXTRA_NATIVE_ONLY, nativeOnly);
-        if (maxHeight > 0) i.putExtra(PlayerActivity.EXTRA_MAX_HEIGHT, maxHeight);
+        i.putExtra(PlayerActivity.EXTRA_TITLE, p.title);
+        i.putExtra(PlayerActivity.EXTRA_URLS, p.urls);
+        i.putExtra(PlayerActivity.EXTRA_NATIVE_ONLY, p.nativeOnly);
+        if (p.maxHeight > 0) i.putExtra(PlayerActivity.EXTRA_MAX_HEIGHT, p.maxHeight);
+        i.putExtra(PlayerActivity.EXTRA_RESUME, p.resume);
+        i.putExtra(PlayerActivity.EXTRA_CAN_REEXTRACT, p.resume && !p.fresh && p.pageUrl != null);
         try {
             startActivityForResult(i, REQ_PLAYER);
             playerOpen = true;
-            liveNow = nativeOnly ? null : new String[]{title, urlsJson};
+            playingNow = p;
         } catch (Exception e) {
             toast("تعذّر فتح المشغّل");
         }
     }
 
-    /** يعيد فتح القناة التي أغلقها الأذان. */
-    private void resumeLive() {
-        if (liveResume == null || adhanActive) return;
+    /** يعيد فتح القناة أو الفيلم الذي أغلقه الأذان. */
+    private void resumePending() {
+        if (pending == null || adhanActive) return;
         // المشغّل السابق لم يُغلق بعد: تُعاد المحاولة من onResume
         if (playerOpen) return;
-        String[] channel = liveResume;
-        liveResume = null;
-        openPlayer(channel[0], channel[1]);
+        Playback p = pending;
+        pending = null;
+        openPlayer(p);
     }
 
     @Override
@@ -641,6 +678,10 @@ public class MainActivity extends Activity {
                     toast("المشغّل المدمج: " + error + "\nجارٍ تجربة WebView");
                 }
                 js("if(window.nativeVideoFallback){nativeVideoFallback();}");
+            } else if (resultCode == PlayerActivity.RESULT_REEXTRACT
+                    && playingNow != null && playingNow.pageUrl != null) {
+                // انتهت صلاحية الرابط أثناء الأذان: يُستخرج من جديد ويُتابَع الفيلم
+                startExtract(playingNow.pageUrl, playingNow.title, playingNow.maxHeight, true);
             }
         } else if (requestCode == REQ_HOME_ROLE) {
             // بعض الأجهزة ترفض الطلب فوراً دون عرض أي نافذة: نفتح الإعدادات
@@ -751,7 +792,7 @@ public class MainActivity extends Activity {
             }
         }
         // انتهى الأذان قبل أن يُغلق المشغّل
-        resumeLive();
+        resumePending();
         // تحديث حالة صفوف الإعدادات بعد العودة من إعدادات النظام
         js("if(typeof scr!=='undefined'&&scr==='settings'){renderSettings();}");
     }
