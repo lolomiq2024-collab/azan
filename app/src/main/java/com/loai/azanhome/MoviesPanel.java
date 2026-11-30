@@ -5,19 +5,22 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.StateListDrawable;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AbsListView;
 import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.GridView;
 import android.widget.LinearLayout;
-import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -60,6 +63,15 @@ final class MoviesPanel {
     private static final int BG = 0xFF121212;
     private static final int ACCENT = 0xFFF5B301;
 
+    /** ألوان بلاطات القوائم (بتدرج)، وهي ألوان بلاطات الشاشة الرئيسية وتتكرر بالترتيب. */
+    private static final int[][] TILE_COLORS = {
+            {0xFFA2909D, 0xFF6B596A}, {0xFFE0457B, 0xFF8A1C4F}, {0xFF14937F, 0xFF0B5560},
+            {0xFFC98A2C, 0xFF7A4510}, {0xFFF28D4E, 0xFFD6552A}, {0xFF1D9BC0, 0xFF0C5F85},
+            {0xFF2FA070, 0xFF166A45}
+    };
+    private static final int TILE_HEIGHT_DP = 128;
+    private static final int TILE_RADIUS_DP = 30;
+
     private static final Pattern LIST_PARAM = Pattern.compile("[?&]list=([A-Za-z0-9_-]+)");
     private static final Pattern VIDEO_URL =
             Pattern.compile("(?:[?&]v=|youtu\\.be/|/shorts/|/live/|/embed/)([A-Za-z0-9_-]{11})");
@@ -80,7 +92,7 @@ final class MoviesPanel {
     private boolean held = false;       // الأذان يعمل الآن
     private boolean destroyed = false;
     private AlertDialog dialog;
-    private ListView listView;
+    private GridView grid;
 
     private final FrameLayout rootFrame;
     private LinearLayout content;
@@ -299,7 +311,7 @@ final class MoviesPanel {
         qp.stop();
         buildLayout();
         adapter.notifyDataSetChanged();
-        listView.requestFocus();
+        grid.requestFocus();
     }
 
     // ---------- الواجهة ----------
@@ -328,13 +340,23 @@ final class MoviesPanel {
             @Override
             public View getView(int i, View convert, ViewGroup parent) {
                 TextView t = (convert instanceof TextView) ? (TextView) convert : new TextView(activity);
-                t.setPadding(dp(16), dp(14), dp(16), dp(14));
-                t.setTextSize(18);
-                t.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+                t.setLayoutParams(new AbsListView.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, dp(TILE_HEIGHT_DP)));
+                t.setPadding(dp(16), dp(10), dp(16), dp(10));
+                t.setTextSize(20);
+                t.setTypeface(Typeface.DEFAULT_BOLD);
+                t.setGravity(Gravity.CENTER);
+                t.setMaxLines(3);
+                t.setEllipsize(TextUtils.TruncateAt.END);
+                t.setShadowLayer(dp(3), 0, dp(1), 0x80000000);
                 boolean sel = i == current;
                 t.setText((sel ? "▶  " : "") + lists.get(i)[0]);
-                t.setTextColor(sel ? ACCENT : Color.WHITE);
-                t.setBackgroundColor(sel ? 0xFF262626 : Color.TRANSPARENT);
+                t.setTextColor(Color.WHITE);
+                GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                        TILE_COLORS[i % TILE_COLORS.length].clone());
+                bg.setCornerRadius(dp(TILE_RADIUS_DP));
+                if (sel) bg.setStroke(dp(3), ACCENT);
+                t.setBackground(bg);
                 return t;
             }
         };
@@ -414,17 +436,28 @@ final class MoviesPanel {
         headerLp.setMargins(dp(16), dp(12), dp(16), dp(8));
         side.addView(header, headerLp);
 
-        listView = new ListView(activity);
-        listView.setSelector(new ColorDrawable(0x66F5B301));
-        listView.setAdapter(adapter);
-        listView.setDivider(new ColorDrawable(0xFF2A2A2A));
-        listView.setDividerHeight(1);
-        listView.setOnItemClickListener((p, v, pos, id) -> play(pos));
-        listView.setOnItemLongClickListener((p, v, pos, id) -> {
+        grid = new GridView(activity);
+        // إطار أبيض فوق البلاطة المحددة بالريموت أو الملموسة
+        GradientDrawable frame = new GradientDrawable();
+        frame.setColor(0x1FFFFFFF);
+        frame.setStroke(dp(4), Color.WHITE);
+        frame.setCornerRadius(dp(TILE_RADIUS_DP));
+        grid.setSelector(frame);
+        grid.setDrawSelectorOnTop(true);
+        grid.setColumnWidth(dp(200));
+        grid.setNumColumns(GridView.AUTO_FIT);
+        grid.setStretchMode(GridView.STRETCH_COLUMN_WIDTH);
+        grid.setHorizontalSpacing(dp(14));
+        grid.setVerticalSpacing(dp(14));
+        grid.setPadding(dp(16), dp(8), dp(16), dp(16));
+        grid.setClipToPadding(false);
+        grid.setAdapter(adapter);
+        grid.setOnItemClickListener((p, v, pos, id) -> play(pos));
+        grid.setOnItemLongClickListener((p, v, pos, id) -> {
             if (pos >= remote.size()) confirmDelete(pos);
             return true;
         });
-        side.addView(listView, new LinearLayout.LayoutParams(
+        side.addView(grid, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         if (playing) {
@@ -626,7 +659,7 @@ final class MoviesPanel {
     }
 
     void focus() {
-        if (!playing && listView != null) listView.requestFocus();
+        if (!playing && grid != null) grid.requestFocus();
     }
 
     // ---------- الريموت ----------
@@ -641,8 +674,8 @@ final class MoviesPanel {
 
     /** أثناء التشغيل: موافق = تشغيل/إيقاف، ◄► = تقديم وتأخير، ▲ أو القائمة = الحلقات، ▼ = التالية. */
     boolean handleKey(KeyEvent e) {
-        if (!playing) return false;
         int k = e.getKeyCode();
+        if (!playing) return moveInRow(e, k);
         if (k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_MENU) {
             // عند رفع الزر، كي لا يصل الحدث إلى النافذة المنبثقة
             if (e.getAction() == KeyEvent.ACTION_UP) showEpisodes();
@@ -681,6 +714,17 @@ final class MoviesPanel {
             default:
                 return false;
         }
+    }
+
+    /** ◄► في شبكة البلاطات. الشبكة من اليمين إلى اليسار (وبعض إصدارات أندرويد القديمة تعكس الأسهم). */
+    private boolean moveInRow(KeyEvent e, int k) {
+        if (k != KeyEvent.KEYCODE_DPAD_LEFT && k != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
+        if (grid == null || !grid.isFocused()) return false;
+        if (e.getAction() == KeyEvent.ACTION_DOWN && !lists.isEmpty()) {
+            int pos = grid.getSelectedItemPosition() + (k == KeyEvent.KEYCODE_DPAD_LEFT ? 1 : -1);
+            grid.setSelection(Math.max(0, Math.min(lists.size() - 1, pos)));
+        }
+        return true;
     }
 
     // ---------- دورة الحياة ----------
