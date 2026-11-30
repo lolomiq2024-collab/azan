@@ -112,7 +112,7 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 
 /* ===== القرآن الكريم (بصوت القراء) ===== */
 #qbg{position:absolute;top:0;left:0;width:100%;height:100%;background-size:cover;background-position:center;background-repeat:no-repeat}
-#qbg .abg{position:absolute;top:0;left:0;width:100%;height:100%;background-size:cover;background-repeat:no-repeat;opacity:0;visibility:hidden;-webkit-transition:opacity 1.5s,visibility 0s 1.5s;transition:opacity 1.5s,visibility 0s 1.5s}
+#qbg .abg{position:absolute;top:0;left:0;width:100%;height:100%;background-size:contain,cover,cover;background-position:center;background-repeat:no-repeat;opacity:0;visibility:hidden;-webkit-transition:opacity 1.5s,visibility 0s 1.5s;transition:opacity 1.5s,visibility 0s 1.5s}
 #qbg .abg.on{opacity:1;visibility:visible;-webkit-transition:opacity 1.5s;transition:opacity 1.5s}
 #qsh{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to bottom,rgba(3,8,18,.55) 0%,rgba(3,8,18,.22) 40%,rgba(3,8,18,.5) 100%)}
 #qtop{position:absolute;top:18px;left:630px;width:660px;height:60px;border-radius:30px;border:2px solid rgba(200,185,110,.65);background:rgba(8,22,28,.72);display:flex;align-items:center;justify-content:space-between;padding:0 28px;direction:ltr;font-size:22px}
@@ -2473,11 +2473,11 @@ window.onMenuKey=function(){
   if(adhanOn||!chOn())return;
   if(CH.m===''){chMenu();}else if(CH.m!=='move'){chHideKb();chClose();}
 };
-/* خلفية شاشة أذكار الصباح والمساء: ثلاث صور متحركة تتبدل بالتناوب. لكل صورة: الملف وموضع القص */
-var ADK_BG=[['adk1.gif','50% 50%'],['adk2.gif','50% 50%'],['adk3.gif','50% 65%']],ADK_MS=10000,adkN=0,adkT=null;
+/* خلفية شاشة أذكار الصباح والمساء: ثلاث صور متحركة تتبدل بالتناوب. تظهر الصورة كاملة دون قص، وجانبا الشاشة نسخة معتمة منها */
+var ADK_BG=['adk1.gif','adk2.gif','adk3.gif'],ADK_MS=10000,adkN=0,adkT=null;
 function adkScene(){
-  var h='',i;adkN=0;
-  for(i=0;i<ADK_BG.length;i++){h+='<div class="abg'+(i===0?' on':'')+'" style="background-image:url('+ADK_BG[i][0]+');background-position:'+ADK_BG[i][1]+'"></div>';}
+  var h='',i,u;adkN=0;
+  for(i=0;i<ADK_BG.length;i++){u='url('+ADK_BG[i]+')';h+='<div class="abg'+(i===0?' on':'')+'" style="background-image:'+u+',linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),'+u+'"></div>';}
   if(adkT){clearInterval(adkT);}
   adkT=setInterval(function(){
     var q=$('qbg'),e=q?q.getElementsByClassName('abg'):[],j;
