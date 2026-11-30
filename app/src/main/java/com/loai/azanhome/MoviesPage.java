@@ -29,12 +29,6 @@ final class MoviesPage {
 
     private final Activity activity;
     private final Runnable onClose;
-    private final Opener opener;
-
-    /** يفتح قائمة (p) أو فيديو (v) في تطبيق يوتيوب. */
-    interface Opener {
-        void open(String id, String type);
-    }
     private final FrameLayout rootFrame;
     private final WebView web;
     private final WebChromeClient chrome;
@@ -44,10 +38,9 @@ final class MoviesPage {
     private boolean held = false;       // الأذان يعمل الآن
     private boolean destroyed = false;
 
-    MoviesPage(Activity activity, Runnable onClose, Opener opener) {
+    MoviesPage(Activity activity, Runnable onClose) {
         this.activity = activity;
         this.onClose = onClose;
-        this.opener = opener;
 
         rootFrame = new FrameLayout(activity);
         rootFrame.setBackgroundColor(Color.BLACK);
@@ -59,8 +52,6 @@ final class MoviesPage {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-
-        web.addJavascriptInterface(new CatalogBridge(), "MoviesBridge");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -113,67 +104,6 @@ final class MoviesPage {
                     + "<p>تعذر فتح صفحة الأفلام</p></body>";
         }
         web.loadDataWithBaseURL(ORIGIN, html, "text/html", "utf-8", null);
-    }
-
-    private static final String CATALOG_URL =
-            "https://raw.githubusercontent.com/lolomiq2024-collab/yt-playlists/main/playlists.json";
-
-    /**
-     * يحمّل التطبيق القائمة بنفسه (مع جذور ISRG الإضافية) ويعيدها للصفحة عبر window.__catalog،
-     * وإن تعذّر يعيد القائمة المرفقة assets/playlists.json. WebView القديم لا يثق بشهادة GitHub.
-     */
-    private final class CatalogBridge {
-        @android.webkit.JavascriptInterface
-        public void openYouTube(final String id, final String type) {
-            if (id == null || !id.matches("[A-Za-z0-9_-]+")) return;
-            activity.runOnUiThread(() -> {
-                if (!destroyed && !held) opener.open(id, "v".equals(type) ? "v" : "p");
-            });
-        }
-
-        @android.webkit.JavascriptInterface
-        public void loadCatalog() {
-            new Thread(() -> {
-                String t = fetchCatalog();
-                if (t == null) t = readAsset("playlists.json");
-                final String call = "window.__catalog&&window.__catalog("
-                        + (t == null ? "null" : quote(t)) + ");";
-                activity.runOnUiThread(() -> {
-                    if (!destroyed) web.evaluateJavascript(call, null);
-                });
-            }).start();
-        }
-    }
-
-    private static String quote(String s) {
-        return org.json.JSONObject.quote(s)
-                .replace(String.valueOf((char) 0x2028), "\\u2028")
-                .replace(String.valueOf((char) 0x2029), "\\u2029");
-    }
-
-    private String fetchCatalog() {
-        java.net.HttpURLConnection c = null;
-        try {
-            c = (java.net.HttpURLConnection) new java.net.URL(CATALOG_URL).openConnection();
-            Tls.apply(activity, c);
-            c.setConnectTimeout(8000);
-            c.setReadTimeout(15000);
-            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 10) AzanHome");
-            if (c.getResponseCode() != 200) return null;
-            InputStream in = c.getInputStream();
-            ByteArrayOutputStream bos = new ByteArrayOutputStream();
-            byte[] buf = new byte[8192];
-            int n;
-            while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
-            in.close();
-            String txt = bos.toString("UTF-8");
-            new org.json.JSONObject(txt);   // يتأكد أنه JSON صالح
-            return txt;
-        } catch (Throwable t) {
-            return null;
-        } finally {
-            if (c != null) c.disconnect();
-        }
     }
 
     private String readAsset(String name) {
