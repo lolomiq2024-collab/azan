@@ -132,5 +132,81 @@
         ]
       }
     ]
+  },
+  {
+    "series_id": "3251",
+    "title": "وش وضهر",
+    "tmdb": 203393,
+    "type": "tv",
+    "series_page_url": "https://akwam.ss/series/3251/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1-17",
+    "poster": "https://img-akwam.dl365s.com/uploads/98Kib.jpg",
+    "description": "After stealing money from his company and running away, Jamal starts a medical practice under a fake name, but the nurse he hires has a secret of her own.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "وش وضهر - الموسم 1 - الحلقة 1",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/114163/62195/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1"
+          },
+          {
+            "episode_number": 2,
+            "title": "وش وضهر - الموسم 1 - الحلقة 2",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/114165/62196/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2"
+          },
+          {
+            "episode_number": 3,
+            "title": "وش وضهر - الموسم 1 - الحلقة 3",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/114791/62571/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3"
+          },
+          {
+            "episode_number": 4,
+            "title": "وش وضهر - الموسم 1 - الحلقة 4",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/114827/62602/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4"
+          },
+          {
+            "episode_number": 5,
+            "title": "وش وضهر - الموسم 1 - الحلقة 5",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/115278/62860/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5"
+          },
+          {
+            "episode_number": 6,
+            "title": "وش وضهر - الموسم 1 - الحلقة 6",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/115277/62861/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6"
+          },
+          {
+            "episode_number": 7,
+            "title": "وش وضهر - الموسم 1 - الحلقة 7",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/115837/63187/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7"
+          },
+          {
+            "episode_number": 8,
+            "title": "وش وضهر - الموسم 1 - الحلقة 8",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/115846/63189/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8"
+          },
+          {
+            "episode_number": 9,
+            "title": "وش وضهر - الموسم 1 - الحلقة 9",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/116388/63576/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-9"
+          },
+          {
+            "episode_number": 10,
+            "title": "وش وضهر - الموسم 1 - الحلقة 10",
+            "duration": "45:00",
+            "page_url": "https://akwam.ss/watch/116389/63577/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-10"
+          }
+        ]
+      }
+    ]
   }
 ]
