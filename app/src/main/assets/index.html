@@ -346,7 +346,7 @@ var TILES=[
  {id:'iptv',t:'IPTV',s:'بث مباشر • أفلام • مسلسلات',c:['#e0457b','#8a1c4f'],k:'iptv'},
  {id:'quran',t:'القرآن الكريم',s:'بصوت القراء',c:['#14937f','#0b5560'],k:'quran'},
  {id:'duroos',t:'دروس إسلامية',s:'الشعراوي • العوضي • والمزيد',c:['#c98a2c','#7a4510'],k:'duroos'},
- {id:'adhkar',t:'أذكار الصباح والمساء',s:'',c:['#f28d4e','#d6552a'],k:'adhkar',set:'daily'},
+ {id:'adhkar',t:'أذكار الصباح والمساء',s:'الشيخ فارس عباد',c:['#f28d4e','#d6552a'],k:'adk'},
  {id:'ruq',t:'الرقية الشرعية',s:'نخبة من القراء',c:['#1d9bc0','#0c5f85'],k:'ruqya'},
  {id:'mw',t:'مواقيت الصلاة',s:'اليوم',c:['#2fa070','#166a45'],k:'times'}
 ];
@@ -691,7 +691,7 @@ function updAudio(){
     t=TILES[i];if(t.k!=='audio')continue;
     e=$('ts'+i);if(e){e.innerHTML=(A&&A_id===t.id&&A_state==='playing')?'▶ يعمل الآن':t.s;}
   }
-  for(i=0;i<TILES.length;i++){if(TILES[i].k==='quran'&&$('ts'+i)){$('ts'+i).innerHTML=qNow()?('▶ '+A_t.t+' — '+A_t.s):TILES[i].s;}if(TILES[i].k==='duroos'&&$('ts'+i)){$('ts'+i).innerHTML=dNow(DUR)?('▶ '+A_t.t):TILES[i].s;}if(TILES[i].k==='radios'&&$('ts'+i)){$('ts'+i).innerHTML=dNow(RAD)?('▶ '+A_t.t):TILES[i].s;}if(TILES[i].k==='ruqya'&&$('ts'+i)){$('ts'+i).innerHTML=dNow(RUQ)?('▶ '+A_t.t):TILES[i].s;}}
+  for(i=0;i<TILES.length;i++){if(TILES[i].k==='quran'&&$('ts'+i)){$('ts'+i).innerHTML=qNow()?('▶ '+A_t.t+' — '+A_t.s):TILES[i].s;}if(TILES[i].k==='duroos'&&$('ts'+i)){$('ts'+i).innerHTML=dNow(DUR)?('▶ '+A_t.t):TILES[i].s;}if(TILES[i].k==='radios'&&$('ts'+i)){$('ts'+i).innerHTML=dNow(RAD)?('▶ '+A_t.t):TILES[i].s;}if(TILES[i].k==='ruqya'&&$('ts'+i)){$('ts'+i).innerHTML=dNow(RUQ)?('▶ '+A_t.t):TILES[i].s;}if(TILES[i].k==='adk'&&$('ts'+i)){$('ts'+i).innerHTML=dNow(ADK)?('▶ '+A_t.t):TILES[i].s;}}
   if(A_state==='ended'&&dIsD()&&dCur&&!dCur.ds[dCur.s].live&&dCur.ds[dCur.s].k==='audio'&&dCur.i<dCur.ds[dCur.s].items.length-1){dNext();return;}
   if(A_state==='ended'&&qIsQ()&&qCur&&qCur.n<114){qNext();return;}
   paintTitle();updPlayer();
@@ -746,6 +746,7 @@ function openTile(i){
   else if(t.k==='duroos'){openDuroos('menu');}
   else if(t.k==='radios'){openDuroos('list',0,RAD);}
   else if(t.k==='ruqya'){openDuroos('list',0,RUQ);}
+  else if(t.k==='adk'){openDuroos('list',0,ADK);}
   else if(t.k==='iptv'){ipOpen();}
   else{openTimes();}
 }
@@ -1577,6 +1578,11 @@ var RAD=[
    {t:'إذاعة حياة',u:['https://dc1.serverse.com/proxy/kjxwtpdt/stream']},
    {t:'إذاعة تفسير القرآن الكريم',u:['https://radio.quranradiotafsir.com/9992/stream']},
    {t:'إذاعة الرقية الشرعية',u:['https://qurango.net/radio/roqiah']}
+ ]}
+];
+var ADK=[
+ {id:'adk',t:"أذكار الصباح والمساء",who:"الشيخ فارس عباد",k:'audio',unit:'تسجيل صوتي',c:['#f28d4e','#d6552a'],items:[
+   {t:"الأذكار - الشيخ فارس عباد",u:"https://archive.org/download/20230825_20230825_1239/001%20%201%20%20%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%81%D8%A7%D8%B1%D8%B3%20%D8%B9%D8%A8%D8%A7%D8%AF.mp3"}
  ]}
 ];
 var RUQ=[
@@ -2563,7 +2569,7 @@ function routeDuroos(k){
   }
   if(DS===IPTV){chRoute(k);return;}
   n=DS[dsel].items.length;
-  if(k==='back'){if(DS===RAD||DS===RUQ){back();}else{openDuroos('menu',dsel,DS);}return;}
+  if(k==='back'){if(DS===RAD||DS===RUQ||DS===ADK){back();}else{openDuroos('menu',dsel,DS);}return;}
   if(k==='ok'){dPlay(di);dPaint();return;}
   if(k==='right'&&di>0){di--;}
   else if(k==='left'&&di<n-1){di++;}
@@ -2597,7 +2603,7 @@ function renderTiles(){
 function paintTitle(){
   $('ft1').innerHTML=TILES[ti].t;
   var t=TILES[ti];
-  $('ft2').innerHTML=(t.k==='audio'&&A&&A_id===t.id&&A_state==='playing')?'▶ يعمل الآن':((t.k==='quran'&&qNow())?('▶ '+A_t.t+' — '+A_t.s):((t.k==='duroos'&&dNow(DUR))?('▶ '+A_t.t):((t.k==='radios'&&dNow(RAD))?('▶ '+A_t.t):((t.k==='ruqya'&&dNow(RUQ))?('▶ '+A_t.t):t.s))));
+  $('ft2').innerHTML=(t.k==='audio'&&A&&A_id===t.id&&A_state==='playing')?'▶ يعمل الآن':((t.k==='quran'&&qNow())?('▶ '+A_t.t+' — '+A_t.s):((t.k==='duroos'&&dNow(DUR))?('▶ '+A_t.t):((t.k==='radios'&&dNow(RAD))?('▶ '+A_t.t):((t.k==='ruqya'&&dNow(RUQ))?('▶ '+A_t.t):((t.k==='adk'&&dNow(ADK))?('▶ '+A_t.t):t.s)))));
 }
 function paintBell(){$('slash').style.display=S.sound?'none':'block';}
 function paintHome(){
