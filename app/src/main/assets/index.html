@@ -178,20 +178,16 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 #chP{position:absolute;top:170px;left:60px;width:1800px;height:810px;direction:rtl;overflow:hidden}
 #chL{position:absolute;top:4px;right:18px;width:1766px}
 .chR{float:right;position:relative;width:270px;height:370px;margin:14px 12px;border-radius:24px;border:5px solid rgba(255,255,255,.14);box-sizing:border-box;overflow:hidden;background:#151d31;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.5);-webkit-transition:-webkit-transform .12s;transition:transform .12s}
-.chPic{position:absolute;top:0;left:0;right:0;height:260px;background:#eef1f6}
-.chMono{position:absolute;top:0;left:0;width:100%;height:100%;line-height:260px;text-align:center;font-size:96px;font-weight:700;color:#fff;text-shadow:0 4px 12px rgba(0,0,0,.35)}
-.chPic img{position:absolute;top:30px;left:50%;margin-left:-105px;width:210px;height:200px;-o-object-fit:contain;object-fit:contain;display:none}
-.chPic.has img{display:block}
-.chPic.has .chMono{display:none}
-.chPic.has{background:#eef1f6 !important}
-.chPic.has.dk{background:#2a3348 !important}
+.chPic{position:absolute;top:0;left:0;right:0;height:230px;background:#eef1f6}
+.chPic img{position:absolute;top:38px;left:50%;margin-left:-100px;width:200px;height:180px}
 .chN{position:absolute;top:10px;right:10px;min-width:48px;padding:0 10px;height:36px;line-height:36px;border-radius:18px;background:rgba(8,14,28,.75);color:#fff;font-size:22px;text-align:center;font-family:Roboto,Arial,sans-serif;direction:ltr}
-.chM{position:absolute;left:0;right:0;bottom:0;height:100px;display:flex;align-items:center;justify-content:center;padding:0 10px;text-align:center;color:#eef2fa}
-.chM span{display:block;width:100%;max-height:78px;overflow:hidden;font-size:28px;line-height:39px;word-wrap:break-word;unicode-bidi:plaintext}
+.chM{position:absolute;left:0;right:0;bottom:0;height:130px;display:flex;align-items:center;justify-content:center;padding:0 10px;text-align:center;color:#fff}
+.chM span{display:block;width:100%;max-height:100px;overflow:hidden;font-size:34px;font-weight:700;line-height:50px;word-wrap:break-word;unicode-bidi:plaintext}
+.chM.lg span{font-size:27px;line-height:33px;max-height:99px}
 .chR.fc{z-index:2;border-color:#74c7f7;background:#74c7f7;-webkit-transform:scale(1.06);transform:scale(1.06);box-shadow:0 0 34px rgba(116,199,247,.65)}
-.chR.fc .chM{color:#08203f;font-weight:700}
+.chR.fc .chM{color:#08203f}
 .chR.mv{z-index:2;border-color:#f3d98b;background:#f3d98b;-webkit-transform:scale(1.08);transform:scale(1.08);box-shadow:0 0 34px rgba(243,217,139,.65)}
-.chR.mv .chM{color:#10221f;font-weight:700}
+.chR.mv .chM{color:#10221f}
 .chV{position:absolute;top:8px;left:12px;width:44px;height:44px;line-height:44px;border-radius:22px;background:#10221f;color:#f3d98b;font-size:28px;text-align:center}
 .chE{text-align:center;padding-top:320px;font-size:32px;opacity:.85}
 #chH.fc{box-shadow:0 0 0 5px #f3d98b,0 0 30px rgba(243,217,139,.6)}
@@ -1837,31 +1833,6 @@ function ipDeadSort(arr){
   }
   return ok.concat(bad);
 }
-/* ================= شعارات القنوات =================
-   المصدر: tvg-logo في القوائم. قائمتنا (live.m3u) لها الأولوية، ثم القوائم العامة مطابقةً بالقناة المثبّتة أو الاسم أو الرابط. */
-var LG={},LG_OWN={};
-function lgAttr(ln){var m=/tvg-logo="(https?:\/\/[^"<>\s']+)"/i.exec(ln);return m?m[1]:'';}
-function lgBare(u){return String(u).split('|hdr:')[0];}
-function lgLearn(list){
-  var i,it,k;
-  for(i=0;i<list.length;i++){
-    it=list[i];if(!it.g)continue;
-    if(it.k&&!LG['p_'+it.k]){LG['p_'+it.k]=it.g;}
-    k='n_'+ipKey(it.t);if(!LG[k]){LG[k]=it.g;}
-    k='u_'+lgBare(it.u);if(!LG[k]){LG[k]=it.g;}
-  }
-}
-/* روابط الشعار المرشحة لقناة، الأفضل أولاً */
-function lgFor(it){
-  var out=[],i,k,us=(it.u instanceof Array)?it.u:[it.u];
-  function add(v){if(v&&out.indexOf(v)<0&&out.length<3){out.push(v);}}
-  k='n_'+(it.k0||ipKey(it.t));
-  add(LG_OWN[k]);
-  if(it.pk){add(LG['p_'+it.pk]);}
-  add(LG[k]);
-  for(i=0;i<us.length;i++){add(LG['u_'+lgBare(us[i])]);}
-  return out;
-}
 /* أسماء القنوات تأتي من قوائم خارجية وتُعرض عبر innerHTML: نمنع أي وسوم HTML فيها */
 function ipSafe(s){return String(s==null?'':s).replace(/</g,'\u2039').replace(/>/g,'\u203A');}
 /* ================= قائمتنا الخاصة (channels/live.m3u) =================
@@ -1870,20 +1841,18 @@ var OWN_SRC=['https://raw.githubusercontent.com/lolomiq2024-collab/azan/Tg/chann
   'https://raw.githubusercontent.com/lolomiq2024-collab/azan/Tg-backup/channels/live.m3u'];
 var IP_OWN=[],IP_LAST=[],ipOwnBusy=0,ipOwnNet=0;
 function ownParse(txt){
-  LG_OWN={};
   var L=txt.split(/\r?\n/),out=[],map={},cur=null,from=0,i,j,ln,m,g,n,u,c,k;
   for(i=0;i<L.length;i++){
     ln=L[i].replace(/^\s+|\s+$/g,'');
     if(ln.indexOf('#EXTINF')===0){
       m=/group-title="([^"]*)"/.exec(ln);g=m?m[1]:'';
-      cur={n:ipSafe(ln.substr(ln.lastIndexOf(',')+1).replace(/^\s+|\s+$/g,'')),g:g,lg:lgAttr(ln)};from=i;
+      cur={n:ipSafe(ln.substr(ln.lastIndexOf(',')+1).replace(/^\s+|\s+$/g,'')),g:g};from=i;
     }else if(cur&&ln&&ln.charAt(0)!=='#'){
       if(cur.n&&/^https?:\/\//i.test(ln)){
         c=1;for(j=0;j<IP_ALL.length;j++){if(IP_ALL[j].t===cur.g){c=j;}}
         u=ln+ipHdr(L,from,i);k='o_'+ipKey(cur.n);
         if(!map[k]){map[k]={t:cur.n,c:c,u:[]};out.push(map[k]);}
         if(map[k].u.indexOf(u)<0&&map[k].u.length<6){map[k].u.push(u);}
-        if(cur.lg){LG_OWN['n_'+ipKey(cur.n)]=cur.lg;}
       }
       cur=null;
     }
@@ -1994,7 +1963,6 @@ function userApply(arrs){
 }
 function ipMerge(list){
   var i,j,c,it,P,b,key,arr,pm={},seen={},oth=[[],[],[],[],[]],all=[];
-  lgLearn(list);
   for(c=0;c<IP_ALL.length;c++){
     b=IP_ALL[c].base;
     for(j=0;j<b.length;j++){
@@ -2067,7 +2035,7 @@ function ipParse(txt,strict){
     k=ipClass(n,g,strict===1);if(!k)continue;
     /* روابط https فقط، ويُسمح بـ http للقنوات المثبّتة (الأردنية والأطفال والعربية) */
     if(!/^https?:\/\//i.test(u))continue;
-    out.push({t:n,u:u,c:k.c,k:k.pk,r:k.r,g:lgAttr(ln)});
+    out.push({t:n,u:u,c:k.c,k:k.pk,r:k.r});
   }
   return out;
 }
@@ -2263,75 +2231,29 @@ function chScroll(n){
   var L=chList().length;if(!L)return;
   CH.head=0;di=Math.max(0,Math.min(L-1,di+n*CH_COLS));chPaint();
 }
-/* بوستر بلا شعار: أول حرفين من الاسم على لون ثابت لكل قناة */
-function chMono(t){
-  var w=String(t).replace(/ ⚠$/,'').replace(/^(قناة|تلفزيون|التلفزيون)\s+/,'').split(/\s+/),a=w[0]||'',b=w[1]||'';
-  if(/^[A-Za-z0-9]/.test(a)){return (/^[A-Za-z]/.test(b)?a.charAt(0)+b.charAt(0):a.substr(0,3)).toUpperCase();}
-  a=a.replace(/^ال(?=.{2})/,'');b=b.replace(/^ال(?=.{2})/,'');
-  if(/^[0-9]+$/.test(b)){return a.charAt(0)+' '+b;}
-  return b?a.charAt(0)+' '+b.charAt(0):a.substr(0,2);
-}
-function chHue(t){var i,h=0;for(i=0;i<t.length;i++){h=(h*31+t.charCodeAt(i))%360;}return h;}
+/* شعار واحد لكل القنوات (assets/tv.svg) والاسم تحته. الأسماء الطويلة بخط أصغر قليلاً كي لا تُقص */
 function chCard(it,i){
-  var h=chHue(it.k0||it.t),cls='chR'+(i===di&&!CH.head?(CH.m==='move'?' mv':' fc'):'');
-  return '<div class="'+cls+'" id="chR'+i+'"><div class="chPic" id="chPic'+i+'" style="background:linear-gradient(135deg,hsl('+h+',55%,44%),hsl('+((h+40)%360)+',60%,24%))"><div class="chMono">'+chMono(it.t)+'</div><img id="chImg'+i+'" alt=""></div>'
-    +'<span class="chN">'+(i+1)+'</span><div class="chM"><span>'+it.t+'</span></div>'+(i===di&&CH.m==='move'?'<span class="chV">&#8596;</span>':'')+'</div>';
+  var cls='chR'+(i===di&&!CH.head?(CH.m==='move'?' mv':' fc'):'');
+  return '<div class="'+cls+'" id="chR'+i+'"><div class="chPic"><img src="tv.svg" alt=""></div>'
+    +'<span class="chN">'+(i+1)+'</span><div class="chM'+(it.t.length>26?' lg':'')+'"><span>'+it.t+'</span></div>'+(i===di&&CH.m==='move'?'<span class="chV">&#8596;</span>':'')+'</div>';
 }
-/* نتيجة تحميل كل شعار: رابط يعمل (أو صورته المضمّنة)، أو 0 إن فشل */
-var LGI={},LGW={};
-function chLogo(i,list,n){
-  var e=$('chImg'+i),url=list[n],src;
-  if(!e||!url)return;
-  if(LGI[url]===0){chLogo(i,list,n+1);return;}
-  src=LGI[url]||url;
-  e.setAttribute('data-u',url);
-  e.onload=function(){
-    LGI[url]=src;
-    var p=$('chPic'+i);if(p&&$('chImg'+i)===e){p.className='chPic has'+(lgLight(e)?' dk':'');p.style.background='';}
-  };
-  e.onerror=function(){
-    /* WebView القديم قد يرفض شهادة الموقع: يجلبه التطبيق نفسه */
-    if(src===url&&window.HomeBridge&&HomeBridge.logoFallback){
-      if(!LGW[url]){LGW[url]=[];try{HomeBridge.logoFallback(url);}catch(x){}}
-      LGW[url].push(function(){chLogo(i,list,n);});
-    }else{LGI[url]=0;chLogo(i,list,n+1);}
-  };
-  e.src=src;
-}
-window.__logo=function(url,data){
-  var w=LGW[url]||[],j;delete LGW[url];
-  LGI[url]=data||0;
-  for(j=0;j<w.length;j++){w[j]();}
-};
-/* شعار أبيض على خلفية شفافة يحتاج خلفية داكنة. إن منع المتصفح قراءة الصورة تبقى الخلفية الفاتحة */
-function lgLight(img){
-  try{
-    var c=document.createElement('canvas'),x,d,i,n=0,light=0,clear=0;
-    c.width=c.height=24;x=c.getContext('2d');x.drawImage(img,0,0,24,24);d=x.getImageData(0,0,24,24).data;
-    for(i=0;i<d.length;i+=4){
-      if(d[i+3]<40){clear++;continue;}
-      n++;if(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11>200){light++;}
-    }
-    return clear>40&&n>0&&light/n>0.7;
-  }catch(e){return false;}
-}
-/* تُعاد كتابة البطاقات عند تغيّر الصفحة أو القائمة فقط، فلا تومض الشعارات مع كل حركة */
+/* تُعاد كتابة البطاقات عند تغيّر الصفحة أو القائمة فقط، فلا تومض مع كل حركة */
 function chPaint(){
   if(!chOn()||!$('chL'))return;
-  var L=chList(),n=L.length,i,j,h='',sig='',end,rows,list=[],e;
+  var L=chList(),n=L.length,i,j,h='',sig='',end,rows,e;
   if(di>=n){di=Math.max(0,n-1);}
   var row=Math.floor(di/CH_COLS);
   rows=Math.ceil(n/CH_COLS);
   if(row<CH.top){CH.top=row;}else if(row>=CH.top+CH_ROWS){CH.top=row-CH_ROWS+1;}
   CH.top=Math.max(0,Math.min(CH.top,rows-CH_ROWS));
   end=Math.min(n,(CH.top+CH_ROWS)*CH_COLS);
-  for(i=CH.top*CH_COLS;i<end;i++){list[i]=lgFor(L[i]);sig+=i+'|'+L[i].t+'|'+list[i].join(' ')+'\n';}
+  for(i=CH.top*CH_COLS;i<end;i++){sig+=i+'|'+L[i].t+'\n';}
   sig+=CH.m==='move'?'m'+di:'';
   if(sig!==CH.sig||!$('chR'+(CH.top*CH_COLS))){
     CH.sig=sig;
     for(i=CH.top*CH_COLS;i<end;i++){h+=chCard(L[i],i);}
     $('chL').innerHTML=n?h:'<div class="chE">'+(ipLd?'جارٍ التحميل…':'لا توجد قنوات في هذا القسم')+'</div>';
-    for(j=CH.top*CH_COLS;j<end;j++){chBind(j);chLogo(j,list[j],0);}
+    for(j=CH.top*CH_COLS;j<end;j++){chBind(j);}
   }else{
     for(i=CH.top*CH_COLS;i<end;i++){e=$('chR'+i);e.className='chR'+(i===di&&!CH.head?(CH.m==='move'?' mv':' fc'):'');}
   }
