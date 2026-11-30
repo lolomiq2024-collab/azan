@@ -338,10 +338,10 @@ var CITIES=[
 
 function rgba(c,a){var n=parseInt(c.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')';}
 var TILES=[
- {id:'kahf',t:'سورة الكهف',s:'مشاري العفاسي',c:['#1aa5ab','#0d6c78'],k:'audio',
+ {id:'kahf',t:'سورة الكهف',s:'مشاري العفاسي',c:['#1aa5ab','#0d6c78'],k:'audio',hide:1,
   src:['https://server8.mp3quran.net/afs/018.mp3','https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/018.mp3','http://server8.mp3quran.net/afs/018.mp3']},
  {id:'movies',t:'أفلام ومسلسلات',s:'يوتيوب',c:['#a2909d','#6b596a'],k:'movies'},
- {id:'extract',t:'تشغيل من رابط',s:'الصق رابط صفحة الفيديو',c:['#3e8fd0','#1d4f86'],k:'extract'},
+ {id:'extract',t:'تشغيل من رابط',s:'الصق رابط صفحة الفيديو',c:['#3e8fd0','#1d4f86'],k:'extract',hide:1},
  {id:'radios',t:'الإذاعات',s:'بث مباشر',c:['#b43fcb','#681a8c'],k:'radios'},
  {id:'iptv',t:'IPTV',s:'بث مباشر • أفلام • مسلسلات',c:['#e0457b','#8a1c4f'],k:'iptv'},
  {id:'quran',t:'القرآن الكريم',s:'بصوت القراء',c:['#14937f','#0b5560'],k:'quran'},
@@ -351,6 +351,8 @@ var TILES=[
  {id:'ruq',t:'الرقية الشرعية',s:'نخبة من القراء',c:['#1d9bc0','#0c5f85'],k:'ruqya'},
  {id:'mw',t:'مواقيت الصلاة',s:'اليوم',c:['#2fa070','#166a45'],k:'times'}
 ];
+/* البلاطات المعلَّمة بـ hide:1 لا تظهر في الشاشة الرئيسية. احذف العلامة لإظهارها من جديد */
+TILES=TILES.filter(function(t){return !t.hide;});
 
 var NAMES={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
 var DAYS_EN=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
@@ -2801,8 +2803,7 @@ window.onresize=fit;window.onorientationchange=fit;
   initScenes();
   renderTiles();
   var now=Date.now(),p=lp(now),t=calcTimes(city(),p.y,p.m,p.d,CFG.adj);
-  if(p.wd===5){ti=tidx('kahf');}
-  else if(now>=t.fajr&&now<t.dhuhr){ti=tidx('sab');}
+  if(now>=t.fajr&&now<t.dhuhr){ti=tidx('sab');}
   else if(now>=t.asr&&now<t.isha){ti=tidx('mas');}
   else{ti=tidx('movies');}
   tick();
