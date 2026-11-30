@@ -379,6 +379,11 @@ final class NativeQueuePlayer {
         player.setPlayWhenReady(!player.getPlayWhenReady());
     }
 
+    /** هل التشغيل مطلوب الآن (غير موقوف مؤقتاً). */
+    boolean isPlaying() {
+        return player != null && player.getPlayWhenReady();
+    }
+
     void play() {
         if (player != null && !held) player.setPlayWhenReady(true);
     }

@@ -54,6 +54,8 @@ final class MoviesPanel {
     private static final String KEY_LAST_ID = "last_id";
 
     private static final long REFRESH_INTERVAL_MS = 10 * 60 * 1000L;
+    /** يختفي شريط تحكم اللمس بعد هذه المدة من آخر لمسة. */
+    private static final long CONTROLS_MS = 5_000;
 
     private static final int BG = 0xFF121212;
     private static final int ACCENT = 0xFFF5B301;
@@ -85,6 +87,11 @@ final class MoviesPanel {
     private FrameLayout playerHolder;
     private NativeQueuePlayer qp;     // مشغّل أصلي بلا WebView
     private BaseAdapter adapter;
+    private LinearLayout controls;    // أزرار التحكم باللمس أثناء التشغيل
+    private TextView playButton;
+    private final Runnable hideControls = () -> {
+        if (controls != null) controls.setVisibility(View.GONE);
+    };
 
     MoviesPanel(Activity activity, Runnable onClose) {
         this.activity = activity;
@@ -93,6 +100,8 @@ final class MoviesPanel {
         loadLists();
         setupAdapter();
         qp = new NativeQueuePlayer(activity);
+        qp.view().setOnClickListener(v -> toggleControls());   // لمس الفيديو
+        qp.view().setFocusable(false);
 
         rootFrame = new FrameLayout(activity);
         rootFrame.setBackgroundColor(BG);
@@ -370,6 +379,8 @@ final class MoviesPanel {
             playerHolder.addView(episodes, epLp);
         }
 
+        addControls();
+
         LinearLayout side = new LinearLayout(activity);
         side.setOrientation(LinearLayout.VERTICAL);
 
@@ -426,6 +437,68 @@ final class MoviesPanel {
 
         rootFrame.addView(content, 0, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    // ---------- التحكم باللمس ----------
+
+    /** شريط أسفل الفيديو: تشغيل/إيقاف وتقديم وتأخير، ومع القوائم الحلقة السابقة والتالية. يبقى مخفياً حتى يُلمس الفيديو. */
+    private void addControls() {
+        rootFrame.removeCallbacks(hideControls);
+        controls = new LinearLayout(activity);
+        controls.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        controls.setVisibility(View.GONE);
+
+        boolean list = current >= 0 && "p".equals(lists.get(current)[2]);
+        if (list) controlButton("السابقة", () -> qp.previous());
+        controlButton("« 10", () -> qp.seekBy(-1));
+        playButton = controlButton("إيقاف", () -> qp.togglePlay());
+        controlButton("10 »", () -> qp.seekBy(1));
+        if (list) controlButton("التالية", () -> qp.next());
+
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        lp.setMargins(0, 0, 0, dp(24));
+        playerHolder.addView(controls, lp);
+    }
+
+    private TextView controlButton(String text, Runnable action) {
+        TextView b = new TextView(activity);
+        b.setText(text);
+        b.setTextColor(Color.WHITE);
+        b.setTextSize(18);
+        b.setGravity(Gravity.CENTER);
+        b.setMinWidth(dp(88));
+        b.setMinHeight(dp(56));
+        b.setPadding(dp(14), dp(8), dp(14), dp(8));
+        b.setBackgroundColor(0x99000000);
+        b.setOnClickListener(v -> {
+            action.run();
+            showControls();
+        });
+        b.setFocusable(false);   // الريموت يتحكم بالأزرار مباشرة (handleKey)
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(dp(5), 0, dp(5), 0);
+        controls.addView(b, lp);
+        return b;
+    }
+
+    private void toggleControls() {
+        if (controls == null || !playing) return;
+        if (controls.getVisibility() == View.VISIBLE) {
+            rootFrame.removeCallbacks(hideControls);
+            hideControls.run();
+        } else {
+            showControls();
+        }
+    }
+
+    private void showControls() {
+        playButton.setText(qp.isPlaying() ? "إيقاف" : "تشغيل");
+        controls.setVisibility(View.VISIBLE);
+        rootFrame.removeCallbacks(hideControls);
+        rootFrame.postDelayed(hideControls, CONTROLS_MS);
     }
 
     /** خلفية زر بإطار أبيض عند التركيز عليه بالريموت. */
@@ -631,6 +704,7 @@ final class MoviesPanel {
     void destroy() {
         if (destroyed) return;
         destroyed = true;
+        rootFrame.removeCallbacks(hideControls);
         if (dialog != null) dialog.dismiss();
         if (qp.view().getParent() != null) ((ViewGroup) qp.view().getParent()).removeView(qp.view());
         qp.destroy();
