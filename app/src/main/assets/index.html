@@ -48,11 +48,6 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 #tiles{position:absolute;left:0;right:0;bottom:64.8px;padding:25.92px 46.08px;display:flex;align-items:center}
 .tile{width:238.08px;height:178.2px;margin-right:22.08px;border-radius:58px;padding:17.28px 21.12px;direction:rtl;text-align:right;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10.8px 28.08px rgba(0,0,0,.5);border:4.32px solid rgba(255,255,255,.0);-webkit-transition:-webkit-transform .18s;transition:transform .18s}
 .tile:last-child{margin-right:0}
-.tile.hasbg{position:relative}
-.tile .tbg{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:53.5px;background-size:cover;background-repeat:no-repeat;opacity:0;visibility:hidden;-webkit-transition:opacity 1.2s,visibility 0s 1.2s;transition:opacity 1.2s,visibility 0s 1.2s}
-.tile .tbg.on{opacity:1;visibility:visible;-webkit-transition:opacity 1.2s;transition:opacity 1.2s}
-.tile .tsh{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:53.5px;background:rgba(0,0,0,.34)}
-.tile.hasbg .tt,.tile.hasbg .ts{position:relative;text-shadow:0 2px 6px rgba(0,0,0,.9)}
 .tile .tt{font-size:29.16px;font-weight:700;line-height:1.3;text-shadow:0 2.16px 6.48px rgba(0,0,0,.35)}
 .tile .ts{font-size:16.74px;opacity:.88;margin-top:8.64px}
 .tile.focus{-webkit-transform:scale(1.12);transform:scale(1.12);border-color:rgba(255,255,255,.92);box-shadow:0 15.12px 43.2px rgba(0,0,0,.6),0 0 32.4px rgba(255,255,255,.25)}
@@ -117,6 +112,8 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 
 /* ===== القرآن الكريم (بصوت القراء) ===== */
 #qbg{position:absolute;top:0;left:0;width:100%;height:100%;background-size:cover;background-position:center;background-repeat:no-repeat}
+#qbg .abg{position:absolute;top:0;left:0;width:100%;height:100%;background-size:cover;background-repeat:no-repeat;opacity:0;visibility:hidden;-webkit-transition:opacity 1.5s,visibility 0s 1.5s;transition:opacity 1.5s,visibility 0s 1.5s}
+#qbg .abg.on{opacity:1;visibility:visible;-webkit-transition:opacity 1.5s;transition:opacity 1.5s}
 #qsh{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to bottom,rgba(3,8,18,.55) 0%,rgba(3,8,18,.22) 40%,rgba(3,8,18,.5) 100%)}
 #qtop{position:absolute;top:18px;left:630px;width:660px;height:60px;border-radius:30px;border:2px solid rgba(200,185,110,.65);background:rgba(8,22,28,.72);display:flex;align-items:center;justify-content:space-between;padding:0 28px;direction:ltr;font-size:22px}
 #qtop .ql{display:flex;align-items:center}
@@ -351,7 +348,7 @@ var TILES=[
  {id:'iptv',t:'IPTV',s:'بث مباشر • أفلام • مسلسلات',c:['#e0457b','#8a1c4f'],k:'iptv'},
  {id:'quran',t:'القرآن الكريم',s:'بصوت القراء',c:['#14937f','#0b5560'],k:'quran'},
  {id:'duroos',t:'دروس إسلامية',s:'الشعراوي • العوضي • والمزيد',c:['#c98a2c','#7a4510'],k:'duroos'},
- {id:'adhkar',t:'أذكار الصباح والمساء',s:'الشيخ فارس عباد',c:['#f28d4e','#d6552a'],k:'adk',bg:[['adk1.gif','50% 40%'],['adk2.gif','50% 45%'],['adk3.gif','50% 70%']]},
+ {id:'adhkar',t:'أذكار الصباح والمساء',s:'الشيخ فارس عباد',c:['#f28d4e','#d6552a'],k:'adk'},
  {id:'ruq',t:'الرقية الشرعية',s:'نخبة من القراء',c:['#1d9bc0','#0c5f85'],k:'ruqya'},
  {id:'mw',t:'مواقيت الصلاة',s:'اليوم',c:['#2fa070','#166a45'],k:'times'}
 ];
@@ -2476,6 +2473,20 @@ window.onMenuKey=function(){
   if(adhanOn||!chOn())return;
   if(CH.m===''){chMenu();}else if(CH.m!=='move'){chHideKb();chClose();}
 };
+/* خلفية شاشة أذكار الصباح والمساء: ثلاث صور متحركة تتبدل بالتناوب. لكل صورة: الملف وموضع القص */
+var ADK_BG=[['adk1.gif','50% 50%'],['adk2.gif','50% 50%'],['adk3.gif','50% 65%']],ADK_MS=10000,adkN=0,adkT=null;
+function adkScene(){
+  var h='',i;adkN=0;
+  for(i=0;i<ADK_BG.length;i++){h+='<div class="abg'+(i===0?' on':'')+'" style="background-image:url('+ADK_BG[i][0]+');background-position:'+ADK_BG[i][1]+'"></div>';}
+  if(adkT){clearInterval(adkT);}
+  adkT=setInterval(function(){
+    var q=$('qbg'),e=q?q.getElementsByClassName('abg'):[],j;
+    if(!e.length){clearInterval(adkT);adkT=null;return;}
+    adkN=(adkN+1)%e.length;
+    for(j=0;j<e.length;j++){e[j].className='abg'+(j===adkN?' on':'');}
+  },ADK_MS);
+  return h;
+}
 function openDuroos(view,sel,ds){
   var h,i,d,n;
   if(ds){DS=ds;}else if(view==='menu'){DS=DUR;}
@@ -2497,7 +2508,7 @@ function openDuroos(view,sel,ds){
     h+='</div></div><div id="qbar"><div id="qbT"></div><div id="qbB"><i id="qbF"></i></div><div id="qbM"></div></div>';
   }
   frame(h);
-  $('qbg').innerHTML=qScene();
+  $('qbg').innerHTML=(DS===ADK)?adkScene():qScene();
   if(dv==='menu'){
     for(i=0;i<DS.length;i++){(function(j){$('dc'+j).onclick=function(){dsel=j;if(DS===IPTOP){ipTop(j);return;}if(DS===IPTV&&!DS[j].items.length){ipLoad();ipRefresh();return;}openDuroos('list',j);};})(i);}
   }else{
@@ -2596,28 +2607,11 @@ function greeting(h){
   if(h<21)return g[2];
   return g[3];
 }
-/* خلفية متحركة للبلاطة: صور الخاصية bg تتبدل بالتناوب */
-var TBG_MS=10000,tbgN=0;
-function tileBg(t){
-  if(!t.bg)return '';
-  var h='',i;
-  for(i=0;i<t.bg.length;i++){h+='<div class="tbg'+(i===tbgN%t.bg.length?' on':'')+'" style="background-image:url('+t.bg[i][0]+');background-position:'+t.bg[i][1]+'"></div>';}
-  return h+'<div class="tsh"></div>';
-}
-setInterval(function(){
-  if(scr!=='home')return;
-  var i,j,e;tbgN++;
-  for(i=0;i<TILES.length;i++){
-    if(!TILES[i].bg||!$('tile'+i))continue;
-    e=$('tile'+i).getElementsByClassName('tbg');
-    for(j=0;j<e.length;j++){e[j].className='tbg'+(j===tbgN%e.length?' on':'');}
-  }
-},TBG_MS);
 function renderTiles(){
   var h='',i,t;
   for(i=0;i<TILES.length;i++){
     t=TILES[i];
-    h+='<div class="tile" id="tile'+i+'" style="background:linear-gradient(135deg,'+rgba(t.c[0],.5)+','+rgba(t.c[1],.5)+')">'+tileBg(t)+'<div class="tt">'+t.t+'</div><div class="ts" id="ts'+i+'">'+t.s+'</div></div>';
+    h+='<div class="tile" id="tile'+i+'" style="background:linear-gradient(135deg,'+rgba(t.c[0],.5)+','+rgba(t.c[1],.5)+')"><div class="tt">'+t.t+'</div><div class="ts" id="ts'+i+'">'+t.s+'</div></div>';
   }
   $('tiles').innerHTML=h;
   for(i=0;i<TILES.length;i++){(function(j){$('tile'+j).onclick=function(){ti=j;zone='tiles';paintHome();openTile(j);};})(i);}
@@ -2630,7 +2624,7 @@ function paintTitle(){
 function paintBell(){$('slash').style.display=S.sound?'none':'block';}
 function paintHome(){
   var i;
-  for(i=0;i<TILES.length;i++){$('tile'+i).className='tile'+(TILES[i].bg?' hasbg':'')+((zone==='tiles'&&i===ti)?' focus':'');}
+  for(i=0;i<TILES.length;i++){$('tile'+i).className='tile'+((zone==='tiles'&&i===ti)?' focus':'');}
   $('b0').className='btn round'+((zone==='top'&&bi===0)?' focus':'');
   $('b1').className='btn pill'+((zone==='top'&&bi===1)?' focus':'');
   $('setlbl').innerHTML=TXT[S.lang].set;
