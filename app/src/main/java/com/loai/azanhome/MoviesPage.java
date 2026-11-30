@@ -29,6 +29,12 @@ final class MoviesPage {
 
     private final Activity activity;
     private final Runnable onClose;
+    private final Opener opener;
+
+    /** يفتح قائمة (p) أو فيديو (v) في تطبيق يوتيوب. */
+    interface Opener {
+        void open(String id, String type);
+    }
     private final FrameLayout rootFrame;
     private final WebView web;
     private final WebChromeClient chrome;
@@ -38,9 +44,10 @@ final class MoviesPage {
     private boolean held = false;       // الأذان يعمل الآن
     private boolean destroyed = false;
 
-    MoviesPage(Activity activity, Runnable onClose) {
+    MoviesPage(Activity activity, Runnable onClose, Opener opener) {
         this.activity = activity;
         this.onClose = onClose;
+        this.opener = opener;
 
         rootFrame = new FrameLayout(activity);
         rootFrame.setBackgroundColor(Color.BLACK);
@@ -116,6 +123,14 @@ final class MoviesPage {
      * وإن تعذّر يعيد القائمة المرفقة assets/playlists.json. WebView القديم لا يثق بشهادة GitHub.
      */
     private final class CatalogBridge {
+        @android.webkit.JavascriptInterface
+        public void openYouTube(final String id, final String type) {
+            if (id == null || !id.matches("[A-Za-z0-9_-]+")) return;
+            activity.runOnUiThread(() -> {
+                if (!destroyed && !held) opener.open(id, "v".equals(type) ? "v" : "p");
+            });
+        }
+
         @android.webkit.JavascriptInterface
         public void loadCatalog() {
             new Thread(() -> {

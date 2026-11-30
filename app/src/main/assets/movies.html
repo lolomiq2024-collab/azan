@@ -32,6 +32,7 @@
     <div id="controls">
       <button id="prev">السابق</button>
       <button id="next">التالي</button>
+      <button id="ytapp" hidden>فتح في تطبيق يوتيوب</button>
     </div>
   </section>
   <p id="status" role="status">جارٍ تحميل القائمة…</p>
@@ -115,6 +116,9 @@ function openEntry(entry, button) {
   button.setAttribute("aria-current", "true");
   $("viewer").hidden = false;
   $("prev").hidden = $("next").hidden = !entry.list;
+  $("ytapp").hidden = !(window.MoviesBridge && window.MoviesBridge.openYouTube);
+  /* للريموت: يقف التحديد على زر يوتيوب إن احتاجه المستخدم */
+  if (!$("ytapp").hidden) $("ytapp").focus();
   say(entry.name);
   if (interrupted) resumeAfter = true;
   if (ready) start();
@@ -160,9 +164,18 @@ function createPlayer() {
           player.pauseVideo();
         }
       },
-      onError: function () { say("تعذر تشغيل هذا الفيديو. جرّب «التالي» أو اختر غيره."); }
+      onError: function (e) {
+        say("تعذر تشغيل هذا الفيديو (خطأ " + (e && e.data) + " ، " + engine() + "). اضغط «فتح في تطبيق يوتيوب».");
+        if (!$("ytapp").hidden) $("ytapp").focus();
+      }
     }
   });
+}
+
+/* إصدار محرك العرض، يظهر مع رسالة الخطأ لتشخيص السبب */
+function engine() {
+  var m = /Chrome\/(\d+)/.exec(navigator.userAgent);
+  return m ? "WebView " + m[1] : "WebView غير معروف";
 }
 
 /* يستدعيهما تطبيق الأذان. */
@@ -187,6 +200,11 @@ window.adhanEnd = function () {
 $("prev").onclick = function () { if (ready && !interrupted) player.previousVideo(); };
 $("next").onclick = function () { if (ready && !interrupted) player.nextVideo(); };
 $("retry").onclick = loadCatalog;
+$("ytapp").onclick = function () {
+  if (!selected || interrupted) return;
+  if (ready) player.pauseVideo();
+  window.MoviesBridge.openYouTube(selected.list || selected.video, selected.list ? "p" : "v");
+};
 loadCatalog();
 </script>
 </body>
