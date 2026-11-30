@@ -388,11 +388,13 @@ var ADHKAR={
 /* ================= أدوات ================= */
 function $(id){return document.getElementById(id);}
 function pad(n){return n<10?'0'+n:''+n;}
-var S={city:0,sound:1,bg:'auto',lang:'en',hj:1,qr:0,qs:1};
+var S={city:2,sound:1,bg:'hussein',lang:'ar',hj:1,qr:0,qs:1};
 try{var raw=localStorage.getItem('azanS');if(raw){var o=JSON.parse(raw),kk;for(kk in o){S[kk]=o[kk];}}}catch(e){}
 function save(){try{localStorage.setItem('azanS',JSON.stringify(S));}catch(e){}}
 /* إدريس أبكر صار أول القراء: يُحدَّد مرة واحدة حتى لمن حُفظ له قارئ سابق، ثم يبقى اختيار المستخدم */
 if(S.qrv!==2){S.qr=0;S.qrv=2;save();}
+/* الإعدادات الأساسية: إربد، خلفية مسجد الملك حسين، العربية. تُطبَّق مرة واحدة على الإعدادات المحفوظة، ثم يبقى اختيار المستخدم */
+if(S.defv!==1){S.city=2;S.bg='hussein';S.lang='ar';S.defv=1;save();}
 function city(){return CITIES[S.city]||CITIES[0];}
 function lp(ts){
   var d=new Date(ts+city().tz*3600000);
