@@ -845,6 +845,7 @@ function vodRender(){
   else if(VD.view==='grid'){
     for(i=0;i<VD.items.length;i++){(function(j){$('vd'+j).onclick=function(){VD.sel=j;vodPaint();vodOk();};})(i);}
     vodPaint();
+    touchRows($('vdV'),420,vodScroll);
   }
 }
 function vodPaint(){
@@ -901,6 +902,35 @@ function routeVod(k){
   else if(k==='up'&&VD.sel>=6){VD.sel-=6;}
   else if(k==='down'&&Math.floor(VD.sel/6)<Math.floor((n-1)/6)){VD.sel=Math.min(n-1,VD.sel+6);}
   vodPaint();
+}
+/* سحب الشبكات بالإصبع: كل مسافة بقدر صف تحرّك صفاً واحداً. rowPx ارتفاع الصف بمقاس التصميم (1920×1080) */
+function touchRows(el,rowPx,scroll){
+  if(!el)return;
+  var y=null,moved=0;
+  el.ontouchstart=function(ev){y=ev.touches[0].clientY;moved=0;};
+  el.ontouchmove=function(ev){
+    if(y===null)return;
+    var step=rowPx*el.getBoundingClientRect().height/el.offsetHeight,d=y-ev.touches[0].clientY,n;
+    if(Math.abs(d)>=step){n=d>0?Math.floor(d/step):Math.ceil(d/step);moved=1;y-=n*step;scroll(n);}
+    if(ev.preventDefault){ev.preventDefault();}
+  };
+  el.ontouchend=el.ontouchcancel=function(){y=null;};
+  /* السحب لا يُشغّل البطاقة التي بدأ عليها */
+  el.addEventListener('click',function(ev){if(moved){moved=0;ev.stopPropagation();ev.preventDefault();}},true);
+}
+/* يحرّك الصفوف الظاهرة ويُبقي التحديد داخلها كي يبقى الريموت متوافقاً. تعيد [أول صف ظاهر، العنصر المحدد] */
+function gridScroll(top,sel,n,count,cols,vis){
+  top=Math.max(0,Math.min(Math.ceil(count/cols)-vis,top+n));
+  var row=Math.floor(sel/cols),r=Math.max(top,Math.min(top+vis-1,row));
+  return [top,Math.max(0,Math.min(count-1,sel+(r-row)*cols))];
+}
+function vodScroll(n){
+  var a=gridScroll(VD.top,VD.sel,n,VD.items.length,6,2);
+  VD.top=a[0];VD.sel=a[1];vodPaint();
+}
+function dScroll(n){
+  var a=gridScroll(dRow,di,n,DS[dsel].items.length,4,8);
+  dRow=a[0];di=a[1];dPaint();
 }
 function openPlayer(t){
   scr='player';plT=t;
@@ -2519,6 +2549,7 @@ function openDuroos(view,sel,ds){
     if(di>=n){di=0;}
     dRow=Math.max(0,Math.floor(di/4)-3);
     for(i=0;i<n;i++){(function(j){$('di'+j).onclick=function(){di=j;dPlay(j);dPaint();};})(i);}
+    touchRows($('dgw'),80,dScroll);
   }
   dSig='';qTop();dPaint();updDBar();
 }
