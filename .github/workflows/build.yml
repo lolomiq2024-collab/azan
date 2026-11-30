@@ -19,7 +19,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      # توقيع ثابت: أضف السر DEBUG_KEYSTORE_BASE64 في إعدادات المستودع (اختياري)
+      # توقيع ثابت: السر DEBUG_KEYSTORE_BASE64 في إعدادات المستودع. بدونه يتغير التوقيع مع كل بناء ولا يُقبل التحديث فوق النسخة المثبتة
       - name: Restore signing key
         env:
           KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
@@ -27,6 +27,10 @@ jobs:
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/debug.keystore"
             echo "DEBUG_KEYSTORE_FILE=$RUNNER_TEMP/debug.keystore" >> "$GITHUB_ENV"
+            echo "✅ توقيع ثابت: هذه النسخة تُثبَّت فوق النسخة السابقة الموقعة بالمفتاح نفسه" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::السر DEBUG_KEYSTORE_BASE64 غير مضاف: توقيع مؤقت، ولن تُثبَّت هذه النسخة فوق السابقة"
+            echo "⚠️ توقيع مؤقت: أضف السر DEBUG_KEYSTORE_BASE64 ثم أعد البناء" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
