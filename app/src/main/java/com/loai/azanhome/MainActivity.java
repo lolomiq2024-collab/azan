@@ -191,6 +191,8 @@ public class MainActivity extends Activity {
         public void adhanStarted() {
             runOnUiThread(() -> {
                 adhanActive = true;
+                adhanConfirmed = true;
+                adhanHandledAt = System.currentTimeMillis();
                 if (movies != null) {
                     movies.hold();
                     pageFocus(true);
@@ -275,6 +277,105 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ---------- مؤقّت الأذان الأصلي ----------
+    // الصفحة (tick) تُطلق الأذان عادةً، لكنها تتجمّد وهي خلف المشغّل فيفوت الأذان.
+    // إن لم تُطلقه الصفحة خلال 3 ثوانٍ من موعده يتولاه التطبيق نفسه.
+
+    private static final String[] ADHAN_KEYS = {"fajr", "dhuhr", "asr", "maghrib", "isha", "fajr"};
+    private static final long ADHAN_GRACE_MS = 3000;
+    private static final long ADHAN_WINDOW_MS = 60000;
+    private final android.os.Handler adhanHandler =
+            new android.os.Handler(android.os.Looper.getMainLooper());
+    private final long[] adhanTimes = new long[6];
+    private boolean adhanHaveTimes = false;
+    private int adhanReadTick = 0;
+    /** آخر مرة أبلغت فيها الصفحة أنها أطلقت الأذان. */
+    private long adhanHandledAt = 0;
+    /** موعد آخر أذان فُحص (كي لا يُعالَج مرتين). */
+    private long adhanFiredAt = 0;
+    /** false بعد أن يطلق التطبيق الأذان، إلى أن تؤكد الصفحة ذلك. */
+    private boolean adhanConfirmed = true;
+
+    private final Runnable adhanWatch = new Runnable() {
+        @Override public void run() {
+            adhanHandler.postDelayed(this, 2000);
+            try { adhanCheck(); } catch (Throwable ignored) { }
+        }
+    };
+
+    /** مؤقّت أمان: إن لم تستجب الصفحة خلال 20 ثانية يُحرَّر القفل ويُستأنف المشغّل. */
+    private final Runnable adhanGuard = new Runnable() {
+        @Override public void run() {
+            if (adhanActive && !adhanConfirmed) {
+                adhanActive = false;
+                resumePending();
+            }
+        }
+    };
+
+    private void adhanCheck() {
+        if (web == null) return;
+        if (!adhanHaveTimes || ++adhanReadTick % 15 == 0) readAdhanTimes();
+        long now = System.currentTimeMillis();
+        for (int i = 0; i < adhanTimes.length; i++) {
+            long t = adhanTimes[i];
+            if (t <= 0 || adhanFiredAt == t) continue;
+            long late = now - t;
+            if (late < ADHAN_GRACE_MS || late >= ADHAN_WINDOW_MS) continue;
+            adhanFiredAt = t;
+            // الصفحة أطلقته بنفسها: لا شيء نفعله
+            if (adhanHandledAt >= t || adhanActive) continue;
+            fireAdhan(ADHAN_KEYS[i]);
+            return;
+        }
+    }
+
+    /** يقرأ أوقات الصلاة (مللي ثانية) من متغيرات الصفحة: اليوم الخمس + فجر الغد. */
+    private void readAdhanTimes() {
+        try {
+            web.evaluateJavascript(
+                    "(function(){try{return JSON.stringify([tms.fajr,tms.dhuhr,tms.asr,"
+                            + "tms.maghrib,tms.isha,tmsN.fajr]);}catch(e){return '';}})()",
+                    value -> {
+                        try {
+                            Object o = new org.json.JSONTokener(value).nextValue();
+                            if (!(o instanceof String) || ((String) o).isEmpty()) return;
+                            JSONArray a = new JSONArray((String) o);
+                            if (a.length() < 6) return;
+                            for (int i = 0; i < 6; i++) adhanTimes[i] = a.optLong(i, 0);
+                            adhanHaveTimes = true;
+                        } catch (Throwable ignored) {
+                        }
+                    });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** الصفحة لم تُطلق الأذان (متجمّدة خلف المشغّل): يوقف التطبيق الفيديو ويُطلقه عنها. */
+    private void fireAdhan(String key) {
+        adhanActive = true;
+        adhanConfirmed = false;
+        if (playerOpen) {
+            if (playingNow != null) {
+                pending = playingNow;
+                pending.resume = true;
+                pending.fresh = false;   // قد تنتهي صلاحية الرابط أثناء الأذان
+            }
+            finishActivity(REQ_PLAYER);
+        }
+        if (web != null) {
+            web.onResume();
+            web.resumeTimers();
+        }
+        // نفس مفتاح tick كي لا يتكرر الأذان إن استيقظت الصفحة وأطلقته
+        js("(function(){try{var p=lp(Date.now()),k='" + key + "',"
+                + "k2=p.y+'-'+p.m+'-'+p.d+'-'+k;"
+                + "if(adhanOn||lastAdhan===k2)return;lastAdhan=k2;triggerAdhan(NAMES[k]);}"
+                + "catch(e){}})()");
+        adhanHandler.removeCallbacks(adhanGuard);
+        adhanHandler.postDelayed(adhanGuard, 20000);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -344,6 +445,7 @@ public class MainActivity extends Activity {
 
         web.loadUrl(START_URL);
         web.requestFocus();
+        adhanHandler.postDelayed(adhanWatch, 2000);
     }
 
     /** يفتح أول لانشر في الجهاز غير هذا التطبيق. إن لم يوجد يبقى التطبيق ظاهراً. */
@@ -840,6 +942,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        adhanHandler.removeCallbacksAndMessages(null);
         if (movies != null) {
             movies.destroy();
             movies = null;
