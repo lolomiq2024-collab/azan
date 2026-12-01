@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import html as html_lib
 from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
 import requests
@@ -70,6 +71,86 @@ def extract_episode_number(text: str, url: str) -> int | None:
                 return num
     return None
 
+# صيغ الفيديو المدعومة: ملفات مباشرة (تُفضَّل) ثم قوائم البث (m3u8/mpd)
+DIRECT_EXTS = ("mp4", "mkv", "webm", "mov", "m4v", "avi", "flv", "wmv", "3gp")
+STREAM_EXTS = ("m3u8", "mpd", "ism")
+ALL_EXTS = DIRECT_EXTS + STREAM_EXTS
+VIDEO_URL_RE = re.compile(
+    r"https?://[^\s\"'<>\\()\[\]{}]+?\.(?:%s)(?![A-Za-z0-9])(?:\?[^\s\"'<>\\()\[\]{}]*)?"
+    % "|".join(ALL_EXTS),
+    flags=re.IGNORECASE,
+)
+MAX_IFRAMES = 3
+MIN_VIDEO_URL_LEN = 20
+
+def video_rank(url: str) -> int:
+    """رقم أصغر = أفضل. mkv/mp4 أولاً ثم بقية الملفات المباشرة ثم m3u8/mpd."""
+    path = urlparse(url).path.lower()
+    if path.endswith(".mkv"):
+        return 0
+    if path.endswith(".mp4"):
+        return 1
+    if path.endswith(DIRECT_EXTS_DOT):
+        return 2
+    if path.endswith(".m3u8"):
+        return 3
+    return 4
+
+DIRECT_EXTS_DOT = tuple("." + e for e in DIRECT_EXTS)
+
+def find_video_urls(html_text: str, base_url: str) -> list[str]:
+    """استخراج روابط الفيديو من نص HTML (الوسوم + النصوص داخل السكربتات)."""
+    found: list[str] = []
+    cleaned = html_lib.unescape(html_text).replace("\\/", "/").replace("\\u0026", "&")
+    found.extend(VIDEO_URL_RE.findall(cleaned))
+    soup = BeautifulSoup(html_text, "html.parser")
+    for tag in soup.find_all(["video", "source", "a", "link", "meta"]):
+        for attr in ("src", "data-src", "href", "content"):
+            val = (tag.get(attr) or "").strip()
+            if not val:
+                continue
+            absolute = urljoin(base_url, val)
+            path = urlparse(absolute).path.lower()
+            if path.endswith(tuple("." + e for e in ALL_EXTS)):
+                found.append(absolute)
+    return found
+
+def resolve_video_url(watch_url: str) -> str | None:
+    """يفتح صفحة الحلقة (وحتى 3 iframes) ويعيد أفضل رابط فيديو، أو None."""
+    candidates: list[str] = []
+    try:
+        resp = requests.get(watch_url, headers=HEADERS, timeout=25)
+        resp.raise_for_status()
+        resp.encoding = resp.apparent_encoding or "utf-8"
+    except Exception as exc:
+        print(f"     [خطأ] تعذر فتح صفحة الحلقة {watch_url}: {exc}")
+        return None
+    candidates.extend(find_video_urls(resp.text, watch_url))
+
+    if not candidates:
+        soup = BeautifulSoup(resp.text, "html.parser")
+        iframes = []
+        for fr in soup.find_all("iframe"):
+            src = (fr.get("src") or fr.get("data-src") or "").strip()
+            if src and not src.startswith(("about:", "javascript:")):
+                iframes.append(urljoin(watch_url, src))
+        for frame_url in iframes[:MAX_IFRAMES]:
+            try:
+                headers = dict(HEADERS, Referer=watch_url)
+                r = requests.get(frame_url, headers=headers, timeout=25)
+                r.raise_for_status()
+                r.encoding = r.apparent_encoding or "utf-8"
+                candidates.extend(find_video_urls(r.text, frame_url))
+            except Exception as exc:
+                print(f"     [تحذير] تعذر فتح iframe {frame_url}: {exc}")
+            if candidates:
+                break
+
+    candidates = [u for u in dict.fromkeys(candidates) if len(u) >= MIN_VIDEO_URL_LEN]
+    if not candidates:
+        return None
+    return sorted(candidates, key=video_rank)[0]
+
 def scrape_episodes(series_url, series_title, season_num, default_duration):
     resp = requests.get(series_url, headers=HEADERS, timeout=25)
     resp.raise_for_status()
@@ -133,6 +214,16 @@ def main() -> None:
                 new_items.append(ep)
                 existing_numbers.add(ep["episode_number"])
                 existing_urls.add(ep["page_url"])
+        # لكل حلقة جديدة: استخراج رابط الفيديو المباشر (mkv/mp4/m3u8...) وإلا يبقى رابط الصفحة
+        for ep in new_items:
+            watch_url = ep["page_url"]
+            video_url = resolve_video_url(watch_url)
+            if video_url:
+                ep["page_url"] = video_url
+                print(f"     [فيديو] الحلقة {ep['episode_number']}: {video_url}")
+            else:
+                print(f"     [بدون رابط فيديو] الحلقة {ep['episode_number']}: "
+                      f"سيُحفظ رابط الصفحة {watch_url}")
         if new_items:
             print(f"[مكتشف] يوجد {len(new_items)} حلقة جديدة لـ ({series_title}): "
                   f"{[e['episode_number'] for e in new_items]}")
