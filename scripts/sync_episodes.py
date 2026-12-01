@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 DATA_FILE = Path("channels/series_list.json")
 BACKUP_FILE = Path("channels/series_list.backup.json")
-DRY_RUN = True  # اجعلها False بعد التأكد
+DRY_RUN = False  # اجعلها False بعد التأكد
 
 ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 
