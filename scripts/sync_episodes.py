@@ -70,6 +70,43 @@ def extract_episode_number(text: str, url: str) -> int | None:
                 return num
     return None
 
+def resolve_watch_page(episode_url: str) -> tuple[str, str | None] | None:
+    """صفحة /episode/ لا تحوي مشغّلاً: نأخذ منها رابط زر «مشاهدة» (/watch/) ومدة الحلقة."""
+    id_match = re.search(r"/episode/(\d+)", urlparse(episode_url).path)
+    if not id_match:
+        return None
+    resp = requests.get(episode_url, headers=HEADERS, timeout=25)
+    resp.raise_for_status()
+    resp.encoding = "utf-8"
+    soup = BeautifulSoup(resp.text, "html.parser")
+    for link in soup.select("a.link-show[href]"):
+        watch_url = urljoin(episode_url, link["href"].strip())
+        # رقم الحلقة في رابط المشاهدة يجب أن يطابق رقمها في رابط صفحتها
+        watch_match = re.match(r"/watch/\d+/(\d+)(?:/|$)", urlparse(watch_url).path)
+        if watch_match and watch_match.group(1) == id_match.group(1):
+            text = normalize_digits(soup.get_text(" "))
+            minutes = re.search(r"مدة\s+(?:المسلسل|الحلقة)\s*:\s*(\d+)\s*دقيقة", text)
+            duration = f"{int(minutes.group(1))}:00" if minutes and int(minutes.group(1)) else None
+            return watch_url, duration
+    return None
+
+def use_watch_url(ep: dict, series_title: str) -> bool:
+    """يستبدل رابط /episode/ برابط المشاهدة. يعيد False إن تعذر ذلك."""
+    if "/episode/" not in ep.get("page_url", ""):
+        return True
+    try:
+        resolved = resolve_watch_page(ep["page_url"])
+    except Exception as exc:
+        print(f"[تخطي آمن] تعذر فتح صفحة الحلقة {ep.get('episode_number')} من ({series_title}): {exc}")
+        return False
+    if resolved is None:
+        print(f"[تخطي آمن] لا يوجد رابط مشاهدة للحلقة {ep.get('episode_number')} من ({series_title}).")
+        return False
+    ep["page_url"], duration = resolved
+    if duration:
+        ep["duration"] = duration
+    return True
+
 def scrape_episodes(series_url, series_title, season_num, default_duration):
     resp = requests.get(series_url, headers=HEADERS, timeout=25)
     resp.raise_for_status()
@@ -113,6 +150,12 @@ def main() -> None:
         series_url = item.get("series_page_url")
         series_title = item.get("title", "مسلسل")
         seasons = item.get("seasons", [])
+        # إصلاح الحلقات المحفوظة سابقاً بروابط /episode/
+        for season in seasons:
+            for ep in season.get("episodes", []):
+                if "/episode/" in ep.get("page_url", "") and use_watch_url(ep, series_title):
+                    print(f"[إصلاح] رابط مشاهدة للحلقة {ep.get('episode_number')} من ({series_title}).")
+                    has_changes = True
         if not series_url or not seasons:
             continue
         target_season = seasons[-1]
@@ -130,6 +173,9 @@ def main() -> None:
         for ep in scraped:
             if (ep["episode_number"] not in existing_numbers
                     and ep["page_url"] not in existing_urls):
+                # لا نضيف حلقة بلا رابط مشاهدة؛ ستُعاد محاولتها في التشغيل التالي
+                if not use_watch_url(ep, series_title):
+                    continue
                 new_items.append(ep)
                 existing_numbers.add(ep["episode_number"])
                 existing_urls.add(ep["page_url"])
