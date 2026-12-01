@@ -204,7 +204,29 @@
             "title": "وش وضهر - الموسم 1 - الحلقة 10",
             "duration": "45:00",
             "page_url": "https://akwam.ss/watch/116389/63577/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-10"
-          }
+          },
+          {
+  "series_id": "omur-usta",
+  "title": "Ömür Usta",
+  "tmdb": null,
+  "type": "tv",
+  "series_page_url": "https://www.nowtv.com.tr/Omur-Usta",
+  "poster": null,
+  "description": "مسلسل تركي درامي يدور حول امرأة تُدعى أمور، تخلى عنها زوجها وتعين عليها إعالة ثلاثة أطفال بمفردها، فتعمل في ورشة تصليح سيارات وتصبح في النهاية ميكانيكية خبيرة.",
+  "seasons": [
+    {
+      "season_number": 1,
+      "episodes": [
+        {
+          "episode_number": 9,
+          "title": "Ömür Usta - 9. Bölüm",
+          "duration": null,
+          "page_url": "https://www.nowtv.com.tr/Omur-Usta/bolum/9"
+        }
+      ]
+    }
+  ]
+}
         ]
       }
     ]
