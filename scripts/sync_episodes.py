@@ -13,7 +13,7 @@ BACKUP_FILE = Path("channels/series_list.backup.json")
 
 # اجعلها True في أول تشغيل لمعاينة الحلقات في السجل دون تعديل الملف
 # ثم اجعلها False لتفعيل الكتابة الفعلية في channels/series_list.json
-DRY_RUN = True
+DRY_RUN = False
 
 HEADERS = {
     "User-Agent": (
