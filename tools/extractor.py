@@ -86,13 +86,6 @@ def resolve_watch_url(url: str, wait_seconds: int = 5, headless: bool = True) ->
     if "/watch/" in parsed.path:
         return clean_url
 
-    def resolve_watch_url(url: str, wait_seconds: int = 5, headless: bool = True) -> str:
-    """يحوّل رابط /episode/... أو الروابط غير المرمّزة إلى رابط /watch/... الفعلي."""
-    clean_url = normalize_ar_url(url.split("#")[0])
-    parsed = urlparse(clean_url)
-    if "/watch/" in parsed.path:
-        return clean_url
-
     with sync_playwright() as p:
         browser = launch_browser(p, headless=headless)
         context = browser.new_context(user_agent=USER_AGENT)
