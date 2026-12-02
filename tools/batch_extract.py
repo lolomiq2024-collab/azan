@@ -2,15 +2,12 @@ import argparse
 import json
 import os
 import re
-import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
-from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
 
-# استيراد الدوال المساعدة من extractor.py
 try:
     from tools.extractor import (
         SUPPORTED_EXTENSIONS,
@@ -43,19 +40,13 @@ DIRECT_EXT_RE = re.compile(
 
 
 def is_direct_media_url(url: str) -> bool:
-    if not url:
-        return False
-    return bool(DIRECT_EXT_RE.search(url.strip()))
+    return bool(url and DIRECT_EXT_RE.search(url.strip()))
 
 
-def is_link_alive(url: str, referer: str = "", timeout: int = 10) -> bool:
-    """يفحص ما إذا كان الرابط المباشر القديم لا يزال يعمل (HTTP 200/206)."""
+def is_link_alive(url: str, referer: str = "", timeout: int = 6) -> bool:
     if not url or not url.startswith("http"):
         return False
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Range": "bytes=0-1023",
-    }
+    headers = {"User-Agent": USER_AGENT, "Range": "bytes=0-1023"}
     if referer:
         headers["Referer"] = referer
 
@@ -65,9 +56,8 @@ def is_link_alive(url: str, referer: str = "", timeout: int = 10) -> bool:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 code = getattr(resp, "status", 200)
                 if code in (200, 206):
-                    content_type = (resp.headers.get("Content-Type") or "").lower()
-                    # استبعاد صفحات HTML التي تعيد توجيه انتهاء الصلاحية
-                    if "text/html" in content_type:
+                    ctype = (resp.headers.get("Content-Type") or "").lower()
+                    if "text/html" in ctype:
                         return False
                     return True
         except urllib.error.HTTPError as e:
@@ -84,7 +74,6 @@ def is_link_alive(url: str, referer: str = "", timeout: int = 10) -> bool:
 def pick_best_stream(videos: list[dict]) -> dict | None:
     if not videos:
         return None
-    # تفضيل m3u8 master ثم mp4 ثم أول رابط متاح
     for kw in ("master", "1080", "720"):
         for v in videos:
             if kw in v.get("url", "").lower():
@@ -97,9 +86,12 @@ def pick_best_stream(videos: list[dict]) -> dict | None:
 
 
 def extract_with_shared_browser(
-    context, page_url: str, wait_seconds: int = 8, max_embeds: int = 8
+    context,
+    page_url: str,
+    wait_seconds: int = 6,
+    max_embeds: int = 5,
+    nav_timeout_ms: int = 15000,
 ) -> list[dict]:
-    """يستخرج روابط الفيديو باستخدام سياق متصفح مشترك لسرعة الأداء."""
     found: dict[str, dict] = {}
 
     def add(url: str, referer: str, source: str):
@@ -112,29 +104,36 @@ def extract_with_shared_browser(
                 "source": source,
             }
 
-    resolved_url = resolve_watch_url_in_context(
-        context, page_url, wait_seconds=min(wait_seconds, 5)
-    )
+    try:
+        resolved_url = resolve_watch_url_in_context(
+            context, page_url, wait_seconds=min(wait_seconds, 4)
+        )
+    except Exception:
+        resolved_url = normalize_ar_url(page_url)
 
     current = {"referer": resolved_url, "source": "page"}
 
     def handle_response(response):
-        req_url = response.url
-        if VIDEO_PATTERN.search(req_url):
-            add(
-                req_url,
-                response.request.headers.get("referer", current["referer"]),
-                current["source"],
-            )
+        try:
+            req_url = response.url
+            if VIDEO_PATTERN.search(req_url):
+                add(
+                    req_url,
+                    response.request.headers.get("referer", current["referer"]),
+                    current["source"],
+                )
+        except Exception:
+            pass
 
     context.on("response", handle_response)
     page = context.new_page()
+    page.set_default_timeout(nav_timeout_ms)
     embeds = []
 
     try:
-        page.goto(resolved_url, wait_until="domcontentloaded", timeout=30000)
+        page.goto(resolved_url, wait_until="domcontentloaded", timeout=nav_timeout_ms)
         page.wait_for_timeout(wait_seconds * 1000)
-        try_play(page)
+        try_play(page, rounds=1)
 
         for frame in page.frames:
             try:
@@ -154,21 +153,19 @@ def extract_with_shared_browser(
             for src in page.eval_on_selector_all(
                 "iframe[src]", "els => els.map(e => e.getAttribute('src'))"
             ):
-                if src:
-                    full = clean(src) if src.startswith("http") else ""
-                    if full:
-                        embeds.append(full)
+                if src and src.startswith("http"):
+                    embeds.append(clean(src))
         except Exception:
             pass
     except Exception as exc:
-        print(f"  [!] خطأ أثناء فتح الصفحة {resolved_url}: {exc}")
+        print(f"  [!] تعذر إكمال الصفحة {resolved_url}: {str(exc)[:100]}", flush=True)
     finally:
         try:
-            page.close()
+            context.remove_listener("response", handle_response)
         except Exception:
             pass
         try:
-            context.remove_listener("response", handle_response)
+            page.close()
         except Exception:
             pass
 
@@ -180,11 +177,12 @@ def extract_with_shared_browser(
         current["source"] = embed_url
         context.on("response", handle_response)
         sub = context.new_page()
+        sub.set_default_timeout(nav_timeout_ms)
         try:
             sub.set_extra_http_headers({"Referer": resolved_url})
-            sub.goto(embed_url, wait_until="domcontentloaded", timeout=25000)
-            sub.wait_for_timeout(min(wait_seconds, 5) * 1000)
-            try_play(sub)
+            sub.goto(embed_url, wait_until="domcontentloaded", timeout=nav_timeout_ms)
+            sub.wait_for_timeout(min(wait_seconds, 4) * 1000)
+            try_play(sub, rounds=1)
             for frame in sub.frames:
                 try:
                     html = clean(frame.content())
@@ -196,11 +194,11 @@ def extract_with_shared_browser(
             pass
         finally:
             try:
-                sub.close()
+                context.remove_listener("response", handle_response)
             except Exception:
                 pass
             try:
-                context.remove_listener("response", handle_response)
+                sub.close()
             except Exception:
                 pass
 
@@ -215,8 +213,20 @@ def load_json_file(path: str, default):
             content = f.read().strip()
             return json.loads(content) if content else default
     except Exception as exc:
-        print(f"[!] تعذر قراءة {path}: {exc}")
+        print(f"[!] تعذر قراءة {path}: {exc}", flush=True)
         return default
+
+
+def save_output_file(output_path: str, results: dict[str, dict]):
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    payload = {
+        "updated_at": now_iso,
+        "total": len(results),
+        "items": results,
+    }
+    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, ensure_ascii=False)
 
 
 def build_tasks(movies_data: list, series_data: list, target_tmdb: str = "") -> list[dict]:
@@ -225,9 +235,7 @@ def build_tasks(movies_data: list, series_data: list, target_tmdb: str = "") -> 
 
     for m in movies_data or []:
         tmdb = str(m.get("tmdb", "")).strip()
-        if not tmdb:
-            continue
-        if target_tmdb and tmdb != target_tmdb:
+        if not tmdb or (target_tmdb and tmdb != target_tmdb):
             continue
         page_url = (m.get("url") or m.get("page_url") or "").strip()
         if not page_url:
@@ -244,9 +252,7 @@ def build_tasks(movies_data: list, series_data: list, target_tmdb: str = "") -> 
 
     for s in series_data or []:
         tmdb = str(s.get("tmdb", "")).strip()
-        if not tmdb:
-            continue
-        if target_tmdb and tmdb != target_tmdb:
+        if not tmdb or (target_tmdb and tmdb != target_tmdb):
             continue
         series_title = s.get("title", "")
         for season in s.get("seasons") or []:
@@ -274,24 +280,24 @@ def build_tasks(movies_data: list, series_data: list, target_tmdb: str = "") -> 
 
 
 def main():
-    parser = argparse.ArgumentParser(description="استخراج دفعي للروابط المباشرة للأفلام والمسلسلات")
-    parser.add_argument("--input", default="channels/extract_list.json", help="ملف قائمة الأفلام")
-    parser.add_argument("--series-input", default="channels/series_list.json", help="ملف قائمة المسلسلات")
-    parser.add_argument("--output", default="channels/links.json", help="ملف الإخراج الموحد")
-    parser.add_argument("--wait", type=int, default=8, help="ثواني الانتظار لكل صفحة")
-    parser.add_argument("--no-browser", action="store_true", help="تعطيل المتصفح (يحفظ الروابط المباشرة الجاهزة فقط)")
-    parser.add_argument("--force", action="store_true", help="إعادة استخراج كل الروابط حتى لو كانت صالحة")
-    parser.add_argument("--tmdb", default="", help="اختياري: استخراج عنوان واحد فقط برقم TMDB للاختبار")
+    parser = argparse.ArgumentParser(description="استخراج دفعي للروابط المباشرة")
+    parser.add_argument("--input", default="channels/extract_list.json")
+    parser.add_argument("--series-input", default="channels/series_list.json")
+    parser.add_argument("--output", default="channels/links.json")
+    parser.add_argument("--wait", type=int, default=6)
+    parser.add_argument("--page-timeout", type=int, default=15, help="مهلة فتح الصفحة بالثواني")
+    parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--tmdb", default="")
     args = parser.parse_args()
 
     movies_data = load_json_file(args.input, [])
     series_data = load_json_file(args.series_input, [])
     existing_raw = load_json_file(args.output, {})
 
-    # دعم التوافق سواء كان الملف القديم dict أو list
     existing_items: dict[str, dict] = {}
     if isinstance(existing_raw, dict):
-        if "items" in existing_raw and isinstance(existing_raw["items"], dict):
+        if isinstance(existing_raw.get("items"), dict):
             existing_items = existing_raw["items"]
         else:
             existing_items = {
@@ -299,21 +305,18 @@ def main():
             }
 
     tasks = build_tasks(movies_data, series_data, target_tmdb=args.tmdb)
-    print(f"إجمالي العناصر المطلوب معالجتها: {len(tasks)}")
+    print(f"إجمالي العناصر المطلوب معالجتها: {len(tasks)}", flush=True)
 
     results: dict[str, dict] = dict(existing_items) if args.tmdb else {}
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-    # فصل المهام التي تملك رابطاً مباشراً جاهزاً أو رابطاً قديماً صالحاً
     pending_browser_tasks = []
 
     for task in tasks:
         key = task["key"]
         page_url = normalize_ar_url(task["page_url"])
 
-        # 1) إذا كان الرابط في القائمة مباشراً أصلاً (مثل archive.org)
         if is_direct_media_url(page_url):
-            print(f"[✓] رابط مباشر جاهز: {key}")
+            print(f"[✓] رابط مباشر جاهز: {key}", flush=True)
             results[key] = {
                 **task,
                 "direct_url": page_url,
@@ -323,62 +326,55 @@ def main():
             }
             continue
 
-        # 2) فحص الرابط المحفوظ مسبقاً إن لم يُطلب --force
         old_entry = existing_items.get(key)
         if not args.force and old_entry and old_entry.get("direct_url"):
-            old_direct = old_entry["direct_url"]
-            old_ref = old_entry.get("referer", "")
-            if is_link_alive(old_direct, referer=old_ref):
-                print(f"[↻] الرابط القديم لا يزال صالحاً (تخطي): {key}")
+            if is_link_alive(old_entry["direct_url"], referer=old_entry.get("referer", "")):
+                print(f"[↻] الرابط القديم صالح (تخطي): {key}", flush=True)
                 results[key] = old_entry
                 continue
 
         pending_browser_tasks.append(task)
 
-    print(f"عدد الصفحات التي تحتاج استخراج بالمتصفح: {len(pending_browser_tasks)}")
+    print(f"عدد الصفحات التي تحتاج المتصفح: {len(pending_browser_tasks)}", flush=True)
 
     if pending_browser_tasks and not args.no_browser:
+        nav_ms = max(args.page_timeout, 5) * 1000
         with sync_playwright() as p:
             browser = launch_browser(p, headless=True)
             context = browser.new_context(user_agent=USER_AGENT)
+            context.set_default_timeout(nav_ms)
 
             for idx, task in enumerate(pending_browser_tasks, start=1):
                 key = task["key"]
-                print(f"[{idx}/{len(pending_browser_tasks)}] استخراج: {key} -> {task['title']}")
+                print(f"[{idx}/{len(pending_browser_tasks)}] استخراج: {key} -> {task['title']}", flush=True)
                 videos = extract_with_shared_browser(
-                    context, task["page_url"], wait_seconds=args.wait
+                    context,
+                    task["page_url"],
+                    wait_seconds=args.wait,
+                    nav_timeout_ms=nav_ms,
                 )
                 best = pick_best_stream(videos)
                 if best:
-                    print(f"    [+] تم التقاط الرابط ({best['format']}): {best['url'][:80]}...")
+                    print(f"    [+] تم التقاط ({best['format']}): {best['url'][:80]}...", flush=True)
                     results[key] = {
                         **task,
                         "direct_url": best["url"],
                         "format": best["format"],
                         "referer": best.get("referer", task["page_url"]),
-                        "updated_at": now_iso,
+                        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                     }
                 else:
-                    print(f"    [-] لم يتم العثور على رابط مباشر لـ: {key}")
-                    # الاحتفاظ بالقديم إن وُجد كاحتياط
+                    print(f"    [-] لم يتم العثور على رابط لـ: {key}", flush=True)
                     if key in existing_items:
                         results[key] = existing_items[key]
 
+                if idx % 3 == 0 or idx == len(pending_browser_tasks):
+                    save_output_file(args.output, results)
+
             browser.close()
-    elif pending_browser_tasks and args.no_browser:
-        print("[!] تم تفعيل --no-browser؛ تم تخطي الصفحات التي تتطلب متصفحاً.")
 
-    output_payload = {
-        "updated_at": now_iso,
-        "total": len(results),
-        "items": results,
-    }
-
-    os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)
-    with open(args.output, "w", encoding="utf-8") as f:
-        json.dump(output_payload, f, indent=2, ensure_ascii=False)
-
-    print(f"\nتم حفظ {len(results)} رابطاً في: {args.output}")
+    save_output_file(args.output, results)
+    print(f"\nتم حفظ {len(results)} رابطاً في: {args.output}", flush=True)
 
 
 if __name__ == "__main__":
