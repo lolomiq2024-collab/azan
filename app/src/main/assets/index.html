@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css?family=Tajawal:400,500,700|Amiri:400,700&amp;subset=arabic" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:#050a18}
+html,body{width:100%;height:100%;overflow:hidden;background:#050a18;-ms-touch-action:manipulation;touch-action:manipulation}
 body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,Arial,sans-serif;color:#fff;cursor:none;-webkit-user-select:none;user-select:none}
 #bgs,#shade,#home{position:absolute;top:0;left:0;width:100%;height:100%}
 .scene{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;-webkit-transition:opacity 2.5s;transition:opacity 2.5s;background-size:cover;background-position:center;background-repeat:no-repeat}
@@ -332,11 +332,8 @@ var CITIES=[
 
 function rgba(c,a){var n=parseInt(c.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')';}
 var TILES=[
- {id:'kahf',t:'سورة الكهف',s:'مشاري العفاسي',c:['#1aa5ab','#0d6c78'],k:'audio',
-  src:['https://server8.mp3quran.net/afs/018.mp3','https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/018.mp3','http://server8.mp3quran.net/afs/018.mp3']},
  {id:'movies',t:'أفلام ومسلسلات',s:'يوتيوب',c:['#a2909d','#6b596a'],k:'movies'},
- {id:'extract',t:'تشغيل من رابط',s:'الصق رابط صفحة الفيديو',c:['#3e8fd0','#1d4f86'],k:'extract'},
- {id:'radios',t:'الإذاعات',s:'بث مباشر',c:['#b43fcb','#681a8c'],k:'radios'},
+ /* مخفية: {id:'extract',t:'تشغيل من رابط',s:'الصق رابط صفحة الفيديو',c:['#3e8fd0','#1d4f86'],k:'extract'}, */
  {id:'iptv',t:'IPTV',s:'بث مباشر • أفلام • مسلسلات',c:['#e0457b','#8a1c4f'],k:'iptv'},
  {id:'quran',t:'القرآن الكريم',s:'بصوت القراء',c:['#14937f','#0b5560'],k:'quran'},
  {id:'duroos',t:'دروس إسلامية',s:'الشعراوي • العوضي • والمزيد',c:['#c98a2c','#7a4510'],k:'duroos'},
@@ -405,7 +402,7 @@ var ADHKAR={
 /* ================= أدوات ================= */
 function $(id){return document.getElementById(id);}
 function pad(n){return n<10?'0'+n:''+n;}
-var S={city:0,sound:1,bg:'auto',lang:'en',hj:1,qr:0,qs:1};
+var S={city:2,sound:1,bg:'sharjah',lang:'ar',hj:1,qr:0,qs:1};
 try{var raw=localStorage.getItem('azanS');if(raw){var o=JSON.parse(raw),kk;for(kk in o){S[kk]=o[kk];}}}catch(e){}
 function save(){try{localStorage.setItem('azanS',JSON.stringify(S));}catch(e){}}
 function city(){return CITIES[S.city]||CITIES[0];}
@@ -710,7 +707,7 @@ function updAudio(){
     t=TILES[i];if(t.k!=='audio')continue;
     e=$('ts'+i);if(e){e.innerHTML=(A&&A_id===t.id&&A_state==='playing')?'▶ يعمل الآن':t.s;}
   }
-  for(i=0;i<TILES.length;i++){if(TILES[i].k==='quran'&&$('ts'+i)){$('ts'+i).innerHTML=qNow()?('▶ '+A_t.t+' — '+A_t.s):TILES[i].s;}if(TILES[i].k==='duroos'&&$('ts'+i)){$('ts'+i).innerHTML=dNow(DUR)?('▶ '+A_t.t):TILES[i].s;}if(TILES[i].k==='radios'&&$('ts'+i)){$('ts'+i).innerHTML=dNow(RAD)?('▶ '+A_t.t):TILES[i].s;}if(TILES[i].k==='ruqya'&&$('ts'+i)){$('ts'+i).innerHTML=dNow(RUQ)?('▶ '+A_t.t):TILES[i].s;}}
+  for(i=0;i<TILES.length;i++){if(TILES[i].k==='quran'&&$('ts'+i)){$('ts'+i).innerHTML=qNow()?('▶ '+A_t.t+' — '+A_t.s):TILES[i].s;}if(TILES[i].k==='duroos'&&$('ts'+i)){$('ts'+i).innerHTML=dNow(DUR)?('▶ '+A_t.t):TILES[i].s;}if(TILES[i].k==='ruqya'&&$('ts'+i)){$('ts'+i).innerHTML=dNow(RUQ)?('▶ '+A_t.t):TILES[i].s;}}
   if(A_state==='ended'&&dIsD()&&dCur&&!dCur.ds[dCur.s].live&&dCur.ds[dCur.s].k==='audio'&&dCur.i<dCur.ds[dCur.s].items.length-1){dNext();return;}
   if(A_state==='ended'&&qIsQ()&&qCur&&qCur.n<114){qNext();return;}
   paintTitle();updPlayer();
@@ -737,7 +734,7 @@ setInterval(function(){
 },1000);
 
 /* ================= الشاشات ================= */
-var scr='home',zone='tiles',ti=1,bi=1,si=0,ad={set:'morning',i:0};
+var scr='home',zone='tiles',ti=0,bi=1,si=0,ad={set:'morning',i:0};
 function frame(inner){
   $('screen').innerHTML='<div class="sx" id="sx">✕</div>'+inner;
   $('screen').className='show';$('veil').className='show';
@@ -763,7 +760,6 @@ function openTile(i){
   else if(t.k==='adhkar'){openAdhkar(t.set);}
   else if(t.k==='quran'){openQuran();}
   else if(t.k==='duroos'){openDuroos('menu');}
-  else if(t.k==='radios'){openDuroos('list',0,RAD);}
   else if(t.k==='ruqya'){openDuroos('list',0,RUQ);}
   else if(t.k==='iptv'){ipOpen();}
   else{openTimes();}
@@ -1177,6 +1173,7 @@ function qScene(){
 var SUR=['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
 /* القراء: b = مسارات الملفات (يُضاف إليها 001.mp3 … 114.mp3). تُحدَّث تلقائياً من mp3quran.net عند وجود إنترنت */
 var RECS=[
+ {id:'abkr',n:'إدريس أبكر',k:'إدريس أبكر',b:['https://server6.mp3quran.net/abkr/']},
  {id:'afs',n:'مشاري العفاسي',k:'مشاري العفاسي',b:['https://server8.mp3quran.net/afs/','https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/']},
  {id:'basit',n:'عبد الباسط عبد الصمد',k:'عبد الباسط عبد الصمد',b:['https://server7.mp3quran.net/basit/']},
  {id:'sds',n:'عبد الرحمن السديس',k:'عبد الرحمن السديس',b:['https://server11.mp3quran.net/sds/']},
@@ -1191,7 +1188,6 @@ var RECS=[
  {id:'hani',n:'هاني الرفاعي',k:'هاني الرفاعي',b:['https://server8.mp3quran.net/hani/']},
  {id:'shatri',n:'أبو بكر الشاطري',k:'أبو بكر الشاطري',b:['https://server11.mp3quran.net/shatri/']},
  {id:'frsa',n:'فارس عباد',k:'فارس عباد',b:['https://server8.mp3quran.net/frs_a/']},
- {id:'abkr',n:'إدريس أبكر',k:'إدريس أبكر',b:['https://server6.mp3quran.net/abkr/']},
  {id:'hthfi',n:'علي الحذيفي',k:'علي الحذيفي',b:['https://server9.mp3quran.net/hthfi/']},
  {id:'ayyub',n:'محمد أيوب',k:'محمد أيوب',b:['https://server8.mp3quran.net/ayyub/']},
  {id:'jhn',n:'عبد الله الجهني',k:'عبد الله الجهني',b:['https://server13.mp3quran.net/jhn/']},
@@ -1586,16 +1582,6 @@ var DUR=[
   var E=[['1','158-1467-01-al-hlqt-al-awla'],['2','158-1466-02-al-hlqt-ath-thanyh'],['3','158-1465-03-al-hlqt-ath-thalthh'],['4','158-1464-04-al-hlqt-ar-r-rab-h'],['6','158-1463-06-al-hlqt-as-sads-h'],['7','158-1462-07-al-hlqt-as-s-sab-h'],['8','158-1461-08-al-hlqt-ath-th-hamnh'],['9','158-1460-09-al-hlqt-at-tas-h'],['10','158-1459-10-al-hlqt-al-ashrh'],['11','158-1458-11-al-hlqt-al-hadyt-ashrh'],['12','158-1457-12-al-hlqt-ath-thanyt-ashrh'],['13','158-1456-13-al-hlqt-ath-thaltht-ashrh'],['14','158-1455-14-al-hlqt-ar-rab-t-ashrh'],['15','158-1454-15-al-hlqt-al-khamst-ashrh'],['16','158-1453-16-al-hlqt-as-sadst-ashrh'],['17','158-1452-17-al-hlqt-as-sab-t-ashrh'],['18','158-1451-18-al-hlqt-ath-thamnt-ashrh'],['19','158-1450-19-al-hlqt-at-tas-t-ashrh'],['20','158-1449-20-al-hlqt-al-shrwn'],['21','158-1448-21-al-hlqt-al-wahdt-wal-shrwn'],['22','158-1447-22-al-hlqt-ath-thanyt-wal-shrwn'],['23','158-1446-23-al-hlqt-ath-thaltht-wal-shrwn'],['24','158-1445-24-al-hlqt-ar-rab-t-wal-shrwn'],['25','158-1444-25-al-hlqt-al-khamst-wal-shrwn'],['26','158-1443-26-al-hlqt-as-sadst-wal-shrwn'],['27','158-1442-27-al-hlqt-as-sab-t-wal-shrwn'],['28','158-1382-28-al-hlqt-ath-thamnt-wal-shrwn']],i,b='https://media.assabile.com/assabile/lessons_8234632432/mp4/tareq-al-suwaidan/';
   for(i=0;i<E.length;i++){DUR[DUR.length-1].items.push({n:E[i][0],t:'قصة النهاية — الحلقة '+E[i][0],u:b+E[i][1]+'.mp4'});}
 })();
-var RAD=[
- {id:'radios',t:'الإذاعات',who:'إذاعات القرآن الكريم — بث مباشر',k:'audio',live:1,unit:'إذاعة',c:['#b43fcb','#681a8c'],items:[
-   {t:'إذاعة القرآن الكريم الأردنية',u:['https://jrtv-live.ercdn.net/jrradio/quranradio.m3u8']},
-   {t:'إذاعة القرآن الكريم من القاهرة',u:['https://stream.radiojar.com/8s5u5tpdtwzuv','http://stream.radiojar.com/8s5u5tpdtwzuv']},
-   {t:'إذاعة القرآن الكريم من مكة المكرمة',u:['https://stream.radiojar.com/4wqre23fytzuv']},
-   {t:'إذاعة حياة',u:['https://dc1.serverse.com/proxy/kjxwtpdt/stream']},
-   {t:'إذاعة تفسير القرآن الكريم',u:['https://radio.quranradiotafsir.com/9992/stream']},
-   {t:'إذاعة الرقية الشرعية',u:['https://qurango.net/radio/roqiah']}
- ]}
-];
 var RUQ=[
  {id:'ruqya',t:"الرقية الشرعية",who:"نخبة من القراء",k:'audio',unit:'تسجيل صوتي',c:['#2c8a8f','#0d4f58'],items:[
    {t:"الرقية كاملة - الشيخ إدريس أبكر",u:"https://archive.org/download/RuqyahShariahRuqyaTreatment/Al%20Ruqyah%20Al%20Shariah%20Full%20by%20Sheikh%20Idrees%20Abkar.mp3"},
@@ -2553,7 +2539,7 @@ function routeDuroos(k){
   }
   if(DS===IPTV){chRoute(k);return;}
   n=DS[dsel].items.length;
-  if(k==='back'){if(DS===RAD||DS===RUQ){back();}else{openDuroos('menu',dsel,DS);}return;}
+  if(k==='back'){if(DS===RUQ){back();}else{openDuroos('menu',dsel,DS);}return;}
   if(k==='ok'){dPlay(di);dPaint();return;}
   if(k==='right'&&di>0){di--;}
   else if(k==='left'&&di<n-1){di++;}
@@ -2587,7 +2573,7 @@ function renderTiles(){
 function paintTitle(){
   $('ft1').innerHTML=TILES[ti].t;
   var t=TILES[ti];
-  $('ft2').innerHTML=(t.k==='audio'&&A&&A_id===t.id&&A_state==='playing')?'▶ يعمل الآن':((t.k==='quran'&&qNow())?('▶ '+A_t.t+' — '+A_t.s):((t.k==='duroos'&&dNow(DUR))?('▶ '+A_t.t):((t.k==='radios'&&dNow(RAD))?('▶ '+A_t.t):((t.k==='ruqya'&&dNow(RUQ))?('▶ '+A_t.t):t.s))));
+  $('ft2').innerHTML=(t.k==='audio'&&A&&A_id===t.id&&A_state==='playing')?'▶ يعمل الآن':((t.k==='quran'&&qNow())?('▶ '+A_t.t+' — '+A_t.s):((t.k==='duroos'&&dNow(DUR))?('▶ '+A_t.t):((t.k==='ruqya'&&dNow(RUQ))?('▶ '+A_t.t):t.s)));
 }
 function paintBell(){$('slash').style.display=S.sound?'none':'block';}
 function paintHome(){
@@ -2758,7 +2744,7 @@ window.onresize=fit;window.onorientationchange=fit;
   initScenes();
   renderTiles();
   var now=Date.now(),p=lp(now),t=calcTimes(city(),p.y,p.m,p.d,CFG.adj);
-  if(p.wd===5){ti=tidx('kahf');}
+  if(p.wd===5){ti=tidx('quran');}
   else if(now>=t.fajr&&now<t.dhuhr){ti=tidx('sab');}
   else if(now>=t.asr&&now<t.isha){ti=tidx('mas');}
   else{ti=tidx('movies');}
@@ -2768,6 +2754,66 @@ window.onresize=fit;window.onorientationchange=fit;
   loadWx();
   setInterval(loadWx,30*60*1000);
   if(location.search.indexOf('adhan')>-1){setTimeout(function(){triggerAdhan('العصر');},1500);}
+})();
+
+/* ===== اللمس: طبقة إضافية مستقلة، تستدعي route() نفسها ولا تغيّر أوامر الريموت =====
+   النقر موجود أصلاً على البلاطات والقوائم وزر ✕. هنا نضيف السحب:
+   عمودياً للتمرير في القوائم، وأفقياً للتقليب في الأذكار والتقديم في الفيديو/الصوت. */
+(function touchLayer(){
+  var sx=0,sy=0,lx=0,ly=0,axis='',acc=0,on=false,k=1;
+  function inside(el){
+    while(el&&el!==document){
+      if(el.id==='chP'||el.id==='chIn'||el.id==='vBar'||el.id==='plBar'||el.id==='qbB'||
+         (el.className&&typeof el.className==='string'&&el.className.indexOf('chB')>-1)||
+         el.tagName==='INPUT'||el.tagName==='TEXTAREA'){return true;}
+      el=el.parentNode;
+    }
+    return false;
+  }
+  function scale(){
+    var de=document.documentElement;
+    return Math.min((de.clientWidth||window.innerWidth||1920)/1920,(de.clientHeight||window.innerHeight||1080)/1080)||1;
+  }
+  function vertOk(){return scr==='vod'||scr==='duroos'||scr==='quran'||scr==='settings';}
+  function horzOk(){return scr==='adhkar'||scr==='video'||scr==='player';}
+  function start(e){
+    var t=e.touches&&e.touches[0];
+    on=false;
+    if(!t||(e.touches.length>1)||scr==='home'||adhanOn||inside(e.target)){return;}
+    sx=lx=t.clientX;sy=ly=t.clientY;axis='';acc=0;k=scale();on=true;
+  }
+  function move(e){
+    if(!on){return;}
+    var t=e.touches&&e.touches[0];
+    if(!t){return;}
+    var dx=(t.clientX-sx)/k,dy=(t.clientY-sy)/k;
+    if(!axis){
+      if(Math.abs(dx)<14&&Math.abs(dy)<14){return;}
+      axis=Math.abs(dy)>Math.abs(dx)?'v':'h';
+      if((axis==='v'&&!vertOk())||(axis==='h'&&!horzOk())){on=false;return;}
+    }
+    if(axis==='v'){
+      /* السحب لأسفل = العنصر السابق، ولأعلى = التالي (كالتمرير المعتاد) */
+      acc+=(t.clientY-ly)/k;ly=t.clientY;
+      var step=scr==='vod'?110:64;
+      while(acc>=step){route('up');acc-=step;}
+      while(acc<=-step){route('down');acc+=step;}
+    }
+  }
+  function end(e){
+    if(!on){return;}
+    on=false;
+    if(axis!=='h'){return;}
+    var t=e.changedTouches&&e.changedTouches[0];
+    if(!t){return;}
+    var dx=(t.clientX-sx)/k;
+    if(Math.abs(dx)<70){return;}
+    route(dx<0?'left':'right');
+  }
+  document.addEventListener('touchstart',start,false);
+  document.addEventListener('touchmove',move,false);
+  document.addEventListener('touchend',end,false);
+  document.addEventListener('touchcancel',function(){on=false;},false);
 })();
 </script>
 </body>
