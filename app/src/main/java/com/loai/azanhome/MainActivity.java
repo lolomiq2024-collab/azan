@@ -10,6 +10,7 @@ import android.content.SharedPreferences;
 import android.text.InputType;
 import android.widget.EditText;
 import org.json.JSONArray;
+import org.json.JSONObject;
 import android.app.role.RoleManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -35,6 +36,7 @@ import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import java.io.File;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -55,6 +57,12 @@ public class MainActivity extends Activity {
     private static final int REQ_HOME_ROLE = 11;
     private boolean playerOpen = false;
     private long roleAskedAt = 0;
+
+    // بيانات آخر تشغيل لاستخراج مباشر احتياطي إذا فشل رابط direct_url المحفوظ
+    private String lastFallbackUrl = null;
+    private String lastFallbackTitle = null;
+    private int lastFallbackMaxHeight = 0;
+    private boolean usedCachedDirectUrl = false;
 
     /** جسر بين الصفحة والتطبيق: يُعرَّف في الصفحة باسم window.HomeBridge. */
     public class HomeBridge {
@@ -144,6 +152,16 @@ public class MainActivity extends Activity {
             }).start();
         }
 
+        /** يجلب ملف links.json الموحد ويعيده عبر window.__links(id, linksJson). */
+        @JavascriptInterface
+        public void loadLinks(final int id) {
+            new Thread(() -> {
+                final String links = loadRemote("links.json", "links", true);
+                runOnUiThread(() -> js("if(window.__links){window.__links(" + id + ","
+                        + jsString(links) + ");}"));
+            }).start();
+        }
+
         /** احتياطي البوستر: يعيده كصورة مضمّنة عبر window.__poster(url, data) حين يفشل WebView في تحميله. */
         @JavascriptInterface
         public void posterFallback(final String url) {
@@ -158,12 +176,12 @@ public class MainActivity extends Activity {
             }).start();
         }
 
-        /** يستخرج رابط الفيديو من الصفحة ويشغّله. */
+        /** يستخرج رابط الفيديو من الصفحة ويشغّله (ويستخدم direct_url من links.json إن وُجد). */
         @JavascriptInterface
         public void playExtract(final String url, final String title) {
             runOnUiThread(() -> {
                 if (extractor != null || playerOpen || adhanActive) return;
-                if (url != null && url.startsWith("http")) startExtract(url, title);
+                if (url != null && url.startsWith("http")) playWithDirectFallback(url, title, 0);
             });
         }
 
@@ -172,7 +190,9 @@ public class MainActivity extends Activity {
         public void playSeries(final String url, final String title) {
             runOnUiThread(() -> {
                 if (extractor != null || playerOpen || adhanActive) return;
-                if (url != null && url.startsWith("http")) startExtract(url, title, SERIES_MAX_HEIGHT);
+                if (url != null && url.startsWith("http")) {
+                    playWithDirectFallback(url, title, SERIES_MAX_HEIGHT);
+                }
             });
         }
 
@@ -357,7 +377,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    // ---------- تشغيل من رابط (مستخرج الروابط) ----------
+    // ---------- تشغيل من رابط (مستخرج الروابط + links.json) ----------
 
     private LinkExtractor extractor;
     private AlertDialog extractDialog;
@@ -393,6 +413,55 @@ public class MainActivity extends Activity {
         } catch (Exception e) {
             return isObject ? "{}" : "[]";
         }
+    }
+
+    /** يبحث عن direct_url محفوظ في links.json (المخزّن محلياً أو في الذاكرة) لرابط الصفحة المطلوب. */
+    private String findDirectUrlInLinks(String pageUrl) {
+        if (pageUrl == null || pageUrl.isEmpty()) return null;
+        SharedPreferences sp = getSharedPreferences("extract", MODE_PRIVATE);
+        String raw = sp.getString("links", null);
+        if (raw == null || raw.isEmpty()) return null;
+        try {
+            JSONObject rootObj = new JSONObject(raw);
+            JSONObject items = rootObj.optJSONObject("items");
+            if (items == null) return null;
+            String targetNorm = pageUrl.trim();
+            Iterator<String> keys = items.keys();
+            while (keys.hasNext()) {
+                String k = keys.next();
+                JSONObject entry = items.optJSONObject(k);
+                if (entry == null) continue;
+                String epUrl = entry.optString("page_url", "").trim();
+                if (!epUrl.isEmpty() && epUrl.equals(targetNorm)) {
+                    String directUrl = entry.optString("direct_url", "").trim();
+                    if (directUrl.startsWith("http://") || directUrl.startsWith("https://")) {
+                        return directUrl;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    /** يجرّب direct_url من links.json أولاً لتشغيل فوري، ويعود للاستخراج المباشر عند الغياب أو الفشل. */
+    private void playWithDirectFallback(final String pageUrl, final String title, final int maxHeight) {
+        lastFallbackUrl = pageUrl;
+        lastFallbackTitle = title;
+        lastFallbackMaxHeight = maxHeight;
+        usedCachedDirectUrl = false;
+
+        String cachedDirect = findDirectUrlInLinks(pageUrl);
+        if (cachedDirect != null) {
+            usedCachedDirectUrl = true;
+            JSONArray arr = new JSONArray();
+            arr.put(cachedDirect);
+            String host = Uri.parse(pageUrl).getHost();
+            openPlayer(title != null ? title : (host == null ? "فيديو" : host),
+                    arr.toString(), true, maxHeight);
+            return;
+        }
+        startExtract(pageUrl, title, maxHeight);
     }
 
     // ---------- بوسترات TMDB ----------
@@ -616,6 +685,11 @@ public class MainActivity extends Activity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQ_PLAYER) {
             if (resultCode == PlayerActivity.RESULT_USE_WEB) {
+                if (usedCachedDirectUrl && lastFallbackUrl != null) {
+                    usedCachedDirectUrl = false;
+                    startExtract(lastFallbackUrl, lastFallbackTitle, lastFallbackMaxHeight);
+                    return;
+                }
                 String error = data == null ? null : data.getStringExtra(PlayerActivity.EXTRA_ERROR);
                 if (error != null && !error.isEmpty()) {
                     toast("المشغّل المدمج: " + error + "\nجارٍ تجربة WebView");
@@ -726,6 +800,11 @@ public class MainActivity extends Activity {
             playerOpen = false;
             // بقاء العلامة يعني أن المشغّل انهار (ويقرأها هو في المرة القادمة)
             if (new File(getFilesDir(), PlayerActivity.CRASH_MARKER).exists()) {
+                if (usedCachedDirectUrl && lastFallbackUrl != null) {
+                    usedCachedDirectUrl = false;
+                    startExtract(lastFallbackUrl, lastFallbackTitle, lastFallbackMaxHeight);
+                    return;
+                }
                 toast("توقف المشغّل المدمج، جارٍ تجربة WebView");
                 js("if(window.nativeVideoCrashed){nativeVideoCrashed();}");
             }
