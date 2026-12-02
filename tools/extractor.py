@@ -86,7 +86,41 @@ def resolve_watch_url(url: str, wait_seconds: int = 5, headless: bool = True) ->
     if "/watch/" in parsed.path:
         return clean_url
 
-    def resolve_watch_url_in_context(context, url: str, wait_seconds: int = 5) -> str:
+    def resolve_watch_url(url: str, wait_seconds: int = 5, headless: bool = True) -> str:
+    """يحوّل رابط /episode/... أو الروابط غير المرمّزة إلى رابط /watch/... الفعلي."""
+    clean_url = normalize_ar_url(url.split("#")[0])
+    parsed = urlparse(clean_url)
+    if "/watch/" in parsed.path:
+        return clean_url
+
+    with sync_playwright() as p:
+        browser = launch_browser(p, headless=headless)
+        context = browser.new_context(user_agent=USER_AGENT)
+        page = context.new_page()
+        page.goto(clean_url, wait_until="domcontentloaded", timeout=25000)
+        page.wait_for_timeout(wait_seconds * 1000)
+
+        current_url = normalize_ar_url(page.url.split("#")[0])
+        if "/watch/" in urlparse(current_url).path:
+            browser.close()
+            return current_url
+
+        hrefs = page.eval_on_selector_all(
+            "a[href]", "els => els.map(e => e.getAttribute('href'))"
+        )
+        for href in hrefs:
+            if not href:
+                continue
+            candidate = normalize_ar_url(urljoin(page.url, href).split("#")[0])
+            if "/watch/" in urlparse(candidate).path:
+                browser.close()
+                return candidate
+
+        browser.close()
+    return clean_url
+
+
+def resolve_watch_url_in_context(context, url: str, wait_seconds: int = 5) -> str:
     """نفس resolve_watch_url لكن باستخدام سياق متصفح مشترك (أسرع لعدد كبير من الروابط)."""
     clean_url = normalize_ar_url(url.split("#")[0])
     if "/watch/" in urlparse(clean_url).path:
@@ -118,34 +152,6 @@ def resolve_watch_url(url: str, wait_seconds: int = 5, headless: bool = True) ->
         except Exception:
             pass
     return clean_url
-
-    with sync_playwright() as p:
-        browser = launch_browser(p, headless=headless)
-        context = browser.new_context(user_agent=USER_AGENT)
-        page = context.new_page()
-        page.goto(clean_url, wait_until="domcontentloaded", timeout=25000)
-        page.wait_for_timeout(wait_seconds * 1000)
-
-        current_url = normalize_ar_url(page.url.split("#")[0])
-        if "/watch/" in urlparse(current_url).path:
-            browser.close()
-            return current_url
-
-        hrefs = page.eval_on_selector_all(
-            "a[href]", "els => els.map(e => e.getAttribute('href'))"
-        )
-        for href in hrefs:
-            if not href:
-                continue
-            candidate = normalize_ar_url(urljoin(page.url, href).split("#")[0])
-            if "/watch/" in urlparse(candidate).path:
-                browser.close()
-                return candidate
-
-        browser.close()
-    return clean_url
-
-
 def try_play(page, rounds: int = 2) -> None:
     """يحاول تشغيل الفيديو في الصفحة وفي كل الإطارات (iframes)."""
     for _ in range(rounds):
