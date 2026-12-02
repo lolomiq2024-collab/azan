@@ -5,25 +5,22 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.StateListDrawable;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.WebChromeClient;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
+import android.widget.AbsListView;
 import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.GridView;
 import android.widget.LinearLayout;
-import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -39,7 +36,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * أفلام ومسلسلات: قوائم يوتيوب تُعرض فوق الصفحة بملء الشاشة داخل MainActivity.
+ * أفلام ومسلسلات: قوائم يوتيوب تُعرض فوق الصفحة بملء الشاشة داخل MainActivity وتُشغَّل بمشغّل أصلي (NativeQueuePlayer) دون WebView.
  * عند الأذان تُخفى اللوحة ويتوقف الفيديو (hold)، وبعد انتهائه تعود ويكمل من مكانه (release).
  */
 final class MoviesPanel {
@@ -54,18 +51,26 @@ final class MoviesPanel {
             {"مايا النحلة", "PL6qk-0ihmmB4O53zIbVntvbJIy_qgtbJk", "p"}
     };
 
-    // هوية التضمين: معرّف حزمة التطبيق (يطلبها يوتيوب لتجنّب الخطأ 152/153)
-    private static final String ORIGIN = "https://com.loai.azanhome";
-
     private static final String PREFS = "yt_playlists";
     private static final String KEY_USER = "user_lists";
     private static final String KEY_REMOTE = "remote_json";
     private static final String KEY_LAST_ID = "last_id";
 
     private static final long REFRESH_INTERVAL_MS = 10 * 60 * 1000L;
+    /** يختفي شريط تحكم اللمس بعد هذه المدة من آخر لمسة. */
+    private static final long CONTROLS_MS = 5_000;
 
     private static final int BG = 0xFF121212;
     private static final int ACCENT = 0xFFF5B301;
+
+    /** ألوان بلاطات القوائم (بتدرج)، وهي ألوان بلاطات الشاشة الرئيسية وتتكرر بالترتيب. */
+    private static final int[][] TILE_COLORS = {
+            {0xFFA2909D, 0xFF6B596A}, {0xFFE0457B, 0xFF8A1C4F}, {0xFF14937F, 0xFF0B5560},
+            {0xFFC98A2C, 0xFF7A4510}, {0xFFF28D4E, 0xFFD6552A}, {0xFF1D9BC0, 0xFF0C5F85},
+            {0xFF2FA070, 0xFF166A45}
+    };
+    private static final int TILE_HEIGHT_DP = 128;
+    private static final int TILE_RADIUS_DP = 30;
 
     private static final Pattern LIST_PARAM = Pattern.compile("[?&]list=([A-Za-z0-9_-]+)");
     private static final Pattern VIDEO_URL =
@@ -87,17 +92,18 @@ final class MoviesPanel {
     private boolean held = false;       // الأذان يعمل الآن
     private boolean destroyed = false;
     private AlertDialog dialog;
-    private ListView listView;
+    private GridView grid;
 
     private final FrameLayout rootFrame;
     private LinearLayout content;
     private FrameLayout playerHolder;
-    private WebView web;
+    private NativeQueuePlayer qp;     // مشغّل أصلي بلا WebView
     private BaseAdapter adapter;
-
-    private WebChromeClient chrome;
-    private View customView;
-    private WebChromeClient.CustomViewCallback customCallback;
+    private LinearLayout controls;    // أزرار التحكم باللمس أثناء التشغيل
+    private TextView playButton;
+    private final Runnable hideControls = () -> {
+        if (controls != null) controls.setVisibility(View.GONE);
+    };
 
     MoviesPanel(Activity activity, Runnable onClose) {
         this.activity = activity;
@@ -105,7 +111,9 @@ final class MoviesPanel {
 
         loadLists();
         setupAdapter();
-        setupWebView();
+        qp = new NativeQueuePlayer(activity);
+        qp.view().setOnClickListener(v -> toggleControls());   // لمس الفيديو
+        qp.view().setFocusable(false);
 
         rootFrame = new FrameLayout(activity);
         rootFrame.setBackgroundColor(BG);
@@ -283,112 +291,6 @@ final class MoviesPanel {
 
     // ---------- المشغّل ----------
 
-    private void setupWebView() {
-        web = new WebView(activity);
-        web.setBackgroundColor(Color.BLACK);
-        WebSettings s = web.getSettings();
-        s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(true);
-        s.setMediaPlaybackRequiresUserGesture(false);
-        s.setLoadWithOverviewMode(true);
-        s.setUseWideViewPort(true);
-
-        web.setWebViewClient(new WebViewClient() {
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return true; // لا نسمح بالخروج من المشغّل المضمّن
-            }
-
-            @Override
-            public void onPageFinished(WebView view, String url) {
-                if (held) view.evaluateJavascript("window.adhanHold&&adhanHold();", null);
-            }
-
-            @Override
-            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
-                close();   // انهيار عملية العرض: نغلق اللوحة ويبقى التطبيق يعمل
-                return true;
-            }
-        });
-
-        chrome = new WebChromeClient() {
-            @Override
-            public void onShowCustomView(View view, CustomViewCallback callback) {
-                if (customView != null) {
-                    callback.onCustomViewHidden();
-                    return;
-                }
-                customView = view;
-                customCallback = callback;
-                rootFrame.addView(view, new FrameLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-                content.setVisibility(View.GONE);
-            }
-
-            @Override
-            public void onHideCustomView() {
-                if (customView == null) return;
-                rootFrame.removeView(customView);
-                customView = null;
-                content.setVisibility(View.VISIBLE);
-                if (customCallback != null) {
-                    customCallback.onCustomViewHidden();
-                    customCallback = null;
-                }
-            }
-        };
-        web.setWebChromeClient(chrome);
-    }
-
-    // type: p = قائمة تشغيل ، v = فيديو مفرد (يعاد تشغيله تلقائياً عند انتهائه)
-    private static String playerHtml(String id, String type) {
-        boolean video = "v".equals(type);
-        String src = video ? "videoId:'" + id + "'," : "";
-        String vars = video
-                ? "loop:1,playlist:'" + id + "',"
-                : "listType:'playlist',list:'" + id + "',loop:1,";
-        return "<!DOCTYPE html><html><head>"
-                + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
-                + "<style>html,body{margin:0;height:100%;background:#000;overflow:hidden;position:relative}"
-                + "#p{width:100%;height:100%}"
-                + "#m{display:none;position:absolute;left:8%;right:8%;top:30%;z-index:9;padding:18px;"
-                + "border-radius:12px;background:rgba(0,0,0,.85);color:#fff;font:20px/1.8 sans-serif;"
-                + "text-align:center;direction:rtl;pointer-events:none}"
-                + "</style></head><body><div id=\"p\"></div><div id=\"m\"></div>"
-                + "<script src=\"https://www.youtube.com/iframe_api\"></script>"
-                + "<script>"
-                + "var player,ready=false,errs=0,hold=false,again=false,played=false;"
-                // إن لم يعمل الفيديو نُظهر السبب وإصدار WebView (القديم لا يشغّل يوتيوب)
-                + "var ver=(navigator.userAgent.match(/Chrome\\/(\\d+)/)||[0,'غير معروف'])[1];"
-                + "function msg(t){var d=document.getElementById('m');"
-                + "d.innerHTML=t?t+'<br>إصدار WebView في هذه الشاشة: '+ver:'';d.style.display=t?'block':'none';}"
-                + "setTimeout(function(){if(!played&&!hold)msg(ready?'لم يبدأ الفيديو':'لم يتحمّل مشغّل يوتيوب');},30000);"
-                // الأذان: إيقاف مؤقت ثم إكمال (لا يُستأنف ما أوقفه المستخدم بنفسه)
-                + "function st(){try{return ready?player.getPlayerState():-1;}catch(x){return -1;}}"
-                + "function halt(){try{if(ready)player.pauseVideo();}catch(x){}}"
-                + "function adhanHold(){if(hold)return;hold=true;again=st()!==2;halt();}"
-                + "function adhanRelease(){if(!hold)return;hold=false;"
-                + "if(again){try{if(ready)player.playVideo();}catch(x){}}}"
-                + "setInterval(function(){var s=st();if(hold&&(s===1||s===3))halt();},400);"
-                // إطار المشغّل بمقاس الشاشة تماماً: يوتيوب يحافظ على أبعاد الفيديو دون قص أو تمطيط
-                + "function fit(){var f=document.querySelector('iframe');if(!f)return;"
-                + "f.style.position='absolute';f.style.left='0';f.style.top='0';"
-                + "f.style.width='100%';f.style.height='100%';}"
-                + "window.addEventListener('resize',fit);"
-                + "function onYouTubeIframeAPIReady(){"
-                + "player=new YT.Player('p',{width:'100%',height:'100%'," + src
-                + "playerVars:{" + vars + "autoplay:1,playsinline:1,rel:0,enablejsapi:1,"
-                + "origin:'" + ORIGIN + "',widget_referrer:'" + ORIGIN + "'},"
-                + "events:{"
-                + "onReady:function(e){ready=true;fit();if(!hold)e.target.playVideo();setTimeout(fit,500);},"
-                + "onStateChange:function(e){fit();if(hold){if(e.data===1||e.data===3)halt();return;}if(e.data===1){errs=0;played=true;msg('');}"
-                + (video ? "if(e.data===0){try{player.seekTo(0);player.playVideo();}catch(x){}}" : "")
-                + "},"
-                + "onError:function(e){if(hold)return;msg('خطأ يوتيوب رقم '+e.data);errs++;if(errs<60){try{player.nextVideo();}catch(x){}}}"
-                + "}});}"
-                + "</script></body></html>";
-    }
-
     private void play(int index) {
         if (index < 0 || index >= lists.size()) return;
         String[] item = lists.get(index);
@@ -398,19 +300,18 @@ final class MoviesPanel {
         adapter.notifyDataSetChanged();
         playing = true;
         buildLayout();
-        web.requestFocus();
-        web.loadDataWithBaseURL(ORIGIN, playerHtml(item[1], item[2]), "text/html", "utf-8", null);
+        qp.start(item[1], item[2]);
     }
 
-    // العودة إلى الصفحة الرئيسية وإيقاف التشغيل
+    // العودة إلى قائمة القوائم وإيقاف التشغيل
     private void goHome() {
         playing = false;
         currentId = null;
         current = -1;
-        web.loadUrl("about:blank");
+        qp.stop();
         buildLayout();
         adapter.notifyDataSetChanged();
-        listView.requestFocus();
+        grid.requestFocus();
     }
 
     // ---------- الواجهة ----------
@@ -439,20 +340,30 @@ final class MoviesPanel {
             @Override
             public View getView(int i, View convert, ViewGroup parent) {
                 TextView t = (convert instanceof TextView) ? (TextView) convert : new TextView(activity);
-                t.setPadding(dp(16), dp(14), dp(16), dp(14));
-                t.setTextSize(18);
-                t.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+                t.setLayoutParams(new AbsListView.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, dp(TILE_HEIGHT_DP)));
+                t.setPadding(dp(16), dp(10), dp(16), dp(10));
+                t.setTextSize(20);
+                t.setTypeface(Typeface.DEFAULT_BOLD);
+                t.setGravity(Gravity.CENTER);
+                t.setMaxLines(3);
+                t.setEllipsize(TextUtils.TruncateAt.END);
+                t.setShadowLayer(dp(3), 0, dp(1), 0x80000000);
                 boolean sel = i == current;
                 t.setText((sel ? "▶  " : "") + lists.get(i)[0]);
-                t.setTextColor(sel ? ACCENT : Color.WHITE);
-                t.setBackgroundColor(sel ? 0xFF262626 : Color.TRANSPARENT);
+                t.setTextColor(Color.WHITE);
+                GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                        TILE_COLORS[i % TILE_COLORS.length].clone());
+                bg.setCornerRadius(dp(TILE_RADIUS_DP));
+                if (sel) bg.setStroke(dp(3), ACCENT);
+                t.setBackground(bg);
                 return t;
             }
         };
     }
 
     private void buildLayout() {
-        if (web.getParent() != null) ((ViewGroup) web.getParent()).removeView(web);
+        if (qp.view().getParent() != null) ((ViewGroup) qp.view().getParent()).removeView(qp.view());
         if (content != null) rootFrame.removeView(content);
 
         content = new LinearLayout(activity);
@@ -462,7 +373,7 @@ final class MoviesPanel {
 
         playerHolder = new FrameLayout(activity);
         playerHolder.setBackgroundColor(Color.BLACK);
-        playerHolder.addView(web, new FrameLayout.LayoutParams(
+        playerHolder.addView(qp.view(), new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         TextView toggle = new TextView(activity);
@@ -489,6 +400,8 @@ final class MoviesPanel {
             epLp.setMargins(dp(12), dp(12), 0, 0);
             playerHolder.addView(episodes, epLp);
         }
+
+        addControls();
 
         LinearLayout side = new LinearLayout(activity);
         side.setOrientation(LinearLayout.VERTICAL);
@@ -523,17 +436,28 @@ final class MoviesPanel {
         headerLp.setMargins(dp(16), dp(12), dp(16), dp(8));
         side.addView(header, headerLp);
 
-        listView = new ListView(activity);
-        listView.setSelector(new ColorDrawable(0x66F5B301));
-        listView.setAdapter(adapter);
-        listView.setDivider(new ColorDrawable(0xFF2A2A2A));
-        listView.setDividerHeight(1);
-        listView.setOnItemClickListener((p, v, pos, id) -> play(pos));
-        listView.setOnItemLongClickListener((p, v, pos, id) -> {
+        grid = new GridView(activity);
+        // إطار أبيض فوق البلاطة المحددة بالريموت أو الملموسة
+        GradientDrawable frame = new GradientDrawable();
+        frame.setColor(0x1FFFFFFF);
+        frame.setStroke(dp(4), Color.WHITE);
+        frame.setCornerRadius(dp(TILE_RADIUS_DP));
+        grid.setSelector(frame);
+        grid.setDrawSelectorOnTop(true);
+        grid.setColumnWidth(dp(200));
+        grid.setNumColumns(GridView.AUTO_FIT);
+        grid.setStretchMode(GridView.STRETCH_COLUMN_WIDTH);
+        grid.setHorizontalSpacing(dp(14));
+        grid.setVerticalSpacing(dp(14));
+        grid.setPadding(dp(16), dp(8), dp(16), dp(16));
+        grid.setClipToPadding(false);
+        grid.setAdapter(adapter);
+        grid.setOnItemClickListener((p, v, pos, id) -> play(pos));
+        grid.setOnItemLongClickListener((p, v, pos, id) -> {
             if (pos >= remote.size()) confirmDelete(pos);
             return true;
         });
-        side.addView(listView, new LinearLayout.LayoutParams(
+        side.addView(grid, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         if (playing) {
@@ -546,7 +470,68 @@ final class MoviesPanel {
 
         rootFrame.addView(content, 0, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        if (customView != null) content.setVisibility(View.GONE);
+    }
+
+    // ---------- التحكم باللمس ----------
+
+    /** شريط أسفل الفيديو: تشغيل/إيقاف وتقديم وتأخير، ومع القوائم الحلقة السابقة والتالية. يبقى مخفياً حتى يُلمس الفيديو. */
+    private void addControls() {
+        rootFrame.removeCallbacks(hideControls);
+        controls = new LinearLayout(activity);
+        controls.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        controls.setVisibility(View.GONE);
+
+        boolean list = current >= 0 && "p".equals(lists.get(current)[2]);
+        if (list) controlButton("السابقة", () -> qp.previous());
+        controlButton("« 10", () -> qp.seekBy(-1));
+        playButton = controlButton("إيقاف", () -> qp.togglePlay());
+        controlButton("10 »", () -> qp.seekBy(1));
+        if (list) controlButton("التالية", () -> qp.next());
+
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        lp.setMargins(0, 0, 0, dp(24));
+        playerHolder.addView(controls, lp);
+    }
+
+    private TextView controlButton(String text, Runnable action) {
+        TextView b = new TextView(activity);
+        b.setText(text);
+        b.setTextColor(Color.WHITE);
+        b.setTextSize(18);
+        b.setGravity(Gravity.CENTER);
+        b.setMinWidth(dp(88));
+        b.setMinHeight(dp(56));
+        b.setPadding(dp(14), dp(8), dp(14), dp(8));
+        b.setBackgroundColor(0x99000000);
+        b.setOnClickListener(v -> {
+            action.run();
+            showControls();
+        });
+        b.setFocusable(false);   // الريموت يتحكم بالأزرار مباشرة (handleKey)
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(dp(5), 0, dp(5), 0);
+        controls.addView(b, lp);
+        return b;
+    }
+
+    private void toggleControls() {
+        if (controls == null || !playing) return;
+        if (controls.getVisibility() == View.VISIBLE) {
+            rootFrame.removeCallbacks(hideControls);
+            hideControls.run();
+        } else {
+            showControls();
+        }
+    }
+
+    private void showControls() {
+        playButton.setText(qp.isPlaying() ? "إيقاف" : "تشغيل");
+        controls.setVisibility(View.VISIBLE);
+        rootFrame.removeCallbacks(hideControls);
+        rootFrame.postDelayed(hideControls, CONTROLS_MS);
     }
 
     /** خلفية زر بإطار أبيض عند التركيز عليه بالريموت. */
@@ -627,39 +612,23 @@ final class MoviesPanel {
 
     // ---------- اختيار الحلقة ----------
 
-    /** يسأل المشغّل عن عدد فيديوهات القائمة ورقم الحالي، ثم يعرضها للاختيار. */
     void showEpisodes() {
         if (!playing || held || destroyed) return;
-        final String id = currentId;
-        web.evaluateJavascript("(function(){if(!window.player||!ready)return null;"
-                + "var l=player.getPlaylist();return [l?l.length:0,player.getPlaylistIndex()];})()", value -> {
-            // ربما بدأ الأذان أو خرج المستخدم قبل وصول الرد
-            if (!playing || held || destroyed || id == null || !id.equals(currentId)) return;
-            if (dialog != null && dialog.isShowing()) return;
-            int count = 0;
-            int index = 0;
-            try {
-                JSONArray a = new JSONArray(value);
-                count = a.getInt(0);
-                index = a.optInt(1, 0);
-            } catch (Exception ignored) {
-            }
-            if (count < 2) {
-                Toast.makeText(activity, "قائمة الحلقات غير متاحة الآن", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            String[] names = new String[count];
-            for (int i = 0; i < count; i++) names[i] = "الحلقة " + (i + 1);
-            dialog = new AlertDialog.Builder(activity)
-                    .setTitle("اختر الحلقة")
-                    .setSingleChoiceItems(names, Math.max(0, Math.min(index, count - 1)), (d, which) -> {
-                        d.dismiss();
-                        web.evaluateJavascript("errs=0;player.playVideoAt(" + which + ");", null);
-                        web.requestFocus();
-                    })
-                    .setNegativeButton("إلغاء", null)
-                    .show();
-        });
+        if (dialog != null && dialog.isShowing()) return;
+        final int count = qp.count();
+        if (count < 2) {
+            Toast.makeText(activity, "قائمة الحلقات غير متاحة الآن", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        dialog = new AlertDialog.Builder(activity)
+                .setTitle("اختر الحلقة")
+                .setSingleChoiceItems(qp.titles(),
+                        Math.max(0, Math.min(qp.currentIndex(), count - 1)), (d, which) -> {
+                            d.dismiss();
+                            qp.playAt(which);
+                        })
+                .setNegativeButton("إلغاء", null)
+                .show();
     }
 
     // ---------- الأذان ----------
@@ -673,11 +642,7 @@ final class MoviesPanel {
             dialog = null;
         }
         rootFrame.setVisibility(View.GONE);
-        final WebView w = web;
-        // نوقف عبر المشغّل أولاً (كي يعرف هل كان يعمل) ثم نجمّد الـ WebView احتياطاً
-        w.evaluateJavascript("window.adhanHold&&adhanHold();", value -> {
-            if (held && !destroyed) w.onPause();
-        });
+        qp.hold();
     }
 
     /** انتهاء الأذان: تعود اللوحة ويكمل الفيديو من حيث توقف. */
@@ -685,8 +650,7 @@ final class MoviesPanel {
         if (!held || destroyed) return;
         held = false;
         rootFrame.setVisibility(View.VISIBLE);
-        web.onResume();
-        web.evaluateJavascript("window.adhanRelease&&adhanRelease();", null);
+        qp.release();
         focus();
     }
 
@@ -695,66 +659,70 @@ final class MoviesPanel {
     }
 
     void focus() {
-        if (customView != null) customView.requestFocus();
-        else if (playing) web.requestFocus();
-        else if (listView != null) listView.requestFocus();
+        if (!playing && grid != null) grid.requestFocus();
     }
 
     // ---------- الريموت ----------
 
     void back() {
-        if (customView != null) {
-            chrome.onHideCustomView();
-        } else if (playing) {
+        if (playing) {
             goHome();
         } else {
             close();
         }
     }
 
-    /** أثناء التشغيل: موافق = تشغيل/إيقاف، ◄► = تقديم وتأخير، ▲ أو القائمة = الحلقات، ▼ = التالي. */
+    /** أثناء التشغيل: موافق = تشغيل/إيقاف، ◄► = تقديم وتأخير، ▲ أو القائمة = الحلقات، ▼ = التالية. */
     boolean handleKey(KeyEvent e) {
-        if (!playing) return false;
-        if (e.getKeyCode() == KeyEvent.KEYCODE_DPAD_UP || e.getKeyCode() == KeyEvent.KEYCODE_MENU) {
+        int k = e.getKeyCode();
+        if (!playing) return moveInRow(e, k);
+        if (k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_MENU) {
             // عند رفع الزر، كي لا يصل الحدث إلى النافذة المنبثقة
             if (e.getAction() == KeyEvent.ACTION_UP) showEpisodes();
             return true;
         }
-        final String code;
-        switch (e.getKeyCode()) {
+        boolean down = e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0;
+        switch (k) {
             case KeyEvent.KEYCODE_DPAD_CENTER:
             case KeyEvent.KEYCODE_ENTER:
             case KeyEvent.KEYCODE_NUMPAD_ENTER:
             case KeyEvent.KEYCODE_SPACE:
             case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE:
-                code = "st()===1?player.pauseVideo():player.playVideo()";
-                break;
+                if (down) qp.togglePlay();
+                return true;
             case KeyEvent.KEYCODE_MEDIA_PLAY:
-                code = "player.playVideo()";
-                break;
+                if (down) qp.play();
+                return true;
             case KeyEvent.KEYCODE_MEDIA_PAUSE:
-                code = "player.pauseVideo()";
-                break;
+                if (down) qp.pause();
+                return true;
             case KeyEvent.KEYCODE_DPAD_LEFT:
             case KeyEvent.KEYCODE_MEDIA_REWIND:
-                code = "player.seekTo(Math.max(0,player.getCurrentTime()-10),true)";
-                break;
+                if (e.getAction() == KeyEvent.ACTION_DOWN) qp.seekBy(-1);
+                return true;
             case KeyEvent.KEYCODE_DPAD_RIGHT:
             case KeyEvent.KEYCODE_MEDIA_FAST_FORWARD:
-                code = "player.seekTo(player.getCurrentTime()+10,true)";
-                break;
+                if (e.getAction() == KeyEvent.ACTION_DOWN) qp.seekBy(1);
+                return true;
             case KeyEvent.KEYCODE_MEDIA_PREVIOUS:
-                code = "player.previousVideo()";
-                break;
+                if (down) qp.previous();
+                return true;
             case KeyEvent.KEYCODE_DPAD_DOWN:
             case KeyEvent.KEYCODE_MEDIA_NEXT:
-                code = "player.nextVideo()";
-                break;
+                if (down) qp.next();
+                return true;
             default:
                 return false;
         }
-        if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) {
-            web.evaluateJavascript("if(window.player&&ready){" + code + ";}", null);
+    }
+
+    /** ◄► في شبكة البلاطات. الشبكة من اليمين إلى اليسار (وبعض إصدارات أندرويد القديمة تعكس الأسهم). */
+    private boolean moveInRow(KeyEvent e, int k) {
+        if (k != KeyEvent.KEYCODE_DPAD_LEFT && k != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
+        if (grid == null || !grid.isFocused()) return false;
+        if (e.getAction() == KeyEvent.ACTION_DOWN && !lists.isEmpty()) {
+            int pos = grid.getSelectedItemPosition() + (k == KeyEvent.KEYCODE_DPAD_LEFT ? 1 : -1);
+            grid.setSelection(Math.max(0, Math.min(lists.size() - 1, pos)));
         }
         return true;
     }
@@ -762,12 +730,12 @@ final class MoviesPanel {
     // ---------- دورة الحياة ----------
 
     void onPause() {
-        if (!destroyed) web.onPause();
+        if (!destroyed) qp.onPause();
     }
 
     void onResume() {
         if (destroyed) return;
-        if (!held) web.onResume();
+        qp.onResume();
         if (System.currentTimeMillis() - lastFetch > REFRESH_INTERVAL_MS) fetchRemote();
     }
 
@@ -780,8 +748,9 @@ final class MoviesPanel {
     void destroy() {
         if (destroyed) return;
         destroyed = true;
+        rootFrame.removeCallbacks(hideControls);
         if (dialog != null) dialog.dismiss();
-        if (web.getParent() != null) ((ViewGroup) web.getParent()).removeView(web);
-        web.destroy();
+        if (qp.view().getParent() != null) ((ViewGroup) qp.view().getParent()).removeView(qp.view());
+        qp.destroy();
     }
 }
