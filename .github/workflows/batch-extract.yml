@@ -1,0 +1,79 @@
+name: Batch Extract Direct Links
+
+on:
+  workflow_dispatch:
+    inputs:
+      input_file:
+        description: "ملف الإدخال (الافتراضي: channels/extract_list.json)"
+        required: false
+        default: "channels/extract_list.json"
+        type: string
+      output_file:
+        description: "ملف الإخراج (الافتراضي: channels/links.json)"
+        required: false
+        default: "channels/links.json"
+        type: string
+      wait_seconds:
+        description: "ثواني الانتظار لكل صفحة في وضع المتصفح"
+        required: false
+        default: "8"
+        type: string
+      use_browser:
+        description: "استخدام المتصفح كاحتياطي عند فشل yt-dlp"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r tools/requirements.txt
+          if [ "${{ inputs.use_browser }}" = "true" ]; then
+            python -m playwright install --with-deps chromium
+          fi
+
+      - name: Run batch extractor
+        env:
+          PYTHONPATH: .
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.use_browser }}" != "true" ]; then EXTRA="--no-browser"; fi
+          python tools/batch_extract.py \
+            --input "${{ inputs.input_file }}" \
+            --output "${{ inputs.output_file }}" \
+            --wait "${{ inputs.wait_seconds }}" \
+            $EXTRA
+
+      - name: Upload result as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: links
+          path: ${{ inputs.output_file }}
+
+      - name: Commit and push result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ inputs.output_file }}"
+          if git diff --staged --quiet; then
+            echo "لا توجد تغييرات جديدة للحفظ."
+          else
+            git commit -m "Update extracted direct links"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
