@@ -1,7 +1,7 @@
 import argparse
 import json
 import re
-from urllib.parse import urljoin, urlparse
+from urllib.parse import quote, urljoin, urlparse
 
 from playwright.sync_api import sync_playwright
 
@@ -59,6 +59,12 @@ def clean(text: str) -> str:
     return text.replace("\\/", "/").replace("\\u002F", "/").replace("&amp;", "&")
 
 
+def normalize_ar_url(url: str) -> str:
+    parsed = urlparse(url)
+    encoded_path = quote(parsed.path, safe="/%:@!$&'()*+,;=-._~")
+    return parsed._replace(path=encoded_path).geturl()
+
+
 def launch_browser(playwright_instance, headless: bool):
     for channel in ("chrome", "msedge", None):
         try:
@@ -71,6 +77,40 @@ def launch_browser(playwright_instance, headless: bool):
         "لم يتم العثور على متصفح. ثبّت Google Chrome أو Microsoft Edge، "
         "أو شغّل: python -m playwright install chromium"
     )
+
+
+def resolve_watch_url(url: str, wait_seconds: int = 5, headless: bool = True) -> str:
+    """يحوّل رابط /episode/... أو الروابط غير المرمّزة إلى رابط /watch/... الفعلي."""
+    clean_url = normalize_ar_url(url.split("#")[0])
+    parsed = urlparse(clean_url)
+    if "/watch/" in parsed.path:
+        return clean_url
+
+    with sync_playwright() as p:
+        browser = launch_browser(p, headless=headless)
+        context = browser.new_context(user_agent=USER_AGENT)
+        page = context.new_page()
+        page.goto(clean_url, wait_until="domcontentloaded", timeout=25000)
+        page.wait_for_timeout(wait_seconds * 1000)
+
+        current_url = normalize_ar_url(page.url.split("#")[0])
+        if "/watch/" in urlparse(current_url).path:
+            browser.close()
+            return current_url
+
+        hrefs = page.eval_on_selector_all(
+            "a[href]", "els => els.map(e => e.getAttribute('href'))"
+        )
+        for href in hrefs:
+            if not href:
+                continue
+            candidate = normalize_ar_url(urljoin(page.url, href).split("#")[0])
+            if "/watch/" in urlparse(candidate).path:
+                browser.close()
+                return candidate
+
+        browser.close()
+    return clean_url
 
 
 def try_play(page, rounds: int = 2) -> None:
@@ -190,9 +230,14 @@ def extract_live_links(
     page_url: str, wait_seconds: int = 8, headless: bool = True, max_embeds: int = 10
 ) -> dict:
     try:
-        videos, embed_report = collect(page_url, wait_seconds, headless, max_embeds)
+        resolved_url = normalize_ar_url(page_url)
+        if "/episode/" in urlparse(resolved_url).path:
+            resolved_url = resolve_watch_url(
+                resolved_url, wait_seconds=wait_seconds, headless=headless
+            )
+        videos, embed_report = collect(resolved_url, wait_seconds, headless, max_embeds)
         result = {
-            "source_url": page_url,
+            "source_url": resolved_url,
             "total_found": len(videos),
             "videos": videos,
         }
@@ -216,14 +261,15 @@ def extract_series_episodes(
     max_embeds: int = 10,
 ) -> dict:
     """يستخرج روابط صفحات المشاهدة (/watch/) لكل حلقة من صفحة المسلسل."""
-    watch_urls = []
-    seen = set()
+    normalized_series_url = normalize_ar_url(series_url)
+    candidate_urls = []
+    seen_candidates = set()
 
     with sync_playwright() as p:
         browser = launch_browser(p, headless=headless)
         context = browser.new_context(user_agent=USER_AGENT)
         page = context.new_page()
-        page.goto(series_url, wait_until="domcontentloaded", timeout=30000)
+        page.goto(normalized_series_url, wait_until="domcontentloaded", timeout=30000)
         page.wait_for_timeout(wait_seconds * 1000)
 
         hrefs = page.eval_on_selector_all(
@@ -232,13 +278,23 @@ def extract_series_episodes(
         for href in hrefs:
             if not href:
                 continue
-            full_url = clean(urljoin(series_url, href)).split("#")[0]
+            full_url = normalize_ar_url(clean(urljoin(normalized_series_url, href)).split("#")[0])
             parsed = urlparse(full_url)
-            if "/watch/" in parsed.path and full_url not in seen:
-                seen.add(full_url)
-                watch_urls.append(full_url)
+            if ("/watch/" in parsed.path or "/episode/" in parsed.path) and full_url not in seen_candidates:
+                seen_candidates.add(full_url)
+                candidate_urls.append(full_url)
 
         browser.close()
+
+    watch_urls = []
+    seen_watch = set()
+    for raw_url in candidate_urls:
+        final_url = resolve_watch_url(
+            raw_url, wait_seconds=min(wait_seconds, 5), headless=headless
+        )
+        if final_url not in seen_watch:
+            seen_watch.add(final_url)
+            watch_urls.append(final_url)
 
     episodes = []
     for idx, watch_url in enumerate(watch_urls, start=1):
@@ -257,7 +313,7 @@ def extract_series_episodes(
         episodes.append(ep_item)
 
     return {
-        "series_url": series_url,
+        "series_url": normalized_series_url,
         "total_episodes": len(episodes),
         "episodes": episodes,
     }
@@ -283,7 +339,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     target_url = (args.url or input("أدخل رابط الصفحة: ")).strip()
-    parsed_target = urlparse(target_url)
+    parsed_target = urlparse(normalize_ar_url(target_url))
 
     if "/series/" in parsed_target.path:
         data = extract_series_episodes(
