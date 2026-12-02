@@ -5,8 +5,22 @@ from urllib.parse import urljoin
 
 from playwright.sync_api import sync_playwright
 
+SUPPORTED_EXTENSIONS = (
+    "mp4",
+    "m3u8",
+    "m3u",
+    "mpd",
+    "webm",
+    "mkv",
+    "mov",
+    "ts",
+    "flv",
+)
+
+EXT_PATTERN_PART = "|".join(SUPPORTED_EXTENSIONS)
+
 VIDEO_PATTERN = re.compile(
-    r"""https?://[^\s"'<>\\]+?\.(?:mp4|m3u8|m3u)(?:\?[^\s"'<>\\]*)?""",
+    rf"""https?://[^\s"'<>\\]+?\.(?:{EXT_PATTERN_PART})(?:\?[^\s"'<>\\]*)?""",
     re.IGNORECASE,
 )
 
@@ -36,10 +50,9 @@ PLAY_SELECTORS = [
 
 def detect_format(url: str) -> str:
     lower = url.lower()
-    if ".m3u8" in lower:
-        return "m3u8"
-    if ".m3u" in lower:
-        return "m3u"
+    for ext in SUPPORTED_EXTENSIONS:
+        if re.search(rf"\.{re.escape(ext)}(?:[?#&]|$)", lower):
+            return ext
     return "mp4"
 
 
@@ -201,8 +214,14 @@ def extract_live_links(
         return {"source_url": page_url, "error": str(exc)}
 
 
+def format_output(data: dict) -> str:
+    return json.dumps(data, indent=4, ensure_ascii=False)
+
+
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="استخراج روابط الفيديو الحية (mp4 / m3u8 / m3u)")
+    parser = argparse.ArgumentParser(
+        description=f"استخراج روابط الفيديو الحية ({' / '.join(SUPPORTED_EXTENSIONS)})"
+    )
     parser.add_argument("url", nargs="?", help="رابط الصفحة")
     parser.add_argument("--wait", type=int, default=8, help="ثواني الانتظار بعد فتح الصفحة")
     parser.add_argument("--max-embeds", type=int, default=10, help="أقصى عدد من المشغّلات المضمَّنة")
@@ -216,7 +235,7 @@ if __name__ == "__main__":
         headless=not args.show,
         max_embeds=args.max_embeds,
     )
-    output_json = json.dumps(data, indent=4, ensure_ascii=False)
+    output_json = format_output(data)
 
     print("\nالنتيجة بصيغة JSON:")
     print(output_json)
@@ -228,10 +247,11 @@ if __name__ == "__main__":
     print(f"\nتم حفظ النتيجة في الملف: {output_file}")
 
     # أمر ffmpeg جاهز للنسخ (يفضَّل رابط master)
-    streams = [v for v in data.get("videos", []) if v["format"] in ("m3u8", "mp4")]
+    streams = [v for v in data.get("videos", []) if v["format"] in SUPPORTED_EXTENSIONS]
     if streams:
         best = next((v for v in streams if "master" in v["url"].lower()), streams[0])
+        out_ext = best["format"] if best["format"] not in ("m3u8", "m3u") else "mp4"
         print("\nأمر التحميل (انسخه كما هو):\n")
         print(
-            f'ffmpeg -headers "Referer: {best["referer"]}" -i "{best["url"]}" -c copy video.mp4'
+            f'ffmpeg -headers "Referer: {best["referer"]}" -i "{best["url"]}" -c copy video.{out_ext}'
         )
