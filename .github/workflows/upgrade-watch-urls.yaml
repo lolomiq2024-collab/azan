@@ -1,0 +1,61 @@
+name: Upgrade Episode URLs to Watch
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_path:
+        description: "المسار داخل المستودع (الافتراضي: channels)"
+        required: false
+        default: "channels"
+        type: string
+      wait_seconds:
+        description: "ثواني الانتظار لكل صفحة"
+        required: false
+        default: "5"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: extractor-player
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies and Playwright Chromium
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f tools/requirements.txt ]; then
+            pip install -r tools/requirements.txt
+          elif [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          fi
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Run watch URL upgrader
+        env:
+          PYTHONPATH: .
+        run: |
+          python scripts/upgrade_watch_urls.py "${{ inputs.target_path }}" --wait "${{ inputs.wait_seconds }}"
+
+      - name: Commit and push updated JSON files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ inputs.target_path }}"
+          if git diff --staged --quiet; then
+            echo "لا توجد تغييرات جديدة للحفظ."
+          else
+            git commit -m "Normalize episode page_url entries to /watch/ in channels"
+            git push origin HEAD:extractor-player
+          fi
