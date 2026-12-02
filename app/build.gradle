@@ -10,8 +10,8 @@ android {
         applicationId 'com.loai.azanhome'
         minSdk 21
         targetSdk 34
-        versionCode 24
-        versionName '3.2'
+        versionCode 25
+        versionName '3.3'
     }
 
     // توقيع ثابت اختياري: إن حُدّد DEBUG_KEYSTORE_FILE يُوقَّع الـ APK به كي يُثبَّت التحديث فوق النسخة السابقة

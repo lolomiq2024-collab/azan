@@ -68,6 +68,14 @@ public class PlayerActivity extends Activity {
     static final String EXTRA_NATIVE_ONLY = "native_only";
     /** أعلى ارتفاع للفيديو بالبكسل (الافتراضي 480). تحدده بلاطة series للشاشات القديمة. */
     static final String EXTRA_MAX_HEIGHT = "max_height";
+    /** متابعة الفيديو من الموضع المحفوظ (بعد أن أغلقه الأذان). */
+    static final String EXTRA_RESUME = "resume";
+    /** إن فشل الرابط عند المتابعة: يمكن طلب استخراجه من الصفحة من جديد. */
+    static final String EXTRA_CAN_REEXTRACT = "can_reextract";
+    /** نتيجة: انتهت صلاحية الرابط، فليُستخرج من جديد ثم يُتابَع الفيديو. */
+    static final int RESULT_REEXTRACT = RESULT_FIRST_USER + 1;
+    private static final String RESUME_TITLE = "resume_title";
+    private static final String RESUME_MS = "resume_ms";
     /** ملف يبقى موجوداً إن انهارت عملية المشغّل أثناء التشغيل، ومحتواه الرابط. */
     static final String CRASH_MARKER = "playing.url";
 
@@ -105,6 +113,11 @@ public class PlayerActivity extends Activity {
     private boolean dead = false;
     private boolean sslFailed = false;
     private long lastSeekAt = 0;
+    /** موضع الفيديو (غير الحي) الذي يبدأ منه التشغيل التالي. */
+    private long positionMs = 0;
+    /** رابط مستخرج قديم لم يعمل بعد: عند فشله يُستخرج من جديد. */
+    private boolean reextractIfFails = false;
+    private boolean videoEnded = false;
     /** رمز آخر خطأ، يظهر في رسالة الفشل لمعرفة السبب. */
     private String lastError = "";
     /** وضع متساهل مع شهادات HTTPS (للأجهزة القديمة التي تنقصها شهادات الجذر). يُفعَّل عند أول خطأ SSL ويُلغى عند إغلاق المشغّل. */
@@ -162,12 +175,19 @@ public class PlayerActivity extends Activity {
         if (title == null) title = "";
         nativeOnly = getIntent().getBooleanExtra(EXTRA_NATIVE_ONLY, false);
         maxHeight = getIntent().getIntExtra(EXTRA_MAX_HEIGHT, 480);
+        if (nativeOnly && getIntent().getBooleanExtra(EXTRA_RESUME, false)) {
+            if (title.equals(prefs.getString(RESUME_TITLE, null))) {
+                positionMs = prefs.getLong(RESUME_MS, 0);
+            }
+            reextractIfFails = getIntent().getBooleanExtra(EXTRA_CAN_REEXTRACT, false);
+        }
         loadUrls(getIntent().getStringExtra(EXTRA_URLS));
         if (urls.isEmpty()) {
             fail("لا يوجد رابط لهذه القناة");
             return;
         }
-        show(title + "\nجارٍ التحميل…", false);
+        show(title + "\nجارٍ التحميل…"
+                + (positionMs > 0 ? "\nمتابعة من " + clock(positionMs) : ""), false);
     }
 
     /** يرتّب الروابط: آخر رابط ناجح أولاً، والروابط التي سبّبت انهياراً في الآخر. */
@@ -209,7 +229,12 @@ public class PlayerActivity extends Activity {
             CrashMarker.write(marker(), url);
             player = build(url, crashed.contains(url));
             player.setVideoSurfaceView(surface);
-            player.setMediaItem(MediaItem.fromUri(address(url)));
+            MediaItem item = MediaItem.fromUri(address(url));
+            if (positionMs > 0) {
+                player.setMediaItem(item, positionMs);
+            } else {
+                player.setMediaItem(item);
+            }
             player.prepare();
             player.play();
             armStall();
@@ -268,6 +293,7 @@ public class PlayerActivity extends Activity {
                 if (state == Player.STATE_READY) {
                     ui.removeCallbacks(stall);
                     dead = false;
+                    reextractIfFails = false;
                     prefs.edit().putString("ok_" + title, urls.get(index)).apply();
                     show(nativeOnly ? title : title + "\n▲ ▼ : مشغّل WebView", true);
                 } else if (state == Player.STATE_BUFFERING) {
@@ -275,6 +301,8 @@ public class PlayerActivity extends Activity {
                     armStall();
                 } else if (state == Player.STATE_ENDED) {
                     if (nativeOnly && !p.isCurrentMediaItemLive()) {
+                        videoEnded = true;
+                        positionMs = 0;
                         finish();   // انتهى الفيديو
                     } else {
                         next();   // البث المباشر لا ينتهي
@@ -294,10 +322,15 @@ public class PlayerActivity extends Activity {
                 if (!asHls && e.errorCode
                         == PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED) {
                     asHls = true;
-                    p.setMediaItem(new MediaItem.Builder()
+                    MediaItem hls = new MediaItem.Builder()
                             .setUri(Uri.parse(address(urls.get(index))))
                             .setMimeType(MimeTypes.APPLICATION_M3U8)
-                            .build());
+                            .build();
+                    if (positionMs > 0) {
+                        p.setMediaItem(hls, positionMs);
+                    } else {
+                        p.setMediaItem(hls);
+                    }
                     p.prepare();
                     return;
                 }
@@ -395,6 +428,9 @@ public class PlayerActivity extends Activity {
         if (isFinishing()) return;
         if (index + 1 < urls.size()) {
             open(index + 1);
+        } else if (reextractIfFails) {
+            setResult(RESULT_REEXTRACT);
+            finish();
         } else if (nativeOnly) {
             fail("تعذّر التشغيل: " + lastError + "\nاضغط «موافق» لإعادة المحاولة");
         } else {
@@ -511,6 +547,7 @@ public class PlayerActivity extends Activity {
     protected void onPause() {
         // خروج طبيعي من الشاشة: احذف علامة الانهيار
         if (root != null) CrashMarker.clear(marker());
+        savePosition();
         super.onPause();
     }
 
@@ -524,8 +561,27 @@ public class PlayerActivity extends Activity {
         }
     }
 
+    /** يقرأ موضع الفيديو الحالي. البث الحي، والمشغّل الذي لم يعرف موضعه بعد، لا يغيّران المحفوظ. */
+    private void rememberPosition() {
+        if (!nativeOnly || videoEnded || player == null || player.isCurrentMediaItemLive()) return;
+        long now = player.getCurrentPosition();
+        if (now > 0) positionMs = now;
+    }
+
+    /** يحفظ الموضع كي يتابَع الفيديو منه إن أُغلقت الشاشة (الأذان). */
+    private void savePosition() {
+        if (!nativeOnly || prefs == null) return;
+        rememberPosition();
+        if (positionMs > 0) {
+            prefs.edit().putString(RESUME_TITLE, title).putLong(RESUME_MS, positionMs).commit();
+        } else {
+            prefs.edit().remove(RESUME_TITLE).remove(RESUME_MS).commit();
+        }
+    }
+
     private void releasePlayer() {
         ui.removeCallbacks(stall);
+        rememberPosition();
         if (player != null) {
             ExoPlayer p = player;
             player = null;
