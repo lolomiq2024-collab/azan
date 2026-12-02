@@ -58,10 +58,6 @@ public class MainActivity extends Activity {
     private static final int REQ_HOME_ROLE = 11;
     private boolean playerOpen = false;
     private long roleAskedAt = 0;
-    /** ما يعرضه المشغّل المدمج الآن (بث مباشر أو فيلم أو حلقة). */
-    private Playback playingNow;
-    /** ما أغلقه الأذان أو أجّله، ويُفتح بعد انتهائه. */
-    private Playback pending;
 
     // بيانات آخر تشغيل لاستخراج مباشر احتياطي إذا فشل رابط direct_url المحفوظ
     private String lastFallbackUrl = null;
@@ -214,8 +210,6 @@ public class MainActivity extends Activity {
         public void adhanStarted() {
             runOnUiThread(() -> {
                 adhanActive = true;
-                adhanConfirmed = true;
-                adhanHandledAt = System.currentTimeMillis();
                 if (movies != null) {
                     movies.hold();
                     pageFocus(true);
@@ -232,7 +226,6 @@ public class MainActivity extends Activity {
                     pageFocus(false);
                     movies.release();
                 }
-                resumePending();
             });
         }
 
@@ -268,15 +261,7 @@ public class MainActivity extends Activity {
         /** يغلق المشغّل (مثلاً عند الأذان). */
         @JavascriptInterface
         public void stopVideo() {
-            runOnUiThread(() -> {
-                if (!playerOpen) return;
-                if (playingNow != null) {
-                    pending = playingNow;
-                    pending.resume = true;
-                    pending.fresh = false;   // قد تنتهي صلاحية الرابط أثناء الأذان
-                }
-                finishActivity(REQ_PLAYER);
-            });
+            runOnUiThread(() -> { if (playerOpen) finishActivity(REQ_PLAYER); });
         }
 
         @JavascriptInterface
@@ -298,105 +283,6 @@ public class MainActivity extends Activity {
         public void allowStartOnBoot() {
             runOnUiThread(() -> requestOverlayPermission());
         }
-    }
-
-    // ---------- مؤقّت الأذان الأصلي ----------
-    // الصفحة (tick) تُطلق الأذان عادةً، لكنها تتجمّد وهي خلف المشغّل فيفوت الأذان.
-    // إن لم تُطلقه الصفحة خلال 3 ثوانٍ من موعده يتولاه التطبيق نفسه.
-
-    private static final String[] ADHAN_KEYS = {"fajr", "dhuhr", "asr", "maghrib", "isha", "fajr"};
-    private static final long ADHAN_GRACE_MS = 3000;
-    private static final long ADHAN_WINDOW_MS = 60000;
-    private final android.os.Handler adhanHandler =
-            new android.os.Handler(android.os.Looper.getMainLooper());
-    private final long[] adhanTimes = new long[6];
-    private boolean adhanHaveTimes = false;
-    private int adhanReadTick = 0;
-    /** آخر مرة أبلغت فيها الصفحة أنها أطلقت الأذان. */
-    private long adhanHandledAt = 0;
-    /** موعد آخر أذان فُحص (كي لا يُعالَج مرتين). */
-    private long adhanFiredAt = 0;
-    /** false بعد أن يطلق التطبيق الأذان، إلى أن تؤكد الصفحة ذلك. */
-    private boolean adhanConfirmed = true;
-
-    private final Runnable adhanWatch = new Runnable() {
-        @Override public void run() {
-            adhanHandler.postDelayed(this, 2000);
-            try { adhanCheck(); } catch (Throwable ignored) { }
-        }
-    };
-
-    /** مؤقّت أمان: إن لم تستجب الصفحة خلال 20 ثانية يُحرَّر القفل ويُستأنف المشغّل. */
-    private final Runnable adhanGuard = new Runnable() {
-        @Override public void run() {
-            if (adhanActive && !adhanConfirmed) {
-                adhanActive = false;
-                resumePending();
-            }
-        }
-    };
-
-    private void adhanCheck() {
-        if (web == null) return;
-        if (!adhanHaveTimes || ++adhanReadTick % 15 == 0) readAdhanTimes();
-        long now = System.currentTimeMillis();
-        for (int i = 0; i < adhanTimes.length; i++) {
-            long t = adhanTimes[i];
-            if (t <= 0 || adhanFiredAt == t) continue;
-            long late = now - t;
-            if (late < ADHAN_GRACE_MS || late >= ADHAN_WINDOW_MS) continue;
-            adhanFiredAt = t;
-            // الصفحة أطلقته بنفسها: لا شيء نفعله
-            if (adhanHandledAt >= t || adhanActive) continue;
-            fireAdhan(ADHAN_KEYS[i]);
-            return;
-        }
-    }
-
-    /** يقرأ أوقات الصلاة (مللي ثانية) من متغيرات الصفحة: اليوم الخمس + فجر الغد. */
-    private void readAdhanTimes() {
-        try {
-            web.evaluateJavascript(
-                    "(function(){try{return JSON.stringify([tms.fajr,tms.dhuhr,tms.asr,"
-                            + "tms.maghrib,tms.isha,tmsN.fajr]);}catch(e){return '';}})()",
-                    value -> {
-                        try {
-                            Object o = new org.json.JSONTokener(value).nextValue();
-                            if (!(o instanceof String) || ((String) o).isEmpty()) return;
-                            JSONArray a = new JSONArray((String) o);
-                            if (a.length() < 6) return;
-                            for (int i = 0; i < 6; i++) adhanTimes[i] = a.optLong(i, 0);
-                            adhanHaveTimes = true;
-                        } catch (Throwable ignored) {
-                        }
-                    });
-        } catch (Throwable ignored) {
-        }
-    }
-
-    /** الصفحة لم تُطلق الأذان (متجمّدة خلف المشغّل): يوقف التطبيق الفيديو ويُطلقه عنها. */
-    private void fireAdhan(String key) {
-        adhanActive = true;
-        adhanConfirmed = false;
-        if (playerOpen) {
-            if (playingNow != null) {
-                pending = playingNow;
-                pending.resume = true;
-                pending.fresh = false;   // قد تنتهي صلاحية الرابط أثناء الأذان
-            }
-            finishActivity(REQ_PLAYER);
-        }
-        if (web != null) {
-            web.onResume();
-            web.resumeTimers();
-        }
-        // نفس مفتاح tick كي لا يتكرر الأذان إن استيقظت الصفحة وأطلقته
-        js("(function(){try{var p=lp(Date.now()),k='" + key + "',"
-                + "k2=p.y+'-'+p.m+'-'+p.d+'-'+k;"
-                + "if(adhanOn||lastAdhan===k2)return;lastAdhan=k2;triggerAdhan(NAMES[k]);}"
-                + "catch(e){}})()");
-        adhanHandler.removeCallbacks(adhanGuard);
-        adhanHandler.postDelayed(adhanGuard, 20000);
     }
 
     @Override
@@ -468,7 +354,6 @@ public class MainActivity extends Activity {
 
         web.loadUrl(START_URL);
         web.requestFocus();
-        adhanHandler.postDelayed(adhanWatch, 2000);
     }
 
     /** يفتح أول لانشر في الجهاز غير هذا التطبيق. إن لم يوجد يبقى التطبيق ظاهراً. */
@@ -592,8 +477,8 @@ public class MainActivity extends Activity {
             JSONArray arr = new JSONArray();
             arr.put(cachedDirect);
             String host = Uri.parse(pageUrl).getHost();
-            openPlayer(new Playback(title != null ? title : (host == null ? "فيديو" : host),
-                    arr.toString(), true, maxHeight, pageUrl));
+            openPlayer(title != null ? title : (host == null ? "فيديو" : host),
+                    arr.toString(), true, maxHeight);
             return;
         }
         startExtract(pageUrl, title, maxHeight);
@@ -741,13 +626,8 @@ public class MainActivity extends Activity {
         startExtract(pageUrl, title, 0);
     }
 
-    private void startExtract(final String pageUrl, final String title, final int maxHeight) {
-        startExtract(pageUrl, title, maxHeight, false);
-    }
-
     /** maxHeight > 0: يُفضَّل الرابط الأعلى جودة دون هذا الارتفاع، ويُحدَّد به سقف المشغّل. */
-    private void startExtract(final String pageUrl, final String title, final int maxHeight,
-            final boolean resume) {
+    private void startExtract(final String pageUrl, final String title, final int maxHeight) {
         if (web == null) return;
         extractDialog = new AlertDialog.Builder(this)
                 .setTitle("جارٍ استخراج رابط الفيديو")
@@ -770,11 +650,8 @@ public class MainActivity extends Activity {
                 return;
             }
             String host = Uri.parse(pageUrl).getHost();
-            Playback p = new Playback(title != null ? title : (host == null ? "فيديو" : host),
-                    new JSONArray(entries).toString(), true, maxHeight, pageUrl);
-            p.resume = resume;
-            p.fresh = true;
-            openPlayer(p);
+            openPlayer(title != null ? title : (host == null ? "فيديو" : host),
+                    new JSONArray(entries).toString(), true, maxHeight);
         });
         extractor.start();
     }
@@ -800,63 +677,27 @@ public class MainActivity extends Activity {
         if (on) web.requestFocus();
     }
 
-    /** ما يلزم لإعادة فتح المشغّل بعد الأذان. */
-    private static final class Playback {
-        final String title;
-        final String urls;
-        final boolean nativeOnly;
-        final int maxHeight;
-        /** صفحة الفيديو في «تشغيل من رابط»، أو null للبث المباشر. */
-        final String pageUrl;
-        /** يتابع من الموضع المحفوظ. */
-        boolean resume;
-        /** الروابط مستخرجة الآن، فلا يُعاد استخراجها إن فشلت (يمنع التكرار بلا نهاية). */
-        boolean fresh;
-
-        Playback(String title, String urls, boolean nativeOnly, int maxHeight, String pageUrl) {
-            this.title = title;
-            this.urls = urls;
-            this.nativeOnly = nativeOnly;
-            this.maxHeight = maxHeight;
-            this.pageUrl = pageUrl;
-        }
-    }
-
     private void openPlayer(String title, String urlsJson) {
-        openPlayer(new Playback(title, urlsJson, false, 0, null));
+        openPlayer(title, urlsJson, false);
     }
 
-    private void openPlayer(Playback p) {
+    private void openPlayer(String title, String urlsJson, boolean nativeOnly) {
+        openPlayer(title, urlsJson, nativeOnly, 0);
+    }
+
+    private void openPlayer(String title, String urlsJson, boolean nativeOnly, int maxHeight) {
         if (playerOpen) return;
-        // جهز الرابط أثناء الأذان: يُفتح بعد انتهائه
-        if (adhanActive) {
-            pending = p;
-            return;
-        }
         Intent i = new Intent(this, PlayerActivity.class);
-        i.putExtra(PlayerActivity.EXTRA_TITLE, p.title);
-        i.putExtra(PlayerActivity.EXTRA_URLS, p.urls);
-        i.putExtra(PlayerActivity.EXTRA_NATIVE_ONLY, p.nativeOnly);
-        if (p.maxHeight > 0) i.putExtra(PlayerActivity.EXTRA_MAX_HEIGHT, p.maxHeight);
-        i.putExtra(PlayerActivity.EXTRA_RESUME, p.resume);
-        i.putExtra(PlayerActivity.EXTRA_CAN_REEXTRACT, p.resume && !p.fresh && p.pageUrl != null);
+        i.putExtra(PlayerActivity.EXTRA_TITLE, title);
+        i.putExtra(PlayerActivity.EXTRA_URLS, urlsJson);
+        i.putExtra(PlayerActivity.EXTRA_NATIVE_ONLY, nativeOnly);
+        if (maxHeight > 0) i.putExtra(PlayerActivity.EXTRA_MAX_HEIGHT, maxHeight);
         try {
             startActivityForResult(i, REQ_PLAYER);
             playerOpen = true;
-            playingNow = p;
         } catch (Exception e) {
             toast("تعذّر فتح المشغّل");
         }
-    }
-
-    /** يعيد فتح القناة أو الفيلم الذي أغلقه الأذان. */
-    private void resumePending() {
-        if (pending == null || adhanActive) return;
-        // المشغّل السابق لم يُغلق بعد: تُعاد المحاولة من onResume
-        if (playerOpen) return;
-        Playback p = pending;
-        pending = null;
-        openPlayer(p);
     }
 
     @Override
@@ -874,10 +715,6 @@ public class MainActivity extends Activity {
                     toast("المشغّل المدمج: " + error + "\nجارٍ تجربة WebView");
                 }
                 js("if(window.nativeVideoFallback){nativeVideoFallback();}");
-            } else if (resultCode == PlayerActivity.RESULT_REEXTRACT
-                    && playingNow != null && playingNow.pageUrl != null) {
-                // انتهت صلاحية الرابط أثناء الأذان: يُستخرج من جديد ويُتابَع الفيلم
-                startExtract(playingNow.pageUrl, playingNow.title, playingNow.maxHeight, true);
             }
         } else if (requestCode == REQ_HOME_ROLE) {
             // بعض الأجهزة ترفض الطلب فوراً دون عرض أي نافذة: نفتح الإعدادات
@@ -992,8 +829,6 @@ public class MainActivity extends Activity {
                 js("if(window.nativeVideoCrashed){nativeVideoCrashed();}");
             }
         }
-        // انتهى الأذان قبل أن يُغلق المشغّل
-        resumePending();
         // تحديث حالة صفوف الإعدادات بعد العودة من إعدادات النظام
         js("if(typeof scr!=='undefined'&&scr==='settings'){renderSettings();}");
     }
@@ -1041,7 +876,6 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        adhanHandler.removeCallbacksAndMessages(null);
         if (movies != null) {
             movies.destroy();
             movies = null;
