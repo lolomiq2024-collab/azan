@@ -4,25 +4,51 @@ on:
   workflow_dispatch:
     inputs:
       input_file:
-        description: "ملف الإدخال (الافتراضي: channels/extract_list.json)"
+        description: "ملف الأفلام (الافتراضي: channels/extract_list.json)"
         required: false
         default: "channels/extract_list.json"
+        type: string
+      series_file:
+        description: "ملف المسلسلات (الافتراضي: channels/series_list.json)"
+        required: false
+        default: "channels/series_list.json"
         type: string
       output_file:
         description: "ملف الإخراج (الافتراضي: channels/links.json)"
         required: false
         default: "channels/links.json"
         type: string
+      tmdb_only:
+        description: "اختياري: رقم TMDB لفيلم أو مسلسل واحد للاختبار السريع"
+        required: false
+        default: ""
+        type: string
+      force_refresh:
+        description: "إعادة استخراج كل الروابط وتجاهل الفحص الذكي"
+        required: false
+        default: false
+        type: boolean
       wait_seconds:
-        description: "ثواني الانتظار لكل صفحة في وضع المتصفح"
+        description: "ثواني الانتظار لكل صفحة في المتصفح"
         required: false
         default: "8"
         type: string
       use_browser:
-        description: "استخدام المتصفح كاحتياطي عند فشل yt-dlp"
+        description: "استخدام المتصفح للاستخراج"
         required: false
         default: true
         type: boolean
+
+  schedule:
+    # يعمل تلقائياً كل 6 ساعات
+    - cron: "15 */6 * * *"
+
+  push:
+    branches:
+      - main
+    paths:
+      - "channels/extract_list.json"
+      - "channels/series_list.json"
 
 permissions:
   contents: write
@@ -43,8 +69,12 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r tools/requirements.txt
-          if [ "${{ inputs.use_browser }}" = "true" ]; then
+          if [ -f tools/requirements.txt ]; then
+            pip install -r tools/requirements.txt
+          else
+            pip install playwright
+          fi
+          if [ "${{ inputs.use_browser != false }}" = "true" ]; then
             python -m playwright install --with-deps chromium
           fi
 
@@ -52,25 +82,41 @@ jobs:
         env:
           PYTHONPATH: .
         run: |
+          IN_MOVIES="${{ inputs.input_file || 'channels/extract_list.json' }}"
+          IN_SERIES="${{ inputs.series_file || 'channels/series_list.json' }}"
+          OUT_FILE="${{ inputs.output_file || 'channels/links.json' }}"
+          WAIT_SEC="${{ inputs.wait_seconds || '8' }}"
+
           EXTRA=""
-          if [ "${{ inputs.use_browser }}" != "true" ]; then EXTRA="--no-browser"; fi
+          if [ "${{ inputs.use_browser }}" = "false" ]; then
+            EXTRA="$EXTRA --no-browser"
+          fi
+          if [ "${{ inputs.force_refresh }}" = "true" ]; then
+            EXTRA="$EXTRA --force"
+          fi
+          if [ -n "${{ inputs.tmdb_only }}" ]; then
+            EXTRA="$EXTRA --tmdb ${{ inputs.tmdb_only }}"
+          fi
+
           python tools/batch_extract.py \
-            --input "${{ inputs.input_file }}" \
-            --output "${{ inputs.output_file }}" \
-            --wait "${{ inputs.wait_seconds }}" \
+            --input "$IN_MOVIES" \
+            --series-input "$IN_SERIES" \
+            --output "$OUT_FILE" \
+            --wait "$WAIT_SEC" \
             $EXTRA
 
       - name: Upload result as artifact
         uses: actions/upload-artifact@v4
         with:
           name: links
-          path: ${{ inputs.output_file }}
+          path: ${{ inputs.output_file || 'channels/links.json' }}
 
       - name: Commit and push result
         run: |
+          OUT_FILE="${{ inputs.output_file || 'channels/links.json' }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "${{ inputs.output_file }}"
+          git add "$OUT_FILE"
           if git diff --staged --quiet; then
             echo "لا توجد تغييرات جديدة للحفظ."
           else
