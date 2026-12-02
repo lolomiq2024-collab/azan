@@ -36,6 +36,7 @@ import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import java.io.File;
+import java.net.URLDecoder;
 import java.util.Iterator;
 import java.util.List;
 
@@ -130,23 +131,25 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> showMovies());
         }
 
-        /** «تشغيل من رابط» و VOD: يعيد القائمة ومعلومات TMDB للصفحة عبر window.__vod(id, list, meta). */
+        /** «تشغيل من رابط» و VOD: يعيد القائمة ومعلومات TMDB للصفحة ويحدّث كاش links.json تلقائياً. */
         @JavascriptInterface
         public void loadVod(final int id) {
             new Thread(() -> {
                 final String list = loadRemote("extract_list.json", "list", false);
                 final String meta = loadRemote("vod_meta.json", "meta", true);
+                loadRemote("links.json", "links", true);
                 runOnUiThread(() -> js("if(window.__vod){window.__vod(" + id + ","
                         + jsString(list) + "," + jsString(meta) + ");}"));
             }).start();
         }
 
-        /** بلاطة series: نسخة من VOD بقائمتها ومعلوماتها الخاصة، وتعيد النتيجة عبر window.__vod نفسها. */
+        /** بلاطة series: نسخة من VOD بقائمتها ومعلوماتها الخاصة، وتحدّث كاش links.json تلقائياً. */
         @JavascriptInterface
         public void loadSeries(final int id) {
             new Thread(() -> {
                 final String list = loadRemote("series_list.json", "slist", false);
                 final String meta = loadRemote("series_meta.json", "smeta", true);
+                loadRemote("links.json", "links", true);
                 runOnUiThread(() -> js("if(window.__vod){window.__vod(" + id + ","
                         + jsString(list) + "," + jsString(meta) + ");}"));
             }).start();
@@ -415,24 +418,41 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** يوحّد الرابط لفك ترميز %XX وتوحيد حالة الأحرف للمقارنة الدقيقة. */
+    private static String normalizeForMatch(String url) {
+        if (url == null) return "";
+        String s = url.trim();
+        try {
+            s = URLDecoder.decode(s, "UTF-8");
+        } catch (Exception ignored) {
+        }
+        return s.toLowerCase(java.util.Locale.ROOT);
+    }
+
     /** يبحث عن direct_url محفوظ في links.json (المخزّن محلياً أو في الذاكرة) لرابط الصفحة المطلوب. */
     private String findDirectUrlInLinks(String pageUrl) {
         if (pageUrl == null || pageUrl.isEmpty()) return null;
         SharedPreferences sp = getSharedPreferences("extract", MODE_PRIVATE);
         String raw = sp.getString("links", null);
+        if (raw == null || raw.isEmpty()) {
+            raw = loadRemote("links.json", "links", true);
+        }
         if (raw == null || raw.isEmpty()) return null;
         try {
             JSONObject rootObj = new JSONObject(raw);
             JSONObject items = rootObj.optJSONObject("items");
             if (items == null) return null;
-            String targetNorm = pageUrl.trim();
+            String targetExact = pageUrl.trim();
+            String targetNorm = normalizeForMatch(pageUrl);
             Iterator<String> keys = items.keys();
             while (keys.hasNext()) {
                 String k = keys.next();
                 JSONObject entry = items.optJSONObject(k);
                 if (entry == null) continue;
                 String epUrl = entry.optString("page_url", "").trim();
-                if (!epUrl.isEmpty() && epUrl.equals(targetNorm)) {
+                boolean matched = (!epUrl.isEmpty() && epUrl.equals(targetExact))
+                        || (!epUrl.isEmpty() && normalizeForMatch(epUrl).equals(targetNorm));
+                if (matched) {
                     String directUrl = entry.optString("direct_url", "").trim();
                     if (directUrl.startsWith("http://") || directUrl.startsWith("https://")) {
                         return directUrl;
