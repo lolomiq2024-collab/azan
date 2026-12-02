@@ -198,6 +198,7 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 .chI.fc{background:#74c7f7;color:#08203f;font-weight:700}
 #chIn{display:block;box-sizing:border-box;width:740px;margin:24px 30px 4px;padding:14px 20px;font-size:32px;border-radius:10px;border:3px solid #55607a;background:#fff;color:#111;direction:rtl;unicode-bidi:plaintext;outline:none;-webkit-user-select:text;user-select:text}
 #chIn.fc{border-color:#74c7f7}
+#vdV,#dgw{touch-action:none}
 #dgw{position:absolute;top:252px;left:0;width:1920px;height:690px;overflow:hidden}
 #dg{position:absolute;top:10px;left:48px;width:1824px;display:flex;flex-wrap:wrap;direction:rtl;-webkit-transition:-webkit-transform .2s;transition:transform .2s}
 #dg .qc{width:440px;height:66px;margin:0 8px 14px;font-size:25px}
@@ -2739,6 +2740,36 @@ document.onkeyup=function(e){
 };
 $('b0').onclick=function(){zone='top';bi=0;S.sound=S.sound?0:1;save();paintHome();};
 $('b1').onclick=function(){zone='top';bi=1;paintHome();openSettings();};
+
+/* ================= اللمس: السحب للأعلى والأسفل في القوائم (حلقات، أفلام، دروس) ================= */
+var SW={on:0,x:0,y:0,moved:0,at:0};
+/* يحرّك القائمة المعروضة n صفاً وينقل التحديد معها. يعيد 0 إن لم تكن هناك قائمة قابلة للسحب */
+function swipeList(){
+  if(scr==='vod'&&VD.view==='grid'&&$('vdG')){return {h:420,go:function(n){
+    var len=VD.items.length,max=Math.max(0,Math.ceil(len/6)-2),top=Math.max(0,Math.min(max,VD.top+n)),row=Math.floor(VD.sel/6),col=VD.sel%6;
+    row=Math.max(top,Math.min(top+1,row));VD.top=top;VD.sel=Math.min(len-1,row*6+col);vodPaint();}};}
+  if(scr==='duroos'&&dv==='list'&&DS!==IPTV&&$('dg')){return {h:80,go:function(n){
+    var len=DS[dsel].items.length,max=Math.max(0,Math.ceil(len/4)-8),top=Math.max(0,Math.min(max,dRow+n)),row=Math.floor(di/4),col=di%4;
+    row=Math.max(top,Math.min(top+7,row));dRow=top;di=Math.min(len-1,row*4+col);dPaint();}};}
+  return 0;
+}
+document.addEventListener('touchstart',function(e){
+  SW.moved=0;SW.on=(e.touches.length===1&&!adhanOn&&swipeList())?1:0;
+  if(SW.on){SW.x=e.touches[0].clientX;SW.y=e.touches[0].clientY;}
+},true);
+document.addEventListener('touchmove',function(e){
+  if(!SW.on)return;
+  var L=swipeList();if(!L)return;
+  if(e.cancelable){e.preventDefault();}
+  var t=e.touches[0],dy=SW.y-t.clientY,k=$('stage').getBoundingClientRect().width/1920,step=Math.max(24,L.h*k*0.6),n;
+  if(Math.abs(dy)>12||Math.abs(t.clientX-SW.x)>12){SW.moved=1;}
+  n=dy>0?Math.floor(dy/step):Math.ceil(dy/step);
+  if(n){L.go(n);SW.y-=n*step;}
+},{capture:true,passive:false});
+document.addEventListener('touchend',function(){if(SW.on&&SW.moved){SW.at=Date.now();}SW.on=0;},true);
+/* السحب لا يُشغّل العنصر الذي بدأ عليه */
+document.addEventListener('click',function(e){if(SW.at&&Date.now()-SW.at<400){SW.at=0;e.stopPropagation();e.preventDefault();}},true);
+document.addEventListener('touchstart',function(){SW.at=0;},true);
 
 /* ================= البدء ================= */
 /* فيديو مشغّل WebView يغطي الشاشة كلها مهما كان تحجيم الواجهة */
