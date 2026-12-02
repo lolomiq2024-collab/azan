@@ -1,7 +1,7 @@
 import argparse
 import json
 import re
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 from playwright.sync_api import sync_playwright
 
@@ -30,7 +30,6 @@ USER_AGENT = (
     "Chrome/120.0.0.0 Safari/537.36"
 )
 
-# عناصر شائعة لزر التشغيل في المشغّلات المختلفة
 PLAY_SELECTORS = [
     ".jw-icon-display",
     ".vjs-big-play-button",
@@ -60,11 +59,24 @@ def clean(text: str) -> str:
     return text.replace("\\/", "/").replace("\\u002F", "/").replace("&amp;", "&")
 
 
+def launch_browser(playwright_instance, headless: bool):
+    for channel in ("chrome", "msedge", None):
+        try:
+            if channel:
+                return playwright_instance.chromium.launch(channel=channel, headless=headless)
+            return playwright_instance.chromium.launch(headless=headless)
+        except Exception:
+            continue
+    raise RuntimeError(
+        "لم يتم العثور على متصفح. ثبّت Google Chrome أو Microsoft Edge، "
+        "أو شغّل: python -m playwright install chromium"
+    )
+
+
 def try_play(page, rounds: int = 2) -> None:
     """يحاول تشغيل الفيديو في الصفحة وفي كل الإطارات (iframes)."""
     for _ in range(rounds):
         for frame in page.frames:
-            # تشغيل مباشر عبر عنصر video إن وُجد
             try:
                 frame.evaluate(
                     "() => document.querySelectorAll('video').forEach(v => "
@@ -95,22 +107,7 @@ def collect(page_url, wait_seconds, headless, max_embeds):
             }
 
     with sync_playwright() as p:
-        browser = None
-        # الأفضل استخدام Chrome أو Edge المثبَّت، وإلا المتصفح المرفق مع Playwright
-        for channel in ("chrome", "msedge", None):
-            try:
-                if channel:
-                    browser = p.chromium.launch(channel=channel, headless=headless)
-                else:
-                    browser = p.chromium.launch(headless=headless)
-                break
-            except Exception:
-                continue
-        if browser is None:
-            raise RuntimeError(
-                "لم يتم العثور على متصفح. ثبّت Google Chrome أو Microsoft Edge، "
-                "أو شغّل: python -m playwright install chromium"
-            )
+        browser = launch_browser(p, headless=headless)
         context = browser.new_context(user_agent=USER_AGENT)
 
         current = {"referer": page_url, "source": "page"}
@@ -131,7 +128,6 @@ def collect(page_url, wait_seconds, headless, max_embeds):
         page.wait_for_timeout(wait_seconds * 1000)
         try_play(page)
 
-        # الروابط الموجودة في HTML الصفحة وإطاراتها
         embeds = []
         for frame in page.frames:
             try:
@@ -143,7 +139,6 @@ def collect(page_url, wait_seconds, headless, max_embeds):
             if frame != page.main_frame and frame.url.startswith("http"):
                 embeds.append(frame.url)
 
-        # روابط iframe المكتوبة في الـ HTML ولم تُحمَّل بعد
         try:
             for src in page.eval_on_selector_all(
                 "iframe[src]", "els => els.map(e => e.getAttribute('src'))"
@@ -156,7 +151,6 @@ def collect(page_url, wait_seconds, headless, max_embeds):
 
         embeds = list(dict.fromkeys(embeds))[:max_embeds]
 
-        # فتح كل مشغّل مضمَّن مباشرة مع referer الصفحة الأصلية
         embed_report = []
         for embed_url in embeds:
             before = len(found)
@@ -214,27 +208,99 @@ def extract_live_links(
         return {"source_url": page_url, "error": str(exc)}
 
 
+def extract_series_episodes(
+    series_url: str,
+    wait_seconds: int = 8,
+    headless: bool = True,
+    extract_videos: bool = False,
+    max_embeds: int = 10,
+) -> dict:
+    """يستخرج روابط صفحات المشاهدة (/watch/) لكل حلقة من صفحة المسلسل."""
+    watch_urls = []
+    seen = set()
+
+    with sync_playwright() as p:
+        browser = launch_browser(p, headless=headless)
+        context = browser.new_context(user_agent=USER_AGENT)
+        page = context.new_page()
+        page.goto(series_url, wait_until="domcontentloaded", timeout=30000)
+        page.wait_for_timeout(wait_seconds * 1000)
+
+        hrefs = page.eval_on_selector_all(
+            "a[href]", "els => els.map(e => e.getAttribute('href'))"
+        )
+        for href in hrefs:
+            if not href:
+                continue
+            full_url = clean(urljoin(series_url, href)).split("#")[0]
+            parsed = urlparse(full_url)
+            if "/watch/" in parsed.path and full_url not in seen:
+                seen.add(full_url)
+                watch_urls.append(full_url)
+
+        browser.close()
+
+    episodes = []
+    for idx, watch_url in enumerate(watch_urls, start=1):
+        ep_item = {
+            "episode": idx,
+            "watch_url": watch_url,
+        }
+        if extract_videos:
+            ep_data = extract_live_links(
+                watch_url,
+                wait_seconds=wait_seconds,
+                headless=headless,
+                max_embeds=max_embeds,
+            )
+            ep_item["videos"] = ep_data.get("videos", [])
+        episodes.append(ep_item)
+
+    return {
+        "series_url": series_url,
+        "total_episodes": len(episodes),
+        "episodes": episodes,
+    }
+
+
 def format_output(data: dict) -> str:
     return json.dumps(data, indent=4, ensure_ascii=False)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description=f"استخراج روابط الفيديو الحية ({' / '.join(SUPPORTED_EXTENSIONS)})"
+        description=f"استخراج روابط الحلقات (watch) وروابط الفيديو ({' / '.join(SUPPORTED_EXTENSIONS)})"
     )
-    parser.add_argument("url", nargs="?", help="رابط الصفحة")
+    parser.add_argument("url", nargs="?", help="رابط صفحة المسلسل أو الحلقة")
     parser.add_argument("--wait", type=int, default=8, help="ثواني الانتظار بعد فتح الصفحة")
     parser.add_argument("--max-embeds", type=int, default=10, help="أقصى عدد من المشغّلات المضمَّنة")
     parser.add_argument("--show", action="store_true", help="إظهار نافذة المتصفح")
+    parser.add_argument(
+        "--extract-videos",
+        action="store_true",
+        help="استخراج روابط الفيديو المباشرة لكل حلقة أيضاً عند إدخال رابط مسلسل",
+    )
     args = parser.parse_args()
 
     target_url = (args.url or input("أدخل رابط الصفحة: ")).strip()
-    data = extract_live_links(
-        target_url,
-        wait_seconds=args.wait,
-        headless=not args.show,
-        max_embeds=args.max_embeds,
-    )
+    parsed_target = urlparse(target_url)
+
+    if "/series/" in parsed_target.path:
+        data = extract_series_episodes(
+            target_url,
+            wait_seconds=args.wait,
+            headless=not args.show,
+            extract_videos=args.extract_videos,
+            max_embeds=args.max_embeds,
+        )
+    else:
+        data = extract_live_links(
+            target_url,
+            wait_seconds=args.wait,
+            headless=not args.show,
+            max_embeds=args.max_embeds,
+        )
+
     output_json = format_output(data)
 
     print("\nالنتيجة بصيغة JSON:")
@@ -246,7 +312,11 @@ if __name__ == "__main__":
 
     print(f"\nتم حفظ النتيجة في الملف: {output_file}")
 
-    # أمر ffmpeg جاهز للنسخ (يفضَّل رابط master)
+    if "episodes" in data:
+        print("\nروابط المشاهدة المستخرجة لكل حلقة:")
+        for ep in data["episodes"]:
+            print(f"- الحلقة {ep['episode']}: {ep['watch_url']}")
+
     streams = [v for v in data.get("videos", []) if v["format"] in SUPPORTED_EXTENSIONS]
     if streams:
         best = next((v for v in streams if "master" in v["url"].lower()), streams[0])
