@@ -332,11 +332,7 @@ var CITIES=[
 
 function rgba(c,a){var n=parseInt(c.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')';}
 var TILES=[
- {id:'kahf',t:'سورة الكهف',s:'مشاري العفاسي',c:['#1aa5ab','#0d6c78'],k:'audio',
-  src:['https://server8.mp3quran.net/afs/018.mp3','https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/018.mp3','http://server8.mp3quran.net/afs/018.mp3']},
  {id:'movies',t:'أفلام ومسلسلات',s:'يوتيوب',c:['#a2909d','#6b596a'],k:'movies'},
- {id:'extract',t:'تشغيل من رابط',s:'الصق رابط صفحة الفيديو',c:['#3e8fd0','#1d4f86'],k:'extract'},
- {id:'radios',t:'الإذاعات',s:'بث مباشر',c:['#b43fcb','#681a8c'],k:'radios'},
  {id:'iptv',t:'IPTV',s:'بث مباشر • أفلام • مسلسلات',c:['#e0457b','#8a1c4f'],k:'iptv'},
  {id:'quran',t:'القرآن الكريم',s:'بصوت القراء',c:['#14937f','#0b5560'],k:'quran'},
  {id:'duroos',t:'دروس إسلامية',s:'الشعراوي • العوضي • والمزيد',c:['#c98a2c','#7a4510'],k:'duroos'},
@@ -405,7 +401,7 @@ var ADHKAR={
 /* ================= أدوات ================= */
 function $(id){return document.getElementById(id);}
 function pad(n){return n<10?'0'+n:''+n;}
-var S={city:0,sound:1,bg:'auto',lang:'en',hj:1,qr:0,qs:1};
+var S={city:2,sound:1,bg:'sharjah',lang:'ar',hj:1,qr:0,qs:1};
 try{var raw=localStorage.getItem('azanS');if(raw){var o=JSON.parse(raw),kk;for(kk in o){S[kk]=o[kk];}}}catch(e){}
 function save(){try{localStorage.setItem('azanS',JSON.stringify(S));}catch(e){}}
 function city(){return CITIES[S.city]||CITIES[0];}
@@ -2753,13 +2749,21 @@ function vFull(w,h,k){
 }
 function fit(){var de=document.documentElement,w=de.clientWidth||window.innerWidth||1920,h=de.clientHeight||window.innerHeight||1080,k=Math.min(w/1920,h/1080),t='translate('+((w-1920*k)/2)+'px,'+((h-1080*k)/2)+'px) scale('+k+')',st=$('stage').style;st.webkitTransform=t;st.transform=t;vFull(w,h,k);}
 window.onresize=fit;window.onorientationchange=fit;
+/* الإعدادات الرئيسية: تُطبَّق مرة واحدة حتى على النسخ المثبتة، وبعدها يبقى ما يختاره المستخدم */
+function applyMainDefaults(){
+  if(S.dv===1)return;
+  var i;
+  for(i=0;i<CITIES.length;i++){if(CITIES[i].n==='إربد'){S.city=i;}}
+  for(i=0;i<RECS.length;i++){if(RECS[i].id==='abkr'){S.qr=i;}}
+  S.bg='sharjah';S.lang='ar';S.dv=1;save();
+}
 (function init(){
+  applyMainDefaults();
   fit();
   initScenes();
   renderTiles();
   var now=Date.now(),p=lp(now),t=calcTimes(city(),p.y,p.m,p.d,CFG.adj);
-  if(p.wd===5){ti=tidx('kahf');}
-  else if(now>=t.fajr&&now<t.dhuhr){ti=tidx('sab');}
+  if(now>=t.fajr&&now<t.dhuhr){ti=tidx('sab');}
   else if(now>=t.asr&&now<t.isha){ti=tidx('mas');}
   else{ti=tidx('movies');}
   tick();
