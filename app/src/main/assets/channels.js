@@ -10,9 +10,10 @@
     "https://raw.githubusercontent.com/lolomiq2024-collab/azan/Tg-backup/channels/live.m3u"
   ];
 
-  const CAT_KEYWORDS = [
+  const CAT_GROUPS = [
     {
       idx: 0,
+      label: "Islamic",
       keywords: [
         "إسلام", "اسلام", "قرآن", "قران", "ديني", "سنة", "سنه",
         "تفسير", "دعوة", "مكة", "المدينة", "رسالة", "الرسالة",
@@ -21,6 +22,7 @@
     },
     {
       idx: 2,
+      label: "Sports",
       keywords: [
         "رياض", "كرة", "ملاعب", "sport", "sports",
         "bein", "ssc", "alkass", "football", "soccer"
@@ -28,6 +30,7 @@
     },
     {
       idx: 3,
+      label: "Kids",
       keywords: [
         "أطفال", "اطفال", "كرتون", "صغار", "kids",
         "cartoon", "children", "baby", "spacetoon", "mbc3"
@@ -35,6 +38,7 @@
     },
     {
       idx: 1,
+      label: "Arabic",
       keywords: [
         "عرب", "أخبار", "اخبار", "دراما", "عامة",
         "أردن", "اردن", "سوري", "لبنان", "مصر", "خليج",
@@ -70,31 +74,32 @@
     }
   }
 
-  function detectCategoryIndex(groupTitle, channelName) {
+  function detectCategory(groupTitle, channelName) {
     const text = `${groupTitle || ""} ${channelName || ""}`.toLowerCase();
-    for (const rule of CAT_KEYWORDS) {
+    for (const rule of CAT_GROUPS) {
       if (rule.keywords.some((kw) => text.includes(kw.toLowerCase()))) {
-        return rule.idx;
+        return rule;
       }
     }
-    return 1;
+    return CAT_GROUPS[3]; // Arabic (1)
   }
 
-  function parseM3UToOwnItems(m3uText) {
+  function normalizeM3UForOwnParse(m3uText) {
     const lines = fixMojibake(String(m3uText || "")).split(/\r?\n/);
-    const items = [];
-    let current = null;
+    const out = ["#EXTM3U"];
+    let curTitle = "";
+    let curGroup = "Arabic";
+    let curOpts = [];
 
-    function flush() {
-      if (current && current.t && current.u.length) {
-        items.push({
-          t: current.t,
-          c: current.c,
-          u: current.u.slice(0, 6),
-          pk: ""
-        });
+    function flushUrl(urlLine) {
+      if (!curTitle || !/^https?:\/\//i.test(urlLine)) return;
+      const safeGroup = curGroup.replace(/"/g, "");
+      const safeTitle = curTitle.replace(/[\r\n]+/g, " ").trim();
+      out.push(`#EXTINF:-1 group-title="${safeGroup}",${safeTitle}`);
+      for (let i = 0; i < curOpts.length; i++) {
+        out.push(curOpts[i]);
       }
-      current = null;
+      out.push(urlLine.trim());
     }
 
     for (let i = 0; i < lines.length; i++) {
@@ -102,43 +107,26 @@
       if (!line) continue;
 
       if (line.startsWith("#EXTINF:")) {
-        flush();
+        curOpts = [];
         const commaIdx = line.lastIndexOf(",");
-        const title = commaIdx !== -1 ? fixMojibake(line.slice(commaIdx + 1).trim()) : "";
+        curTitle = commaIdx !== -1 ? fixMojibake(line.slice(commaIdx + 1).trim()) : "";
         const grpMatch = line.match(/group-title="([^"]*)"/i);
-        const grp = grpMatch && grpMatch[1] ? fixMojibake(grpMatch[1].trim()) : "";
-        current = {
-          t: title,
-          c: detectCategoryIndex(grp, title),
-          u: [],
-          _hdr: {}
-        };
-      } else if (line.startsWith("#EXTVLCOPT:") && current) {
-        const opt = line.slice("#EXTVLCOPT:".length).trim();
-        const lower = opt.toLowerCase();
-        if (lower.startsWith("http-referrer=")) {
-          current._hdr.Referer = opt.slice("http-referrer=".length).trim();
-        } else if (lower.startsWith("http-user-agent=")) {
-          current._hdr["User-Agent"] = opt.slice("http-user-agent=".length).trim();
-        }
+        const rawGrp = grpMatch && grpMatch[1] ? fixMojibake(grpMatch[1].trim()) : "";
+        const cat = detectCategory(rawGrp, curTitle);
+        curGroup = rawGrp || cat.label;
+      } else if (line.startsWith("#EXTVLCOPT:")) {
+        curOpts.push(line);
       } else if (line.startsWith("#")) {
-        if (line.startsWith("# =====") && current) {
-          flush();
+        if (line.startsWith("# =====")) {
+          curTitle = "";
+          curOpts = [];
         }
-      } else if (current && /^https?:\/\//i.test(line)) {
-        const hdrSuffix =
-          current._hdr.Referer || current._hdr["User-Agent"]
-            ? "|hdr:" + encodeURIComponent(JSON.stringify(current._hdr))
-            : "";
-        const entryUrl = line + hdrSuffix;
-        if (current.u.indexOf(entryUrl) === -1 && current.u.length < 6) {
-          current.u.push(entryUrl);
-        }
+      } else if (/^https?:\/\//i.test(line)) {
+        flushUrl(line);
       }
     }
 
-    flush();
-    return items;
+    return out.length > 1 ? out.join("\n") : "";
   }
 
   function fetchSourceText(url) {
@@ -172,51 +160,90 @@
     });
   }
 
-  function syncCacheAndUI(parsedItems) {
+  function forceFullRefresh() {
     try {
-      if (Array.isArray(parsedItems) && parsedItems.length) {
-        localStorage.setItem("iptv_cache8", JSON.stringify(parsedItems));
-        window.IP_LAST = parsedItems;
+      if (typeof window.ipMerge === "function") {
+        const baseList = []
+          .concat(Array.isArray(window.IP_LAST) ? window.IP_LAST : [])
+          .concat(Array.isArray(window.IP_SEED) ? window.IP_SEED : []);
+        window.ipMerge(baseList);
       }
     } catch (_) {}
 
     try {
-      if (typeof window.ipMerge === "function" && Array.isArray(window.IP_LAST) && Array.isArray(window.IP_SEED)) {
-        window.ipMerge(window.IP_LAST.concat(window.IP_SEED));
+      if (typeof window.ipRebuild === "function") {
+        window.ipRebuild();
       }
     } catch (_) {}
 
-    ["ipRefresh", "chPaint"].forEach(function (fnName) {
-      if (typeof window[fnName] === "function") {
-        try {
-          window[fnName]();
-        } catch (_) {}
+    try {
+      if (Array.isArray(window.IP_ALL)) {
+        const flatAll = [];
+        for (let c = 0; c < window.IP_ALL.length; c++) {
+          const items = (window.IP_ALL[c] && window.IP_ALL[c].items) || [];
+          for (let j = 0; j < items.length; j++) {
+            const it = items[j];
+            const urls = Array.isArray(it.u) ? it.u : it.a ? it.a : [];
+            if (it.t && urls.length) {
+              flatAll.push({
+                t: it.t,
+                u: urls[0],
+                c: c,
+                k: it.pk || "",
+                r: 50
+              });
+            }
+          }
+        }
+        if (flatAll.length) {
+          localStorage.setItem("iptv_cache8", JSON.stringify(flatAll.slice(0, 2500)));
+        }
       }
-    });
+    } catch (_) {}
+
+    try {
+      if (typeof window.ipRefresh === "function") {
+        window.ipRefresh();
+      }
+    } catch (_) {}
+
+    try {
+      if (
+        window.scr === "duroos" &&
+        window.dv === "menu" &&
+        typeof window.openDuroos === "function" &&
+        (window.DS === window.IPTV ||
+          window.DS === window.IPTOP ||
+          window.DS === window.IPMOV ||
+          window.DS === window.IPSER)
+      ) {
+        const safeSel = Math.max(0, Math.min(Number(window.dsel) || 0, (window.DS && window.DS.length ? window.DS.length - 1 : 0)));
+        window.openDuroos("menu", safeSel, window.DS);
+      } else if (typeof window.dPaint === "function") {
+        window.dPaint();
+      }
+    } catch (_) {}
   }
 
   function applyM3UText(rawText) {
-    const cleanText = fixMojibake(String(rawText || "")).trim();
-    if (!cleanText || cleanText.indexOf("#EXTINF:") === -1) return false;
+    const normalized = normalizeM3UForOwnParse(rawText);
+    if (!normalized) return false;
 
     try {
-      localStorage.setItem("ip_own1", cleanText);
+      localStorage.setItem("ip_own1", normalized);
     } catch (_) {}
-
-    const parsedItems = parseM3UToOwnItems(cleanText);
-    if (!parsedItems.length) return false;
 
     if (typeof window.ownUse === "function") {
       try {
-        window.ownUse(cleanText);
+        window.ownUse(normalized);
+      } catch (_) {}
+    } else if (typeof window.ownParse === "function") {
+      try {
+        window.IP_OWN = window.ownParse(normalized);
       } catch (_) {}
     }
 
-    if (Array.isArray(window.IP_OWN)) {
-      window.IP_OWN = parsedItems;
-    }
-
-    syncCacheAndUI(parsedItems);
+    forceFullRefresh();
     return true;
   }
 
@@ -241,7 +268,7 @@
 
   function init() {
     const waitReady = () => {
-      if (typeof window.ownUse === "function" || typeof window.ipMerge === "function") {
+      if (typeof window.ipMerge === "function" || typeof window.ownUse === "function") {
         runSync();
         setTimeout(runSync, 1500);
       } else {
