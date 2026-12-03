@@ -33,7 +33,7 @@ import java.util.regex.Pattern;
 /**
  * مستخرج روابط الفيديو (نسخة أندرويد من أداة extractor.py).
  *
- * يفتح الصفحة في WebView مخفي، ويلتقط من طلبات الشبكة أي رابط mp4 / m3u8 / m3u،
+ * يفتح الصفحة في WebView مخفي، ويلتقط من طلبات الشبكة أي رابط mp4 / mkv / m3u8 / m3u،
  * ثم يدخل كل مشغّل مضمَّن (iframe) مع Referer الصفحة ويحاول الضغط على زر التشغيل.
  * النتيجة قائمة روابط جاهزة للمشغّل (PlayerActivity): كل رابط بصيغة url|hdr:ref=..&ua=..
  */
@@ -45,7 +45,7 @@ final class LinkExtractor {
     }
 
     private static final Pattern VIDEO = Pattern.compile(
-            "https?://[^\\s\"'<>\\\\]+?\\.(?:mp4|m3u8|m3u)(?:[?#][^\\s\"'<>\\\\]*)?",
+            "https?://[^\\s\"'<>\\\\]+?\\.(?:mp4|mkv|m3u8|m3u)(?:[?#][^\\s\"'<>\\\\]*)?",
             Pattern.CASE_INSENSITIVE);
 
     private static final int MAX_EMBEDS = 10;
@@ -178,7 +178,7 @@ final class LinkExtractor {
         int q = path.indexOf('?');
         if (q > 0) path = path.substring(0, q);
         path = path.toLowerCase(Locale.ROOT);
-        return path.endsWith(".m3u8") || path.endsWith(".mp4") || path.endsWith(".m3u");
+        return path.endsWith(".m3u8") || path.endsWith(".mp4") || path.endsWith(".mkv") || path.endsWith(".m3u");
     }
 
     /** يُستدعى من خيط الشبكة. */
