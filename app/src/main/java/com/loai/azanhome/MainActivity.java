@@ -262,7 +262,23 @@ public class MainActivity extends Activity {
         /** يشغّل قناة بث مباشر في المشغّل المستقل. urlsJson: مصفوفة روابط. */
         @JavascriptInterface
         public void playLive(final String title, final String urlsJson) {
-            runOnUiThread(() -> openPlayer(title, urlsJson));
+            runOnUiThread(() -> {
+                if (web == null) {
+                    openPlayer(title, urlsJson);
+                    return;
+                }
+                web.evaluateJavascript(
+                        "(function(){try{return JSON.stringify(window.__lastChannelHeaders||{});}catch(e){return '{}';}})()",
+                        val -> {
+                            String hdrJson = "{}";
+                            try {
+                                Object parsed = new org.json.JSONTokener(val).nextValue();
+                                if (parsed instanceof String) hdrJson = (String) parsed;
+                            } catch (Throwable ignored) {
+                            }
+                            openPlayerWithHeaders(title, urlsJson, hdrJson);
+                        });
+            });
         }
 
         /** يغلق المشغّل (مثلاً عند الأذان). */
@@ -826,6 +842,8 @@ public class MainActivity extends Activity {
         boolean resume;
         /** الروابط مستخرجة الآن، فلا يُعاد استخراجها إن فشلت (يمنع التكرار بلا نهاية). */
         boolean fresh;
+        /** ترويسات HTTP (مثل Referer و User-Agent) بصيغة JSON. */
+        String headersJson;
 
         Playback(String title, String urls, boolean nativeOnly, int maxHeight, String pageUrl) {
             this.title = title;
@@ -837,7 +855,13 @@ public class MainActivity extends Activity {
     }
 
     private void openPlayer(String title, String urlsJson) {
-        openPlayer(new Playback(title, urlsJson, false, 0, null));
+        openPlayerWithHeaders(title, urlsJson, null);
+    }
+
+    private void openPlayerWithHeaders(String title, String urlsJson, String headersJson) {
+        Playback p = new Playback(title, urlsJson, false, 0, null);
+        p.headersJson = headersJson;
+        openPlayer(p);
     }
 
     private void openPlayer(Playback p) {
@@ -850,6 +874,9 @@ public class MainActivity extends Activity {
         Intent i = new Intent(this, PlayerActivity.class);
         i.putExtra(PlayerActivity.EXTRA_TITLE, p.title);
         i.putExtra(PlayerActivity.EXTRA_URLS, p.urls);
+        if (p.headersJson != null && !p.headersJson.isEmpty()) {
+            i.putExtra(PlayerActivity.EXTRA_HEADERS, p.headersJson);
+        }
         i.putExtra(PlayerActivity.EXTRA_NATIVE_ONLY, p.nativeOnly);
         if (p.maxHeight > 0) i.putExtra(PlayerActivity.EXTRA_MAX_HEIGHT, p.maxHeight);
         i.putExtra(PlayerActivity.EXTRA_RESUME, p.resume);
@@ -969,8 +996,8 @@ public class MainActivity extends Activity {
     private void immersive() {
         getWindow().getDecorView().setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_FULLSCREEN
                         | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                         | View.SYSTEM_UI_FLAG_FULLSCREEN
                         | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
