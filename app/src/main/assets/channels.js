@@ -7,28 +7,31 @@
     "https://raw.githubusercontent.com/lolomiq2024-collab/azan/main/channels/links.json"
   ];
 
-  const CATEGORY_RULES = [
+  const ID_RULES = [
     {
-      target: "قنوات إسلامية",
-      keywords: ["إسلام", "اسلام", "قرآن", "قران", "ديني", "سنة", "مكة", "المدينة", "islamic", "quran"]
+      id: "ip_is",
+      fallbackTitle: "قنوات إسلامية",
+      keywords: ["إسلام", "اسلام", "قرآن", "قران", "ديني", "سنة", "مكة", "المدينة", "islamic", "quran", "sunnah"]
     },
     {
-      target: "القنوات العربية",
-      keywords: ["عرب", "أخبار", "اخبار", "دراما", "عامة", "arabic", "news"]
+      id: "ip_spt",
+      fallbackTitle: "القنوات الرياضية",
+      keywords: ["رياض", "كرة", "ملاعب", "sport", "sports", "bein", "ssc", "alkass", "football"]
     },
     {
-      target: "القنوات الرياضية",
-      keywords: ["رياض", "كرة", "ملاعب", "sport", "sports", "bein", "ssc", "alkass"]
+      id: "ip_kid",
+      fallbackTitle: "قنوات الأطفال",
+      keywords: ["أطفال", "اطفال", "كرتون", "صغار", "kids", "cartoon", "children", "baby"]
     },
     {
-      target: "قنوات الأطفال",
-      keywords: ["أطفال", "اطفال", "كرتون", "صغار", "kids", "cartoon", "children"]
+      id: "ip_ar",
+      fallbackTitle: "القنوات العربية",
+      keywords: ["عرب", "أخبار", "اخبار", "دراما", "عامة", "arabic", "news", "jordan", "syria", "lebanon", "egypt"]
     }
   ];
 
   let nfCounter = 1;
   const nfCallbacks = Object.create(null);
-  const channelMetaByTitle = Object.create(null);
 
   window.__nf = function (id, text) {
     const fn = nfCallbacks[id];
@@ -134,35 +137,37 @@
       .filter(Boolean);
   }
 
-  function matchSectionTitle(rawCat) {
+  function resolveTargetRule(rawCat) {
     const clean = String(rawCat || "").toLowerCase().trim();
-    for (const rule of CATEGORY_RULES) {
+    for (const rule of ID_RULES) {
       if (rule.keywords.some((kw) => clean.includes(kw.toLowerCase()))) {
-        return rule.target;
+        return rule;
       }
     }
-    return rawCat && String(rawCat).trim() ? String(rawCat).trim() : "القنوات العربية";
+    return ID_RULES[3]; // ip_ar افتراضياً
   }
 
-  function findOrCreateSection(sectionTitle) {
-    if (!Array.isArray(window.DS)) return null;
-    let sec = window.DS.find((d) => d && String(d.t || "").trim() === sectionTitle);
-    if (!sec) {
-      sec = window.DS.find(
-        (d) => d && String(d.t || "").toLowerCase().includes(sectionTitle.toLowerCase())
-      );
+  function findTargetObjectsById(targetId) {
+    const found = [];
+    const candidates = [window.DS, window.IPTV, window.IP_SEED, window.IP_LAST];
+
+    for (const arr of candidates) {
+      if (!Array.isArray(arr)) continue;
+      for (const entry of arr) {
+        if (!entry || typeof entry !== "object") continue;
+        if (entry.id === targetId || entry.k === targetId) {
+          found.push(entry);
+        }
+        if (Array.isArray(entry.items)) {
+          for (const sub of entry.items) {
+            if (sub && typeof sub === "object" && (sub.id === targetId || sub.k === targetId)) {
+              found.push(sub);
+            }
+          }
+        }
+      }
     }
-    if (!sec) {
-      sec = {
-        id: "cat_" + sectionTitle.replace(/\s+/g, "_"),
-        t: sectionTitle,
-        live: true,
-        items: []
-      };
-      window.DS.push(sec);
-    }
-    if (!Array.isArray(sec.items)) sec.items = [];
-    return sec;
+    return found;
   }
 
   function playChannel(ch) {
@@ -178,38 +183,51 @@
     }
   }
 
-  function injectIntoSections(channels) {
-    if (!Array.isArray(window.DS) || !channels.length) return;
+  function refreshUI() {
+    const fns = ["chPaint", "renderLive", "drawLive", "paintCards", "renderCards"];
+    for (const name of fns) {
+      if (typeof window[name] === "function") {
+        try {
+          window[name]();
+        } catch (_) {}
+      }
+    }
+  }
+
+  function injectChannels(channels) {
+    if (!Array.isArray(channels) || !channels.length) return;
+
+    let addedAny = false;
 
     channels.forEach((ch, idx) => {
-      const secTitle = matchSectionTitle(ch.cat);
-      const sec = findOrCreateSection(secTitle);
-      if (!sec) return;
+      const rule = resolveTargetRule(ch.cat);
+      const targets = findTargetObjectsById(rule.id);
 
-      channelMetaByTitle[ch.name] = ch;
-
-      const existingIdx = sec.items.findIndex((it) => it && it.t === ch.name);
-      const itemObj = {
-        id: "ext_ch_" + idx + "_" + ch.name,
-        t: ch.name,
-        u: ch.urls,
-        live: true,
-        f: function () {
-          playChannel(ch);
+      targets.forEach((targetObj) => {
+        if (!Array.isArray(targetObj.items)) {
+          targetObj.items = [];
         }
-      };
-
-      if (existingIdx >= 0) {
-        sec.items[existingIdx] = Object.assign({}, sec.items[existingIdx], itemObj);
-      } else {
-        sec.items.push(itemObj);
-      }
+        const title = ch.name;
+        const exists = targetObj.items.some(
+          (it) => it && ((typeof it === "string" && it === title) || it.t === title || it.name === title)
+        );
+        if (!exists) {
+          targetObj.items.push({
+            id: rule.id + "_ext_" + idx + "_" + title,
+            t: title,
+            u: ch.urls,
+            live: 1,
+            f: function () {
+              playChannel(ch);
+            }
+          });
+          addedAny = true;
+        }
+      });
     });
 
-    if (typeof window.chPaint === "function") {
-      try {
-        window.chPaint();
-      } catch (_) {}
+    if (addedAny) {
+      refreshUI();
     }
   }
 
@@ -221,7 +239,7 @@
       const txt = await fetchRemoteText(src);
       const parsed = normalizeChannels(txt);
       if (parsed.length) {
-        injectIntoSections(parsed);
+        injectChannels(parsed);
         return;
       }
     }
@@ -230,7 +248,7 @@
       window.__links = function (_id, linksJson) {
         const parsed = normalizeChannels(linksJson);
         if (parsed.length) {
-          injectIntoSections(parsed);
+          injectChannels(parsed);
         }
       };
       window.HomeBridge.loadLinks(1);
@@ -239,7 +257,13 @@
 
   function init() {
     const tryInject = () => {
-      if (Array.isArray(window.DS)) {
+      const hasTargets =
+        findTargetObjectsById("ip_is").length > 0 ||
+        findTargetObjectsById("ip_ar").length > 0 ||
+        findTargetObjectsById("ip_spt").length > 0 ||
+        findTargetObjectsById("ip_kid").length > 0;
+
+      if (hasTargets) {
         loadChannels();
       } else {
         setTimeout(tryInject, 300);
