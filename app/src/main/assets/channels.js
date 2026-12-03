@@ -1,37 +1,18 @@
 (function () {
   "use strict";
 
-  const STORAGE_URL_KEY = "azan_ch_source_url";
-  const DEFAULT_SOURCES = [
-    "https://raw.githubusercontent.com/lolomiq2024-collab/azan/main/channels/iptv_links.json",
-    "https://raw.githubusercontent.com/lolomiq2024-collab/azan/main/channels/links.json"
-  ];
-
-  const ID_RULES = [
-    {
-      id: "ip_is",
-      fallbackTitle: "قنوات إسلامية",
-      keywords: ["إسلام", "اسلام", "قرآن", "قران", "ديني", "سنة", "مكة", "المدينة", "islamic", "quran", "sunnah"]
-    },
-    {
-      id: "ip_spt",
-      fallbackTitle: "القنوات الرياضية",
-      keywords: ["رياض", "كرة", "ملاعب", "sport", "sports", "bein", "ssc", "alkass", "football"]
-    },
-    {
-      id: "ip_kid",
-      fallbackTitle: "قنوات الأطفال",
-      keywords: ["أطفال", "اطفال", "كرتون", "صغار", "kids", "cartoon", "children", "baby"]
-    },
-    {
-      id: "ip_ar",
-      fallbackTitle: "القنوات العربية",
-      keywords: ["عرب", "أخبار", "اخبار", "دراما", "عامة", "arabic", "news", "jordan", "syria", "lebanon", "egypt"]
-    }
+  const STORAGE_URL_KEY = "azan_live_m3u_url";
+  const DEFAULT_LIVE_SOURCES = [
+    "live.m3u",
+    "channels/live.m3u",
+    "https://raw.githubusercontent.com/lolomiq2024-collab/azan/main/channels/live.m3u",
+    "https://raw.githubusercontent.com/lolomiq2024-collab/azan/Tg/channels/live.m3u",
+    "https://raw.githubusercontent.com/lolomiq2024-collab/azan/Tg-backup/channels/live.m3u"
   ];
 
   let nfCounter = 1;
   const nfCallbacks = Object.create(null);
+  let lastInjectedSignature = "";
 
   window.__nf = function (id, text) {
     const fn = nfCallbacks[id];
@@ -41,235 +22,187 @@
     }
   };
 
-  function fetchRemoteText(url) {
-    return new Promise((resolve) => {
-      if (window.HomeBridge && typeof window.HomeBridge.fetchText === "function") {
-        const id = nfCounter++;
-        nfCallbacks[id] = (txt) => resolve(txt || null);
-        window.HomeBridge.fetchText(url, id);
-      } else {
-        fetch(url)
-          .then((r) => (r.ok ? r.text() : null))
-          .then((t) => resolve(t))
-          .catch(() => resolve(null));
+  function fixMojibake(str) {
+    if (!str || typeof str !== "string") return "";
+    if (!/[ØÙÃÂ]/.test(str)) return str;
+    try {
+      const bytes = new Uint8Array(str.length);
+      for (let i = 0; i < str.length; i++) {
+        bytes[i] = str.charCodeAt(i) & 0xff;
       }
-    });
+      const decoded = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+      return decoded && !decoded.includes("\ufffd") ? decoded : str;
+    } catch (_) {
+      return str;
+    }
   }
 
-  function parseM3U(content) {
-    const lines = content.split(/\r?\n/);
-    const channels = [];
-    let current = null;
+  function extractHeadersMap(m3uText) {
+    const headersByTitle = Object.create(null);
+    const lines = fixMojibake(String(m3uText || "")).split(/\r?\n/);
+    let currentTitle = "";
+    let currentHeaders = {};
 
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i].trim();
       if (!line) continue;
 
       if (line.startsWith("#EXTINF:")) {
+        if (currentTitle && Object.keys(currentHeaders).length) {
+          headersByTitle[currentTitle] = Object.assign({}, currentHeaders);
+        }
         const commaIdx = line.lastIndexOf(",");
-        const name = commaIdx !== -1 ? line.slice(commaIdx + 1).trim() : "قناة";
-        const groupMatch = line.match(/group-title="([^"]*)"/i);
-        current = {
-          name: name || "قناة",
-          cat: groupMatch && groupMatch[1] ? groupMatch[1].trim() : "القنوات العربية",
-          urls: [],
-          headers: {}
-        };
-      } else if (line.startsWith("#EXTVLCOPT:") && current) {
+        currentTitle = commaIdx !== -1 ? fixMojibake(line.slice(commaIdx + 1).trim()) : "";
+        currentHeaders = {};
+      } else if (line.startsWith("#EXTVLCOPT:") && currentTitle) {
         const opt = line.slice("#EXTVLCOPT:".length).trim();
         const lower = opt.toLowerCase();
         if (lower.startsWith("http-referrer=")) {
-          current.headers.Referer = opt.slice("http-referrer=".length).trim();
+          currentHeaders.Referer = opt.slice("http-referrer=".length).trim();
         } else if (lower.startsWith("http-user-agent=")) {
-          current.headers["User-Agent"] = opt.slice("http-user-agent=".length).trim();
+          currentHeaders["User-Agent"] = opt.slice("http-user-agent=".length).trim();
         }
-      } else if (!line.startsWith("#") && current) {
-        current.urls.push(line);
-        channels.push(current);
-        current = null;
       }
     }
-    return channels;
+
+    if (currentTitle && Object.keys(currentHeaders).length) {
+      headersByTitle[currentTitle] = Object.assign({}, currentHeaders);
+    }
+
+    return headersByTitle;
   }
 
-  function normalizeChannels(raw) {
-    if (!raw) return [];
-    if (typeof raw === "string") {
-      const trimmed = raw.trim();
-      if (trimmed.startsWith("#EXTM3U")) {
-        return parseM3U(trimmed);
+  function attachPlayerHeaderHook(m3uText) {
+    const headersByTitle = extractHeadersMap(m3uText);
+    window.__m3uHeadersByTitle = headersByTitle;
+
+    if (window.HomeBridge && typeof window.HomeBridge.playLive === "function" && !window.HomeBridge.__hdrWrapped) {
+      const origPlayLive = window.HomeBridge.playLive.bind(window.HomeBridge);
+      window.HomeBridge.playLive = function (title, urlsArg) {
+        const cleanTitle = fixMojibake(String(title || ""));
+        const hdr = headersByTitle[cleanTitle] || headersByTitle[title] || {};
+        window.__lastChannelHeaders = hdr;
+        window.__lastChannelPayload = JSON.stringify({
+          title: cleanTitle,
+          urls: urlsArg,
+          headers: hdr
+        });
+        return origPlayLive(title, urlsArg);
+      };
+      window.HomeBridge.__hdrWrapped = true;
+    }
+  }
+
+  function fetchSourceText(url) {
+    return new Promise((resolve) => {
+      if (/^https?:\/\//i.test(url) && window.HomeBridge && typeof window.HomeBridge.fetchText === "function") {
+        const id = nfCounter++;
+        nfCallbacks[id] = (txt) => resolve(txt ? fixMojibake(txt) : null);
+        window.HomeBridge.fetchText(url, id);
+        return;
       }
+
       try {
-        raw = JSON.parse(trimmed);
-      } catch (_) {
-        return [];
-      }
-    }
-
-    const list = Array.isArray(raw)
-      ? raw
-      : Array.isArray(raw.channels)
-      ? raw.channels
-      : raw.items && typeof raw.items === "object"
-      ? Object.values(raw.items)
-      : [];
-
-    return list
-      .map((item, idx) => {
-        if (!item) return null;
-        const name = item.name || item.title || item.channel_name || `قناة ${idx + 1}`;
-        const cat = item.cat || item.category || item.group || "القنوات العربية";
-        const headers = {};
-        if (item.referer || item.Referer) headers.Referer = item.referer || item.Referer;
-        if (item.user_agent || item.userAgent || item["User-Agent"]) {
-          headers["User-Agent"] = item.user_agent || item.userAgent || item["User-Agent"];
-        }
-
-        let urls = [];
-        if (Array.isArray(item.urls)) urls = item.urls.filter(Boolean);
-        else if (typeof item.url === "string" && item.url) urls = [item.url];
-        else if (typeof item.direct_url === "string" && item.direct_url) urls = [item.direct_url];
-        else if (typeof item.page_url === "string" && item.page_url) urls = [item.page_url];
-
-        if (!urls.length) return null;
-        return { name, cat, urls, headers };
-      })
-      .filter(Boolean);
-  }
-
-  function resolveTargetRule(rawCat) {
-    const clean = String(rawCat || "").toLowerCase().trim();
-    for (const rule of ID_RULES) {
-      if (rule.keywords.some((kw) => clean.includes(kw.toLowerCase()))) {
-        return rule;
-      }
-    }
-    return ID_RULES[3]; // ip_ar افتراضياً
-  }
-
-  function findTargetObjectsById(targetId) {
-    const found = [];
-    const candidates = [window.DS, window.IPTV, window.IP_SEED, window.IP_LAST];
-
-    for (const arr of candidates) {
-      if (!Array.isArray(arr)) continue;
-      for (const entry of arr) {
-        if (!entry || typeof entry !== "object") continue;
-        if (entry.id === targetId || entry.k === targetId) {
-          found.push(entry);
-        }
-        if (Array.isArray(entry.items)) {
-          for (const sub of entry.items) {
-            if (sub && typeof sub === "object" && (sub.id === targetId || sub.k === targetId)) {
-              found.push(sub);
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", url, true);
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState === 4) {
+            if ((xhr.status === 200 || xhr.status === 0) && xhr.responseText) {
+              resolve(fixMojibake(xhr.responseText));
+            } else {
+              resolve(null);
             }
           }
-        }
+        };
+        xhr.onerror = function () {
+          resolve(null);
+        };
+        xhr.send();
+      } catch (_) {
+        resolve(null);
       }
-    }
-    return found;
-  }
-
-  function playChannel(ch) {
-    if (!ch || !ch.urls || !ch.urls.length) return;
-    window.__lastChannelHeaders = ch.headers || {};
-    window.__lastChannelPayload = JSON.stringify({
-      title: ch.name,
-      urls: ch.urls,
-      headers: ch.headers || {}
     });
-    if (window.HomeBridge && typeof window.HomeBridge.playLive === "function") {
-      window.HomeBridge.playLive(ch.name, JSON.stringify(ch.urls));
-    }
   }
 
-  function refreshUI() {
-    const fns = ["chPaint", "renderLive", "drawLive", "paintCards", "renderCards"];
-    for (const name of fns) {
-      if (typeof window[name] === "function") {
-        try {
-          window[name]();
-        } catch (_) {}
-      }
-    }
-  }
+  function applyLiveM3UText(rawText) {
+    const cleanText = fixMojibake(String(rawText || "")).trim();
+    if (!cleanText || cleanText.indexOf("#EXTINF:") === -1) return false;
 
-  function injectChannels(channels) {
-    if (!Array.isArray(channels) || !channels.length) return;
+    const sig = cleanText.length + ":" + cleanText.slice(0, 120);
+    if (sig === lastInjectedSignature) return true;
 
-    let addedAny = false;
+    attachPlayerHeaderHook(cleanText);
 
-    channels.forEach((ch, idx) => {
-      const rule = resolveTargetRule(ch.cat);
-      const targets = findTargetObjectsById(rule.id);
-
-      targets.forEach((targetObj) => {
-        if (!Array.isArray(targetObj.items)) {
-          targetObj.items = [];
+    if (typeof window.ownUse === "function") {
+      try {
+        const ok = window.ownUse(cleanText);
+        if (ok) {
+          lastInjectedSignature = sig;
+          try {
+            localStorage.setItem("ip_own1", cleanText);
+          } catch (_) {}
+          return true;
         }
-        const title = ch.name;
-        const exists = targetObj.items.some(
-          (it) => it && ((typeof it === "string" && it === title) || it.t === title || it.name === title)
-        );
-        if (!exists) {
-          targetObj.items.push({
-            id: rule.id + "_ext_" + idx + "_" + title,
-            t: title,
-            u: ch.urls,
-            live: 1,
-            f: function () {
-              playChannel(ch);
-            }
-          });
-          addedAny = true;
-        }
-      });
-    });
-
-    if (addedAny) {
-      refreshUI();
+      } catch (_) {}
     }
+
+    if (typeof window.ownParse === "function" && Array.isArray(window.IP_OWN)) {
+      try {
+        const parsed = window.ownParse(cleanText);
+        if (parsed && parsed.length) {
+          window.IP_OWN = parsed;
+          if (typeof window.ipMerge === "function" && Array.isArray(window.IP_LAST) && Array.isArray(window.IP_SEED)) {
+            window.ipMerge(window.IP_LAST.concat(window.IP_SEED));
+          }
+          if (typeof window.ipRefresh === "function") {
+            window.ipRefresh();
+          } else if (typeof window.chPaint === "function") {
+            window.chPaint();
+          }
+          lastInjectedSignature = sig;
+          return true;
+        }
+      } catch (_) {}
+    }
+
+    return false;
   }
 
-  async function loadChannels() {
+  async function syncLiveChannels() {
     const customUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
-    const sources = customUrl ? [customUrl, ...DEFAULT_SOURCES] : DEFAULT_SOURCES;
+    const candidates = customUrl ? [customUrl, ...DEFAULT_LIVE_SOURCES] : DEFAULT_LIVE_SOURCES;
 
-    for (const src of sources) {
-      const txt = await fetchRemoteText(src);
-      const parsed = normalizeChannels(txt);
-      if (parsed.length) {
-        injectChannels(parsed);
+    for (const src of candidates) {
+      const txt = await fetchSourceText(src);
+      if (txt && applyLiveM3UText(txt)) {
         return;
       }
     }
 
-    if (window.HomeBridge && typeof window.HomeBridge.loadLinks === "function") {
-      window.__links = function (_id, linksJson) {
-        const parsed = normalizeChannels(linksJson);
-        if (parsed.length) {
-          injectChannels(parsed);
-        }
-      };
-      window.HomeBridge.loadLinks(1);
-    }
+    try {
+      const cached = localStorage.getItem("ip_own1");
+      if (cached) {
+        applyLiveM3UText(cached);
+      }
+    } catch (_) {}
   }
 
   function init() {
-    const tryInject = () => {
-      const hasTargets =
-        findTargetObjectsById("ip_is").length > 0 ||
-        findTargetObjectsById("ip_ar").length > 0 ||
-        findTargetObjectsById("ip_spt").length > 0 ||
-        findTargetObjectsById("ip_kid").length > 0;
-
-      if (hasTargets) {
-        loadChannels();
+    const waitForEngine = () => {
+      if (typeof window.ownUse === "function" || typeof window.ownParse === "function") {
+        syncLiveChannels();
+        setTimeout(function () {
+          if (typeof window.ipRefresh === "function") {
+            try {
+              window.ipRefresh();
+            } catch (_) {}
+          }
+        }, 1200);
       } else {
-        setTimeout(tryInject, 300);
+        setTimeout(waitForEngine, 250);
       }
     };
-    tryInject();
+    waitForEngine();
   }
 
   if (document.readyState === "loading") {
