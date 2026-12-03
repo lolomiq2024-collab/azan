@@ -31,12 +31,14 @@ import androidx.media3.exoplayer.mediacodec.MediaCodecUtil;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
 
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -61,6 +63,7 @@ public class PlayerActivity extends Activity {
 
     static final String EXTRA_TITLE = "title";
     static final String EXTRA_URLS = "urls";
+    static final String EXTRA_HEADERS = "headers";
     /** نتيجة: فلتشغّل الصفحة القناة بمشغّل WebView (بعد الفشل أو بطلب المستخدم). */
     static final int RESULT_USE_WEB = RESULT_FIRST_USER;
     static final String EXTRA_ERROR = "error";
@@ -98,6 +101,8 @@ public class PlayerActivity extends Activity {
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final List<String> urls = new ArrayList<>();
+    private final Map<String, Map<String, String>> urlHeadersMap = new HashMap<>();
+    private final Map<String, String> defaultExtraHeaders = new HashMap<>();
     private final Set<String> crashed = new HashSet<>();
 
     private FrameLayout root;
@@ -181,6 +186,7 @@ public class PlayerActivity extends Activity {
             }
             reextractIfFails = getIntent().getBooleanExtra(EXTRA_CAN_REEXTRACT, false);
         }
+        parseExtraHeaders(getIntent().getStringExtra(EXTRA_HEADERS));
         loadUrls(getIntent().getStringExtra(EXTRA_URLS));
         if (urls.isEmpty()) {
             fail("لا يوجد رابط لهذه القناة");
@@ -190,8 +196,100 @@ public class PlayerActivity extends Activity {
                 + (positionMs > 0 ? "\nمتابعة من " + clock(positionMs) : ""), false);
     }
 
+    private void parseExtraHeaders(String headersJson) {
+        defaultExtraHeaders.clear();
+        if (headersJson == null || headersJson.trim().isEmpty()) return;
+        try {
+            JSONObject obj = new JSONObject(headersJson);
+            Iterator<String> it = obj.keys();
+            while (it.hasNext()) {
+                String k = it.next();
+                String v = obj.optString(k, "").trim();
+                if (!k.trim().isEmpty() && !v.isEmpty()) {
+                    defaultExtraHeaders.put(k.trim(), v);
+                }
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "bad extra headers json", e);
+        }
+    }
+
+    private static String normalizeHeaderKey(String key) {
+        if (key == null) return "";
+        String lower = key.trim().toLowerCase(Locale.ROOT);
+        if ("referer".equals(lower) || "referrer".equals(lower) || "http-referrer".equals(lower)) {
+            return "Referer";
+        }
+        if ("user-agent".equals(lower) || "useragent".equals(lower) || "http-user-agent".equals(lower)) {
+            return "User-Agent";
+        }
+        if ("origin".equals(lower) || "http-origin".equals(lower)) {
+            return "Origin";
+        }
+        return key.trim();
+    }
+
+    private String extractRawUrl(String entry) {
+        if (entry == null) return "";
+        String trimmed = entry.trim();
+        if (trimmed.startsWith("{")) {
+            try {
+                JSONObject obj = new JSONObject(trimmed);
+                String u = obj.optString("url", "").trim();
+                if (u.isEmpty()) u = obj.optString("direct_url", "").trim();
+                if (u.isEmpty()) u = obj.optString("src", "").trim();
+                Map<String, String> hMap = new HashMap<>(defaultExtraHeaders);
+                JSONObject hObj = obj.optJSONObject("headers");
+                if (hObj != null) {
+                    Iterator<String> it = hObj.keys();
+                    while (it.hasNext()) {
+                        String k = it.next();
+                        String v = hObj.optString(k, "").trim();
+                        if (!v.isEmpty()) hMap.put(normalizeHeaderKey(k), v);
+                    }
+                }
+                String ref = obj.optString("referer", obj.optString("Referer", "")).trim();
+                if (!ref.isEmpty()) hMap.put("Referer", ref);
+                String ua = obj.optString("user_agent",
+                        obj.optString("userAgent", obj.optString("User-Agent", ""))).trim();
+                if (!ua.isEmpty()) hMap.put("User-Agent", ua);
+                if (!u.isEmpty() && !hMap.isEmpty()) {
+                    urlHeadersMap.put(u, hMap);
+                }
+                return u;
+            } catch (Exception ignored) {
+            }
+        }
+        int at = trimmed.indexOf(HDR);
+        String rawUrl = at < 0 ? trimmed : trimmed.substring(0, at).trim();
+        Map<String, String> hMap = new HashMap<>(defaultExtraHeaders);
+        if (at >= 0) {
+            for (String pair : trimmed.substring(at + HDR.length()).split("&")) {
+                int eq = pair.indexOf('=');
+                if (eq < 0) continue;
+                String key = pair.substring(0, eq).trim();
+                String value = Uri.decode(pair.substring(eq + 1)).trim();
+                if (value.isEmpty()) continue;
+                if ("ua".equalsIgnoreCase(key) || "user-agent".equalsIgnoreCase(key)
+                        || "useragent".equalsIgnoreCase(key)) {
+                    hMap.put("User-Agent", value);
+                } else if ("ref".equalsIgnoreCase(key) || "referer".equalsIgnoreCase(key)
+                        || "referrer".equalsIgnoreCase(key)) {
+                    hMap.put("Referer", value);
+                } else {
+                    hMap.put(normalizeHeaderKey(key), value);
+                }
+            }
+        }
+        if (!rawUrl.isEmpty() && !hMap.isEmpty()) {
+            urlHeadersMap.put(rawUrl, hMap);
+        }
+        return rawUrl;
+    }
+
     /** يرتّب الروابط: آخر رابط ناجح أولاً، والروابط التي سبّبت انهياراً في الآخر. */
     private void loadUrls(String json) {
+        urlHeadersMap.clear();
         // علامة متبقية من تشغيل سابق تعني أن ذلك الرابط أسقط المشغّل
         crashed.addAll(prefs.getStringSet(CRASHED_KEY, new HashSet<String>()));
         String last = CrashMarker.take(marker());
@@ -203,7 +301,8 @@ public class PlayerActivity extends Activity {
         try {
             JSONArray a = new JSONArray(json);
             for (int i = 0; i < a.length(); i++) {
-                String u = a.getString(i);
+                String u = extractRawUrl(a.getString(i));
+                if (u.isEmpty()) continue;
                 if (crashed.contains(u)) bad.add(u); else urls.add(u);
             }
         } catch (Exception e) {
@@ -251,16 +350,21 @@ public class PlayerActivity extends Activity {
     }
 
     private ExoPlayer build(String entry, boolean preferSoftware) {
+        String cleanUrl = address(entry);
         String agent = USER_AGENT;
-        Map<String, String> headers = new HashMap<>();
-        int at = entry.indexOf(HDR);
-        if (at >= 0) {
-            for (String pair : entry.substring(at + HDR.length()).split("&")) {
-                int eq = pair.indexOf('=');
-                if (eq < 0) continue;
-                String value = Uri.decode(pair.substring(eq + 1));
-                if (pair.startsWith("ua=")) agent = value;
-                else if (pair.startsWith("ref=")) headers.put("Referer", value);
+        Map<String, String> headers = new HashMap<>(defaultExtraHeaders);
+        Map<String, String> specific = urlHeadersMap.get(cleanUrl);
+        if (specific != null) {
+            headers.putAll(specific);
+        }
+        if (headers.containsKey("User-Agent") && !headers.get("User-Agent").isEmpty()) {
+            agent = headers.get("User-Agent");
+        }
+        Map<String, String> reqHeaders = new HashMap<>();
+        for (Map.Entry<String, String> h : headers.entrySet()) {
+            String normKey = normalizeHeaderKey(h.getKey());
+            if (!"User-Agent".equals(normKey) && h.getValue() != null && !h.getValue().isEmpty()) {
+                reqHeaders.put(normKey, h.getValue());
             }
         }
         DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory()
@@ -268,7 +372,7 @@ public class PlayerActivity extends Activity {
                 .setConnectTimeoutMs(15000)
                 .setReadTimeoutMs(15000)
                 .setUserAgent(agent)
-                .setDefaultRequestProperties(headers);
+                .setDefaultRequestProperties(reqHeaders);
         DefaultRenderersFactory renderers = new DefaultRenderersFactory(this)
                 .setEnableDecoderFallback(true);
         if (preferSoftware) {
