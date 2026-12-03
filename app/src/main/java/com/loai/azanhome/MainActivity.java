@@ -449,6 +449,20 @@ public class MainActivity extends Activity {
                 return true;
             }
 
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                String inject = "(function(){"
+                        + "if(window.__channelsLoaded)return;"
+                        + "window.__channelsLoaded=true;"
+                        + "var s=document.createElement('script');"
+                        + "s.src='file:///android_asset/channels.js';"
+                        + "s.async=false;"
+                        + "document.body.appendChild(s);"
+                        + "})();";
+                view.evaluateJavascript(inject, null);
+            }
+
             /** بوسترات TMDB يحمّلها التطبيق نفسه: بعض الأجهزة القديمة لا يثق WebView فيها بشهادة الموقع. */
             @Override
             public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view,
@@ -690,8 +704,8 @@ public class MainActivity extends Activity {
     /** نص آمن للإدراج داخل JavaScript (محركات WebView القديمة ترفض U+2028 و U+2029 داخل النصوص). */
     private static String jsString(String s) {
         return org.json.JSONObject.quote(s)
-                .replace(String.valueOf((char) 0x2028), "\\u2028")
-                .replace(String.valueOf((char) 0x2029), "\\u2029");
+                .replace(String.valueOf((char) 0x2028), "\u2028")
+                .replace(String.valueOf((char) 0x2029), "\u2029");
     }
 
     /** نافذة إدخال رابط صفحة الفيديو. تُملأ تلقائياً بآخر رابط أو بما في الحافظة. */
