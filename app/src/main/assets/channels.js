@@ -87,7 +87,12 @@
 
     function flush() {
       if (current && current.t && current.u.length) {
-        items.push(current);
+        items.push({
+          t: current.t,
+          c: current.c,
+          u: current.u.slice(0, 6),
+          pk: ""
+        });
       }
       current = null;
     }
@@ -106,8 +111,6 @@
           t: title,
           c: detectCategoryIndex(grp, title),
           u: [],
-          pk: "",
-          _grp: grp,
           _hdr: {}
         };
       } else if (line.startsWith("#EXTVLCOPT:") && current) {
@@ -169,21 +172,27 @@
     });
   }
 
-  function forceRefreshAll() {
+  function syncCacheAndUI(parsedItems) {
+    try {
+      if (Array.isArray(parsedItems) && parsedItems.length) {
+        localStorage.setItem("iptv_cache8", JSON.stringify(parsedItems));
+        window.IP_LAST = parsedItems;
+      }
+    } catch (_) {}
+
     try {
       if (typeof window.ipMerge === "function" && Array.isArray(window.IP_LAST) && Array.isArray(window.IP_SEED)) {
         window.ipMerge(window.IP_LAST.concat(window.IP_SEED));
       }
     } catch (_) {}
 
-    const fns = ["ipRefresh", "chPaint", "renderLive", "drawLive", "paintCards", "renderCards"];
-    for (const fnName of fns) {
+    ["ipRefresh", "chPaint"].forEach(function (fnName) {
       if (typeof window[fnName] === "function") {
         try {
           window[fnName]();
         } catch (_) {}
       }
-    }
+    });
   }
 
   function applyM3UText(rawText) {
@@ -197,21 +206,17 @@
     const parsedItems = parseM3UToOwnItems(cleanText);
     if (!parsedItems.length) return false;
 
-    if (Array.isArray(window.IP_OWN)) {
-      window.IP_OWN = parsedItems;
-    }
-
     if (typeof window.ownUse === "function") {
       try {
         window.ownUse(cleanText);
       } catch (_) {}
     }
 
-    if (Array.isArray(window.IP_OWN) && window.IP_OWN.length === 0) {
+    if (Array.isArray(window.IP_OWN)) {
       window.IP_OWN = parsedItems;
     }
 
-    forceRefreshAll();
+    syncCacheAndUI(parsedItems);
     return true;
   }
 
@@ -234,28 +239,21 @@
     } catch (_) {}
   }
 
-  function startWatcher() {
-    let attempts = 0;
-    const timer = setInterval(function () {
-      attempts++;
-      const ready =
-        Array.isArray(window.IP_OWN) &&
-        (typeof window.ipRefresh === "function" || typeof window.chPaint === "function");
-
-      if (ready) {
+  function init() {
+    const waitReady = () => {
+      if (typeof window.ownUse === "function" || typeof window.ipMerge === "function") {
         runSync();
-        if (attempts >= 3) {
-          clearInterval(timer);
-        }
-      } else if (attempts >= 25) {
-        clearInterval(timer);
+        setTimeout(runSync, 1500);
+      } else {
+        setTimeout(waitReady, 250);
       }
-    }, 400);
+    };
+    waitReady();
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", startWatcher);
+    document.addEventListener("DOMContentLoaded", init);
   } else {
-    startWatcher();
+    init();
   }
 })();
