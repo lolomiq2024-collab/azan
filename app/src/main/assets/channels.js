@@ -7,10 +7,28 @@
     "https://raw.githubusercontent.com/lolomiq2024-collab/azan/main/channels/links.json"
   ];
 
-  let allChannels = [];
-  let activeCategory = "الكل";
+  const CATEGORY_RULES = [
+    {
+      target: "قنوات إسلامية",
+      keywords: ["إسلام", "اسلام", "قرآن", "قران", "ديني", "سنة", "مكة", "المدينة", "islamic", "quran"]
+    },
+    {
+      target: "القنوات العربية",
+      keywords: ["عرب", "أخبار", "اخبار", "دراما", "عامة", "arabic", "news"]
+    },
+    {
+      target: "القنوات الرياضية",
+      keywords: ["رياض", "كرة", "ملاعب", "sport", "sports", "bein", "ssc", "alkass"]
+    },
+    {
+      target: "قنوات الأطفال",
+      keywords: ["أطفال", "اطفال", "كرتون", "صغار", "kids", "cartoon", "children"]
+    }
+  ];
+
   let nfCounter = 1;
   const nfCallbacks = Object.create(null);
+  const channelMetaByTitle = Object.create(null);
 
   window.__nf = function (id, text) {
     const fn = nfCallbacks[id];
@@ -50,7 +68,7 @@
         const groupMatch = line.match(/group-title="([^"]*)"/i);
         current = {
           name: name || "قناة",
-          cat: (groupMatch && groupMatch[1]) ? groupMatch[1].trim() : "منوعة",
+          cat: groupMatch && groupMatch[1] ? groupMatch[1].trim() : "القنوات العربية",
           urls: [],
           headers: {}
         };
@@ -97,7 +115,7 @@
       .map((item, idx) => {
         if (!item) return null;
         const name = item.name || item.title || item.channel_name || `قناة ${idx + 1}`;
-        const cat = item.cat || item.category || item.group || "منوعة";
+        const cat = item.cat || item.category || item.group || "القنوات العربية";
         const headers = {};
         if (item.referer || item.Referer) headers.Referer = item.referer || item.Referer;
         if (item.user_agent || item.userAgent || item["User-Agent"]) {
@@ -116,63 +134,82 @@
       .filter(Boolean);
   }
 
-  function renderGrid() {
-    const grid = document.getElementById("ch-grid");
-    if (!grid) return;
-
-    const filtered =
-      activeCategory === "الكل"
-        ? allChannels
-        : allChannels.filter((c) => c.cat === activeCategory);
-
-    grid.innerHTML = "";
-
-    if (!filtered.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1;opacity:.8;padding:20px;">لا توجد قنوات متاحة حالياً. يمكنك ضبط رابط المصدر من الإعدادات.</div>`;
-      return;
+  function matchSectionTitle(rawCat) {
+    const clean = String(rawCat || "").toLowerCase().trim();
+    for (const rule of CATEGORY_RULES) {
+      if (rule.keywords.some((kw) => clean.includes(kw.toLowerCase()))) {
+        return rule.target;
+      }
     }
+    return rawCat && String(rawCat).trim() ? String(rawCat).trim() : "القنوات العربية";
+  }
 
-    filtered.forEach((ch) => {
-      const card = document.createElement("div");
-      card.className = "ch-card";
-      card.tabIndex = 0;
-
-      const nameEl = document.createElement("div");
-      nameEl.className = "ch-name";
-      nameEl.textContent = ch.name;
-
-      const catEl = document.createElement("div");
-      catEl.className = "ch-cat";
-      catEl.textContent = ch.cat;
-
-      card.appendChild(nameEl);
-      card.appendChild(catEl);
-
-      const launch = () => playChannel(ch);
-      card.addEventListener("click", launch);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.keyCode === 13) {
-          e.preventDefault();
-          launch();
-        }
-      });
-
-      grid.appendChild(card);
-    });
+  function findOrCreateSection(sectionTitle) {
+    if (!Array.isArray(window.DS)) return null;
+    let sec = window.DS.find((d) => d && String(d.t || "").trim() === sectionTitle);
+    if (!sec) {
+      sec = window.DS.find(
+        (d) => d && String(d.t || "").toLowerCase().includes(sectionTitle.toLowerCase())
+      );
+    }
+    if (!sec) {
+      sec = {
+        id: "cat_" + sectionTitle.replace(/\s+/g, "_"),
+        t: sectionTitle,
+        live: true,
+        items: []
+      };
+      window.DS.push(sec);
+    }
+    if (!Array.isArray(sec.items)) sec.items = [];
+    return sec;
   }
 
   function playChannel(ch) {
     if (!ch || !ch.urls || !ch.urls.length) return;
-    const payload = JSON.stringify({
+    window.__lastChannelHeaders = ch.headers || {};
+    window.__lastChannelPayload = JSON.stringify({
       title: ch.name,
       urls: ch.urls,
       headers: ch.headers || {}
     });
-
     if (window.HomeBridge && typeof window.HomeBridge.playLive === "function") {
       window.HomeBridge.playLive(ch.name, JSON.stringify(ch.urls));
-      window.__lastChannelHeaders = ch.headers || {};
-      window.__lastChannelPayload = payload;
+    }
+  }
+
+  function injectIntoSections(channels) {
+    if (!Array.isArray(window.DS) || !channels.length) return;
+
+    channels.forEach((ch, idx) => {
+      const secTitle = matchSectionTitle(ch.cat);
+      const sec = findOrCreateSection(secTitle);
+      if (!sec) return;
+
+      channelMetaByTitle[ch.name] = ch;
+
+      const existingIdx = sec.items.findIndex((it) => it && it.t === ch.name);
+      const itemObj = {
+        id: "ext_ch_" + idx + "_" + ch.name,
+        t: ch.name,
+        u: ch.urls,
+        live: true,
+        f: function () {
+          playChannel(ch);
+        }
+      };
+
+      if (existingIdx >= 0) {
+        sec.items[existingIdx] = Object.assign({}, sec.items[existingIdx], itemObj);
+      } else {
+        sec.items.push(itemObj);
+      }
+    });
+
+    if (typeof window.chPaint === "function") {
+      try {
+        window.chPaint();
+      } catch (_) {}
     }
   }
 
@@ -184,8 +221,7 @@
       const txt = await fetchRemoteText(src);
       const parsed = normalizeChannels(txt);
       if (parsed.length) {
-        allChannels = parsed;
-        renderGrid();
+        injectIntoSections(parsed);
         return;
       }
     }
@@ -194,52 +230,22 @@
       window.__links = function (_id, linksJson) {
         const parsed = normalizeChannels(linksJson);
         if (parsed.length) {
-          allChannels = parsed;
-          renderGrid();
+          injectIntoSections(parsed);
         }
       };
       window.HomeBridge.loadLinks(1);
-    } else {
-      renderGrid();
-    }
-  }
-
-  function bindSettingsCard() {
-    const cfgBtn = document.getElementById("ch-cfg-btn");
-    const cfgCard = document.getElementById("ch-cfg-card");
-    const urlInput = document.getElementById("ch-url-input");
-
-    if (urlInput) {
-      urlInput.value = localStorage.getItem(STORAGE_URL_KEY) || "";
-      const saveUrl = () => {
-        const val = urlInput.value.trim();
-        if (val) localStorage.setItem(STORAGE_URL_KEY, val);
-        else localStorage.removeItem(STORAGE_URL_KEY);
-        loadChannels();
-      };
-      urlInput.addEventListener("change", saveUrl);
-      urlInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.keyCode === 13) {
-          e.preventDefault();
-          saveUrl();
-          if (cfgCard) cfgCard.style.display = "none";
-        }
-      });
-    }
-
-    if (cfgBtn && cfgCard) {
-      cfgBtn.addEventListener("click", () => {
-        const isHidden =
-          getComputedStyle(cfgCard).display === "none" || cfgCard.style.display === "none";
-        cfgCard.style.display = isHidden ? "block" : "none";
-        if (isHidden && urlInput) urlInput.focus();
-      });
     }
   }
 
   function init() {
-    bindSettingsCard();
-    loadChannels();
+    const tryInject = () => {
+      if (Array.isArray(window.DS)) {
+        loadChannels();
+      } else {
+        setTimeout(tryInject, 300);
+      }
+    };
+    tryInject();
   }
 
   if (document.readyState === "loading") {
@@ -248,4 +254,3 @@
     init();
   }
 })();
-
