@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar">
 <head>
 <meta charset="utf-8">
@@ -1994,7 +1994,7 @@ function ipMerge(list){
       if(P.u.indexOf(it.u)<0&&P.u.length<6){P.u.push(it.u);}
       continue;
     }
-    key=ipKey(it.t);
+    key=(it.k&&it.k.indexOf('o_')===0)?(it.k+'_'+i):ipKey(it.t);
     if(!key)continue;
     if(seen[key]){
       if(seen[key]!==1&&seen[key].a.length<6&&seen[key].a.indexOf(it.u)<0){seen[key].a.push(it.u);}
@@ -2851,3 +2851,4 @@ function applyMainDefaults(){
 </script>
 </body>
 </html>
+
