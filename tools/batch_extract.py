@@ -33,6 +33,19 @@ except ImportError:
         try_play,
     )
 
+# أقصى انتظار (بالثواني) لظهور رابط الفيديو بعد الضغط على زر التشغيل
+POST_PLAY_WAIT_SECONDS = 12
+
+# روابط بلا امتداد (مثل master بدون .m3u8) تُعرف من نوع المحتوى
+MEDIA_CTYPES = {
+    "application/vnd.apple.mpegurl": "m3u8",
+    "application/x-mpegurl": "m3u8",
+    "audio/mpegurl": "m3u8",
+    "application/dash+xml": "mpd",
+    "video/mp4": "mp4",
+    "video/webm": "webm",
+}
+
 DIRECT_EXT_RE = re.compile(
     rf"\.(?:{'|'.join(SUPPORTED_EXTENSIONS)})(?:[?#&]|$)",
     re.IGNORECASE,
@@ -85,6 +98,16 @@ def pick_best_stream(videos: list[dict]) -> dict | None:
     return videos[0]
 
 
+def wait_for_media(page, found: dict, max_seconds: float = POST_PLAY_WAIT_SECONDS) -> None:
+    """ينتظر ظهور رابط فيديو بعد الضغط على التشغيل (الرابط قد يتأخر بضع ثوانٍ)."""
+    waited = 0.0
+    while not found and waited < max_seconds:
+        page.wait_for_timeout(500)
+        waited += 0.5
+    if found:
+        page.wait_for_timeout(1000)  # مهلة قصيرة لالتقاط master قبل روابط الجودات
+
+
 def extract_with_shared_browser(
     context,
     page_url: str,
@@ -94,12 +117,12 @@ def extract_with_shared_browser(
 ) -> list[dict]:
     found: dict[str, dict] = {}
 
-    def add(url: str, referer: str, source: str):
+    def add(url: str, referer: str, source: str, fmt: str | None = None):
         url = clean(url)
         if url and url not in found:
             found[url] = {
                 "url": url,
-                "format": detect_format(url),
+                "format": fmt or detect_format(url),
                 "referer": referer,
                 "source": source,
             }
@@ -116,12 +139,14 @@ def extract_with_shared_browser(
     def handle_response(response):
         try:
             req_url = response.url
+            referer = response.request.headers.get("referer", current["referer"])
             if VIDEO_PATTERN.search(req_url):
-                add(
-                    req_url,
-                    response.request.headers.get("referer", current["referer"]),
-                    current["source"],
-                )
+                add(req_url, referer, current["source"])
+            else:
+                ctype = (response.headers.get("content-type") or "").split(";")[0].strip().lower()
+                fmt = MEDIA_CTYPES.get(ctype)
+                if fmt:
+                    add(req_url, referer, current["source"], fmt)
         except Exception:
             pass
 
@@ -134,6 +159,7 @@ def extract_with_shared_browser(
         page.goto(resolved_url, wait_until="domcontentloaded", timeout=nav_timeout_ms)
         page.wait_for_timeout(wait_seconds * 1000)
         try_play(page, rounds=1)
+        wait_for_media(page, found)
 
         for frame in page.frames:
             try:
@@ -183,6 +209,7 @@ def extract_with_shared_browser(
             sub.goto(embed_url, wait_until="domcontentloaded", timeout=nav_timeout_ms)
             sub.wait_for_timeout(min(wait_seconds, 4) * 1000)
             try_play(sub, rounds=1)
+            wait_for_media(sub, found, 8)
             for frame in sub.frames:
                 try:
                     html = clean(frame.content())
