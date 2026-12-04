@@ -20,7 +20,7 @@ SUPPORTED_EXTENSIONS = (
 EXT_PATTERN_PART = "|".join(SUPPORTED_EXTENSIONS)
 
 VIDEO_PATTERN = re.compile(
-    rf"""https?://[^\s"'<>\\]+?\.(?:{EXT_PATTERN_PART})(?:\?[^\s"'<>\\]*)?""",
+    rf"""https?://[^\s"'<>\\]+?\.(?:{EXT_PATTERN_PART})(?![A-Za-z0-9])(?:\?[^\s"'<>\\]*)?""",
     re.IGNORECASE,
 )
 
@@ -64,12 +64,46 @@ def normalize_ar_url(url: str) -> str:
     return parsed._replace(path=encoded_path).geturl()
 
 
+LAUNCH_ARGS = [
+    "--disable-blink-features=AutomationControlled",
+    "--autoplay-policy=no-user-gesture-required",
+]
+STEALTH_JS = "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});"
+MEDIA_CT = ("video/", "application/vnd.apple.mpegurl", "application/x-mpegurl", "application/dash+xml")
+
+
+def new_ctx(browser):
+    # service_workers="block": الموقع يستخدم sw.js وهذا يخفي الطلبات عن Playwright
+    ctx = browser.new_context(user_agent=USER_AGENT, service_workers="block")
+    ctx.add_init_script(STEALTH_JS)
+    return ctx
+
+
+def scan_resources(frame):
+    """يقرأ كل الموارد التي حمّلها المتصفح فعلياً (يشمل ملفات media) من Performance API."""
+    try:
+        urls = frame.evaluate(
+            """() => {
+              const out = performance.getEntriesByType('resource').map(e => e.name);
+              document.querySelectorAll('video, video source, audio, source').forEach(v => {
+                if (v.currentSrc) out.push(v.currentSrc);
+                if (v.src) out.push(v.src);
+              });
+              return out;
+            }"""
+        )
+    except Exception:
+        return []
+    return [u for u in urls if isinstance(u, str) and VIDEO_PATTERN.search(u)]
+
+
 def launch_browser(playwright_instance, headless: bool):
+    kw = dict(headless=headless, args=LAUNCH_ARGS, ignore_default_args=["--enable-automation"])
     for channel in ("chrome", "msedge", None):
         try:
             if channel:
-                return playwright_instance.chromium.launch(channel=channel, headless=headless)
-            return playwright_instance.chromium.launch(headless=headless)
+                return playwright_instance.chromium.launch(channel=channel, **kw)
+            return playwright_instance.chromium.launch(**kw)
         except Exception:
             continue
     raise RuntimeError(
@@ -87,7 +121,7 @@ def resolve_watch_url(url: str, wait_seconds: int = 5, headless: bool = True) ->
 
     with sync_playwright() as p:
         browser = launch_browser(p, headless=headless)
-        context = browser.new_context(user_agent=USER_AGENT)
+        context = new_ctx(browser)
         page = context.new_page()
         page.goto(clean_url, wait_until="domcontentloaded", timeout=25000)
         page.wait_for_timeout(wait_seconds * 1000)
@@ -227,25 +261,44 @@ def collect(page_url, wait_seconds, headless, max_embeds):
 
     with sync_playwright() as p:
         browser = launch_browser(p, headless=headless)
-        context = browser.new_context(user_agent=USER_AGENT)
+        context = new_ctx(browser)
 
         current = {"referer": page_url, "source": "page"}
 
         def handle_response(response):
             req_url = response.url
-            if VIDEO_PATTERN.search(req_url):
+            try:
+                ctype = (response.headers.get("content-type") or "").lower()
+                rtype = response.request.resource_type
+            except Exception:
+                ctype, rtype = "", ""
+            if VIDEO_PATTERN.search(req_url) or rtype == "media" or ctype.startswith(MEDIA_CT):
                 add(
                     req_url,
                     response.request.headers.get("referer", current["referer"]),
                     current["source"],
                 )
 
+        def handle_request(request):
+            if VIDEO_PATTERN.search(request.url) or request.resource_type == "media":
+                add(
+                    request.url,
+                    request.headers.get("referer", current["referer"]),
+                    current["source"],
+                )
+
         context.on("response", handle_response)
+        context.on("request", handle_request)
 
         page = context.new_page()
         page.goto(page_url, wait_until="domcontentloaded", timeout=30000)
         page.wait_for_timeout(wait_seconds * 1000)
         try_play(page)
+
+        page.wait_for_timeout(2000)
+        for frame in page.frames:
+            for u in scan_resources(frame):
+                add(u, frame.url or page_url, "resource-timing")
 
         embeds = []
         for frame in page.frames:
@@ -282,6 +335,8 @@ def collect(page_url, wait_seconds, headless, max_embeds):
                 sub.wait_for_timeout(min(wait_seconds, 5) * 1000)
                 try_play(sub)
                 for frame in sub.frames:
+                    for u in scan_resources(frame):
+                        add(u, embed_url, embed_url)
                     try:
                         html = clean(frame.content())
                     except Exception:
@@ -346,7 +401,7 @@ def extract_series_episodes(
 
     with sync_playwright() as p:
         browser = launch_browser(p, headless=headless)
-        context = browser.new_context(user_agent=USER_AGENT)
+        context = new_ctx(browser)
         page = context.new_page()
         page.goto(normalized_series_url, wait_until="domcontentloaded", timeout=30000)
         page.wait_for_timeout(wait_seconds * 1000)
