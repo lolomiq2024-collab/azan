@@ -33,6 +33,34 @@ except ImportError:
         try_play,
     )
 
+STEALTH_JS = "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});"
+
+
+def make_context(browser):
+    # service_workers="block": بعض المواقع (مثل kartoney) تستخدم sw.js فتختفي طلبات الفيديو عن Playwright
+    ctx = browser.new_context(user_agent=USER_AGENT, service_workers="block")
+    ctx.add_init_script(STEALTH_JS)
+    return ctx
+
+
+def scan_resources(frame) -> list[str]:
+    """الموارد التي حمّلها المتصفح فعلياً (Performance API) + currentSrc لعناصر video."""
+    try:
+        urls = frame.evaluate(
+            """() => {
+              const out = performance.getEntriesByType('resource').map(e => e.name);
+              document.querySelectorAll('video, video source, audio, source').forEach(v => {
+                if (v.currentSrc) out.push(v.currentSrc);
+                if (v.src) out.push(v.src);
+              });
+              return out;
+            }"""
+        )
+    except Exception:
+        return []
+    return [u for u in urls if isinstance(u, str) and VIDEO_PATTERN.search(u)]
+
+
 # أقصى انتظار (بالثواني) لظهور رابط الفيديو بعد الضغط على زر التشغيل
 POST_PLAY_WAIT_SECONDS = 12
 
@@ -150,7 +178,15 @@ def extract_with_shared_browser(
         except Exception:
             pass
 
+    def handle_request(request):
+        try:
+            if VIDEO_PATTERN.search(request.url):
+                add(request.url, request.headers.get("referer", current["referer"]), current["source"])
+        except Exception:
+            pass
+
     context.on("response", handle_response)
+    context.on("request", handle_request)
     page = context.new_page()
     page.set_default_timeout(nav_timeout_ms)
     embeds = []
@@ -160,6 +196,9 @@ def extract_with_shared_browser(
         page.wait_for_timeout(wait_seconds * 1000)
         try_play(page, rounds=1)
         wait_for_media(page, found)
+        for fr in page.frames:
+            for u in scan_resources(fr):
+                add(u, fr.url or resolved_url, "resource-timing")
 
         for frame in page.frames:
             try:
@@ -188,6 +227,7 @@ def extract_with_shared_browser(
     finally:
         try:
             context.remove_listener("response", handle_response)
+            context.remove_listener("request", handle_request)
         except Exception:
             pass
         try:
@@ -202,6 +242,7 @@ def extract_with_shared_browser(
         current["referer"] = embed_url
         current["source"] = embed_url
         context.on("response", handle_response)
+        context.on("request", handle_request)
         sub = context.new_page()
         sub.set_default_timeout(nav_timeout_ms)
         try:
@@ -210,6 +251,9 @@ def extract_with_shared_browser(
             sub.wait_for_timeout(min(wait_seconds, 4) * 1000)
             try_play(sub, rounds=1)
             wait_for_media(sub, found, 8)
+            for fr in sub.frames:
+                for u in scan_resources(fr):
+                    add(u, embed_url, embed_url)
             for frame in sub.frames:
                 try:
                     html = clean(frame.content())
@@ -222,6 +266,7 @@ def extract_with_shared_browser(
         finally:
             try:
                 context.remove_listener("response", handle_response)
+                context.remove_listener("request", handle_request)
             except Exception:
                 pass
             try:
@@ -368,7 +413,7 @@ def main():
         nav_ms = max(args.page_timeout, 5) * 1000
         with sync_playwright() as p:
             browser = launch_browser(p, headless=True)
-            context = browser.new_context(user_agent=USER_AGENT)
+            context = make_context(browser)
             context.set_default_timeout(nav_ms)
 
             for idx, task in enumerate(pending_browser_tasks, start=1):
