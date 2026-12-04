@@ -74,7 +74,9 @@ jobs:
           else
             pip install playwright
           fi
-          if [ "${{ inputs.use_browser != false }}" = "true" ]; then
+          # inputs تكون فارغة في التشغيل التلقائي (schedule/push)، فنثبّت المتصفح إلا إذا قيل false صراحة
+          USE_BROWSER="${{ inputs.use_browser }}"
+          if [ "$USE_BROWSER" != "false" ]; then
             python -m playwright install --with-deps chromium
           fi
 
@@ -88,7 +90,8 @@ jobs:
           WAIT_SEC="${{ inputs.wait_seconds || '8' }}"
 
           EXTRA=""
-          if [ "${{ inputs.use_browser }}" = "false" ]; then
+          USE_BROWSER="${{ inputs.use_browser }}"
+          if [ "$USE_BROWSER" = "false" ]; then
             EXTRA="$EXTRA --no-browser"
           fi
           if [ "${{ inputs.force_refresh }}" = "true" ]; then
