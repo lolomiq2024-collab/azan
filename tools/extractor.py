@@ -40,11 +40,10 @@ PLAY_SELECTORS = [
     ".play",
     "[aria-label*='play' i]",
     "[title*='play' i]",
-    "button",
-    "video",
-    "#player",
-    "body",
 ]
+
+# بدائل عامة: تُستخدم فقط إذا لم يبدأ أي فيديو ولم نجد مشغّلاً نضغط في وسطه
+FALLBACK_SELECTORS = ["button", "video", "#player", "body"]
 
 
 def detect_format(url: str) -> str:
@@ -145,6 +144,44 @@ def resolve_watch_url_in_context(context, url: str, wait_seconds: int = 5) -> st
         except Exception:
             pass
     return clean_url
+def _any_video_playing(page) -> bool:
+    for frame in page.frames:
+        try:
+            if frame.evaluate(
+                "() => [...document.querySelectorAll('video')]"
+                ".some(v => !v.paused && v.currentTime > 0)"
+            ):
+                return True
+        except Exception:
+            continue
+    return False
+
+
+def _click_player_center(page) -> bool:
+    """يضغط في منتصف المشغّل (video/iframe/عنصر player) كما يفعل المستخدم على زر التشغيل الكبير."""
+    script = """
+    () => {
+      for (const sel of ["video", "iframe", "[class*='player' i]", "[id*='player' i]"]) {
+        for (const el of document.querySelectorAll(sel)) {
+          const r = el.getBoundingClientRect();
+          if (r.width >= 150 && r.height >= 100 && r.bottom > 0) {
+            return { x: r.left + r.width / 2, y: Math.max(r.top, 0) + Math.min(r.height, innerHeight) / 2 };
+          }
+        }
+      }
+      return null;
+    }
+    """
+    try:
+        box = page.evaluate(script)
+        if box:
+            page.mouse.click(box["x"], box["y"])
+            return True
+    except Exception:
+        pass
+    return False
+
+
 def try_play(page, rounds: int = 2) -> None:
     """يحاول تشغيل الفيديو في الصفحة وفي كل الإطارات (iframes)."""
     for _ in range(rounds):
@@ -162,6 +199,16 @@ def try_play(page, rounds: int = 2) -> None:
                     break
                 except Exception:
                     continue
+        page.wait_for_timeout(800)
+        if not _any_video_playing(page):
+            if not _click_player_center(page):
+                for frame in page.frames:
+                    for selector in FALLBACK_SELECTORS:
+                        try:
+                            frame.click(selector, timeout=800, force=True)
+                            break
+                        except Exception:
+                            continue
         page.wait_for_timeout(1500)
 
 
