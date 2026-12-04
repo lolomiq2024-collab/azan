@@ -53,6 +53,11 @@ on:
 permissions:
   contents: write
 
+# تشغيل واحد في كل مرة لتفادي تعارض الدفع إلى links.json
+concurrency:
+  group: batch-extract
+  cancel-in-progress: false
+
 jobs:
   extract:
     runs-on: ubuntu-latest
@@ -109,14 +114,21 @@ jobs:
             $EXTRA
 
       - name: Upload result as artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: links
           path: ${{ inputs.output_file || 'channels/links.json' }}
+          if-no-files-found: ignore
 
       - name: Commit and push result
+        if: always()
         run: |
           OUT_FILE="${{ inputs.output_file || 'channels/links.json' }}"
+          if [ ! -f "$OUT_FILE" ]; then
+            echo "لا يوجد ملف إخراج للحفظ."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$OUT_FILE"
@@ -124,5 +136,6 @@ jobs:
             echo "لا توجد تغييرات جديدة للحفظ."
           else
             git commit -m "Update extracted direct links"
+            git pull --rebase origin ${{ github.ref_name }}
             git push origin HEAD:${{ github.ref_name }}
           fi
