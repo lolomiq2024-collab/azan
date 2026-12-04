@@ -122,6 +122,40 @@ def find_video_urls(html_text: str, base_url: str) -> list[str]:
     return found
 
 
+def browser_sniff(watch_url: str, wait_ms: int = 12000) -> list[str]:
+    """احتياطي: يفتح الصفحة بمتصفح حقيقي (Playwright) ويلتقط روابط الفيديو من طلبات الشبكة."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("     [تحذير] playwright غير مثبّت، تم تخطي الالتقاط بالمتصفح.")
+        return []
+    found: list[str] = []
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            ctx = browser.new_context(user_agent=HEADERS["User-Agent"], locale="ar")
+            page = ctx.new_page()
+            page.on("request", lambda r: found.append(r.url) if VIDEO_URL_RE.match(r.url) else None)
+            page.on("response", lambda r: found.append(r.url) if VIDEO_URL_RE.match(r.url) else None)
+            page.goto(watch_url, wait_until="domcontentloaded", timeout=45000)
+            for sel in (".vjs-big-play-button", "button[aria-label*='play' i]", "[class*='play']", "video"):
+                try:
+                    page.click(sel, timeout=1500)
+                    break
+                except Exception:
+                    pass
+            page.wait_for_timeout(wait_ms)
+            for src in page.eval_on_selector_all(
+                "video, source", "els => els.map(e => e.currentSrc || e.src).filter(Boolean)"
+            ):
+                if VIDEO_URL_RE.match(src):
+                    found.append(src)
+            browser.close()
+    except Exception as exc:
+        print(f"     [تحذير] فشل الالتقاط بالمتصفح {watch_url}: {exc}")
+    return found
+
+
 def resolve_video_url(watch_url: str) -> str | None:
     """يفتح صفحة الحلقة (وحتى 3 iframes) ويعيد أفضل رابط فيديو، أو None."""
     candidates: list[str] = []
@@ -154,6 +188,10 @@ def resolve_video_url(watch_url: str) -> str | None:
                 break
 
     candidates = [u for u in dict.fromkeys(candidates) if len(u) >= MIN_VIDEO_URL_LEN]
+    if not candidates:
+        candidates = [
+            u for u in dict.fromkeys(browser_sniff(watch_url)) if len(u) >= MIN_VIDEO_URL_LEN
+        ]
     if not candidates:
         return None
     return sorted(candidates, key=video_rank)[0]
