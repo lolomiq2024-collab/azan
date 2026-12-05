@@ -3,7 +3,7 @@ name: TMDB info
 # عند تعديل قائمة VOD أو series: تجلب البوسترات والمعلومات وتحفظها في channels/vod_meta.json وchannels/series_meta.json
 on:
   push:
-    branches: [ extractor-player ]
+    branches: [ main, extractor-player ]
     paths:
       - 'channels/extract_list.json'
       - 'channels/series_list.json'
@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: extractor-player
+          ref: ${{ github.ref_name }}
       - name: Fetch posters and details
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
@@ -35,5 +35,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "تحديث معلومات VOD وseries من TMDB" channels/vod_meta.json channels/series_meta.json
-          git pull --rebase origin extractor-player
-          git push origin HEAD:extractor-player
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
