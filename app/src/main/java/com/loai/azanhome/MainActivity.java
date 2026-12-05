@@ -543,9 +543,7 @@ public class MainActivity extends Activity {
                 String txt = new HomeBridge().httpGet(base + file);
                 if (txt != null) {
                     // يتأكد أن الملف صالح قبل حفظه
-                    // قائمة المسلسلات تُقبل مقسّمة (كائن) أو قائمة واحدة (مصفوفة)
-                    if (isObject || (file.equals("series_list.json") && txt.trim().startsWith("{"))) new JSONObject(txt);
-                    else new JSONArray(txt);
+                    if (isObject) new org.json.JSONObject(txt); else new JSONArray(txt);
                     sp.edit().putString(key, txt).apply();
                     return txt;
                 }

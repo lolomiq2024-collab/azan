@@ -322,9 +322,6 @@ def build_tasks(movies_data: list, series_data: list, target_tmdb: str = "") -> 
             }
         )
 
-    if isinstance(series_data, dict):  # قائمة مقسّمة إلى أقسام (arabic / turkish / kids)
-        series_data = [s for group in series_data.values() for s in group]
-
     for s in series_data or []:
         tmdb = str(s.get("tmdb", "")).strip()
         if not tmdb or (target_tmdb and tmdb != target_tmdb):

@@ -32,18 +32,10 @@ def normalize_digits(text: str) -> str:
     return text.translate(ARABIC_DIGITS)
 
 
-def flatten(data) -> list:
-    """يجمع المسلسلات من القائمة المقسّمة (arabic / turkish / kids) أو القائمة الواحدة."""
-    if isinstance(data, dict):
-        return [item for group in data.values() for item in group]
-    return data
-
-
-def validate_schema(data, original_count: int) -> None:
-    items = flatten(data)
-    if not isinstance(items, list) or len(items) < original_count:
+def validate_schema(data: list[dict], original_count: int) -> None:
+    if not isinstance(data, list) or len(data) < original_count:
         raise ValueError("فشل الفحص: قائمة المسلسلات ناقصة أو غير صالحة.")
-    for item in items:
+    for item in data:
         if not isinstance(item, dict) or "title" not in item:
             raise ValueError("فشل الفحص: عنصر مسلسل تالف.")
         if item.get("type") == "tv":
@@ -56,7 +48,7 @@ def validate_schema(data, original_count: int) -> None:
                         raise ValueError(f"رابط حلقة غير صالح في {item.get('title')}")
 
 
-def safe_save(path: Path, data, original_count: int) -> None:
+def safe_save(path: Path, data: list[dict], original_count: int) -> None:
     validate_schema(data, original_count)
     serialized = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     json.loads(serialized)
@@ -241,9 +233,9 @@ def main() -> None:
     if not DATA_FILE.exists():
         raise FileNotFoundError(f"لم يتم العثور على الملف: {DATA_FILE}")
     series_list = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    original_count = len(flatten(series_list))
+    original_count = len(series_list)
     has_changes = False
-    for item in flatten(series_list):
+    for item in series_list:
         if item.get("type") != "tv":
             continue
         series_url = item.get("series_page_url")
@@ -283,8 +275,6 @@ def main() -> None:
             if not DRY_RUN:
                 episodes.extend(new_items)
                 episodes.sort(key=lambda x: x.get("episode_number", 0))
-                if "episode_count" in target_season:
-                    target_season["episode_count"] = len(episodes)
                 has_changes = True
         else:
             print(f"[مستقر] لا توجد حلقات جديدة لـ ({series_title}).")

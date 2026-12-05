@@ -19,8 +19,6 @@ def upgrade_single_json(
     changed = False
 
     items = data if isinstance(data, list) else [data]
-    if isinstance(data, dict) and "arabic" in data:  # قائمة مسلسلات مقسّمة إلى أقسام
-        items = [item for group in data.values() for item in group]
     for item in items:
         if not isinstance(item, dict):
             continue

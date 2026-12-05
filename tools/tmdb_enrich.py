@@ -59,8 +59,6 @@ def process(key, list_name, meta_name, default_kind):
     except ValueError as e:
         print("::error file=channels/%s::ملف القائمة ليس JSON صالحاً: %s" % (list_name, e))
         return True
-    if isinstance(items, dict):  # قائمة مقسّمة إلى أقسام (arabic / turkish / kids)
-        items = [item for group in items.values() for item in group]
     try:
         with open(meta_path, encoding="utf-8") as f:
             old = json.load(f)
