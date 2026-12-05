@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import shutil
 import html as html_lib
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 from bs4 import BeautifulSoup
 import requests
 
@@ -60,7 +60,7 @@ def safe_save(path: Path, data: list[dict], original_count: int) -> None:
 
 
 def extract_episode_number(text: str, url: str) -> int | None:
-    combined = f"{normalize_digits(text)} {normalize_digits(url)}"
+    combined = f"{normalize_digits(text)} {normalize_digits(unquote(url))}"
     patterns = [
         r"الحلقة\s*[-_:/]?\s*(\d+)",
         r"الحلقه\s*[-_:/]?\s*(\d+)",
@@ -250,7 +250,9 @@ def main() -> None:
         existing_numbers = {ep.get("episode_number") for ep in episodes}
         existing_urls = {ep.get("page_url") for ep in episodes}
         try:
-            scraped = scrape_episodes(series_url, series_title, season_num, default_duration)
+            # لو للموسم الأخير رابط صفحة خاص به (season_page_url) نستخدمه بدل رابط المسلسل
+            scrape_url = target_season.get("season_page_url") or series_url
+            scraped = scrape_episodes(scrape_url, series_title, season_num, default_duration)
         except Exception as exc:
             print(f"[تخطي آمن] تعذر فحص ({series_title}): {exc}")
             continue
