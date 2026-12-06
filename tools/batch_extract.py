@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -37,14 +38,12 @@ STEALTH_JS = "Object.defineProperty(navigator, 'webdriver', {get: () => undefine
 
 
 def make_context(browser):
-    # service_workers="block": بعض المواقع (مثل kartoney) تستخدم sw.js فتختفي طلبات الفيديو عن Playwright
     ctx = browser.new_context(user_agent=USER_AGENT, service_workers="block")
     ctx.add_init_script(STEALTH_JS)
     return ctx
 
 
 def scan_resources(frame) -> list[str]:
-    """الموارد التي حمّلها المتصفح فعلياً (Performance API) + currentSrc لعناصر video."""
     try:
         urls = frame.evaluate(
             """() => {
@@ -61,10 +60,8 @@ def scan_resources(frame) -> list[str]:
     return [u for u in urls if isinstance(u, str) and VIDEO_PATTERN.search(u)]
 
 
-# أقصى انتظار (بالثواني) لظهور رابط الفيديو بعد الضغط على زر التشغيل
-POST_PLAY_WAIT_SECONDS = 12
+POST_PLAY_WAIT_SECONDS = 10
 
-# روابط بلا امتداد (مثل master بدون .m3u8) تُعرف من نوع المحتوى
 MEDIA_CTYPES = {
     "application/vnd.apple.mpegurl": "m3u8",
     "application/x-mpegurl": "m3u8",
@@ -84,7 +81,7 @@ def is_direct_media_url(url: str) -> bool:
     return bool(url and DIRECT_EXT_RE.search(url.strip()))
 
 
-def is_link_alive(url: str, referer: str = "", timeout: int = 6) -> bool:
+def is_link_alive(url: str, referer: str = "", timeout: int = 5) -> bool:
     if not url or not url.startswith("http"):
         return False
     headers = {"User-Agent": USER_AGENT, "Range": "bytes=0-1023"}
@@ -127,21 +124,20 @@ def pick_best_stream(videos: list[dict]) -> dict | None:
 
 
 def wait_for_media(page, found: dict, max_seconds: float = POST_PLAY_WAIT_SECONDS) -> None:
-    """ينتظر ظهور رابط فيديو بعد الضغط على التشغيل (الرابط قد يتأخر بضع ثوانٍ)."""
     waited = 0.0
     while not found and waited < max_seconds:
         page.wait_for_timeout(500)
         waited += 0.5
     if found:
-        page.wait_for_timeout(1000)  # مهلة قصيرة لالتقاط master قبل روابط الجودات
+        page.wait_for_timeout(800)
 
 
 def extract_with_shared_browser(
     context,
     page_url: str,
-    wait_seconds: int = 6,
-    max_embeds: int = 5,
-    nav_timeout_ms: int = 15000,
+    wait_seconds: int = 5,
+    max_embeds: int = 3,
+    nav_timeout_ms: int = 12000,
 ) -> list[dict]:
     found: dict[str, dict] = {}
 
@@ -157,7 +153,7 @@ def extract_with_shared_browser(
 
     try:
         resolved_url = resolve_watch_url_in_context(
-            context, page_url, wait_seconds=min(wait_seconds, 4)
+            context, page_url, wait_seconds=min(wait_seconds, 3)
         )
     except Exception:
         resolved_url = normalize_ar_url(page_url)
@@ -248,9 +244,9 @@ def extract_with_shared_browser(
         try:
             sub.set_extra_http_headers({"Referer": resolved_url})
             sub.goto(embed_url, wait_until="domcontentloaded", timeout=nav_timeout_ms)
-            sub.wait_for_timeout(min(wait_seconds, 4) * 1000)
+            sub.wait_for_timeout(min(wait_seconds, 3) * 1000)
             try_play(sub, rounds=1)
-            wait_for_media(sub, found, 8)
+            wait_for_media(sub, found, 6)
             for fr in sub.frames:
                 for u in scan_resources(fr):
                     add(u, embed_url, embed_url)
@@ -356,12 +352,18 @@ def main():
     parser.add_argument("--input", default="channels/extract_list.json")
     parser.add_argument("--series-input", default="channels/series_list.json")
     parser.add_argument("--output", default="channels/links.json")
-    parser.add_argument("--wait", type=int, default=6)
-    parser.add_argument("--page-timeout", type=int, default=15, help="مهلة فتح الصفحة بالثواني")
+    parser.add_argument("--wait", type=int, default=5)
+    parser.add_argument("--page-timeout", type=int, default=12, help="مهلة فتح الصفحة بالثواني")
+    parser.add_argument("--limit", type=int, default=0, help="الحد الأقصى لعدد الصفحات المستخرجة بالمتصفح في هذه الدفعة (0 = بلا حد)")
+    parser.add_argument("--max-minutes", type=float, default=150.0, help="إيقاف الدفعة بأمان قبل بلوغ الحد الزمني للـ job")
+    parser.add_argument("--skip-alive-check", action="store_true", help="تخطي فحص صلاحية الروابط القديمة لتسريع البدء")
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--tmdb", default="")
     args = parser.parse_args()
+
+    start_monotonic = time.monotonic()
+    max_seconds = args.max_minutes * 60.0 if args.max_minutes and args.max_minutes > 0 else None
 
     movies_data = load_json_file(args.input, [])
     series_data = load_json_file(args.series_input, [])
@@ -379,7 +381,7 @@ def main():
     tasks = build_tasks(movies_data, series_data, target_tmdb=args.tmdb)
     print(f"إجمالي العناصر المطلوب معالجتها: {len(tasks)}", flush=True)
 
-    results: dict[str, dict] = dict(existing_items) if args.tmdb else {}
+    results: dict[str, dict] = dict(existing_items)
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     pending_browser_tasks = []
 
@@ -388,7 +390,6 @@ def main():
         page_url = normalize_ar_url(task["page_url"])
 
         if is_direct_media_url(page_url):
-            print(f"[✓] رابط مباشر جاهز: {key}", flush=True)
             results[key] = {
                 **task,
                 "direct_url": page_url,
@@ -400,14 +401,16 @@ def main():
 
         old_entry = existing_items.get(key)
         if not args.force and old_entry and old_entry.get("direct_url"):
-            if is_link_alive(old_entry["direct_url"], referer=old_entry.get("referer", "")):
-                print(f"[↻] الرابط القديم صالح (تخطي): {key}", flush=True)
+            if args.skip_alive_check or is_link_alive(old_entry["direct_url"], referer=old_entry.get("referer", "")):
                 results[key] = old_entry
                 continue
 
         pending_browser_tasks.append(task)
 
     print(f"عدد الصفحات التي تحتاج المتصفح: {len(pending_browser_tasks)}", flush=True)
+    if args.limit and args.limit > 0:
+        pending_browser_tasks = pending_browser_tasks[: args.limit]
+        print(f"سيتم تنفيذ هذه الدفعة حتى {len(pending_browser_tasks)} صفحة كحد أقصى.", flush=True)
 
     if pending_browser_tasks and not args.no_browser:
         nav_ms = max(args.page_timeout, 5) * 1000
@@ -417,6 +420,13 @@ def main():
             context.set_default_timeout(nav_ms)
 
             for idx, task in enumerate(pending_browser_tasks, start=1):
+                if max_seconds and (time.monotonic() - start_monotonic) >= max_seconds:
+                    print(
+                        f"\n[!] تم بلوغ الحد الزمني الآمن ({args.max_minutes} دقيقة)؛ سيتم حفظ التقدم الحالي والخروج بأمان.",
+                        flush=True,
+                    )
+                    break
+
                 key = task["key"]
                 print(f"[{idx}/{len(pending_browser_tasks)}] استخراج: {key} -> {task['title']}", flush=True)
                 videos = extract_with_shared_browser(
