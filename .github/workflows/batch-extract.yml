@@ -23,6 +23,21 @@ on:
         required: false
         default: ""
         type: string
+      batch_limit:
+        description: "اختياري: أقصى عدد للعناصر في الدفعة الواحدة (0 = بلا حد، يعتمد على max_minutes)"
+        required: false
+        default: "0"
+        type: string
+      max_minutes:
+        description: "الحد الزمني الآمن للدفعة بالدقائق قبل الخروج وحفظ النتائج"
+        required: false
+        default: "150"
+        type: string
+      skip_alive_check:
+        description: "تخطي فحص صلاحية الروابط القديمة لتسريع الاستئناف"
+        required: false
+        default: true
+        type: boolean
       force_refresh:
         description: "إعادة استخراج كل الروابط وتجاهل الفحص الذكي"
         required: false
@@ -31,7 +46,7 @@ on:
       wait_seconds:
         description: "ثواني الانتظار لكل صفحة في المتصفح"
         required: false
-        default: "8"
+        default: "5"
         type: string
       use_browser:
         description: "استخدام المتصفح للاستخراج"
@@ -40,8 +55,8 @@ on:
         type: boolean
 
   schedule:
-    # يعمل تلقائياً كل 6 ساعات
-    - cron: "15 */6 * * *"
+    # يعمل تلقائياً كل 4 ساعات
+    - cron: "15 */4 * * *"
 
   push:
     branches:
@@ -61,7 +76,7 @@ concurrency:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -79,7 +94,6 @@ jobs:
           else
             pip install playwright
           fi
-          # inputs تكون فارغة في التشغيل التلقائي (schedule/push)، فنثبّت المتصفح إلا إذا قيل false صراحة
           USE_BROWSER="${{ inputs.use_browser }}"
           if [ "$USE_BROWSER" != "false" ]; then
             python -m playwright install --with-deps chromium
@@ -92,7 +106,9 @@ jobs:
           IN_MOVIES="${{ inputs.input_file || 'channels/extract_list.json' }}"
           IN_SERIES="${{ inputs.series_file || 'channels/series_list.json' }}"
           OUT_FILE="${{ inputs.output_file || 'channels/links.json' }}"
-          WAIT_SEC="${{ inputs.wait_seconds || '8' }}"
+          WAIT_SEC="${{ inputs.wait_seconds || '5' }}"
+          BATCH_LIMIT="${{ inputs.batch_limit || '0' }}"
+          MAX_MINS="${{ inputs.max_minutes || '150' }}"
 
           EXTRA=""
           USE_BROWSER="${{ inputs.use_browser }}"
@@ -102,8 +118,17 @@ jobs:
           if [ "${{ inputs.force_refresh }}" = "true" ]; then
             EXTRA="$EXTRA --force"
           fi
+          if [ "${{ inputs.skip_alive_check }}" != "false" ]; then
+            EXTRA="$EXTRA --skip-alive-check"
+          fi
           if [ -n "${{ inputs.tmdb_only }}" ]; then
             EXTRA="$EXTRA --tmdb ${{ inputs.tmdb_only }}"
+          fi
+          if [ "$BATCH_LIMIT" != "0" ] && [ -n "$BATCH_LIMIT" ]; then
+            EXTRA="$EXTRA --limit $BATCH_LIMIT"
+          fi
+          if [ -n "$MAX_MINS" ]; then
+            EXTRA="$EXTRA --max-minutes $MAX_MINS"
           fi
 
           python tools/batch_extract.py \
