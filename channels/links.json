@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06T11:40:38Z",
-  "total": 76,
+  "updated_at": "2026-12-06T13:27:55Z",
+  "total": 83,
   "items": {
     "movie_10378": {
       "key": "movie_10378",
@@ -11,161 +11,7 @@
       "direct_url": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4",
       "format": "mp4",
       "referer": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4",
-      "updated_at": "2026-12-06T11:01:11Z"
-    },
-    "movie_521265": {
-      "key": "movie_521265",
-      "type": "movie",
-      "tmdb": 521265,
-      "title": "كونان فيلم 22 | قضية زيرو",
-      "page_url": "https://carateen.tv/watch/sp/260",
-      "direct_url": "https://pegasus.5387692.xyz/api/sp/hls/9601259b-1828-480f-926a-e2d9e6ef1356/1080p/playlist.m3u8",
-      "format": "m3u8",
-      "referer": "https://carateen.tv/",
-      "updated_at": "2026-12-05T13:36:31Z"
-    },
-    "movie_62127": {
-      "key": "movie_62127",
-      "type": "movie",
-      "tmdb": 62127,
-      "title": "كونان فيلم 13 | مطاردة الغراب",
-      "page_url": "https://carateen.tv/watch/sp/1148159749/97402659",
-      "direct_url": "https://pegasus.5387692.xyz/api/sp/hls/b8631f9a-1363-43a7-ab05-b29546e4764c/1080p/playlist.m3u8",
-      "format": "m3u8",
-      "referer": "https://carateen.tv/",
-      "updated_at": "2026-12-05T13:36:48Z"
-    },
-    "movie_391559": {
-      "key": "movie_391559",
-      "type": "movie",
-      "tmdb": 391559,
-      "title": "كونان فيلم 20 | أطياف ملونة",
-      "page_url": "https://carateen.tv/watch/sp/447",
-      "direct_url": "https://pegasus.5387692.xyz/api/sp/hls/f9faaf57-2231-4e82-a738-e6213a3e2404/1080p/playlist.m3u8",
-      "format": "m3u8",
-      "referer": "https://carateen.tv/",
-      "updated_at": "2026-12-05T13:37:06Z"
-    },
-    "movie_1532997": {
-      "key": "movie_1532997",
-      "type": "movie",
-      "tmdb": 1532997,
-      "title": "Dead Howling",
-      "page_url": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
-      "direct_url": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
-      "format": "mp4",
-      "referer": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
-      "updated_at": "2026-12-06T11:01:11Z"
-    },
-    "movie_1228834": {
-      "key": "movie_1228834",
-      "type": "movie",
-      "tmdb": 1228834,
-      "title": "The Fix",
-      "page_url": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
-      "direct_url": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
-      "format": "mp4",
-      "referer": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
-      "updated_at": "2026-12-06T11:01:11Z"
-    },
-    "movie_1695360": {
-      "key": "movie_1695360",
-      "type": "movie",
-      "tmdb": 1695360,
-      "title": "Grizzly Attack",
-      "page_url": "https://s202d1.dl365s.com/download/1796541313/6b13ba01ed647/Grizzly.Attack.2026.720p.WEBRip.mp4",
-      "direct_url": "https://s202d1.dl365s.com/download/1796541313/6b13ba01ed647/Grizzly.Attack.2026.720p.WEBRip.mp4",
-      "format": "mp4",
-      "referer": "https://s202d1.dl365s.com/download/1796541313/6b13ba01ed647/Grizzly.Attack.2026.720p.WEBRip.mp4",
-      "updated_at": "2026-12-06T11:01:11Z"
-    },
-    "movie_1263337": {
-      "key": "movie_1263337",
-      "type": "movie",
-      "tmdb": 1263337,
-      "title": "heart-of-the-beast",
-      "page_url": "https://akwam.ss/watch/184142/11451/heart-of-the-beast-2",
-      "direct_url": "https://s203d1.dl365s.com/download/1796641309/6b15409dcf066/Heart.Of.The.Beast.2026.720p.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:02:55Z"
-    },
-    "movie_1187326": {
-      "key": "movie_1187326",
-      "type": "movie",
-      "tmdb": 1187326,
-      "title": "تاد والمصباح السحري 2026 مدبلج",
-      "page_url": "https://akwam.ss/watch/182931/11542/%D8%AA%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D9%85%D8%B5%D8%A8%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D8%AD%D8%B1%D9%8A-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
-      "direct_url": "https://s204d1.dl365s.com/download/1796641376/6b1540e09a43b/Tad.and.The.Magic.Lamp.Tadeo.Jones.y.La.Lampara.Maravillosa.2026.Arabic.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:03:40Z"
-    },
-    "movie_1288445": {
-      "key": "movie_1288445",
-      "type": "movie",
-      "tmdb": 1288445,
-      "title": "mutiny",
-      "page_url": "https://akwam.ss/watch/180567/11303/mutiny-8",
-      "direct_url": "https://s203d1.dl365s.com/download/1796641421/6b15410da7e40/Mutiny.2026.1080p.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:04:24Z"
-    },
-    "movie_1156989": {
-      "key": "movie_1156989",
-      "type": "movie",
-      "tmdb": 1156989,
-      "title": "valentines-lake",
-      "page_url": "https://akwam.ss/watch/185468/11732/valentines-lake",
-      "direct_url": "https://s204d1.dl365s.com/download/1796641465/6b15413989e0e/Valentines.Lake.2026.720p.AMZN.WEB.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:05:08Z"
-    },
-    "movie_969681": {
-      "key": "movie_969681",
-      "type": "movie",
-      "tmdb": 969681,
-      "title": "spider-man-brand-new-day",
-      "page_url": "https://akwam.ss/watch/182247/11495/spider-man-brand-new-day-6",
-      "direct_url": "https://s204d1.dl365s.com/download/1796641510/6b154166ebe3a/Spider-Man%20Brand%20New%20Day%202026%201080p.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:05:54Z"
-    },
-    "movie_1368337": {
-      "key": "movie_1368337",
-      "type": "movie",
-      "tmdb": 1368337,
-      "title": "The Odyssey",
-      "page_url": "https://akwam.ss/watch/184231/11638/the-odyssey",
-      "direct_url": "https://s203d1.dl365s.com/download/1796641555/6b1541939527c/The.Odyssey.2026.WEB-DL.720p.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:06:38Z"
-    },
-    "movie_1003596": {
-      "key": "movie_1003596",
-      "type": "movie",
-      "tmdb": 1003596,
-      "title": "Avengers: Doomsday",
-      "page_url": "https://akwam.ss/watch/184753/11679/avengers-endgame-encore",
-      "direct_url": "https://s204d1.dl365s.com/download/1796641599/6b1541bfc3a11/Avengers.Endgame.Encore.2026.720p.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:07:23Z"
-    },
-    "movie_1651563": {
-      "key": "movie_1651563",
-      "type": "movie",
-      "tmdb": 1651563,
-      "title": "مطلوب عائليا",
-      "page_url": "https://akwam.ss/watch/183830/11613/%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%B9%D8%A7%D8%A6%D9%84%D9%8A%D8%A7",
-      "direct_url": "https://s203d1.dl365s.com/download/1796641644/6b1541ec335cb/Matloub.Aaeleyan.2026.720.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:08:07Z"
+      "updated_at": "2026-12-06T13:20:42Z"
     },
     "movie_969880": {
       "key": "movie_969880",
@@ -266,83 +112,6 @@
       "referer": "https://akwam.ss/",
       "updated_at": "2026-12-06T11:14:46Z"
     },
-    "movie_687163": {
-      "key": "movie_687163",
-      "type": "movie",
-      "tmdb": 687163,
-      "title": "Project Hail Mary",
-      "page_url": "https://akwam.ss/watch/180928/11067/project-hail-mary",
-      "direct_url": "https://s203d1.dl365s.com/download/1796642087/6b1543a7f3484/Project.Hail.Mary.2026.1080p.WEB-DL.AKWAM.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:15:31Z"
-    },
-    "movie_454639": {
-      "key": "movie_454639",
-      "type": "movie",
-      "tmdb": 454639,
-      "title": "اسياد الكون",
-      "page_url": "https://akwam.ss/watch/180543/11288/masters-of-the-universe",
-      "direct_url": "https://s204d1.dl365s.com/download/1796642132/6b1543d44fb46/Masters.of.the.Universe.2026.HD-720p.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:16:15Z"
-    },
-    "movie_1084244": {
-      "key": "movie_1084244",
-      "type": "movie",
-      "tmdb": 1084244,
-      "title": "حكاية لعبة ٥",
-      "page_url": "https://akwam.ss/watch/180595/11321/%D8%AD%D9%83%D8%A7%D9%8A%D8%A9-%D9%84%D8%B9%D8%A8%D8%A9-toy-story-5-7",
-      "direct_url": "https://s203d1.dl365s.com/download/1796642176/6b15440014b1e/Toy.Story.5.Arabic.2026.1080p.mkv",
-      "format": "mkv",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:16:59Z"
-    },
-    "movie_1101412": {
-      "key": "movie_1101412",
-      "type": "movie",
-      "tmdb": 1101412,
-      "title": "Fall 2: Deadpoint",
-      "page_url": "https://akwam.ss/watch/182253/11392/fall-2-deadpoint",
-      "direct_url": "https://s202d1.dl365s.com/download/1796642220/6b15442cdc5c6/Fall.2.Deadpoint.2026.720.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:17:44Z"
-    },
-    "movie_1400940": {
-      "key": "movie_1400940",
-      "type": "movie",
-      "tmdb": 1400940,
-      "title": "Clayface",
-      "page_url": "https://akwam.ss/watch/185946/11758/clayface",
-      "direct_url": "https://s204d1.dl365s.com/download/1796642264/6b154458d6e59/Clayface.2026.WEB-DL.720p.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:18:28Z"
-    },
-    "movie_1318447": {
-      "key": "movie_1318447",
-      "type": "movie",
-      "tmdb": 1318447,
-      "title": "Apex",
-      "page_url": "https://akwam.ss/watch/178201/11031/apex",
-      "direct_url": "https://s203d1.dl365s.com/download/1796642308/6b154484dd352/Apex.2026.1080p.WEB-DL.AKWAM.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:19:12Z"
-    },
-    "movie_906126": {
-      "key": "movie_906126",
-      "type": "movie",
-      "tmdb": 906126,
-      "title": "Society of the Snow",
-      "page_url": "https://akwam.ss/watch/185437/11727/clashing-through-the-snow-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
-      "direct_url": "https://s203d1.dl365s.com/download/1796642353/6b1544b17e8ce/Clashing.Through.the.Snow.2026.1080.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T11:19:56Z"
-    },
     "movie_994441": {
       "key": "movie_994441",
       "type": "movie",
@@ -376,16 +145,71 @@
       "referer": "https://akwam.ss/",
       "updated_at": "2026-12-06T11:22:09Z"
     },
-    "movie_1316427": {
-      "key": "movie_1316427",
+    "movie_521265": {
+      "key": "movie_521265",
       "type": "movie",
-      "tmdb": 1316427,
-      "title": "الكلاب السبعة",
-      "page_url": "https://akwam.ss/watch/185704/11745/%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D8%B3%D8%A8%D8%B9%D8%A9",
-      "direct_url": "https://s204d1.dl365s.com/download/1796642530/6b1545622cec4/7.Dogs.2026.720.mp4",
+      "tmdb": 521265,
+      "title": "كونان فيلم 22 | قضية زيرو",
+      "page_url": "https://carateen.tv/watch/sp/260",
+      "direct_url": "https://pegasus.5387692.xyz/api/sp/hls/9601259b-1828-480f-926a-e2d9e6ef1356/1080p/playlist.m3u8",
+      "format": "m3u8",
+      "referer": "https://carateen.tv/",
+      "updated_at": "2026-12-05T13:36:31Z"
+    },
+    "movie_62127": {
+      "key": "movie_62127",
+      "type": "movie",
+      "tmdb": 62127,
+      "title": "كونان فيلم 13 | مطاردة الغراب",
+      "page_url": "https://carateen.tv/watch/sp/1148159749/97402659",
+      "direct_url": "https://pegasus.5387692.xyz/api/sp/hls/b8631f9a-1363-43a7-ab05-b29546e4764c/1080p/playlist.m3u8",
+      "format": "m3u8",
+      "referer": "https://carateen.tv/",
+      "updated_at": "2026-12-05T13:36:48Z"
+    },
+    "movie_391559": {
+      "key": "movie_391559",
+      "type": "movie",
+      "tmdb": 391559,
+      "title": "كونان فيلم 20 | أطياف ملونة",
+      "page_url": "https://carateen.tv/watch/sp/447",
+      "direct_url": "https://pegasus.5387692.xyz/api/sp/hls/f9faaf57-2231-4e82-a738-e6213a3e2404/1080p/playlist.m3u8",
+      "format": "m3u8",
+      "referer": "https://carateen.tv/",
+      "updated_at": "2026-12-05T13:37:06Z"
+    },
+    "movie_1532997": {
+      "key": "movie_1532997",
+      "type": "movie",
+      "tmdb": 1532997,
+      "title": "Dead Howling",
+      "page_url": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
       "format": "mp4",
-      "referer": "https://akwam.ss/watch/185704/11745/%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D8%B3%D8%A8%D8%B9%D8%A9",
-      "updated_at": "2026-12-06T11:22:53Z"
+      "referer": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
+      "updated_at": "2026-12-06T13:20:42Z"
+    },
+    "movie_1228834": {
+      "key": "movie_1228834",
+      "type": "movie",
+      "tmdb": 1228834,
+      "title": "The Fix",
+      "page_url": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
+      "format": "mp4",
+      "referer": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
+      "updated_at": "2026-12-06T13:20:42Z"
+    },
+    "movie_1695360": {
+      "key": "movie_1695360",
+      "type": "movie",
+      "tmdb": 1695360,
+      "title": "Grizzly Attack",
+      "page_url": "https://s202d1.dl365s.com/download/1796541313/6b13ba01ed647/Grizzly.Attack.2026.720p.WEBRip.mp4",
+      "direct_url": "https://s202d1.dl365s.com/download/1796541313/6b13ba01ed647/Grizzly.Attack.2026.720p.WEBRip.mp4",
+      "format": "mp4",
+      "referer": "https://s202d1.dl365s.com/download/1796541313/6b13ba01ed647/Grizzly.Attack.2026.720p.WEBRip.mp4",
+      "updated_at": "2026-12-06T13:20:42Z"
     },
     "tv_302063_s1_e1": {
       "key": "tv_302063_s1_e1",
@@ -1001,6 +825,259 @@
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
       "updated_at": "2026-12-06T11:40:38Z"
+    },
+    "movie_1263337": {
+      "key": "movie_1263337",
+      "type": "movie",
+      "tmdb": 1263337,
+      "title": "heart-of-the-beast",
+      "page_url": "https://akwam.ss/watch/184142/11451/heart-of-the-beast-2",
+      "direct_url": "https://s203d1.dl365s.com/download/1796649682/6b156152b35db/Heart.Of.The.Beast.2026.720p.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:21:37Z"
+    },
+    "movie_1187326": {
+      "key": "movie_1187326",
+      "type": "movie",
+      "tmdb": 1187326,
+      "title": "تاد والمصباح السحري 2026 مدبلج",
+      "page_url": "https://akwam.ss/watch/182931/11542/%D8%AA%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D9%85%D8%B5%D8%A8%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D8%AD%D8%B1%D9%8A-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
+      "direct_url": "https://s204d1.dl365s.com/download/1796649697/6b156161eff84/Tad.and.The.Magic.Lamp.Tadeo.Jones.y.La.Lampara.Maravillosa.2026.Arabic.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:21:51Z"
+    },
+    "movie_1288445": {
+      "key": "movie_1288445",
+      "type": "movie",
+      "tmdb": 1288445,
+      "title": "mutiny",
+      "page_url": "https://akwam.ss/watch/180567/11303/mutiny-8",
+      "direct_url": "https://s203d1.dl365s.com/download/1796649712/6b156170b5cb7/Mutiny.2026.1080p.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:22:06Z"
+    },
+    "movie_1156989": {
+      "key": "movie_1156989",
+      "type": "movie",
+      "tmdb": 1156989,
+      "title": "valentines-lake",
+      "page_url": "https://akwam.ss/watch/185468/11732/valentines-lake",
+      "direct_url": "https://s204d1.dl365s.com/download/1796649727/6b15617f3d459/Valentines.Lake.2026.720p.AMZN.WEB.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:22:21Z"
+    },
+    "movie_969681": {
+      "key": "movie_969681",
+      "type": "movie",
+      "tmdb": 969681,
+      "title": "spider-man-brand-new-day",
+      "page_url": "https://akwam.ss/watch/182247/11495/spider-man-brand-new-day-6",
+      "direct_url": "https://s204d1.dl365s.com/download/1796649742/6b15618e65762/Spider-Man%20Brand%20New%20Day%202026%201080p.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:22:36Z"
+    },
+    "movie_1368337": {
+      "key": "movie_1368337",
+      "type": "movie",
+      "tmdb": 1368337,
+      "title": "The Odyssey",
+      "page_url": "https://akwam.ss/watch/184231/11638/the-odyssey",
+      "direct_url": "https://s203d1.dl365s.com/download/1796649757/6b15619d5a696/The.Odyssey.2026.WEB-DL.720p.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:22:51Z"
+    },
+    "movie_1003596": {
+      "key": "movie_1003596",
+      "type": "movie",
+      "tmdb": 1003596,
+      "title": "Avengers: Doomsday",
+      "page_url": "https://akwam.ss/watch/184753/11679/avengers-endgame-encore",
+      "direct_url": "https://s204d1.dl365s.com/download/1796649772/6b1561ac9074a/Avengers.Endgame.Encore.2026.720p.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:23:06Z"
+    },
+    "movie_1651563": {
+      "key": "movie_1651563",
+      "type": "movie",
+      "tmdb": 1651563,
+      "title": "مطلوب عائليا",
+      "page_url": "https://akwam.ss/watch/183830/11613/%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%B9%D8%A7%D8%A6%D9%84%D9%8A%D8%A7",
+      "direct_url": "https://s203d1.dl365s.com/download/1796649787/6b1561bb689cc/Matloub.Aaeleyan.2026.720.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:23:21Z"
+    },
+    "movie_687163": {
+      "key": "movie_687163",
+      "type": "movie",
+      "tmdb": 687163,
+      "title": "Project Hail Mary",
+      "page_url": "https://akwam.ss/watch/180928/11067/project-hail-mary",
+      "direct_url": "https://s203d1.dl365s.com/download/1796649803/6b1561cb08a83/Project.Hail.Mary.2026.1080p.WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:23:36Z"
+    },
+    "movie_454639": {
+      "key": "movie_454639",
+      "type": "movie",
+      "tmdb": 454639,
+      "title": "اسياد الكون",
+      "page_url": "https://akwam.ss/watch/180543/11288/masters-of-the-universe",
+      "direct_url": "https://s204d1.dl365s.com/download/1796649817/6b1561d9a9f42/Masters.of.the.Universe.2026.HD-720p.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:23:51Z"
+    },
+    "movie_1084244": {
+      "key": "movie_1084244",
+      "type": "movie",
+      "tmdb": 1084244,
+      "title": "حكاية لعبة ٥",
+      "page_url": "https://akwam.ss/watch/180595/11321/%D8%AD%D9%83%D8%A7%D9%8A%D8%A9-%D9%84%D8%B9%D8%A8%D8%A9-toy-story-5-7",
+      "direct_url": "https://s203d1.dl365s.com/download/1796649831/6b1561e7e8309/Toy.Story.5.Arabic.2026.1080p.mkv",
+      "format": "mkv",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:24:05Z"
+    },
+    "movie_1101412": {
+      "key": "movie_1101412",
+      "type": "movie",
+      "tmdb": 1101412,
+      "title": "Fall 2: Deadpoint",
+      "page_url": "https://akwam.ss/watch/182253/11392/fall-2-deadpoint",
+      "direct_url": "https://s202d1.dl365s.com/download/1796649847/6b1561f7867f4/Fall.2.Deadpoint.2026.720.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:24:21Z"
+    },
+    "movie_1400940": {
+      "key": "movie_1400940",
+      "type": "movie",
+      "tmdb": 1400940,
+      "title": "Clayface",
+      "page_url": "https://akwam.ss/watch/185946/11758/clayface",
+      "direct_url": "https://s204d1.dl365s.com/download/1796649862/6b1562062a3aa/Clayface.2026.WEB-DL.720p.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:24:35Z"
+    },
+    "movie_1318447": {
+      "key": "movie_1318447",
+      "type": "movie",
+      "tmdb": 1318447,
+      "title": "Apex",
+      "page_url": "https://akwam.ss/watch/178201/11031/apex",
+      "direct_url": "https://s203d1.dl365s.com/download/1796649876/6b156214d80ce/Apex.2026.1080p.WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:24:50Z"
+    },
+    "movie_906126": {
+      "key": "movie_906126",
+      "type": "movie",
+      "tmdb": 906126,
+      "title": "Society of the Snow",
+      "page_url": "https://akwam.ss/watch/185437/11727/clashing-through-the-snow-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
+      "direct_url": "https://s203d1.dl365s.com/download/1796649891/6b156223dda3e/Clashing.Through.the.Snow.2026.1080.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T13:25:05Z"
+    },
+    "movie_1316427": {
+      "key": "movie_1316427",
+      "type": "movie",
+      "tmdb": 1316427,
+      "title": "الكلاب السبعة",
+      "page_url": "https://akwam.ss/watch/185704/11745/%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D8%B3%D8%A8%D8%B9%D8%A9",
+      "direct_url": "https://s204d1.dl365s.com/download/1796649906/6b156232c9d72/7.Dogs.2026.720.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/watch/185704/11745/%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D8%B3%D8%A8%D8%B9%D8%A9",
+      "updated_at": "2026-12-06T13:25:20Z"
+    },
+    "movie_527774": {
+      "key": "movie_527774",
+      "type": "movie",
+      "tmdb": 527774,
+      "title": "فيلم رايا والتنين الاخير",
+      "page_url": "https://www.dimakids.com/fylm-raya-waltnyn-alakhyr-37389-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/raya_and_the_last_dragon.mp4?tkn=4ceb62125f037c2ee505046866b920a0&tms=1796585125&ua=9c1ce27f08b16479d2e17743062b28ed&ips=ee3076576b0b3751490f0fb885f17ff5&v=1796563525&_=1796563526077",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "updated_at": "2026-12-06T13:25:43Z"
+    },
+    "movie_332718": {
+      "key": "movie_332718",
+      "type": "movie",
+      "tmdb": 332718,
+      "title": "فيلم بلال: سلالة جديدة من البطل",
+      "page_url": "https://www.dimakids.com/fylm-blal-slal-jdyd-mn-albtl-37368-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/bilal.mp4?tkn=39df37a8e6416a4fbcf1965cdac46f88&tms=1796585147&ua=9c1ce27f08b16479d2e17743062b28ed&ips=ee3076576b0b3751490f0fb885f17ff5&v=1796563547&_=1796563548126",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "updated_at": "2026-12-06T13:26:05Z"
+    },
+    "movie_641951": {
+      "key": "movie_641951",
+      "type": "movie",
+      "tmdb": 641951,
+      "title": "فيلم الرحلة",
+      "page_url": "https://www.dimakids.com/fylm-alrhl-36783-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/alr7lah.mp4?tkn=b6ecbaf29980347b86a3412ef8094b61&tms=1796585170&ua=9c1ce27f08b16479d2e17743062b28ed&ips=ee3076576b0b3751490f0fb885f17ff5&v=1796563570&_=1796563570217",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "updated_at": "2026-12-06T13:26:27Z"
+    },
+    "movie_47166": {
+      "key": "movie_47166",
+      "type": "movie",
+      "tmdb": 47166,
+      "title": "فيلم فرديناند",
+      "page_url": "https://www.dimakids.com/fylm-frdynand-36742-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/ferdinand.mp4?tkn=2a746485cc472cc7c5fbb92a7747f36e&tms=1796585192&ua=9c1ce27f08b16479d2e17743062b28ed&ips=ee3076576b0b3751490f0fb885f17ff5&v=1796563592&_=1796563592233",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "updated_at": "2026-12-06T13:26:49Z"
+    },
+    "movie_508439": {
+      "key": "movie_508439",
+      "type": "movie",
+      "tmdb": 508439,
+      "title": "فيلم الشقيقان رحلة خيالية",
+      "page_url": "https://www.dimakids.com/Onward-33027-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/onward.mp4?tkn=7def66160259d29a9f52ef2e59dd5525&tms=1796585214&ua=9c1ce27f08b16479d2e17743062b28ed&ips=ee3076576b0b3751490f0fb885f17ff5&v=1796563614&_=1796563614289",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "updated_at": "2026-12-06T13:27:11Z"
+    },
+    "movie_46195": {
+      "key": "movie_46195",
+      "type": "movie",
+      "tmdb": 46195,
+      "title": "فيلم ريو الجزء 1",
+      "page_url": "https://www.dimakids.com/rio-31148-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/rio_s1.mp4?tkn=4d19283bd11ca03e2c3cab383dab5f56&tms=1796585236&ua=9c1ce27f08b16479d2e17743062b28ed&ips=ee3076576b0b3751490f0fb885f17ff5&v=1796563636&_=1796563636430",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "updated_at": "2026-12-06T13:27:33Z"
+    },
+    "movie_172385": {
+      "key": "movie_172385",
+      "type": "movie",
+      "tmdb": 172385,
+      "title": "ريو الجزء 2",
+      "page_url": "https://www.dimakids.com/rio-s2-24747-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/rio_s2.mp4?tkn=2604e2cec0baae69b0dc8dc0a11843db&tms=1796585258&ua=9c1ce27f08b16479d2e17743062b28ed&ips=ee3076576b0b3751490f0fb885f17ff5&v=1796563658&_=1796563658539",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "updated_at": "2026-12-06T13:27:55Z"
     }
   }
 }
