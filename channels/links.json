@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06T04:31:17Z",
-  "total": 616,
+  "updated_at": "2026-12-06T10:32:28Z",
+  "total": 598,
   "items": {
     "movie_10378": {
       "key": "movie_10378",
@@ -11,7 +11,40 @@
       "direct_url": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4",
       "format": "mp4",
       "referer": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4",
-      "updated_at": "2026-12-06T01:32:29Z"
+      "updated_at": "2026-12-06T07:33:10Z"
+    },
+    "movie_414906": {
+      "key": "movie_414906",
+      "type": "movie",
+      "tmdb": 414906,
+      "title": "The Batman",
+      "page_url": "https://akwam.ss/watch/109982/6094/the-batman-2",
+      "direct_url": "https://s302d3.downet.net/download/1796608223/6b14bf5f0c00b/The.Batman.2022.1080p.Bluray.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T01:51:06Z"
+    },
+    "movie_1233413": {
+      "key": "movie_1233413",
+      "type": "movie",
+      "tmdb": 1233413,
+      "title": "Sinners",
+      "page_url": "https://akwam.ss/watch/163699/9836/sinners-1",
+      "direct_url": "https://s302d3.downet.net/download/1796608311/6b14bfb7c63a6/Sinners.2025.1080p.BluRay.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T01:52:35Z"
+    },
+    "movie_766507": {
+      "key": "movie_766507",
+      "type": "movie",
+      "tmdb": 766507,
+      "title": "Prey",
+      "page_url": "https://akwam.ss/watch/117377/6882/prey",
+      "direct_url": "https://s302d3.downet.net/download/1796608713/6b14c149af24e/Prey.2022.1080p.WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-06T01:59:17Z"
     },
     "movie_521265": {
       "key": "movie_521265",
@@ -55,7 +88,7 @@
       "direct_url": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
       "format": "mp4",
       "referer": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
-      "updated_at": "2026-12-06T01:32:29Z"
+      "updated_at": "2026-12-06T07:33:10Z"
     },
     "movie_1228834": {
       "key": "movie_1228834",
@@ -66,7 +99,7 @@
       "direct_url": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
       "format": "mp4",
       "referer": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
-      "updated_at": "2026-12-06T01:32:29Z"
+      "updated_at": "2026-12-06T07:33:10Z"
     },
     "movie_1695360": {
       "key": "movie_1695360",
@@ -77,7 +110,7 @@
       "direct_url": "https://s202d1.dl365s.com/download/1796541313/6b13ba01ed647/Grizzly.Attack.2026.720p.WEBRip.mp4",
       "format": "mp4",
       "referer": "https://s202d1.dl365s.com/download/1796541313/6b13ba01ed647/Grizzly.Attack.2026.720p.WEBRip.mp4",
-      "updated_at": "2026-12-06T01:32:29Z"
+      "updated_at": "2026-12-06T07:33:10Z"
     },
     "tv_299984_s1_e7": {
       "key": "tv_299984_s1_e7",
@@ -274,21 +307,6 @@
       "referer": "https://kartoney.com/",
       "updated_at": "2026-12-04T23:39:51Z"
     },
-    "tv_30983_s1_e2": {
-      "key": "tv_30983_s1_e2",
-      "type": "tv",
-      "tmdb": 30983,
-      "series_id": "detective-conan",
-      "series_title": "المحقق كونان",
-      "season": 1,
-      "episode": 2,
-      "title": "المحقق كونان - الموسم 1 - الحلقة 2",
-      "page_url": "https://kartoney.com/watch/detective-conan/1-2/",
-      "direct_url": "https://archive.org/download/bysidimad-detconan-s01/EP02.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-04T23:40:24Z"
-    },
     "tv_30983_s1_e3": {
       "key": "tv_30983_s1_e3",
       "type": "tv",
@@ -303,21 +321,6 @@
       "format": "mp4",
       "referer": "https://kartoney.com/",
       "updated_at": "2026-12-04T23:40:57Z"
-    },
-    "tv_30983_s1_e4": {
-      "key": "tv_30983_s1_e4",
-      "type": "tv",
-      "tmdb": 30983,
-      "series_id": "detective-conan",
-      "series_title": "المحقق كونان",
-      "season": 1,
-      "episode": 4,
-      "title": "المحقق كونان - الموسم 1 - الحلقة 4",
-      "page_url": "https://kartoney.com/watch/detective-conan/1-4/",
-      "direct_url": "https://archive.org/download/bysidimad-detconan-s01/EP04.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-04T23:41:30Z"
     },
     "tv_30983_s1_e5": {
       "key": "tv_30983_s1_e5",
@@ -348,66 +351,6 @@
       "format": "mp4",
       "referer": "https://kartoney.com/",
       "updated_at": "2026-12-04T23:42:37Z"
-    },
-    "tv_30983_s1_e7": {
-      "key": "tv_30983_s1_e7",
-      "type": "tv",
-      "tmdb": 30983,
-      "series_id": "detective-conan",
-      "series_title": "المحقق كونان",
-      "season": 1,
-      "episode": 7,
-      "title": "المحقق كونان - الموسم 1 - الحلقة 7",
-      "page_url": "https://kartoney.com/watch/detective-conan/1-7/",
-      "direct_url": "https://archive.org/download/bysidimad-detconan-s01/EP07.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-04T23:43:10Z"
-    },
-    "tv_30983_s1_e8": {
-      "key": "tv_30983_s1_e8",
-      "type": "tv",
-      "tmdb": 30983,
-      "series_id": "detective-conan",
-      "series_title": "المحقق كونان",
-      "season": 1,
-      "episode": 8,
-      "title": "المحقق كونان - الموسم 1 - الحلقة 8",
-      "page_url": "https://kartoney.com/watch/detective-conan/1-8/",
-      "direct_url": "https://archive.org/download/bysidimad-detconan-s01/EP08.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-04T23:43:43Z"
-    },
-    "tv_30983_s1_e9": {
-      "key": "tv_30983_s1_e9",
-      "type": "tv",
-      "tmdb": 30983,
-      "series_id": "detective-conan",
-      "series_title": "المحقق كونان",
-      "season": 1,
-      "episode": 9,
-      "title": "المحقق كونان - الموسم 1 - الحلقة 9",
-      "page_url": "https://kartoney.com/watch/detective-conan/1-9/",
-      "direct_url": "https://archive.org/download/bysidimad-detconan-s01/EP09.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-04T23:44:17Z"
-    },
-    "tv_30983_s1_e10": {
-      "key": "tv_30983_s1_e10",
-      "type": "tv",
-      "tmdb": 30983,
-      "series_id": "detective-conan",
-      "series_title": "المحقق كونان",
-      "season": 1,
-      "episode": 10,
-      "title": "المحقق كونان - الموسم 1 - الحلقة 10",
-      "page_url": "https://kartoney.com/watch/detective-conan/1-10/",
-      "direct_url": "https://archive.org/download/bysidimad-detconan-s01/EP10.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-04T23:44:50Z"
     },
     "tv_30983_s1_e11": {
       "key": "tv_30983_s1_e11",
@@ -469,51 +412,6 @@
       "referer": "https://kartoney.com/",
       "updated_at": "2026-12-04T23:47:04Z"
     },
-    "tv_30983_s1_e15": {
-      "key": "tv_30983_s1_e15",
-      "type": "tv",
-      "tmdb": 30983,
-      "series_id": "detective-conan",
-      "series_title": "المحقق كونان",
-      "season": 1,
-      "episode": 15,
-      "title": "المحقق كونان - الموسم 1 - الحلقة 15",
-      "page_url": "https://kartoney.com/watch/detective-conan/1-15/",
-      "direct_url": "https://archive.org/download/bysidimad-detconan-s01/EP15.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-04T23:47:37Z"
-    },
-    "tv_30983_s1_e16": {
-      "key": "tv_30983_s1_e16",
-      "type": "tv",
-      "tmdb": 30983,
-      "series_id": "detective-conan",
-      "series_title": "المحقق كونان",
-      "season": 1,
-      "episode": 16,
-      "title": "المحقق كونان - الموسم 1 - الحلقة 16",
-      "page_url": "https://kartoney.com/watch/detective-conan/1-16/",
-      "direct_url": "https://archive.org/download/bysidimad-detconan-s01/EP16.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-04T23:48:10Z"
-    },
-    "tv_30983_s1_e17": {
-      "key": "tv_30983_s1_e17",
-      "type": "tv",
-      "tmdb": 30983,
-      "series_id": "detective-conan",
-      "series_title": "المحقق كونان",
-      "season": 1,
-      "episode": 17,
-      "title": "المحقق كونان - الموسم 1 - الحلقة 17",
-      "page_url": "https://kartoney.com/watch/detective-conan/1-17/",
-      "direct_url": "https://archive.org/download/bysidimad-detconan-s01/EP17.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-04T23:48:43Z"
-    },
     "tv_30983_s1_e18": {
       "key": "tv_30983_s1_e18",
       "type": "tv",
@@ -528,21 +426,6 @@
       "format": "mp4",
       "referer": "https://kartoney.com/",
       "updated_at": "2026-12-04T23:49:17Z"
-    },
-    "tv_30983_s1_e19": {
-      "key": "tv_30983_s1_e19",
-      "type": "tv",
-      "tmdb": 30983,
-      "series_id": "detective-conan",
-      "series_title": "المحقق كونان",
-      "season": 1,
-      "episode": 19,
-      "title": "المحقق كونان - الموسم 1 - الحلقة 19",
-      "page_url": "https://kartoney.com/watch/detective-conan/1-19/",
-      "direct_url": "https://archive.org/download/bysidimad-detconan-s01/EP19.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-04T23:49:50Z"
     },
     "tv_30983_s1_e20": {
       "key": "tv_30983_s1_e20",
@@ -604,36 +487,6 @@
       "referer": "https://kartoney.com/",
       "updated_at": "2026-12-04T23:52:03Z"
     },
-    "tv_30983_s1_e24": {
-      "key": "tv_30983_s1_e24",
-      "type": "tv",
-      "tmdb": 30983,
-      "series_id": "detective-conan",
-      "series_title": "المحقق كونان",
-      "season": 1,
-      "episode": 24,
-      "title": "المحقق كونان - الموسم 1 - الحلقة 24",
-      "page_url": "https://kartoney.com/watch/detective-conan/1-24/",
-      "direct_url": "https://archive.org/download/bysidimad-detconan-s01/EP24.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-04T23:52:36Z"
-    },
-    "tv_30983_s1_e25": {
-      "key": "tv_30983_s1_e25",
-      "type": "tv",
-      "tmdb": 30983,
-      "series_id": "detective-conan",
-      "series_title": "المحقق كونان",
-      "season": 1,
-      "episode": 25,
-      "title": "المحقق كونان - الموسم 1 - الحلقة 25",
-      "page_url": "https://kartoney.com/watch/detective-conan/1-25/",
-      "direct_url": "https://archive.org/download/bysidimad-detconan-s01/EP25.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-04T23:53:10Z"
-    },
     "tv_30983_s1_e26": {
       "key": "tv_30983_s1_e26",
       "type": "tv",
@@ -648,21 +501,6 @@
       "format": "mp4",
       "referer": "https://kartoney.com/",
       "updated_at": "2026-12-04T23:53:43Z"
-    },
-    "tv_30983_s1_e27": {
-      "key": "tv_30983_s1_e27",
-      "type": "tv",
-      "tmdb": 30983,
-      "series_id": "detective-conan",
-      "series_title": "المحقق كونان",
-      "season": 1,
-      "episode": 27,
-      "title": "المحقق كونان - الموسم 1 - الحلقة 27",
-      "page_url": "https://kartoney.com/watch/detective-conan/1-27/",
-      "direct_url": "https://archive.org/download/bysidimad-detconan-s01/EP27.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-04T23:54:16Z"
     },
     "tv_30983_s1_e28": {
       "key": "tv_30983_s1_e28",
@@ -6280,10 +6118,10 @@
       "tmdb": 1263337,
       "title": "heart-of-the-beast",
       "page_url": "https://akwam.ss/watch/184142/11451/heart-of-the-beast-2",
-      "direct_url": "https://s203d1.dl365s.com/download/1796607577/6b14bcd98ebd9/Heart.Of.The.Beast.2026.720p.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796629425/6b1512316f572/Heart.Of.The.Beast.2026.720p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:40:43Z"
+      "updated_at": "2026-12-06T07:44:51Z"
     },
     "movie_1187326": {
       "key": "movie_1187326",
@@ -6291,10 +6129,10 @@
       "tmdb": 1187326,
       "title": "تاد والمصباح السحري 2026 مدبلج",
       "page_url": "https://akwam.ss/watch/182931/11542/%D8%AA%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D9%85%D8%B5%D8%A8%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D8%AD%D8%B1%D9%8A-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
-      "direct_url": "https://s204d1.dl365s.com/download/1796607644/6b14bd1c390ec/Tad.and.The.Magic.Lamp.Tadeo.Jones.y.La.Lampara.Maravillosa.2026.Arabic.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1796629491/6b151273e444c/Tad.and.The.Magic.Lamp.Tadeo.Jones.y.La.Lampara.Maravillosa.2026.Arabic.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:41:28Z"
+      "updated_at": "2026-12-06T07:45:35Z"
     },
     "movie_1288445": {
       "key": "movie_1288445",
@@ -6302,10 +6140,10 @@
       "tmdb": 1288445,
       "title": "mutiny",
       "page_url": "https://akwam.ss/watch/180567/11303/mutiny-8",
-      "direct_url": "https://s203d1.dl365s.com/download/1796607689/6b14bd49710c7/Mutiny.2026.1080p.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796629536/6b1512a06a90d/Mutiny.2026.1080p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:42:12Z"
+      "updated_at": "2026-12-06T07:46:19Z"
     },
     "movie_1156989": {
       "key": "movie_1156989",
@@ -6313,10 +6151,10 @@
       "tmdb": 1156989,
       "title": "valentines-lake",
       "page_url": "https://akwam.ss/watch/185468/11732/valentines-lake",
-      "direct_url": "https://s204d1.dl365s.com/download/1796607733/6b14bd75be540/Valentines.Lake.2026.720p.AMZN.WEB.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1796629580/6b1512cc98ac4/Valentines.Lake.2026.720p.AMZN.WEB.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:42:57Z"
+      "updated_at": "2026-12-06T07:47:03Z"
     },
     "movie_969681": {
       "key": "movie_969681",
@@ -6324,10 +6162,10 @@
       "tmdb": 969681,
       "title": "spider-man-brand-new-day",
       "page_url": "https://akwam.ss/watch/182247/11495/spider-man-brand-new-day-6",
-      "direct_url": "https://s204d1.dl365s.com/download/1796607778/6b14bda290cb4/Spider-Man%20Brand%20New%20Day%202026%201080p.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1796629625/6b1512f91ffc8/Spider-Man%20Brand%20New%20Day%202026%201080p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:43:41Z"
+      "updated_at": "2026-12-06T07:47:48Z"
     },
     "movie_1368337": {
       "key": "movie_1368337",
@@ -6335,10 +6173,10 @@
       "tmdb": 1368337,
       "title": "The Odyssey",
       "page_url": "https://akwam.ss/watch/184231/11638/the-odyssey",
-      "direct_url": "https://s203d1.dl365s.com/download/1796607823/6b14bdcf3db51/The.Odyssey.2026.WEB-DL.720p.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796629669/6b1513258e90b/The.Odyssey.2026.WEB-DL.720p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:44:26Z"
+      "updated_at": "2026-12-06T07:48:32Z"
     },
     "movie_1003596": {
       "key": "movie_1003596",
@@ -6346,10 +6184,10 @@
       "tmdb": 1003596,
       "title": "Avengers: Doomsday",
       "page_url": "https://akwam.ss/watch/184753/11679/avengers-endgame-encore",
-      "direct_url": "https://s204d1.dl365s.com/download/1796607867/6b14bdfb5b0c8/Avengers.Endgame.Encore.2026.720p.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1796629714/6b15135208711/Avengers.Endgame.Encore.2026.720p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:45:10Z"
+      "updated_at": "2026-12-06T07:49:17Z"
     },
     "movie_1651563": {
       "key": "movie_1651563",
@@ -6357,10 +6195,10 @@
       "tmdb": 1651563,
       "title": "مطلوب عائليا",
       "page_url": "https://akwam.ss/watch/183830/11613/%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%B9%D8%A7%D8%A6%D9%84%D9%8A%D8%A7",
-      "direct_url": "https://s203d1.dl365s.com/download/1796607911/6b14be27e78ae/Matloub.Aaeleyan.2026.720.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796629758/6b15137e97673/Matloub.Aaeleyan.2026.720.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:45:55Z"
+      "updated_at": "2026-12-06T07:50:01Z"
     },
     "movie_969880": {
       "key": "movie_969880",
@@ -6368,10 +6206,10 @@
       "tmdb": 969880,
       "title": "بحبك",
       "page_url": "https://akwam.ss/watch/130776/6735/%D8%A8%D8%AD%D8%A8%D9%83",
-      "direct_url": "https://s302d5.downet.net/download/1796607956/6b14be5425b78/Bahebek.2022.1080P.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d5.downet.net/download/1796629803/6b1513ab58daa/Bahebek.2022.1080P.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:46:39Z"
+      "updated_at": "2026-12-06T07:50:46Z"
     },
     "movie_1084660": {
       "key": "movie_1084660",
@@ -6379,10 +6217,10 @@
       "tmdb": 1084660,
       "title": "بيت الروبي",
       "page_url": "https://akwam.ss/watch/148032/9031/%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D8%B1%D9%88%D8%A8%D9%8A-5",
-      "direct_url": "https://s302d2.downet.net/download/1796608000/6b14be80eabae/Ruby.2023.1080P.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.downet.net/download/1796629847/6b1513d79a8f3/Ruby.2023.1080P.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:47:24Z"
+      "updated_at": "2026-12-06T07:51:30Z"
     },
     "movie_362739": {
       "key": "movie_362739",
@@ -6390,10 +6228,10 @@
       "tmdb": 362739,
       "title": "ولاد رزق ",
       "page_url": "https://akwam.ss/watch/48895/3082/%D9%88%D9%84%D8%A7%D8%AF-%D8%B1%D8%B2%D9%82-11",
-      "direct_url": "https://s301d3.downet.net/download/1796608045/6b14bead752d7/Welad.Rizq.2015.1080P.HDTV.AKWAM.mp4",
+      "direct_url": "https://s301d3.downet.net/download/1796629891/6b151403efce5/Welad.Rizq.2015.1080P.HDTV.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:48:08Z"
+      "updated_at": "2026-12-06T07:52:15Z"
     },
     "movie_1197989": {
       "key": "movie_1197989",
@@ -6401,10 +6239,10 @@
       "tmdb": 1197989,
       "title": "الحريفة",
       "page_url": "https://akwam.ss/watch/161387/9627/%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D9%81%D8%A9",
-      "direct_url": "https://s302d5.downet.net/download/1796608089/6b14bed994000/El-Harreefa.2024.1080P.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d5.downet.net/download/1796629935/6b15142fe4421/El-Harreefa.2024.1080P.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:48:52Z"
+      "updated_at": "2026-12-06T07:52:59Z"
     },
     "movie_1282417": {
       "key": "movie_1282417",
@@ -6412,10 +6250,10 @@
       "tmdb": 1282417,
       "title": "الهوى سلطان",
       "page_url": "https://akwam.ss/watch/162136/9713/%D8%A7%D9%84%D9%87%D9%88%D9%8A-%D8%B3%D9%84%D8%B7%D8%A7%D9%86",
-      "direct_url": "https://s302d1.downet.net/download/1796608133/6b14bf05eb32d/El.Hawa.Sotan.1080p.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796629979/6b15145ba50dd/El.Hawa.Sotan.1080p.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:49:37Z"
+      "updated_at": "2026-12-06T07:53:42Z"
     },
     "movie_76600": {
       "key": "movie_76600",
@@ -6423,21 +6261,10 @@
       "tmdb": 76600,
       "title": "Avatar: The Way of Water",
       "page_url": "https://akwam.ss/watch/144164/7745/avatar-the-way-of-water-16",
-      "direct_url": "https://s302d2.downet.net/download/1796608178/6b14bf3288b75/Avatar.The.Way.of.Water.2022.BluRay.1080p.AKWAM.mp4",
+      "direct_url": "https://s302d2.downet.net/download/1796630023/6b151487e4ef1/Avatar.The.Way.of.Water.2022.BluRay.1080p.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:50:21Z"
-    },
-    "movie_414906": {
-      "key": "movie_414906",
-      "type": "movie",
-      "tmdb": 414906,
-      "title": "The Batman",
-      "page_url": "https://akwam.ss/watch/109982/6094/the-batman-2",
-      "direct_url": "https://s302d3.downet.net/download/1796608223/6b14bf5f0c00b/The.Batman.2022.1080p.Bluray.AKWAM.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:51:06Z"
+      "updated_at": "2026-12-06T07:54:27Z"
     },
     "movie_693134": {
       "key": "movie_693134",
@@ -6445,21 +6272,10 @@
       "tmdb": 693134,
       "title": "Dune: Part Two",
       "page_url": "https://akwam.ss/watch/160898/9576/dune-part-two-2",
-      "direct_url": "https://s302d4.downet.net/download/1796608267/6b14bf8b88bfb/Dune.Part.Two.2024.1080p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d4.downet.net/download/1796630068/6b1514b44cc07/Dune.Part.Two.2024.1080p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:51:50Z"
-    },
-    "movie_1233413": {
-      "key": "movie_1233413",
-      "type": "movie",
-      "tmdb": 1233413,
-      "title": "Sinners",
-      "page_url": "https://akwam.ss/watch/163699/9836/sinners-1",
-      "direct_url": "https://s302d3.downet.net/download/1796608311/6b14bfb7c63a6/Sinners.2025.1080p.BluRay.AKWAM.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:52:35Z"
+      "updated_at": "2026-12-06T07:55:12Z"
     },
     "movie_687163": {
       "key": "movie_687163",
@@ -6467,10 +6283,10 @@
       "tmdb": 687163,
       "title": "Project Hail Mary",
       "page_url": "https://akwam.ss/watch/180928/11067/project-hail-mary",
-      "direct_url": "https://s203d1.dl365s.com/download/1796608356/6b14bfe442a05/Project.Hail.Mary.2026.1080p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796630113/6b1514e13052b/Project.Hail.Mary.2026.1080p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:53:19Z"
+      "updated_at": "2026-12-06T07:55:56Z"
     },
     "movie_454639": {
       "key": "movie_454639",
@@ -6478,10 +6294,10 @@
       "tmdb": 454639,
       "title": "اسياد الكون",
       "page_url": "https://akwam.ss/watch/180543/11288/masters-of-the-universe",
-      "direct_url": "https://s204d1.dl365s.com/download/1796608400/6b14c010898fe/Masters.of.the.Universe.2026.HD-720p.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1796630158/6b15150e09b01/Masters.of.the.Universe.2026.HD-720p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:54:03Z"
+      "updated_at": "2026-12-06T07:56:41Z"
     },
     "movie_1084244": {
       "key": "movie_1084244",
@@ -6489,10 +6305,10 @@
       "tmdb": 1084244,
       "title": "حكاية لعبة ٥",
       "page_url": "https://akwam.ss/watch/180595/11321/%D8%AD%D9%83%D8%A7%D9%8A%D8%A9-%D9%84%D8%B9%D8%A8%D8%A9-toy-story-5-7",
-      "direct_url": "https://s203d1.dl365s.com/download/1796608444/6b14c03cab86b/Toy.Story.5.Arabic.2026.1080p.mkv",
+      "direct_url": "https://s203d1.dl365s.com/download/1796630202/6b15153a11d69/Toy.Story.5.Arabic.2026.1080p.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:54:47Z"
+      "updated_at": "2026-12-06T07:57:25Z"
     },
     "movie_1101412": {
       "key": "movie_1101412",
@@ -6500,10 +6316,10 @@
       "tmdb": 1101412,
       "title": "Fall 2: Deadpoint",
       "page_url": "https://akwam.ss/watch/182253/11392/fall-2-deadpoint",
-      "direct_url": "https://s202d1.dl365s.com/download/1796608488/6b14c0689ba0b/Fall.2.Deadpoint.2026.720.mp4",
+      "direct_url": "https://s202d1.dl365s.com/download/1796630246/6b1515664b7af/Fall.2.Deadpoint.2026.720.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:55:31Z"
+      "updated_at": "2026-12-06T07:58:09Z"
     },
     "movie_1400940": {
       "key": "movie_1400940",
@@ -6511,10 +6327,10 @@
       "tmdb": 1400940,
       "title": "Clayface",
       "page_url": "https://akwam.ss/watch/185946/11758/clayface",
-      "direct_url": "https://s204d1.dl365s.com/download/1796608535/6b14c0975f1e1/Clayface.2026.WEB-DL.720p.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1796630290/6b151592ee0d1/Clayface.2026.WEB-DL.720p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:56:18Z"
+      "updated_at": "2026-12-06T07:58:54Z"
     },
     "movie_1318447": {
       "key": "movie_1318447",
@@ -6522,10 +6338,10 @@
       "tmdb": 1318447,
       "title": "Apex",
       "page_url": "https://akwam.ss/watch/178201/11031/apex",
-      "direct_url": "https://s203d1.dl365s.com/download/1796608579/6b14c0c36a545/Apex.2026.1080p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796630335/6b1515bf03fd2/Apex.2026.1080p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:57:02Z"
+      "updated_at": "2026-12-06T07:59:38Z"
     },
     "movie_906126": {
       "key": "movie_906126",
@@ -6533,10 +6349,10 @@
       "tmdb": 906126,
       "title": "Society of the Snow",
       "page_url": "https://akwam.ss/watch/185437/11727/clashing-through-the-snow-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
-      "direct_url": "https://s203d1.dl365s.com/download/1796608623/6b14c0efe8c5a/Clashing.Through.the.Snow.2026.1080.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796630380/6b1515ec62868/Clashing.Through.the.Snow.2026.1080.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:57:47Z"
+      "updated_at": "2026-12-06T08:00:23Z"
     },
     "movie_994441": {
       "key": "movie_994441",
@@ -6544,21 +6360,10 @@
       "tmdb": 994441,
       "title": "Summit Fever",
       "page_url": "https://akwam.ss/watch/123170/7328/summit-fever",
-      "direct_url": "https://s302d1.downet.net/download/1796608668/6b14c11c26d7f/Summit.Fever.2022.1080p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796630433/6b15162146ba5/Summit.Fever.2022.1080p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:58:31Z"
-    },
-    "movie_766507": {
-      "key": "movie_766507",
-      "type": "movie",
-      "tmdb": 766507,
-      "title": "Prey",
-      "page_url": "https://akwam.ss/watch/117377/6882/prey",
-      "direct_url": "https://s302d3.downet.net/download/1796608713/6b14c149af24e/Prey.2022.1080p.WEB-DL.AKWAM.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T01:59:17Z"
+      "updated_at": "2026-12-06T08:01:16Z"
     },
     "movie_653346": {
       "key": "movie_653346",
@@ -6566,10 +6371,10 @@
       "tmdb": 653346,
       "title": "Kingdom of the Planet of the Apes",
       "page_url": "https://akwam.ss/watch/165224/10105/planet-single-greek-adventure",
-      "direct_url": "https://s302d1.downet.net/download/1796608758/6b14c17675e39/Planet.Single.Greek.Adventure.2025.1080p.NF.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796630477/6b15164d9daaf/Planet.Single.Greek.Adventure.2025.1080p.NF.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:00:01Z"
+      "updated_at": "2026-12-06T08:02:00Z"
     },
     "movie_1316427": {
       "key": "movie_1316427",
@@ -6577,10 +6382,10 @@
       "tmdb": 1316427,
       "title": "الكلاب السبعة",
       "page_url": "https://akwam.ss/watch/185704/11745/%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D8%B3%D8%A8%D8%B9%D8%A9",
-      "direct_url": "https://s204d1.dl365s.com/download/1796608804/6b14c1a42ac48/7.Dogs.2026.720.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1796630522/6b15167a32d90/7.Dogs.2026.720.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/185704/11745/%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D8%B3%D8%A8%D8%B9%D8%A9",
-      "updated_at": "2026-12-06T02:00:47Z"
+      "updated_at": "2026-12-06T08:02:45Z"
     },
     "tv_314098_s1_e1": {
       "key": "tv_314098_s1_e1",
@@ -6592,10 +6397,10 @@
       "episode": 1,
       "title": "جزيرة الضباب - الموسم 1 - الحلقة 1",
       "page_url": "https://akwam.ss/watch/184259/104845/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1",
-      "direct_url": "https://s202d1.dl365s.com/download/1796609086/6b14c2be74209/Jazeerat%20Al-Dabab%20(Fog%20Island).S01E01.mp4",
+      "direct_url": "https://s202d1.dl365s.com/download/1796630803/6b151793e86f3/Jazeerat%20Al-Dabab%20(Fog%20Island).S01E01.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:05:30Z"
+      "updated_at": "2026-12-06T08:07:27Z"
     },
     "tv_314098_s1_e2": {
       "key": "tv_314098_s1_e2",
@@ -6607,10 +6412,10 @@
       "episode": 2,
       "title": "جزيرة الضباب - الموسم 1 - الحلقة 2",
       "page_url": "https://akwam.ss/watch/184741/105236/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2",
-      "direct_url": "https://s202d1.dl365s.com/download/1796609132/6b14c2ec1032a/Jazeerat.AlDabab.S01E02.mp4",
+      "direct_url": "https://s202d1.dl365s.com/download/1796630848/6b1517c0acea3/Jazeerat.AlDabab.S01E02.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:06:15Z"
+      "updated_at": "2026-12-06T08:08:11Z"
     },
     "tv_314098_s1_e3": {
       "key": "tv_314098_s1_e3",
@@ -6622,10 +6427,10 @@
       "episode": 3,
       "title": "جزيرة الضباب - الموسم 1 - الحلقة 3",
       "page_url": "https://akwam.ss/watch/184738/105237/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3",
-      "direct_url": "https://s204d1.dl365s.com/download/1796609179/6b14c31bbdcdc/Jazeerat.AlDabab.S01E03.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1796630892/6b1517ecbc654/Jazeerat.AlDabab.S01E03.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:07:17Z"
+      "updated_at": "2026-12-06T08:08:55Z"
     },
     "tv_314098_s1_e4": {
       "key": "tv_314098_s1_e4",
@@ -6637,10 +6442,10 @@
       "episode": 4,
       "title": "جزيرة الضباب - الموسم 1 - الحلقة 4",
       "page_url": "https://akwam.ss/watch/185083/105552/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4",
-      "direct_url": "https://s202d1.dl365s.com/download/1796609238/6b14c356c785f/Jazeerat.AlDabab.S01E04.mp4",
+      "direct_url": "https://s202d1.dl365s.com/download/1796630936/6b151818c7422/Jazeerat.AlDabab.S01E04.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:08:02Z"
+      "updated_at": "2026-12-06T08:09:40Z"
     },
     "tv_314098_s1_e5": {
       "key": "tv_314098_s1_e5",
@@ -6652,10 +6457,10 @@
       "episode": 5,
       "title": "جزيرة الضباب - الموسم 1 - الحلقة 5",
       "page_url": "https://akwam.ss/watch/185369/105778/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5",
-      "direct_url": "https://s203d1.dl365s.com/download/1796609284/6b14c38437195/Jazeerat.AlDabab.S01E05.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796630981/6b15184536adc/Jazeerat.AlDabab.S01E05.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:08:48Z"
+      "updated_at": "2026-12-06T08:10:24Z"
     },
     "tv_314098_s1_e6": {
       "key": "tv_314098_s1_e6",
@@ -6667,10 +6472,10 @@
       "episode": 6,
       "title": "جزيرة الضباب - الموسم 1 - الحلقة 6",
       "page_url": "https://akwam.ss/watch/185808/106148/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6",
-      "direct_url": "https://s203d1.dl365s.com/download/1796609329/6b14c3b1b3304/Jazeerat.AlDabab.S01E06.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796631025/6b1518713e2eb/Jazeerat.AlDabab.S01E06.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:09:33Z"
+      "updated_at": "2026-12-06T08:11:08Z"
     },
     "tv_314098_s1_e7": {
       "key": "tv_314098_s1_e7",
@@ -6682,10 +6487,10 @@
       "episode": 7,
       "title": "جزيرة الضباب - الموسم 1 - الحلقة 7",
       "page_url": "https://akwam.ss/watch/185809/106149/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7",
-      "direct_url": "https://s204d1.dl365s.com/download/1796609375/6b14c3df22dc5/Jazeerat.AlDabab.S01E07.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1796631069/6b15189d29b2c/Jazeerat.AlDabab.S01E07.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:10:18Z"
+      "updated_at": "2026-12-06T08:12:06Z"
     },
     "tv_314098_s1_e8": {
       "key": "tv_314098_s1_e8",
@@ -6697,10 +6502,10 @@
       "episode": 8,
       "title": "جزيرة الضباب - الموسم 1 - الحلقة 8",
       "page_url": "https://akwam.ss/watch/186048/106353/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8",
-      "direct_url": "https://s202d1.dl365s.com/download/1796609420/6b14c40c733a4/Jazeerat.AlDabab.S01E08.mp4",
+      "direct_url": "https://s202d1.dl365s.com/download/1796631127/6b1518d7cf827/Jazeerat.AlDabab.S01E08.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:11:04Z"
+      "updated_at": "2026-12-06T08:12:50Z"
     },
     "tv_299984_s1_e1": {
       "key": "tv_299984_s1_e1",
@@ -6712,10 +6517,10 @@
       "episode": 1,
       "title": "المحامية - الموسم 1 - الحلقة 1",
       "page_url": "https://akwam.ss/watch/165880/89524/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1",
-      "direct_url": "https://s302d1.downet.net/download/1796609465/6b14c4398e381/Al.Mohamiya.S01E01.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796631171/6b1519039b5fb/Al.Mohamiya.S01E01.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:11:49Z"
+      "updated_at": "2026-12-06T08:13:34Z"
     },
     "tv_299984_s1_e2": {
       "key": "tv_299984_s1_e2",
@@ -6727,10 +6532,10 @@
       "episode": 2,
       "title": "المحامية - الموسم 1 - الحلقة 2",
       "page_url": "https://akwam.ss/watch/165881/89525/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2",
-      "direct_url": "https://s302d1.downet.net/download/1796609510/6b14c46648fc5/Al.Mohamiya.S01E02.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796631215/6b15192f491fe/Al.Mohamiya.S01E02.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:12:33Z"
+      "updated_at": "2026-12-06T08:14:18Z"
     },
     "tv_299984_s1_e3": {
       "key": "tv_299984_s1_e3",
@@ -6742,10 +6547,10 @@
       "episode": 3,
       "title": "المحامية - الموسم 1 - الحلقة 3",
       "page_url": "https://akwam.ss/watch/166080/89639/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3",
-      "direct_url": "https://s302d2.downet.net/download/1796609555/6b14c493158f3/Al.Mohamiya.S01E03.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.downet.net/download/1796631259/6b15195b49e2d/Al.Mohamiya.S01E03.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:13:18Z"
+      "updated_at": "2026-12-06T08:15:02Z"
     },
     "tv_299984_s1_e4": {
       "key": "tv_299984_s1_e4",
@@ -6757,10 +6562,10 @@
       "episode": 4,
       "title": "المحامية - الموسم 1 - الحلقة 4",
       "page_url": "https://akwam.ss/watch/166081/89640/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4",
-      "direct_url": "https://s302d2.downet.net/download/1796609599/6b14c4bfd9b7f/Al.Mohamiya.S01E04.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.downet.net/download/1796631303/6b15198753479/Al.Mohamiya.S01E04.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:14:03Z"
+      "updated_at": "2026-12-06T08:15:46Z"
     },
     "tv_299984_s1_e5": {
       "key": "tv_299984_s1_e5",
@@ -6772,10 +6577,10 @@
       "episode": 5,
       "title": "المحامية - الموسم 1 - الحلقة 5",
       "page_url": "https://akwam.ss/watch/166310/89800/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5",
-      "direct_url": "https://s302d1.downet.net/download/1796609645/6b14c4ed78014/Al.Mohamiya.S01E05.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796631347/6b1519b36f3d8/Al.Mohamiya.S01E05.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:14:49Z"
+      "updated_at": "2026-12-06T08:16:30Z"
     },
     "tv_299984_s1_e6": {
       "key": "tv_299984_s1_e6",
@@ -6787,10 +6592,10 @@
       "episode": 6,
       "title": "المحامية - الموسم 1 - الحلقة 6",
       "page_url": "https://akwam.ss/watch/166311/89801/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6",
-      "direct_url": "https://s302d2.downet.net/download/1796609691/6b14c51b1dd2c/Al.Mohamiya.S01E06.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.downet.net/download/1796631391/6b1519df7426b/Al.Mohamiya.S01E06.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:15:35Z"
+      "updated_at": "2026-12-06T08:17:14Z"
     },
     "tv_299984_s1_e10": {
       "key": "tv_299984_s1_e10",
@@ -6802,10 +6607,10 @@
       "episode": 10,
       "title": "المحامية - الموسم 1 - الحلقة 10",
       "page_url": "https://akwam.ss/watch/166823/90183/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-10",
-      "direct_url": "https://s302d1.downet.net/download/1796609736/6b14c54803d89/Al%20Mohamiya.S01EP10.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796631436/6b151a0c00eae/Al%20Mohamiya.S01EP10.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:16:19Z"
+      "updated_at": "2026-12-06T08:17:59Z"
     },
     "tv_203393_s1_e4": {
       "key": "tv_203393_s1_e4",
@@ -6817,10 +6622,10 @@
       "episode": 4,
       "title": "وش وضهر - الموسم 1 - الحلقة 4",
       "page_url": "https://akwam.ss/watch/114827/62602/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4",
-      "direct_url": "https://s302d2.downet.net/download/1796609780/6b14c57499aa0/Wish.Wa.Dahr.S01.E04.1080P.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.downet.net/download/1796631479/6b151a37efeb6/Wish.Wa.Dahr.S01.E04.1080P.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:17:03Z"
+      "updated_at": "2026-12-06T08:18:43Z"
     },
     "tv_322280_s1_e1": {
       "key": "tv_322280_s1_e1",
@@ -6832,10 +6637,10 @@
       "episode": 1,
       "title": "Ömür Usta - الموسم 1 - الحلقة 1",
       "page_url": "https://akwam.ss/watch/181799/102772/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1",
-      "direct_url": "https://s202d1.dl365s.com/download/1796609825/6b14c5a11d1e2/Moalem.Owmor.s01e01.mkv",
+      "direct_url": "https://s202d1.dl365s.com/download/1796631524/6b151a642042c/Moalem.Owmor.s01e01.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:17:48Z"
+      "updated_at": "2026-12-06T08:19:27Z"
     },
     "tv_322280_s1_e2": {
       "key": "tv_322280_s1_e2",
@@ -6847,10 +6652,10 @@
       "episode": 2,
       "title": "Ömür Usta - الموسم 1 - الحلقة 2",
       "page_url": "https://akwam.ss/watch/182234/103145/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2",
-      "direct_url": "https://s202d1.dl365s.com/download/1796609869/6b14c5cd8ca3a/Moalem.Owmor.s01e02.mkv",
+      "direct_url": "https://s202d1.dl365s.com/download/1796631568/6b151a902c409/Moalem.Owmor.s01e02.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:18:32Z"
+      "updated_at": "2026-12-06T08:20:11Z"
     },
     "tv_322280_s1_e3": {
       "key": "tv_322280_s1_e3",
@@ -6862,10 +6667,10 @@
       "episode": 3,
       "title": "Ömür Usta - الموسم 1 - الحلقة 3",
       "page_url": "https://akwam.ss/watch/182660/103487/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3",
-      "direct_url": "https://s202d1.dl365s.com/download/1796609914/6b14c5fa13640/Moalem.Owmor.s01e03.mkv",
+      "direct_url": "https://s202d1.dl365s.com/download/1796631612/6b151abc2fa51/Moalem.Owmor.s01e03.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:19:17Z"
+      "updated_at": "2026-12-06T08:20:55Z"
     },
     "tv_322280_s1_e4": {
       "key": "tv_322280_s1_e4",
@@ -6877,10 +6682,10 @@
       "episode": 4,
       "title": "Ömür Usta - الموسم 1 - الحلقة 4",
       "page_url": "https://akwam.ss/watch/183018/103794/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4",
-      "direct_url": "https://s204d1.dl365s.com/download/1796609957/6b14c625f204c/Moalem.Owmor.s01e04.720p.mkv",
+      "direct_url": "https://s204d1.dl365s.com/download/1796631656/6b151ae84e9da/Moalem.Owmor.s01e04.720p.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:20:01Z"
+      "updated_at": "2026-12-06T08:21:39Z"
     },
     "tv_322280_s1_e5": {
       "key": "tv_322280_s1_e5",
@@ -6892,10 +6697,10 @@
       "episode": 5,
       "title": "Ömür Usta - الموسم 1 - الحلقة 5",
       "page_url": "https://akwam.ss/watch/183531/104249/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5",
-      "direct_url": "https://s203d1.dl365s.com/download/1796610002/6b14c652984e7/Moalem.Owmor.s01e05.720p.mkv",
+      "direct_url": "https://s203d1.dl365s.com/download/1796631700/6b151b1469184/Moalem.Owmor.s01e05.720p.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:20:46Z"
+      "updated_at": "2026-12-06T08:22:23Z"
     },
     "tv_322280_s1_e6": {
       "key": "tv_322280_s1_e6",
@@ -6907,10 +6712,10 @@
       "episode": 6,
       "title": "Ömür Usta - الموسم 1 - الحلقة 6",
       "page_url": "https://akwam.ss/watch/184401/104955/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6",
-      "direct_url": "https://s202d1.dl365s.com/download/1796610046/6b14c67edf591/Moalem.Owmor.s01e06.720p.mkv",
+      "direct_url": "https://s202d1.dl365s.com/download/1796631744/6b151b40d4e6a/Moalem.Owmor.s01e06.720p.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:21:30Z"
+      "updated_at": "2026-12-06T08:23:08Z"
     },
     "tv_322280_s1_e7": {
       "key": "tv_322280_s1_e7",
@@ -6922,10 +6727,10 @@
       "episode": 7,
       "title": "Ömür Usta - الموسم 1 - الحلقة 7",
       "page_url": "https://akwam.ss/watch/184402/104956/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7",
-      "direct_url": "https://s204d1.dl365s.com/download/1796610091/6b14c6abee052/Moalem.Owmor.s01e07.720p.mkv",
+      "direct_url": "https://s204d1.dl365s.com/download/1796631788/6b151b6ce007c/Moalem.Owmor.s01e07.720p.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:22:15Z"
+      "updated_at": "2026-12-06T08:23:52Z"
     },
     "tv_322280_s1_e8": {
       "key": "tv_322280_s1_e8",
@@ -6937,10 +6742,10 @@
       "episode": 8,
       "title": "Ömür Usta - الموسم 1 - الحلقة 8",
       "page_url": "https://akwam.ss/watch/184877/105354/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8",
-      "direct_url": "https://s202d1.dl365s.com/download/1796610137/6b14c6d9672d4/Moalem.Owmor.s01e08.mkv",
+      "direct_url": "https://s202d1.dl365s.com/download/1796631833/6b151b9903f03/Moalem.Owmor.s01e08.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:23:00Z"
+      "updated_at": "2026-12-06T08:24:36Z"
     },
     "tv_322280_s1_e9": {
       "key": "tv_322280_s1_e9",
@@ -6952,10 +6757,10 @@
       "episode": 9,
       "title": "Ömür Usta - الموسم 1 - الحلقة 9",
       "page_url": "https://akwam.ss/watch/185399/105803/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-9",
-      "direct_url": "https://s204d1.dl365s.com/download/1796610181/6b14c705a6a8c/Moalem.Owmor.s01e09.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1796631876/6b151bc4a5413/Moalem.Owmor.s01e09.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:23:45Z"
+      "updated_at": "2026-12-06T08:25:19Z"
     },
     "tv_322280_s1_e10": {
       "key": "tv_322280_s1_e10",
@@ -6967,10 +6772,10 @@
       "episode": 10,
       "title": "Ömür Usta - الموسم 1 - الحلقة 10",
       "page_url": "https://akwam.ss/watch/186071/106376/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-10",
-      "direct_url": "https://s203d1.dl365s.com/download/1796610225/6b14c731d706a/Moalem.Owmor.s01e10.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796631921/6b151bf11e314/Moalem.Owmor.s01e10.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:24:29Z"
+      "updated_at": "2026-12-06T08:26:04Z"
     },
     "tv_302063_s2_e1": {
       "key": "tv_302063_s2_e1",
@@ -6982,10 +6787,10 @@
       "episode": 1,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 1",
       "page_url": "https://akwam.ss/watch/182167/103083/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1",
-      "direct_url": "https://s204d1.dl365s.com/download/1796610270/6b14c75e03abc/This.Sea.Will.Overflow.S02E01.mkv",
+      "direct_url": "https://s204d1.dl365s.com/download/1796631964/6b151c1cf418b/This.Sea.Will.Overflow.S02E01.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:25:13Z"
+      "updated_at": "2026-12-06T08:26:48Z"
     },
     "tv_302063_s2_e2": {
       "key": "tv_302063_s2_e2",
@@ -6997,10 +6802,10 @@
       "episode": 2,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 2",
       "page_url": "https://akwam.ss/watch/184223/104818/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2",
-      "direct_url": "https://s202d1.dl365s.com/download/1796610314/6b14c78a2cd43/This.Sea.Will.Overflow.S02E02.mkv",
+      "direct_url": "https://s202d1.dl365s.com/download/1796632008/6b151c48c15c2/This.Sea.Will.Overflow.S02E02.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:25:57Z"
+      "updated_at": "2026-12-06T08:27:31Z"
     },
     "tv_302063_s2_e3": {
       "key": "tv_302063_s2_e3",
@@ -7012,10 +6817,10 @@
       "episode": 3,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 3",
       "page_url": "https://akwam.ss/watch/184219/104819/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3",
-      "direct_url": "https://s204d1.dl365s.com/download/1796610358/6b14c7b662163/This.Sea.Will.Overflow.S02E03.mkv",
+      "direct_url": "https://s204d1.dl365s.com/download/1796632052/6b151c74b0c4f/This.Sea.Will.Overflow.S02E03.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:26:41Z"
+      "updated_at": "2026-12-06T08:28:15Z"
     },
     "tv_302063_s2_e4": {
       "key": "tv_302063_s2_e4",
@@ -7027,10 +6832,10 @@
       "episode": 4,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 4",
       "page_url": "https://akwam.ss/watch/184224/104820/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4",
-      "direct_url": "https://s202d1.dl365s.com/download/1796610402/6b14c7e2406db/This.Sea.Will.Overflow.S02E04.mkv",
+      "direct_url": "https://s202d1.dl365s.com/download/1796632096/6b151ca0630f4/This.Sea.Will.Overflow.S02E04.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:27:25Z"
+      "updated_at": "2026-12-06T08:28:59Z"
     },
     "tv_302063_s2_e5": {
       "key": "tv_302063_s2_e5",
@@ -7042,10 +6847,10 @@
       "episode": 5,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 5",
       "page_url": "https://akwam.ss/watch/184221/104821/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5",
-      "direct_url": "https://s204d1.dl365s.com/download/1796610446/6b14c80ebc378/This.Sea.Will.Overflow.S02E05.mkv",
+      "direct_url": "https://s204d1.dl365s.com/download/1796632142/6b151cce1818e/This.Sea.Will.Overflow.S02E05.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:28:10Z"
+      "updated_at": "2026-12-06T08:29:46Z"
     },
     "tv_302063_s2_e6": {
       "key": "tv_302063_s2_e6",
@@ -7057,10 +6862,10 @@
       "episode": 6,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 6",
       "page_url": "https://akwam.ss/watch/184222/104822/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6",
-      "direct_url": "https://s202d1.dl365s.com/download/1796610491/6b14c83b45538/This.Sea.Will.Overflow.S02E06.mkv",
+      "direct_url": "https://s202d1.dl365s.com/download/1796632187/6b151cfb61512/This.Sea.Will.Overflow.S02E06.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:28:54Z"
+      "updated_at": "2026-12-06T08:30:30Z"
     },
     "tv_302063_s2_e7": {
       "key": "tv_302063_s2_e7",
@@ -7072,10 +6877,10 @@
       "episode": 7,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 7",
       "page_url": "https://akwam.ss/watch/184804/105283/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7",
-      "direct_url": "https://s204d1.dl365s.com/download/1796610535/6b14c86715b8f/This.Sea.Will.Overflow.S02E07.mkv",
+      "direct_url": "https://s204d1.dl365s.com/download/1796632231/6b151d272373b/This.Sea.Will.Overflow.S02E07.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:29:38Z"
+      "updated_at": "2026-12-06T08:31:14Z"
     },
     "tv_302063_s2_e8": {
       "key": "tv_302063_s2_e8",
@@ -7087,10 +6892,10 @@
       "episode": 8,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 8",
       "page_url": "https://akwam.ss/watch/186076/106378/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8",
-      "direct_url": "https://s202d1.dl365s.com/download/1796610579/6b14c89345056/This.Sea.Will.Overflow.S02E08.mkv",
+      "direct_url": "https://s202d1.dl365s.com/download/1796632274/6b151d52ced4f/This.Sea.Will.Overflow.S02E08.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:30:22Z"
+      "updated_at": "2026-12-06T08:31:58Z"
     },
     "tv_302063_s2_e9": {
       "key": "tv_302063_s2_e9",
@@ -7102,10 +6907,10 @@
       "episode": 9,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 9",
       "page_url": "https://akwam.ss/watch/186075/106379/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-9",
-      "direct_url": "https://s203d1.dl365s.com/download/1796610623/6b14c8bf1745a/This.Sea.Will.Overflow.S02E09.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796632318/6b151d7e7f9a8/This.Sea.Will.Overflow.S02E09.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:31:06Z"
+      "updated_at": "2026-12-06T08:32:41Z"
     },
     "tv_309328_s2_e1": {
       "key": "tv_309328_s2_e1",
@@ -7117,10 +6922,10 @@
       "episode": 1,
       "title": "تحت الارض - الموسم 2 - الحلقة 1",
       "page_url": "https://akwam.ss/watch/182410/103281/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1",
-      "direct_url": "https://s204d1.dl365s.com/download/1796610667/6b14c8eb6f09d/Yeralti.S02E01.mkv",
+      "direct_url": "https://s204d1.dl365s.com/download/1796632362/6b151daa6eabe/Yeralti.S02E01.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:31:50Z"
+      "updated_at": "2026-12-06T08:33:25Z"
     },
     "tv_309328_s2_e2": {
       "key": "tv_309328_s2_e2",
@@ -7132,10 +6937,10 @@
       "episode": 2,
       "title": "تحت الارض - الموسم 2 - الحلقة 2",
       "page_url": "https://akwam.ss/watch/183304/104057/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2",
-      "direct_url": "https://s204d1.dl365s.com/download/1796610711/6b14c917685e0/Yeralti.S02E02.mkv",
+      "direct_url": "https://s204d1.dl365s.com/download/1796632406/6b151dd639a2f/Yeralti.S02E02.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:32:34Z"
+      "updated_at": "2026-12-06T08:34:09Z"
     },
     "tv_309328_s2_e3": {
       "key": "tv_309328_s2_e3",
@@ -7147,10 +6952,10 @@
       "episode": 3,
       "title": "تحت الارض - الموسم 2 - الحلقة 3",
       "page_url": "https://akwam.ss/watch/183305/104058/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3",
-      "direct_url": "https://s202d1.dl365s.com/download/1796610756/6b14c9442baf6/Yeralti.S02E19.720p.mkv",
+      "direct_url": "https://s202d1.dl365s.com/download/1796632449/6b151e01e0e08/Yeralti.S02E19.720p.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:33:19Z"
+      "updated_at": "2026-12-06T08:34:53Z"
     },
     "tv_309328_s2_e4": {
       "key": "tv_309328_s2_e4",
@@ -7162,10 +6967,10 @@
       "episode": 4,
       "title": "تحت الارض - الموسم 2 - الحلقة 4",
       "page_url": "https://akwam.ss/watch/183722/104417/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4",
-      "direct_url": "https://s204d1.dl365s.com/download/1796610800/6b14c97074ab5/Yeralti.S02E20.720p.mkv",
+      "direct_url": "https://s204d1.dl365s.com/download/1796632493/6b151e2d8a06d/Yeralti.S02E20.720p.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:34:10Z"
+      "updated_at": "2026-12-06T08:35:36Z"
     },
     "tv_309328_s2_e5": {
       "key": "tv_309328_s2_e5",
@@ -7177,10 +6982,10 @@
       "episode": 5,
       "title": "تحت الارض - الموسم 2 - الحلقة 5",
       "page_url": "https://akwam.ss/watch/184661/105179/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5",
-      "direct_url": "https://s203d1.dl365s.com/download/1796610851/6b14c9a3da85b/Yeralti.S02E05.mkv",
+      "direct_url": "https://s203d1.dl365s.com/download/1796632537/6b151e59a63df/Yeralti.S02E05.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:34:55Z"
+      "updated_at": "2026-12-06T08:36:20Z"
     },
     "tv_309328_s2_e6": {
       "key": "tv_309328_s2_e6",
@@ -7192,10 +6997,10 @@
       "episode": 6,
       "title": "تحت الارض - الموسم 2 - الحلقة 6",
       "page_url": "https://akwam.ss/watch/184662/105180/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6",
-      "direct_url": "https://s204d1.dl365s.com/download/1796610895/6b14c9cfed6e3/Yeralti.S02E06.mkv",
+      "direct_url": "https://s204d1.dl365s.com/download/1796632581/6b151e85469cd/Yeralti.S02E06.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:35:39Z"
+      "updated_at": "2026-12-06T08:37:04Z"
     },
     "tv_309328_s2_e7": {
       "key": "tv_309328_s2_e7",
@@ -7207,10 +7012,10 @@
       "episode": 7,
       "title": "تحت الارض - الموسم 2 - الحلقة 7",
       "page_url": "https://akwam.ss/watch/185807/106143/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7",
-      "direct_url": "https://s204d1.dl365s.com/download/1796610940/6b14c9fc0b432/Yeralti.S02E07.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1796632624/6b151eb0e6485/Yeralti.S02E07.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:36:25Z"
+      "updated_at": "2026-12-06T08:37:48Z"
     },
     "tv_309328_s2_e8": {
       "key": "tv_309328_s2_e8",
@@ -7222,10 +7027,10 @@
       "episode": 8,
       "title": "تحت الارض - الموسم 2 - الحلقة 8",
       "page_url": "https://akwam.ss/watch/185804/106144/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8",
-      "direct_url": "https://s203d1.dl365s.com/download/1796610986/6b14ca2a50ee5/Yeralti.S02E24.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796632669/6b151edd6b57f/Yeralti.S02E24.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:37:09Z"
+      "updated_at": "2026-12-06T08:38:39Z"
     },
     "tv_309165_s1_e1": {
       "key": "tv_309165_s1_e1",
@@ -7237,10 +7042,10 @@
       "episode": 1,
       "title": "بيت بابا - الموسم 1 - الحلقة 1",
       "page_url": "https://akwam.ss/watch/169822/92370/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611030/6b14ca5682ea1/Bayt.Baba.S01E01.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796632720/6b151f105fe97/Bayt.Baba.S01E01.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:37:53Z"
+      "updated_at": "2026-12-06T08:39:23Z"
     },
     "tv_309165_s1_e2": {
       "key": "tv_309165_s1_e2",
@@ -7252,10 +7057,10 @@
       "episode": 2,
       "title": "بيت بابا - الموسم 1 - الحلقة 2",
       "page_url": "https://akwam.ss/watch/169823/92371/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611074/6b14ca8238fbc/Bayt.Baba.S01E02.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796632764/6b151f3c483ab/Bayt.Baba.S01E02.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:38:37Z"
+      "updated_at": "2026-12-06T08:40:07Z"
     },
     "tv_309165_s1_e3": {
       "key": "tv_309165_s1_e3",
@@ -7267,10 +7072,10 @@
       "episode": 3,
       "title": "بيت بابا - الموسم 1 - الحلقة 3",
       "page_url": "https://akwam.ss/watch/169824/92372/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611117/6b14caadf00b3/Bayt.Baba.S01E03.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796632807/6b151f67f2633/Bayt.Baba.S01E03.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:39:21Z"
+      "updated_at": "2026-12-06T08:40:51Z"
     },
     "tv_309165_s1_e4": {
       "key": "tv_309165_s1_e4",
@@ -7282,10 +7087,10 @@
       "episode": 4,
       "title": "بيت بابا - الموسم 1 - الحلقة 4",
       "page_url": "https://akwam.ss/watch/169875/92411/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611162/6b14cada9d5a9/Bayt.Baba.S01E04.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796632852/6b151f940ade3/Bayt.Baba.S01E04.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:40:05Z"
+      "updated_at": "2026-12-06T08:41:35Z"
     },
     "tv_309165_s1_e5": {
       "key": "tv_309165_s1_e5",
@@ -7297,10 +7102,10 @@
       "episode": 5,
       "title": "بيت بابا - الموسم 1 - الحلقة 5",
       "page_url": "https://akwam.ss/watch/169922/92452/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611207/6b14cb070895c/Bayt.Baba.S01E05.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796632895/6b151fbf9a22b/Bayt.Baba.S01E05.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:40:50Z"
+      "updated_at": "2026-12-06T08:42:18Z"
     },
     "tv_309165_s1_e6": {
       "key": "tv_309165_s1_e6",
@@ -7312,10 +7117,10 @@
       "episode": 6,
       "title": "بيت بابا - الموسم 1 - الحلقة 6",
       "page_url": "https://akwam.ss/watch/169985/92507/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611251/6b14cb3312e96/Bayt.Baba.S01E06.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796632939/6b151feb8b8e3/Bayt.Baba.S01E06.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:41:34Z"
+      "updated_at": "2026-12-06T08:43:02Z"
     },
     "tv_309165_s1_e7": {
       "key": "tv_309165_s1_e7",
@@ -7327,10 +7132,10 @@
       "episode": 7,
       "title": "بيت بابا - الموسم 1 - الحلقة 7",
       "page_url": "https://akwam.ss/watch/170044/92563/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611294/6b14cb5ec4173/Bayt.Baba.S01E07.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796632983/6b15201777d28/Bayt.Baba.S01E07.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:42:18Z"
+      "updated_at": "2026-12-06T08:43:46Z"
     },
     "tv_309165_s1_e8": {
       "key": "tv_309165_s1_e8",
@@ -7342,10 +7147,10 @@
       "episode": 8,
       "title": "بيت بابا - الموسم 1 - الحلقة 8",
       "page_url": "https://akwam.ss/watch/170138/92625/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611338/6b14cb8a7739d/Bayt.Baba.S01E08.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633028/6b15204405cd2/Bayt.Baba.S01E08.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:43:01Z"
+      "updated_at": "2026-12-06T08:44:31Z"
     },
     "tv_309165_s1_e9": {
       "key": "tv_309165_s1_e9",
@@ -7357,10 +7162,10 @@
       "episode": 9,
       "title": "بيت بابا - الموسم 1 - الحلقة 9",
       "page_url": "https://akwam.ss/watch/170179/92657/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-9",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611382/6b14cbb65f6fc/Bayt.Baba.S01E09.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633071/6b15206fa4008/Bayt.Baba.S01E09.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:43:45Z"
+      "updated_at": "2026-12-06T08:45:14Z"
     },
     "tv_309165_s1_e10": {
       "key": "tv_309165_s1_e10",
@@ -7372,10 +7177,10 @@
       "episode": 10,
       "title": "بيت بابا - الموسم 1 - الحلقة 10",
       "page_url": "https://akwam.ss/watch/170226/92699/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-10",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611426/6b14cbe244025/Bayt.Baba.S01E10.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633115/6b15209bb517e/Bayt.Baba.S01E10.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:44:29Z"
+      "updated_at": "2026-12-06T08:45:59Z"
     },
     "tv_309165_s1_e11": {
       "key": "tv_309165_s1_e11",
@@ -7387,10 +7192,10 @@
       "episode": 11,
       "title": "بيت بابا - الموسم 1 - الحلقة 11",
       "page_url": "https://akwam.ss/watch/170293/92756/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-11",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611470/6b14cc0e00a5c/Bayt.Baba.S01E11.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633159/6b1520c779658/Bayt.Baba.S01E11.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:45:13Z"
+      "updated_at": "2026-12-06T08:46:42Z"
     },
     "tv_309165_s1_e12": {
       "key": "tv_309165_s1_e12",
@@ -7402,10 +7207,10 @@
       "episode": 12,
       "title": "بيت بابا - الموسم 1 - الحلقة 12",
       "page_url": "https://akwam.ss/watch/170327/92787/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-12",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611513/6b14cc39b02d9/Bayt.Baba.S01E12..WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633203/6b1520f3160b3/Bayt.Baba.S01E12..WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:45:56Z"
+      "updated_at": "2026-12-06T08:47:26Z"
     },
     "tv_309165_s1_e13": {
       "key": "tv_309165_s1_e13",
@@ -7417,10 +7222,10 @@
       "episode": 13,
       "title": "بيت بابا - الموسم 1 - الحلقة 13",
       "page_url": "https://akwam.ss/watch/170463/92879/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-13",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611557/6b14cc65eebe5/Bayt.Baba.S01E13.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633247/6b15211f76ec1/Bayt.Baba.S01E13.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:46:41Z"
+      "updated_at": "2026-12-06T08:48:10Z"
     },
     "tv_309165_s1_e14": {
       "key": "tv_309165_s1_e14",
@@ -7432,10 +7237,10 @@
       "episode": 14,
       "title": "بيت بابا - الموسم 1 - الحلقة 14",
       "page_url": "https://akwam.ss/watch/170542/92932/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-14",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611602/6b14cc922233b/Bayt.Baba.S01E14..WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633291/6b15214b8bec8/Bayt.Baba.S01E14..WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:47:25Z"
+      "updated_at": "2026-12-06T08:48:54Z"
     },
     "tv_309165_s1_e15": {
       "key": "tv_309165_s1_e15",
@@ -7447,10 +7252,10 @@
       "episode": 15,
       "title": "بيت بابا - الموسم 1 - الحلقة 15",
       "page_url": "https://akwam.ss/watch/170606/92972/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-15",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611645/6b14ccbdd95cf/Bayt.Baba.S01E15.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633335/6b1521778fd6f/Bayt.Baba.S01E15.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:48:09Z"
+      "updated_at": "2026-12-06T08:49:38Z"
     },
     "tv_309165_s1_e16": {
       "key": "tv_309165_s1_e16",
@@ -7462,10 +7267,10 @@
       "episode": 16,
       "title": "بيت بابا - الموسم 1 - الحلقة 16",
       "page_url": "https://akwam.ss/watch/170692/93055/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-16",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611689/6b14cce9a7240/Bayt.Baba.S01E16.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633379/6b1521a33a021/Bayt.Baba.S01E16.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:48:53Z"
+      "updated_at": "2026-12-06T08:50:22Z"
     },
     "tv_309165_s1_e17": {
       "key": "tv_309165_s1_e17",
@@ -7477,10 +7282,10 @@
       "episode": 17,
       "title": "بيت بابا - الموسم 1 - الحلقة 17",
       "page_url": "https://akwam.ss/watch/170725/93075/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-17",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611733/6b14cd15d0f6f/Bayt.Baba.S01E17.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633423/6b1521cf82367/Bayt.Baba.S01E17.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:49:37Z"
+      "updated_at": "2026-12-06T08:51:06Z"
     },
     "tv_309165_s1_e18": {
       "key": "tv_309165_s1_e18",
@@ -7492,10 +7297,10 @@
       "episode": 18,
       "title": "بيت بابا - الموسم 1 - الحلقة 18",
       "page_url": "https://akwam.ss/watch/170823/93167/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-18",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611778/6b14cd421cb33/Bayt.Baba.S01E18.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633467/6b1521fbc048e/Bayt.Baba.S01E18.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:50:21Z"
+      "updated_at": "2026-12-06T08:51:50Z"
     },
     "tv_309165_s1_e19": {
       "key": "tv_309165_s1_e19",
@@ -7507,10 +7312,10 @@
       "episode": 19,
       "title": "بيت بابا - الموسم 1 - الحلقة 19",
       "page_url": "https://akwam.ss/watch/170865/93210/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-19",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611822/6b14cd6e75ebb/Bayt.Baba.S01E19.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633511/6b152227a7714/Bayt.Baba.S01E19.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:51:05Z"
+      "updated_at": "2026-12-06T08:52:34Z"
     },
     "tv_309165_s1_e20": {
       "key": "tv_309165_s1_e20",
@@ -7522,10 +7327,10 @@
       "episode": 20,
       "title": "بيت بابا - الموسم 1 - الحلقة 20",
       "page_url": "https://akwam.ss/watch/170936/93246/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-20",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611866/6b14cd9aa4030/Bayt.Baba.S01E20.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633555/6b152253adc52/Bayt.Baba.S01E20.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:51:50Z"
+      "updated_at": "2026-12-06T08:53:18Z"
     },
     "tv_309165_s1_e21": {
       "key": "tv_309165_s1_e21",
@@ -7537,10 +7342,10 @@
       "episode": 21,
       "title": "بيت بابا - الموسم 1 - الحلقة 21",
       "page_url": "https://akwam.ss/watch/171034/93325/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-21",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611910/6b14cdc68f9b5/Bayt.Baba.S01E21.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633599/6b15227fba295/Bayt.Baba.S01E21.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:52:33Z"
+      "updated_at": "2026-12-06T08:54:02Z"
     },
     "tv_309165_s1_e22": {
       "key": "tv_309165_s1_e22",
@@ -7552,10 +7357,10 @@
       "episode": 22,
       "title": "بيت بابا - الموسم 1 - الحلقة 22",
       "page_url": "https://akwam.ss/watch/171067/93347/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-22",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611954/6b14cdf2a8c0b/Bayt.Baba.S01E22.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633643/6b1522abbec2e/Bayt.Baba.S01E22.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:53:17Z"
+      "updated_at": "2026-12-06T08:54:46Z"
     },
     "tv_309165_s1_e23": {
       "key": "tv_309165_s1_e23",
@@ -7567,10 +7372,10 @@
       "episode": 23,
       "title": "بيت بابا - الموسم 1 - الحلقة 23",
       "page_url": "https://akwam.ss/watch/171189/93432/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-23",
-      "direct_url": "https://s303d1.dl365s.com/download/1796611998/6b14ce1eceedb/Bayt.Baba.S01E23.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633687/6b1522d7be19a/Bayt.Baba.S01E23.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:54:02Z"
+      "updated_at": "2026-12-06T08:55:30Z"
     },
     "tv_309165_s1_e24": {
       "key": "tv_309165_s1_e24",
@@ -7582,10 +7387,10 @@
       "episode": 24,
       "title": "بيت بابا - الموسم 1 - الحلقة 24",
       "page_url": "https://akwam.ss/watch/171238/93478/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-24",
-      "direct_url": "https://s303d1.dl365s.com/download/1796612042/6b14ce4acce88/Bayt.Baba.S01E24.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633731/6b152303c51a6/Bayt.Baba.S01E24.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:54:46Z"
+      "updated_at": "2026-12-06T08:56:15Z"
     },
     "tv_309165_s1_e25": {
       "key": "tv_309165_s1_e25",
@@ -7597,10 +7402,10 @@
       "episode": 25,
       "title": "بيت بابا - الموسم 1 - الحلقة 25",
       "page_url": "https://akwam.ss/watch/171285/93525/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-25",
-      "direct_url": "https://s303d1.dl365s.com/download/1796612087/6b14ce773bd76/Bayt.Baba.S01E25.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1796633775/6b15232f81012/Bayt.Baba.S01E25.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:55:30Z"
+      "updated_at": "2026-12-06T08:56:58Z"
     },
     "tv_309165_s2_e1": {
       "key": "tv_309165_s2_e1",
@@ -7612,10 +7417,10 @@
       "episode": 1,
       "title": "بيت بابا - الموسم 2 - الحلقة 1",
       "page_url": "https://akwam.ss/episode/106356/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1",
-      "direct_url": "https://s203d1.dl365s.com/download/1796612136/6b14cea81facb/Bayt%20Baba.S02E01.720p.shahid.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796633825/6b1523612af25/Bayt%20Baba.S02E01.720p.shahid.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:56:19Z"
+      "updated_at": "2026-12-06T08:57:48Z"
     },
     "tv_309165_s2_e2": {
       "key": "tv_309165_s2_e2",
@@ -7627,10 +7432,10 @@
       "episode": 2,
       "title": "بيت بابا - الموسم 2 - الحلقة 2",
       "page_url": "https://akwam.ss/episode/106357/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2",
-      "direct_url": "https://s203d1.dl365s.com/download/1796612185/6b14ced95ed9b/Bayt%20Baba.S02E02.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1796633874/6b15239262640/Bayt%20Baba.S02E02.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:57:08Z"
+      "updated_at": "2026-12-06T08:58:37Z"
     },
     "tv_309165_s2_e3": {
       "key": "tv_309165_s2_e3",
@@ -7642,10 +7447,10 @@
       "episode": 3,
       "title": "بيت بابا - الموسم 2 - الحلقة 3",
       "page_url": "https://akwam.ss/episode/106358/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3",
-      "direct_url": "https://s204d1.dl365s.com/download/1796612234/6b14cf0ac7858/Bayt%20Baba.S02E03.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1796633923/6b1523c385e9d/Bayt%20Baba.S02E03.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:57:58Z"
+      "updated_at": "2026-12-06T08:59:26Z"
     },
     "tv_309165_s2_e4": {
       "key": "tv_309165_s2_e4",
@@ -7657,10 +7462,10 @@
       "episode": 4,
       "title": "بيت بابا - الموسم 2 - الحلقة 4",
       "page_url": "https://akwam.ss/episode/106445/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4",
-      "direct_url": "https://s204d1.dl365s.com/download/1796612284/6b14cf3c29346/Bayt%20Baba.S02E04.720p.shahid.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1796633972/6b1523f46468e/Bayt%20Baba.S02E04.720p.shahid.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:58:47Z"
+      "updated_at": "2026-12-06T09:00:15Z"
     },
     "tv_309165_s2_e5": {
       "key": "tv_309165_s2_e5",
@@ -7672,10 +7477,10 @@
       "episode": 5,
       "title": "بيت بابا - الموسم 2 - الحلقة 5",
       "page_url": "https://akwam.ss/episode/106481/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5",
-      "direct_url": "https://s202d1.dl365s.com/download/1796612333/6b14cf6d153fd/Bayt.Baba.S02E05.mp4",
+      "direct_url": "https://s202d1.dl365s.com/download/1796634021/6b15242582e36/Bayt.Baba.S02E05.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T02:59:36Z"
+      "updated_at": "2026-12-06T09:01:04Z"
     },
     "tv_211782_s1_e1": {
       "key": "tv_211782_s1_e1",
@@ -7687,10 +7492,10 @@
       "episode": 1,
       "title": "الثمن - الموسم 1 - الحلقة 1",
       "page_url": "https://akwam.ss/watch/130928/71523/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1",
-      "direct_url": "https://s302d1.downet.net/download/1796612377/6b14cf996a710/Al.Thaman.S01E01.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796634067/6b152453871c5/Al.Thaman.S01E01.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:00:20Z"
+      "updated_at": "2026-12-06T09:01:50Z"
     },
     "tv_211782_s1_e2": {
       "key": "tv_211782_s1_e2",
@@ -7702,10 +7507,10 @@
       "episode": 2,
       "title": "الثمن - الموسم 1 - الحلقة 2",
       "page_url": "https://akwam.ss/episode/71545/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2",
-      "direct_url": "https://s302d1.downet.net/download/1796612428/6b14cfcc0abf1/Al.Thaman.S01E02.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796634118/6b1524862034a/Al.Thaman.S01E02.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:01:11Z"
+      "updated_at": "2026-12-06T09:02:41Z"
     },
     "tv_211782_s1_e3": {
       "key": "tv_211782_s1_e3",
@@ -7717,10 +7522,10 @@
       "episode": 3,
       "title": "الثمن - الموسم 1 - الحلقة 3",
       "page_url": "https://akwam.ss/episode/71589/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3",
-      "direct_url": "https://s301d4.downet.net/download/1796612477/6b14cffdcb3d9/Al.Thaman.S01E03.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d4.downet.net/download/1796634167/6b1524b7d5507/Al.Thaman.S01E03.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:02:01Z"
+      "updated_at": "2026-12-06T09:03:31Z"
     },
     "tv_211782_s1_e4": {
       "key": "tv_211782_s1_e4",
@@ -7732,10 +7537,10 @@
       "episode": 4,
       "title": "الثمن - الموسم 1 - الحلقة 4",
       "page_url": "https://akwam.ss/episode/71619/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4",
-      "direct_url": "https://s301d4.downet.net/download/1796612530/6b14d03259f35/Al.Thaman.S01E04.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d4.downet.net/download/1796634217/6b1524e903192/Al.Thaman.S01E04.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:02:53Z"
+      "updated_at": "2026-12-06T09:04:20Z"
     },
     "tv_211782_s1_e5": {
       "key": "tv_211782_s1_e5",
@@ -7747,10 +7552,10 @@
       "episode": 5,
       "title": "الثمن - الموسم 1 - الحلقة 5",
       "page_url": "https://akwam.ss/episode/71718/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5",
-      "direct_url": "https://s302d5.downet.net/download/1796612582/6b14d066a915f/Al.Thaman.S01E05.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d5.downet.net/download/1796634265/6b152519dabfe/Al.Thaman.S01E05.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:03:46Z"
+      "updated_at": "2026-12-06T09:05:09Z"
     },
     "tv_211782_s1_e6": {
       "key": "tv_211782_s1_e6",
@@ -7762,10 +7567,10 @@
       "episode": 6,
       "title": "الثمن - الموسم 1 - الحلقة 6",
       "page_url": "https://akwam.ss/episode/71834/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6",
-      "direct_url": "https://s302d1.downet.net/download/1796612633/6b14d099a2a46/Al.Thaman.S01E06.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796634314/6b15254ae10f0/Al.Thaman.S01E06.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:04:37Z"
+      "updated_at": "2026-12-06T09:05:58Z"
     },
     "tv_211782_s1_e7": {
       "key": "tv_211782_s1_e7",
@@ -7777,10 +7582,10 @@
       "episode": 7,
       "title": "الثمن - الموسم 1 - الحلقة 7",
       "page_url": "https://akwam.ss/episode/71841/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7",
-      "direct_url": "https://s302d1.downet.net/download/1796612683/6b14d0cbb5943/Al.Thaman.S01E07.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796634363/6b15257bcb4f6/Al.Thaman.S01E07.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:05:27Z"
+      "updated_at": "2026-12-06T09:06:47Z"
     },
     "tv_211782_s1_e8": {
       "key": "tv_211782_s1_e8",
@@ -7792,10 +7597,10 @@
       "episode": 8,
       "title": "الثمن - الموسم 1 - الحلقة 8",
       "page_url": "https://akwam.ss/episode/71842/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8",
-      "direct_url": "https://s301d4.downet.net/download/1796612734/6b14d0fe332ee/Al.Thaman.S01E08.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d4.downet.net/download/1796634413/6b1525ad42272/Al.Thaman.S01E08.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:06:17Z"
+      "updated_at": "2026-12-06T09:07:36Z"
     },
     "tv_211782_s1_e9": {
       "key": "tv_211782_s1_e9",
@@ -7807,10 +7612,10 @@
       "episode": 9,
       "title": "الثمن - الموسم 1 - الحلقة 9",
       "page_url": "https://akwam.ss/episode/71856/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-9",
-      "direct_url": "https://s302d1.downet.net/download/1796612783/6b14d12f1b9ea/Al.Thaman.S01E09.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796634462/6b1525de7f63b/Al.Thaman.S01E09.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:07:06Z"
+      "updated_at": "2026-12-06T09:08:25Z"
     },
     "tv_211782_s1_e10": {
       "key": "tv_211782_s1_e10",
@@ -7822,10 +7627,10 @@
       "episode": 10,
       "title": "الثمن - الموسم 1 - الحلقة 10",
       "page_url": "https://akwam.ss/episode/71889/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-10",
-      "direct_url": "https://s302d5.downet.net/download/1796612832/6b14d160509ca/Al.Thaman.S01E10.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d5.downet.net/download/1796634511/6b15260f55169/Al.Thaman.S01E10.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:07:55Z"
+      "updated_at": "2026-12-06T09:09:14Z"
     },
     "tv_211782_s1_e11": {
       "key": "tv_211782_s1_e11",
@@ -7837,10 +7642,10 @@
       "episode": 11,
       "title": "الثمن - الموسم 1 - الحلقة 11",
       "page_url": "https://akwam.ss/episode/71925/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-11",
-      "direct_url": "https://s302d5.downet.net/download/1796612881/6b14d191b26e4/Al.Thaman.S01E11.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d5.downet.net/download/1796634560/6b152640775dc/Al.Thaman.S01E11.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:08:45Z"
+      "updated_at": "2026-12-06T09:10:03Z"
     },
     "tv_211782_s1_e12": {
       "key": "tv_211782_s1_e12",
@@ -7852,10 +7657,10 @@
       "episode": 12,
       "title": "الثمن - الموسم 1 - الحلقة 12",
       "page_url": "https://akwam.ss/episode/72129/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-12",
-      "direct_url": "https://s301d6.downet.net/download/1796612931/6b14d1c379b0a/Al.Thaman.S01E12.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d6.downet.net/download/1796634609/6b152671689aa/Al.Thaman.S01E12.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:09:34Z"
+      "updated_at": "2026-12-06T09:10:52Z"
     },
     "tv_211782_s1_e13": {
       "key": "tv_211782_s1_e13",
@@ -7867,10 +7672,10 @@
       "episode": 13,
       "title": "الثمن - الموسم 1 - الحلقة 13",
       "page_url": "https://akwam.ss/episode/72158/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-13",
-      "direct_url": "https://s302d6.downet.net/download/1796612981/6b14d1f50f338/Al.Thaman.S01E13.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d6.downet.net/download/1796634658/6b1526a2403f0/Al.Thaman.S01E13.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:10:24Z"
+      "updated_at": "2026-12-06T09:11:41Z"
     },
     "tv_211782_s1_e14": {
       "key": "tv_211782_s1_e14",
@@ -7882,10 +7687,10 @@
       "episode": 14,
       "title": "الثمن - الموسم 1 - الحلقة 14",
       "page_url": "https://akwam.ss/episode/72185/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-14",
-      "direct_url": "https://s302d5.downet.net/download/1796613030/6b14d2269bdd4/Al.Thaman.S01E14.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d5.downet.net/download/1796634707/6b1526d30a2d4/Al.Thaman.S01E14.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:11:13Z"
+      "updated_at": "2026-12-06T09:12:30Z"
     },
     "tv_211782_s1_e15": {
       "key": "tv_211782_s1_e15",
@@ -7897,10 +7702,10 @@
       "episode": 15,
       "title": "الثمن - الموسم 1 - الحلقة 15",
       "page_url": "https://akwam.ss/episode/72251/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-15",
-      "direct_url": "https://s302d5.downet.net/download/1796613080/6b14d2584947b/Al.Thaman.S01E15.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d5.downet.net/download/1796634756/6b15270439f30/Al.Thaman.S01E15.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:12:03Z"
+      "updated_at": "2026-12-06T09:13:19Z"
     },
     "tv_211782_s1_e16": {
       "key": "tv_211782_s1_e16",
@@ -7912,10 +7717,10 @@
       "episode": 16,
       "title": "الثمن - الموسم 1 - الحلقة 16",
       "page_url": "https://akwam.ss/episode/72295/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-16",
-      "direct_url": "https://s302d1.downet.net/download/1796613129/6b14d28995f07/Al.Thaman.S01E16.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796634807/6b1527372cb57/Al.Thaman.S01E16.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:12:52Z"
+      "updated_at": "2026-12-06T09:14:10Z"
     },
     "tv_211782_s1_e17": {
       "key": "tv_211782_s1_e17",
@@ -7927,10 +7732,10 @@
       "episode": 17,
       "title": "الثمن - الموسم 1 - الحلقة 17",
       "page_url": "https://akwam.ss/episode/72375/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-17",
-      "direct_url": "https://s302d1.downet.net/download/1796613178/6b14d2bac8bf1/Al.Thaman.S01E17.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796634856/6b1527683d102/Al.Thaman.S01E17.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:13:42Z"
+      "updated_at": "2026-12-06T09:14:59Z"
     },
     "tv_211782_s1_e18": {
       "key": "tv_211782_s1_e18",
@@ -7972,10 +7777,10 @@
       "episode": 20,
       "title": "الثمن - الموسم 1 - الحلقة 20",
       "page_url": "https://akwam.ss/episode/72503/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-20",
-      "direct_url": "https://s302d2.downet.net/download/1796613326/6b14d34e963ef/Al.Thaman.S01E20.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.downet.net/download/1796635323/6b15293b137e8/Al.Thaman.S01E20.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:16:09Z"
+      "updated_at": "2026-12-06T09:22:46Z"
     },
     "tv_211782_s1_e21": {
       "key": "tv_211782_s1_e21",
@@ -8017,10 +7822,10 @@
       "episode": 23,
       "title": "الثمن - الموسم 1 - الحلقة 23",
       "page_url": "https://akwam.ss/episode/72703/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-23",
-      "direct_url": "https://s302d1.downet.net/download/1796613478/6b14d3e60f126/Al.Thaman.S01E23.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796635791/6b152b0f39306/Al.Thaman.S01E23.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:18:41Z"
+      "updated_at": "2026-12-06T09:30:35Z"
     },
     "tv_211782_s1_e24": {
       "key": "tv_211782_s1_e24",
@@ -8032,10 +7837,10 @@
       "episode": 24,
       "title": "الثمن - الموسم 1 - الحلقة 24",
       "page_url": "https://akwam.ss/episode/72757/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-24",
-      "direct_url": "https://s302d5.downet.net/download/1796613527/6b14d41718e52/Al.Thaman.S01E24.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d5.downet.net/download/1796635840/6b152b40e1cb2/Al.Thaman.S01E24.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:19:30Z"
+      "updated_at": "2026-12-06T09:31:24Z"
     },
     "tv_211782_s1_e25": {
       "key": "tv_211782_s1_e25",
@@ -8047,10 +7852,10 @@
       "episode": 25,
       "title": "الثمن - الموسم 1 - الحلقة 25",
       "page_url": "https://akwam.ss/episode/72792/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-25",
-      "direct_url": "https://s302d5.downet.net/download/1796613576/6b14d448614a2/Al.Thaman.S01E25.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d5.downet.net/download/1796635890/6b152b7261982/Al.Thaman.S01E25.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:20:19Z"
+      "updated_at": "2026-12-06T09:32:13Z"
     },
     "tv_211782_s1_e26": {
       "key": "tv_211782_s1_e26",
@@ -8062,10 +7867,10 @@
       "episode": 26,
       "title": "الثمن - الموسم 1 - الحلقة 26",
       "page_url": "https://akwam.ss/episode/72847/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-26",
-      "direct_url": "https://s302d1.downet.net/download/1796613625/6b14d4797c0c0/Al.Thaman.S01E26.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796635939/6b152ba386fc3/Al.Thaman.S01E26.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:21:08Z"
+      "updated_at": "2026-12-06T09:33:02Z"
     },
     "tv_211782_s1_e27": {
       "key": "tv_211782_s1_e27",
@@ -8077,10 +7882,10 @@
       "episode": 27,
       "title": "الثمن - الموسم 1 - الحلقة 27",
       "page_url": "https://akwam.ss/episode/72947/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-27",
-      "direct_url": "https://s302d6.downet.net/download/1796613676/6b14d4ac2396c/Al.Thaman.S01E27.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d6.downet.net/download/1796635988/6b152bd4bda97/Al.Thaman.S01E27.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:21:59Z"
+      "updated_at": "2026-12-06T09:33:52Z"
     },
     "tv_211782_s1_e28": {
       "key": "tv_211782_s1_e28",
@@ -8092,10 +7897,10 @@
       "episode": 28,
       "title": "الثمن - الموسم 1 - الحلقة 28",
       "page_url": "https://akwam.ss/episode/72970/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-28",
-      "direct_url": "https://s302d1.downet.net/download/1796613725/6b14d4ddd0ac4/Al.Thaman.S01E28.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796636037/6b152c0594c4a/Al.Thaman.S01E28.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:22:49Z"
+      "updated_at": "2026-12-06T09:34:40Z"
     },
     "tv_211782_s1_e29": {
       "key": "tv_211782_s1_e29",
@@ -8107,10 +7912,10 @@
       "episode": 29,
       "title": "الثمن - الموسم 1 - الحلقة 29",
       "page_url": "https://akwam.ss/episode/72993/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-29",
-      "direct_url": "https://s302d1.downet.net/download/1796613775/6b14d50f9e1eb/Al.Thaman.S01E29.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796636089/6b152c391f4a3/Al.Thaman.S01E29.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:23:38Z"
+      "updated_at": "2026-12-06T09:35:32Z"
     },
     "tv_211782_s1_e30": {
       "key": "tv_211782_s1_e30",
@@ -8122,10 +7927,10 @@
       "episode": 30,
       "title": "الثمن - الموسم 1 - الحلقة 30",
       "page_url": "https://akwam.ss/episode/73052/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-30",
-      "direct_url": "https://s302d1.downet.net/download/1796613825/6b14d541dc3b1/Al.Thaman.S01E30.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796636139/6b152c6b027a5/Al.Thaman.S01E30.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:24:29Z"
+      "updated_at": "2026-12-06T09:36:22Z"
     },
     "tv_211782_s1_e31": {
       "key": "tv_211782_s1_e31",
@@ -8137,10 +7942,10 @@
       "episode": 31,
       "title": "الثمن - الموسم 1 - الحلقة 31",
       "page_url": "https://akwam.ss/episode/73113/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-31",
-      "direct_url": "https://s302d1.downet.net/download/1796613875/6b14d57338a01/Al.Thaman.S01E31.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796636187/6b152c9bb9df5/Al.Thaman.S01E31.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:25:18Z"
+      "updated_at": "2026-12-06T09:37:11Z"
     },
     "tv_211782_s1_e32": {
       "key": "tv_211782_s1_e32",
@@ -8152,10 +7957,10 @@
       "episode": 32,
       "title": "الثمن - الموسم 1 - الحلقة 32",
       "page_url": "https://akwam.ss/episode/73218/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-32",
-      "direct_url": "https://s301d6.downet.net/download/1796613925/6b14d5a52953b/Al.Thaman.S01E32.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d6.dl365s.com/download/1796636237/6b152ccd03900/Al.Thaman.S01E32.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:26:08Z"
+      "updated_at": "2026-12-06T09:38:00Z"
     },
     "tv_211782_s1_e33": {
       "key": "tv_211782_s1_e33",
@@ -8167,10 +7972,10 @@
       "episode": 33,
       "title": "الثمن - الموسم 1 - الحلقة 33",
       "page_url": "https://akwam.ss/episode/73250/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-33",
-      "direct_url": "https://s302d1.downet.net/download/1796613974/6b14d5d6559d3/Al.Thaman.S01E33.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.downet.net/download/1796636286/6b152cfe1bc28/Al.Thaman.S01E33.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:26:57Z"
+      "updated_at": "2026-12-06T09:38:49Z"
     },
     "tv_211782_s1_e34": {
       "key": "tv_211782_s1_e34",
@@ -8182,10 +7987,10 @@
       "episode": 34,
       "title": "الثمن - الموسم 1 - الحلقة 34",
       "page_url": "https://akwam.ss/episode/73272/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-34",
-      "direct_url": "https://s302d2.downet.net/download/1796614024/6b14d60825f83/Al.Thaman.S01E34.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.downet.net/download/1796636335/6b152d2f343ba/Al.Thaman.S01E34.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:28:01Z"
+      "updated_at": "2026-12-06T09:39:38Z"
     },
     "tv_211782_s1_e35": {
       "key": "tv_211782_s1_e35",
@@ -8197,10 +8002,10 @@
       "episode": 35,
       "title": "الثمن - الموسم 1 - الحلقة 35",
       "page_url": "https://akwam.ss/episode/73360/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-35",
-      "direct_url": "https://s302d2.downet.net/download/1796614087/6b14d647e6c44/Al.Thaman.S01E35.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.downet.net/download/1796636383/6b152d5ff3e6e/Al.Thaman.S01E35.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:28:51Z"
+      "updated_at": "2026-12-06T09:40:27Z"
     },
     "tv_211782_s1_e36": {
       "key": "tv_211782_s1_e36",
@@ -8212,10 +8017,10 @@
       "episode": 36,
       "title": "الثمن - الموسم 1 - الحلقة 36",
       "page_url": "https://akwam.ss/episode/73472/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-36",
-      "direct_url": "https://s302d6.downet.net/download/1796614137/6b14d67997655/Al.Thaman.S01E36.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d6.downet.net/download/1796636434/6b152d926bd24/Al.Thaman.S01E36.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:29:40Z"
+      "updated_at": "2026-12-06T09:41:17Z"
     },
     "tv_211782_s1_e37": {
       "key": "tv_211782_s1_e37",
@@ -8302,10 +8107,10 @@
       "episode": 42,
       "title": "الثمن - الموسم 1 - الحلقة 42",
       "page_url": "https://akwam.ss/episode/73712/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-42",
-      "direct_url": "https://s301d6.downet.net/download/1796614434/6b14d7a260ce6/Al.Thaman.S01E42.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d6.dl365s.com/download/1796637153/6b153061ae204/Al.Thaman.S01E42.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:34:37Z"
+      "updated_at": "2026-12-06T09:53:17Z"
     },
     "tv_211782_s1_e43": {
       "key": "tv_211782_s1_e43",
@@ -8317,10 +8122,10 @@
       "episode": 43,
       "title": "الثمن - الموسم 1 - الحلقة 43",
       "page_url": "https://akwam.ss/episode/73741/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-43",
-      "direct_url": "https://s302d2.downet.net/download/1796614483/6b14d7d3e6c3e/Al.Thaman.S01E43.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796637203/6b153093c5b90/Al.Thaman.S01E43.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:35:27Z"
+      "updated_at": "2026-12-06T09:54:07Z"
     },
     "tv_211782_s1_e44": {
       "key": "tv_211782_s1_e44",
@@ -8332,10 +8137,10 @@
       "episode": 44,
       "title": "الثمن - الموسم 1 - الحلقة 44",
       "page_url": "https://akwam.ss/episode/73766/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-44",
-      "direct_url": "https://s302d2.downet.net/download/1796614533/6b14d805da20f/Al.Thaman.S01E44.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796637252/6b1530c4ec52f/Al.Thaman.S01E44.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:36:17Z"
+      "updated_at": "2026-12-06T09:54:56Z"
     },
     "tv_211782_s1_e45": {
       "key": "tv_211782_s1_e45",
@@ -8347,10 +8152,10 @@
       "episode": 45,
       "title": "الثمن - الموسم 1 - الحلقة 45",
       "page_url": "https://akwam.ss/episode/73800/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-45",
-      "direct_url": "https://s302d2.downet.net/download/1796614583/6b14d8374de7f/Al.Thaman.S01E45.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796637301/6b1530f5df24b/Al.Thaman.S01E45.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:37:07Z"
+      "updated_at": "2026-12-06T09:55:45Z"
     },
     "tv_211782_s1_e46": {
       "key": "tv_211782_s1_e46",
@@ -8362,10 +8167,10 @@
       "episode": 46,
       "title": "الثمن - الموسم 1 - الحلقة 46",
       "page_url": "https://akwam.ss/episode/73913/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-46",
-      "direct_url": "https://s302d6.downet.net/download/1796614632/6b14d8688c7cc/Al.Thaman.S01E46.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d6.dl365s.com/download/1796637351/6b15312787655/Al.Thaman.S01E46.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:37:55Z"
+      "updated_at": "2026-12-06T09:56:34Z"
     },
     "tv_211782_s1_e47": {
       "key": "tv_211782_s1_e47",
@@ -8377,10 +8182,10 @@
       "episode": 47,
       "title": "الثمن - الموسم 1 - الحلقة 47",
       "page_url": "https://akwam.ss/episode/73935/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-47",
-      "direct_url": "https://s301d6.downet.net/download/1796614681/6b14d899cd78d/Al.Thaman.S01E47.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d6.dl365s.com/download/1796637401/6b15315968677/Al.Thaman.S01E47.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:38:45Z"
+      "updated_at": "2026-12-06T09:57:24Z"
     },
     "tv_211782_s1_e48": {
       "key": "tv_211782_s1_e48",
@@ -8392,10 +8197,10 @@
       "episode": 48,
       "title": "الثمن - الموسم 1 - الحلقة 48",
       "page_url": "https://akwam.ss/episode/73972/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-48",
-      "direct_url": "https://s302d2.downet.net/download/1796614730/6b14d8cacd460/Al.Thaman.S01E48.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796637450/6b15318a9a6de/Al.Thaman.S01E48.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:39:34Z"
+      "updated_at": "2026-12-06T09:58:13Z"
     },
     "tv_211782_s1_e49": {
       "key": "tv_211782_s1_e49",
@@ -8407,10 +8212,10 @@
       "episode": 49,
       "title": "الثمن - الموسم 1 - الحلقة 49",
       "page_url": "https://akwam.ss/episode/74013/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-49",
-      "direct_url": "https://s302d2.downet.net/download/1796614780/6b14d8fc4b3b6/Al.Thaman.S01E49.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796637499/6b1531bb9086e/Al.Thaman.S01E49.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:40:23Z"
+      "updated_at": "2026-12-06T09:59:02Z"
     },
     "tv_211782_s1_e50": {
       "key": "tv_211782_s1_e50",
@@ -8422,10 +8227,10 @@
       "episode": 50,
       "title": "الثمن - الموسم 1 - الحلقة 50",
       "page_url": "https://akwam.ss/episode/74038/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-50",
-      "direct_url": "https://s302d2.downet.net/download/1796614830/6b14d92e33d18/Al.Thaman.S01E50.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796637549/6b1531ed4ae47/Al.Thaman.S01E50.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:41:13Z"
+      "updated_at": "2026-12-06T09:59:52Z"
     },
     "tv_211782_s1_e51": {
       "key": "tv_211782_s1_e51",
@@ -8437,10 +8242,10 @@
       "episode": 51,
       "title": "الثمن - الموسم 1 - الحلقة 51",
       "page_url": "https://akwam.ss/episode/74166/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-51",
-      "direct_url": "https://s302d1.downet.net/download/1796614880/6b14d96004a8d/Al.Thaman.S01E51.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.dl365s.com/download/1796637598/6b15321e83a2d/Al.Thaman.S01E51.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:42:03Z"
+      "updated_at": "2026-12-06T10:00:41Z"
     },
     "tv_211782_s1_e52": {
       "key": "tv_211782_s1_e52",
@@ -8452,10 +8257,10 @@
       "episode": 52,
       "title": "الثمن - الموسم 1 - الحلقة 52",
       "page_url": "https://akwam.ss/episode/77221/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-52",
-      "direct_url": "https://s301d4.downet.net/download/1796614928/6b14d990de801/Al.Thaman.S01E52.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d4.dl365s.com/download/1796637648/6b153250391e7/Al.Thaman.S01E52.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:42:52Z"
+      "updated_at": "2026-12-06T10:01:31Z"
     },
     "tv_211782_s1_e53": {
       "key": "tv_211782_s1_e53",
@@ -8467,10 +8272,10 @@
       "episode": 53,
       "title": "الثمن - الموسم 1 - الحلقة 53",
       "page_url": "https://akwam.ss/episode/77228/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-53",
-      "direct_url": "https://s301d6.downet.net/download/1796614980/6b14d9c408370/Al.Thaman.S01E53.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d6.dl365s.com/download/1796637697/6b153281b3800/Al.Thaman.S01E53.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:43:43Z"
+      "updated_at": "2026-12-06T10:02:21Z"
     },
     "tv_211782_s1_e54": {
       "key": "tv_211782_s1_e54",
@@ -8482,10 +8287,10 @@
       "episode": 54,
       "title": "الثمن - الموسم 1 - الحلقة 54",
       "page_url": "https://akwam.ss/episode/77229/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-54",
-      "direct_url": "https://s302d6.downet.net/download/1796615029/6b14d9f587472/Al.Thaman.S01E54.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d6.dl365s.com/download/1796637747/6b1532b30fc48/Al.Thaman.S01E54.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:44:32Z"
+      "updated_at": "2026-12-06T10:03:10Z"
     },
     "tv_211782_s1_e55": {
       "key": "tv_211782_s1_e55",
@@ -8497,10 +8302,10 @@
       "episode": 55,
       "title": "الثمن - الموسم 1 - الحلقة 55",
       "page_url": "https://akwam.ss/episode/77260/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-55",
-      "direct_url": "https://s301d4.downet.net/download/1796615078/6b14da26a6ab0/Al.Thaman.S01E55.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d4.dl365s.com/download/1796637796/6b1532e43662e/Al.Thaman.S01E55.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:45:22Z"
+      "updated_at": "2026-12-06T10:03:59Z"
     },
     "tv_211782_s1_e56": {
       "key": "tv_211782_s1_e56",
@@ -8512,10 +8317,10 @@
       "episode": 56,
       "title": "الثمن - الموسم 1 - الحلقة 56",
       "page_url": "https://akwam.ss/episode/77286/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-56",
-      "direct_url": "https://s301d4.downet.net/download/1796615128/6b14da5867231/Al.Thaman.S01E56.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d4.dl365s.com/download/1796637845/6b1533150228f/Al.Thaman.S01E56.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:46:11Z"
+      "updated_at": "2026-12-06T10:04:48Z"
     },
     "tv_211782_s1_e57": {
       "key": "tv_211782_s1_e57",
@@ -8527,10 +8332,10 @@
       "episode": 57,
       "title": "الثمن - الموسم 1 - الحلقة 57",
       "page_url": "https://akwam.ss/episode/77325/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-57",
-      "direct_url": "https://s302d2.downet.net/download/1796615177/6b14da89d1e1b/Al.Thaman.S01E57.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796637894/6b153346d10cd/Al.Thaman.S01E57.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:47:01Z"
+      "updated_at": "2026-12-06T10:05:38Z"
     },
     "tv_211782_s1_e58": {
       "key": "tv_211782_s1_e58",
@@ -8542,10 +8347,10 @@
       "episode": 58,
       "title": "الثمن - الموسم 1 - الحلقة 58",
       "page_url": "https://akwam.ss/episode/77364/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-58",
-      "direct_url": "https://s302d2.downet.net/download/1796615228/6b14dabc4b89c/Al.Thaman.S01E58.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796637944/6b1533786644b/Al.Thaman.S01E58.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:47:52Z"
+      "updated_at": "2026-12-06T10:06:27Z"
     },
     "tv_211782_s1_e59": {
       "key": "tv_211782_s1_e59",
@@ -8557,10 +8362,10 @@
       "episode": 59,
       "title": "الثمن - الموسم 1 - الحلقة 59",
       "page_url": "https://akwam.ss/episode/77447/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-59",
-      "direct_url": "https://s301d5.downet.net/download/1796615278/6b14daeec823a/Al.Thaman.S01E59.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d5.dl365s.com/download/1796637993/6b1533a937eb9/Al.Thaman.S01E59.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:48:42Z"
+      "updated_at": "2026-12-06T10:07:16Z"
     },
     "tv_211782_s1_e60": {
       "key": "tv_211782_s1_e60",
@@ -8572,10 +8377,10 @@
       "episode": 60,
       "title": "الثمن - الموسم 1 - الحلقة 60",
       "page_url": "https://akwam.ss/episode/77481/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-60",
-      "direct_url": "https://s302d2.downet.net/download/1796615328/6b14db20d262d/Al.Thaman.S01E60.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796638042/6b1533da0eb10/Al.Thaman.S01E60.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:49:32Z"
+      "updated_at": "2026-12-06T10:08:05Z"
     },
     "tv_211782_s1_e61": {
       "key": "tv_211782_s1_e61",
@@ -8587,10 +8392,10 @@
       "episode": 61,
       "title": "الثمن - الموسم 1 - الحلقة 61",
       "page_url": "https://akwam.ss/episode/77496/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-61",
-      "direct_url": "https://s302d2.downet.net/download/1796615379/6b14db531b1b9/Al.Thaman.S01E61.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796638091/6b15340b55f69/Al.Thaman.S01E61.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:50:22Z"
+      "updated_at": "2026-12-06T10:08:55Z"
     },
     "tv_211782_s1_e62": {
       "key": "tv_211782_s1_e62",
@@ -8602,10 +8407,10 @@
       "episode": 62,
       "title": "الثمن - الموسم 1 - الحلقة 62",
       "page_url": "https://akwam.ss/episode/77529/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-62",
-      "direct_url": "https://s302d2.downet.net/download/1796615429/6b14db850daef/Al.Thaman.S01E62.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796638140/6b15343ced711/Al.Thaman.S01E62.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:51:12Z"
+      "updated_at": "2026-12-06T10:09:44Z"
     },
     "tv_211782_s1_e63": {
       "key": "tv_211782_s1_e63",
@@ -8617,10 +8422,10 @@
       "episode": 63,
       "title": "الثمن - الموسم 1 - الحلقة 63",
       "page_url": "https://akwam.ss/episode/77557/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-63",
-      "direct_url": "https://s302d2.downet.net/download/1796615478/6b14dbb6caca8/Al.Thaman.S01E63.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796638190/6b15346e60245/Al.Thaman.S01E63.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:52:02Z"
+      "updated_at": "2026-12-06T10:10:33Z"
     },
     "tv_211782_s1_e64": {
       "key": "tv_211782_s1_e64",
@@ -8632,10 +8437,10 @@
       "episode": 64,
       "title": "الثمن - الموسم 1 - الحلقة 64",
       "page_url": "https://akwam.ss/episode/77655/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-64",
-      "direct_url": "https://s302d6.downet.net/download/1796615529/6b14dbe96d867/Al.Thaman.S01E64.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d6.dl365s.com/download/1796638240/6b1534a03843f/Al.Thaman.S01E64.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:52:52Z"
+      "updated_at": "2026-12-06T10:11:23Z"
     },
     "tv_211782_s1_e65": {
       "key": "tv_211782_s1_e65",
@@ -8647,10 +8452,10 @@
       "episode": 65,
       "title": "الثمن - الموسم 1 - الحلقة 65",
       "page_url": "https://akwam.ss/episode/77694/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-65",
-      "direct_url": "https://s302d2.downet.net/download/1796615579/6b14dc1b50570/Al.Thaman.S01E65.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796638289/6b1534d178d05/Al.Thaman.S01E65.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:53:42Z"
+      "updated_at": "2026-12-06T10:12:12Z"
     },
     "tv_211782_s1_e66": {
       "key": "tv_211782_s1_e66",
@@ -8662,10 +8467,10 @@
       "episode": 66,
       "title": "الثمن - الموسم 1 - الحلقة 66",
       "page_url": "https://akwam.ss/episode/77715/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-66",
-      "direct_url": "https://s302d2.downet.net/download/1796615628/6b14dc4cd188b/Al.Thaman.S01E66.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796638338/6b153502c5995/Al.Thaman.S01E66.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:54:39Z"
+      "updated_at": "2026-12-06T10:13:02Z"
     },
     "tv_211782_s1_e67": {
       "key": "tv_211782_s1_e67",
@@ -8677,10 +8482,10 @@
       "episode": 67,
       "title": "الثمن - الموسم 1 - الحلقة 67",
       "page_url": "https://akwam.ss/episode/77748/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-67",
-      "direct_url": "https://s302d2.downet.net/download/1796615686/6b14dc8671ca2/Al.Thaman.S01E67.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796638387/6b153533eaf39/Al.Thaman.S01E67.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:55:30Z"
+      "updated_at": "2026-12-06T10:13:51Z"
     },
     "tv_211782_s1_e68": {
       "key": "tv_211782_s1_e68",
@@ -8692,10 +8497,10 @@
       "episode": 68,
       "title": "الثمن - الموسم 1 - الحلقة 68",
       "page_url": "https://akwam.ss/episode/77806/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-68",
-      "direct_url": "https://s302d2.downet.net/download/1796615736/6b14dcb8ae2b7/Al.Thaman.S01E68.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796638436/6b153564e9d34/Al.Thaman.S01E68.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:56:20Z"
+      "updated_at": "2026-12-06T10:14:40Z"
     },
     "tv_211782_s1_e69": {
       "key": "tv_211782_s1_e69",
@@ -8707,10 +8512,10 @@
       "episode": 69,
       "title": "الثمن - الموسم 1 - الحلقة 69",
       "page_url": "https://akwam.ss/episode/77889/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-69",
-      "direct_url": "https://s301d4.downet.net/download/1796615786/6b14dceaa489e/Al.Thaman.S01E69.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d4.dl365s.com/download/1796638485/6b153595bd25f/Al.Thaman.S01E69.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:57:10Z"
+      "updated_at": "2026-12-06T10:15:29Z"
     },
     "tv_211782_s1_e70": {
       "key": "tv_211782_s1_e70",
@@ -8722,10 +8527,10 @@
       "episode": 70,
       "title": "الثمن - الموسم 1 - الحلقة 70",
       "page_url": "https://akwam.ss/episode/77918/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-70",
-      "direct_url": "https://s301d6.downet.net/download/1796615837/6b14dd1d1c849/Al.Thaman.S01E70.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d6.dl365s.com/download/1796638534/6b1535c686a4f/Al.Thaman.S01E70.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:58:00Z"
+      "updated_at": "2026-12-06T10:16:17Z"
     },
     "tv_211782_s1_e71": {
       "key": "tv_211782_s1_e71",
@@ -8737,10 +8542,10 @@
       "episode": 71,
       "title": "الثمن - الموسم 1 - الحلقة 71",
       "page_url": "https://akwam.ss/episode/77937/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-71",
-      "direct_url": "https://s301d6.downet.net/download/1796615890/6b14dd522b2d0/Al.Thaman.S01E71.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d6.dl365s.com/download/1796638583/6b1535f7e3582/Al.Thaman.S01E71.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:58:53Z"
+      "updated_at": "2026-12-06T10:17:07Z"
     },
     "tv_211782_s1_e72": {
       "key": "tv_211782_s1_e72",
@@ -8752,10 +8557,10 @@
       "episode": 72,
       "title": "الثمن - الموسم 1 - الحلقة 72",
       "page_url": "https://akwam.ss/episode/77975/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-72",
-      "direct_url": "https://s302d2.downet.net/download/1796615940/6b14dd84bf6a8/Al.Thaman.S01E72.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796638633/6b153629917b3/Al.Thaman.S01E72.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T03:59:44Z"
+      "updated_at": "2026-12-06T10:17:56Z"
     },
     "tv_211782_s1_e73": {
       "key": "tv_211782_s1_e73",
@@ -8767,10 +8572,10 @@
       "episode": 73,
       "title": "الثمن - الموسم 1 - الحلقة 73",
       "page_url": "https://akwam.ss/episode/78019/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-73",
-      "direct_url": "https://s302d2.downet.net/download/1796615990/6b14ddb69d82b/Al.Thaman.S01E73.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796638683/6b15365b703fb/Al.Thaman.S01E73.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:00:34Z"
+      "updated_at": "2026-12-06T10:18:47Z"
     },
     "tv_211782_s1_e74": {
       "key": "tv_211782_s1_e74",
@@ -8782,10 +8587,10 @@
       "episode": 74,
       "title": "الثمن - الموسم 1 - الحلقة 74",
       "page_url": "https://akwam.ss/episode/78091/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-74",
-      "direct_url": "https://s302d6.downet.net/download/1796616041/6b14dde909d19/Al.Thaman.S01E74.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d6.dl365s.com/download/1796638733/6b15368dd87ed/Al.Thaman.S01E74.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:01:24Z"
+      "updated_at": "2026-12-06T10:19:37Z"
     },
     "tv_211782_s1_e75": {
       "key": "tv_211782_s1_e75",
@@ -8797,10 +8602,10 @@
       "episode": 75,
       "title": "الثمن - الموسم 1 - الحلقة 75",
       "page_url": "https://akwam.ss/episode/78115/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-75",
-      "direct_url": "https://s301d5.downet.net/download/1796616090/6b14de1ad6b7b/Al.Thaman.S01E75.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d5.dl365s.com/download/1796638783/6b1536bf8fe18/Al.Thaman.S01E75.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:02:14Z"
+      "updated_at": "2026-12-06T10:20:26Z"
     },
     "tv_211782_s1_e76": {
       "key": "tv_211782_s1_e76",
@@ -8812,10 +8617,10 @@
       "episode": 76,
       "title": "الثمن - الموسم 1 - الحلقة 76",
       "page_url": "https://akwam.ss/episode/78135/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-76",
-      "direct_url": "https://s302d2.downet.net/download/1796616140/6b14de4cc2292/Al.Thaman.S01E76.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796638832/6b1536f04d03a/Al.Thaman.S01E76.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:03:04Z"
+      "updated_at": "2026-12-06T10:21:15Z"
     },
     "tv_211782_s1_e77": {
       "key": "tv_211782_s1_e77",
@@ -8827,10 +8632,10 @@
       "episode": 77,
       "title": "الثمن - الموسم 1 - الحلقة 77",
       "page_url": "https://akwam.ss/episode/78170/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-77",
-      "direct_url": "https://s302d1.downet.net/download/1796616192/6b14de8079474/Al.Thaman.S01E77.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.dl365s.com/download/1796638881/6b15372172382/Al.Thaman.S01E77.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:03:55Z"
+      "updated_at": "2026-12-06T10:22:04Z"
     },
     "tv_211782_s1_e78": {
       "key": "tv_211782_s1_e78",
@@ -8842,10 +8647,10 @@
       "episode": 78,
       "title": "الثمن - الموسم 1 - الحلقة 78",
       "page_url": "https://akwam.ss/episode/78216/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-78",
-      "direct_url": "https://s302d1.downet.net/download/1796616242/6b14deb26d7da/Al.Thaman.S01E78.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.dl365s.com/download/1796638930/6b153752ae171/Al.Thaman.S01E78.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:04:45Z"
+      "updated_at": "2026-12-06T10:22:53Z"
     },
     "tv_211782_s1_e79": {
       "key": "tv_211782_s1_e79",
@@ -8857,10 +8662,10 @@
       "episode": 79,
       "title": "الثمن - الموسم 1 - الحلقة 79",
       "page_url": "https://akwam.ss/episode/78280/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-79",
-      "direct_url": "https://s302d1.downet.net/download/1796616292/6b14dee45c5be/Al.Thaman.S01E79.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.dl365s.com/download/1796638979/6b153783f280c/Al.Thaman.S01E79.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:05:35Z"
+      "updated_at": "2026-12-06T10:23:43Z"
     },
     "tv_211782_s1_e80": {
       "key": "tv_211782_s1_e80",
@@ -8872,10 +8677,10 @@
       "episode": 80,
       "title": "الثمن - الموسم 1 - الحلقة 80",
       "page_url": "https://akwam.ss/episode/78306/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-80",
-      "direct_url": "https://s302d1.downet.net/download/1796616342/6b14df166a1a9/Al.Thaman.S01E80.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.dl365s.com/download/1796639028/6b1537b4ea3e7/Al.Thaman.S01E80.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:06:25Z"
+      "updated_at": "2026-12-06T10:24:32Z"
     },
     "tv_211782_s1_e81": {
       "key": "tv_211782_s1_e81",
@@ -8887,10 +8692,10 @@
       "episode": 81,
       "title": "الثمن - الموسم 1 - الحلقة 81",
       "page_url": "https://akwam.ss/episode/78333/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-81",
-      "direct_url": "https://s302d1.downet.net/download/1796616391/6b14df47c5de8/Al.Thaman.S01E81.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.dl365s.com/download/1796639077/6b1537e5ead64/Al.Thaman.S01E81.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:07:15Z"
+      "updated_at": "2026-12-06T10:25:21Z"
     },
     "tv_211782_s1_e82": {
       "key": "tv_211782_s1_e82",
@@ -8902,10 +8707,10 @@
       "episode": 82,
       "title": "الثمن - الموسم 1 - الحلقة 82",
       "page_url": "https://akwam.ss/episode/78362/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-82",
-      "direct_url": "https://s302d1.downet.net/download/1796616441/6b14df79ab1af/Al.Thaman.S01E82.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.dl365s.com/download/1796639127/6b153817459b6/Al.Thaman.S01E82.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:08:05Z"
+      "updated_at": "2026-12-06T10:26:10Z"
     },
     "tv_211782_s1_e83": {
       "key": "tv_211782_s1_e83",
@@ -8917,10 +8722,10 @@
       "episode": 83,
       "title": "الثمن - الموسم 1 - الحلقة 83",
       "page_url": "https://akwam.ss/episode/78388/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-83",
-      "direct_url": "https://s302d1.downet.net/download/1796616491/6b14dfab26a0e/Al.Thaman.S01E83.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.dl365s.com/download/1796639176/6b153848719b5/Al.Thaman.S01E83.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:08:54Z"
+      "updated_at": "2026-12-06T10:26:59Z"
     },
     "tv_211782_s1_e84": {
       "key": "tv_211782_s1_e84",
@@ -8932,10 +8737,10 @@
       "episode": 84,
       "title": "الثمن - الموسم 1 - الحلقة 84",
       "page_url": "https://akwam.ss/episode/78462/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-84",
-      "direct_url": "https://s302d2.downet.net/download/1796616540/6b14dfdce5c2f/Al.Thaman.S01E84.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796639225/6b15387961d7d/Al.Thaman.S01E84.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:09:44Z"
+      "updated_at": "2026-12-06T10:27:48Z"
     },
     "tv_211782_s1_e85": {
       "key": "tv_211782_s1_e85",
@@ -8947,10 +8752,10 @@
       "episode": 85,
       "title": "الثمن - الموسم 1 - الحلقة 85",
       "page_url": "https://akwam.ss/episode/78488/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-85",
-      "direct_url": "https://s302d2.downet.net/download/1796616590/6b14e00e376d9/Al.Thaman.S01E85.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1796639275/6b1538ab33be2/Al.Thaman.S01E85.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:10:33Z"
+      "updated_at": "2026-12-06T10:28:38Z"
     },
     "tv_211782_s1_e86": {
       "key": "tv_211782_s1_e86",
@@ -8962,10 +8767,10 @@
       "episode": 86,
       "title": "الثمن - الموسم 1 - الحلقة 86",
       "page_url": "https://akwam.ss/episode/78499/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-86",
-      "direct_url": "https://s301d5.downet.net/download/1796616639/6b14e03fc7959/Al.Thaman.S01E86.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d5.dl365s.com/download/1796639324/6b1538dc695aa/Al.Thaman.S01E86.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:11:23Z"
+      "updated_at": "2026-12-06T10:29:27Z"
     },
     "tv_211782_s1_e87": {
       "key": "tv_211782_s1_e87",
@@ -8977,10 +8782,10 @@
       "episode": 87,
       "title": "الثمن - الموسم 1 - الحلقة 87",
       "page_url": "https://akwam.ss/episode/78516/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-87",
-      "direct_url": "https://s302d6.downet.net/download/1796616689/6b14e0715333d/Al.Thaman.S01E87.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d6.dl365s.com/download/1796639373/6b15390d9df75/Al.Thaman.S01E87.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:12:12Z"
+      "updated_at": "2026-12-06T10:30:16Z"
     },
     "tv_211782_s1_e88": {
       "key": "tv_211782_s1_e88",
@@ -8992,10 +8797,10 @@
       "episode": 88,
       "title": "الثمن - الموسم 1 - الحلقة 88",
       "page_url": "https://akwam.ss/episode/78543/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-88",
-      "direct_url": "https://s301d5.downet.net/download/1796616739/6b14e0a3201ba/Al.Thaman.S01E88.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d5.dl365s.com/download/1796639422/6b15393ecd4cd/Al.Thaman.S01E88.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:13:02Z"
+      "updated_at": "2026-12-06T10:31:06Z"
     },
     "tv_211782_s1_e89": {
       "key": "tv_211782_s1_e89",
@@ -9007,100 +8812,25 @@
       "episode": 89,
       "title": "الثمن - الموسم 1 - الحلقة 89",
       "page_url": "https://akwam.ss/episode/78610/%D8%A7%D9%84%D8%AB%D9%85%D9%86/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-89",
-      "direct_url": "https://s301d6.downet.net/download/1796616789/6b14e0d540ec4/Al.Thaman.S01E89.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s301d6.dl365s.com/download/1796639472/6b15397011963/Al.Thaman.S01E89.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-06T04:13:52Z"
+      "updated_at": "2026-12-06T10:31:55Z"
     },
-    "tv_42573_s1_e1": {
-      "key": "tv_42573_s1_e1",
+    "tv_30983_s1_e2": {
+      "key": "tv_30983_s1_e2",
       "type": "tv",
-      "tmdb": 42573,
-      "series_id": "slam-dunk",
-      "series_title": "سلام دانك",
+      "tmdb": 30983,
+      "series_id": "detective-conan",
+      "series_title": "المحقق كونان",
       "season": 1,
-      "episode": 1,
-      "title": "سلام دانك المقدمة شارة البداية",
-      "page_url": "https://kartoney.com/watch/slam-dunk/1-1/",
-      "direct_url": "https://serv2.servallvid.com/files/Cartoon/slamdunk/1/%5Bagt%5D%20Slam%20Dunk%20-%2000%20-%20Arabic%20Dvd%20-%20Shane54%20V2-1_350640517226.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-06T04:14:25Z"
-    },
-    "tv_42573_s3_e1": {
-      "key": "tv_42573_s3_e1",
-      "type": "tv",
-      "tmdb": 42573,
-      "series_id": "slam-dunk",
-      "series_title": "سلام دانك",
-      "season": 3,
-      "episode": 1,
-      "title": "سلام دانك الفلم الأول مترجم",
-      "page_url": "https://kartoney.com/watch/slam-dunk/3-1/",
-      "direct_url": "https://serv2.servallvid.com/files/Cartoon/slamdunk/movie/%5BAnimok%5D%20Slam%20Dunk%20Movie%2001%20%5Bby%20Silver%20Bullet%5D_301591468177.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-06T04:14:59Z"
-    },
-    "tv_42573_s3_e2": {
-      "key": "tv_42573_s3_e2",
-      "type": "tv",
-      "tmdb": 42573,
-      "series_id": "slam-dunk",
-      "series_title": "سلام دانك",
-      "season": 3,
       "episode": 2,
-      "title": "سلام دانك الفلم الثاني مترجم",
-      "page_url": "https://kartoney.com/watch/slam-dunk/3-2/",
-      "direct_url": "https://serv2.servallvid.com/files/Cartoon/slamdunk/movie/%5BAnimok%5D%20Slam%20Dunk%20Movie%2002%20%5Bby%20Silver%20Bullet%5D_298588465174.mp4",
+      "title": "المحقق كونان - الموسم 1 - الحلقة 2",
+      "page_url": "https://kartoney.com/watch/detective-conan/1-2/",
+      "direct_url": "https://archive.org/download/bysidimad-detconan-s01/EP02.mp4",
       "format": "mp4",
       "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-06T04:15:32Z"
-    },
-    "tv_42573_s3_e3": {
-      "key": "tv_42573_s3_e3",
-      "type": "tv",
-      "tmdb": 42573,
-      "series_id": "slam-dunk",
-      "series_title": "سلام دانك",
-      "season": 3,
-      "episode": 3,
-      "title": "سلام دانك الفلم الثالث مترجم",
-      "page_url": "https://kartoney.com/watch/slam-dunk/3-3/",
-      "direct_url": "https://serv2.servallvid.com/files/Cartoon/slamdunk/movie/%5BAnimok%5D%20Slam%20Dunk%20Movie%2003%20%5Bby%20Silver%20Bullet%5D_299589466175.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-06T04:16:05Z"
-    },
-    "tv_42573_s3_e4": {
-      "key": "tv_42573_s3_e4",
-      "type": "tv",
-      "tmdb": 42573,
-      "series_id": "slam-dunk",
-      "series_title": "سلام دانك",
-      "season": 3,
-      "episode": 4,
-      "title": "سلام دانك الفلم الرابع مترجم",
-      "page_url": "https://kartoney.com/watch/slam-dunk/3-4/",
-      "direct_url": "https://serv2.servallvid.com/files/Cartoon/slamdunk/movie/%5BAnimok%5D%20Slam%20Dunk%20Movie%2004%20%5Bby%20Silver%20Bullet%5D_300590467176.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/",
-      "updated_at": "2026-12-06T04:16:38Z"
-    },
-    "tv_46260_s1_e1": {
-      "key": "tv_46260_s1_e1",
-      "type": "tv",
-      "tmdb": 46260,
-      "series_id": "naruto",
-      "series_title": "ناروتو عربي",
-      "season": 1,
-      "episode": 1,
-      "title": "ناروتو الجزء الأول شارة البداية",
-      "page_url": "https://kartoney.com/watch/naruto/1-1/",
-      "direct_url": "https://kartoney.com/vid/eyJwIjp7ImNkbiI6Imh0dHBzOi8vc3RyZWFtLmZvdXBpeC5jb206ODQ0My9hbmltZWlvczJfNC8xNDA1OTA1MDE1L25hcnV0b19zMV8wMS5tcDR7VE9LRU5fUVN9Iiwibm90ZSI6Im9ycGhhbmVkIENETiBmaWxlIChwYWdlIGRlbGV0ZWQpLiBUT0tFTl9RUyA9ID90a249Li4mdG1zPS4uJnVhPS4uJmlwcz0uLiZ2PS4uIGNvcGllZCB2ZXJiYXRpbSBmcm9tIEFOWSBmcmVzaGx5LWZldGNoZWQgbGl2ZSBhcmFiaWMtdG9vbnMgZXBpc29kZSBwYWdlJ3MgdmlkZW9TcmMifX0.mp4",
-      "format": "mp4",
-      "referer": "https://kartoney.com/watch/naruto/1-1/",
-      "updated_at": "2026-12-06T04:17:11Z"
+      "updated_at": "2026-12-06T10:32:28Z"
     }
   }
 }
