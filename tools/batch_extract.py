@@ -6,6 +6,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+from urllib.parse import parse_qs, urlparse
 
 from playwright.sync_api import sync_playwright
 
@@ -107,6 +108,70 @@ def is_link_alive(url: str, referer: str = "", timeout: int = 5) -> bool:
                 continue
             return False
     return False
+
+
+# ---------------------------------------------------------------------------
+# كشف انتهاء صلاحية الروابط المؤقتة
+# ---------------------------------------------------------------------------
+
+EPOCH_MIN = 1_000_000_000  # أي رقم أكبر من هذا نعتبره وقتاً (epoch بالثواني)
+# باراميترات تدل على أن الرابط مؤقت حتى لو لم نعرف وقت انتهائه بدقة
+TEMP_KEYS = ("tkn", "token", "sig", "signature", "hdnts", "wmsauthsign")
+
+
+def _parse_iso(ts: str):
+    try:
+        return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+    except Exception:
+        return None
+
+
+def link_expiry_ts(entry: dict, default_ttl: float):
+    """
+    وقت انتهاء الرابط (epoch بالثواني)، أو None إن كان الرابط دائماً.
+    الترتيب:
+      1) s + e   : s = وقت التوقيع، e = المدة بالثواني (مثل trkarb...artrk.online)
+      2) expires / exp / e : وقت انتهاء مطلق
+      3) X-Amz-Date + X-Amz-Expires
+      4) tms (روابط dimakids) + المدة الافتراضية
+      5) وجود tkn / token / sig ... بدون وقت صريح: updated_at + المدة الافتراضية
+    """
+    url = entry.get("direct_url") or ""
+    q = {k.lower(): v[0] for k, v in parse_qs(urlparse(url).query).items() if v}
+
+    def as_num(key):
+        try:
+            return int(float(q[key]))
+        except (KeyError, ValueError):
+            return None
+
+    s, e = as_num("s"), as_num("e")
+    if s and e and s > EPOCH_MIN:
+        return s + e if e < EPOCH_MIN else e
+
+    for key in ("expires", "expire", "exp", "expiry", "e"):
+        v = as_num(key)
+        if v and v > EPOCH_MIN:
+            return v // 1000 if v > 100_000_000_000 else v
+
+    if "x-amz-date" in q and "x-amz-expires" in q:
+        try:
+            signed = datetime.strptime(q["x-amz-date"], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+            return signed.timestamp() + int(q["x-amz-expires"])
+        except Exception:
+            pass
+
+    tms = as_num("tms")
+    if tms and tms > EPOCH_MIN:
+        if tms > 100_000_000_000:  # ميلي ثانية
+            tms //= 1000
+        return tms + default_ttl
+
+    if any(k in q for k in TEMP_KEYS):
+        base = _parse_iso(entry.get("updated_at", ""))
+        return (base + default_ttl) if base else 0  # 0 = اعتبره منتهياً
+
+    return None
 
 
 def pick_best_stream(videos: list[dict]) -> dict | None:
@@ -356,7 +421,24 @@ def main():
     parser.add_argument("--page-timeout", type=int, default=12, help="مهلة فتح الصفحة بالثواني")
     parser.add_argument("--limit", type=int, default=0, help="الحد الأقصى لعدد الصفحات المستخرجة بالمتصفح في هذه الدفعة (0 = بلا حد)")
     parser.add_argument("--max-minutes", type=float, default=150.0, help="إيقاف الدفعة بأمان قبل بلوغ الحد الزمني للـ job")
-    parser.add_argument("--skip-alive-check", action="store_true", help="تخطي فحص صلاحية الروابط القديمة لتسريع البدء")
+    parser.add_argument(
+        "--skip-alive-check",
+        action="store_true",
+        help="تخطي الفحص الشبكي للروابط الدائمة فقط. فحص انتهاء الصلاحية للروابط المؤقتة يعمل دائماً.",
+    )
+    parser.add_argument(
+        "--safety-minutes",
+        type=float,
+        default=300.0,
+        help="يُعاد استخراج الرابط المؤقت إذا بقي على انتهائه أقل من هذه المدة. "
+        "يجب أن تزيد عن الفاصل بين تشغيلين مجدولين (4 ساعات) مع هامش للتأخير.",
+    )
+    parser.add_argument(
+        "--default-ttl-hours",
+        type=float,
+        default=12.0,
+        help="مدة صلاحية افتراضية للروابط المؤقتة التي لا تحمل وقت انتهاء صريحاً",
+    )
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--tmdb", default="")
@@ -364,6 +446,8 @@ def main():
 
     start_monotonic = time.monotonic()
     max_seconds = args.max_minutes * 60.0 if args.max_minutes and args.max_minutes > 0 else None
+    safety_seconds = max(args.safety_minutes, 0) * 60.0
+    default_ttl = max(args.default_ttl_hours, 0.1) * 3600.0
 
     movies_data = load_json_file(args.input, [])
     series_data = load_json_file(args.series_input, [])
@@ -383,7 +467,14 @@ def main():
 
     results: dict[str, dict] = dict(existing_items)
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    pending_browser_tasks = []
+    now_ts = time.time()
+
+    # كل عنصر معلّق يحمل أولوية: الأصغر يُعالج أولاً
+    #   (0, 0)      : عنصر جديد بلا رابط، أو --force
+    #   (1, expiry) : رابط مؤقت منتهٍ أو قارب على الانتهاء (الأقدم انتهاءً أولاً)
+    #   (2, 0)      : رابط دائم فشل فحصه الشبكي
+    pending: list[tuple[tuple[int, float], dict]] = []
+    stats = {"fresh": 0, "expired": 0, "missing": 0, "permanent_ok": 0, "permanent_dead": 0}
 
     for task in tasks:
         key = task["key"]
@@ -400,13 +491,46 @@ def main():
             continue
 
         old_entry = existing_items.get(key)
-        if not args.force and old_entry and old_entry.get("direct_url"):
-            if args.skip_alive_check or is_link_alive(old_entry["direct_url"], referer=old_entry.get("referer", "")):
+
+        if args.force:
+            pending.append(((0, 0.0), task))
+            continue
+
+        if not old_entry or not old_entry.get("direct_url"):
+            stats["missing"] += 1
+            pending.append(((0, 0.0), task))
+            continue
+
+        expiry = link_expiry_ts(old_entry, default_ttl)
+        if expiry is not None:
+            if now_ts >= expiry - safety_seconds:
+                stats["expired"] += 1
+                pending.append(((1, float(expiry)), task))
+            else:
+                stats["fresh"] += 1
                 results[key] = old_entry
-                continue
+            continue
 
-        pending_browser_tasks.append(task)
+        # رابط دائم: لا يوجد وقت انتهاء، نكتفي بالفحص الشبكي (إلا مع --skip-alive-check)
+        if args.skip_alive_check or is_link_alive(
+            old_entry["direct_url"], referer=old_entry.get("referer", "")
+        ):
+            stats["permanent_ok"] += 1
+            results[key] = old_entry
+        else:
+            stats["permanent_dead"] += 1
+            pending.append(((2, 0.0), task))
 
+    pending.sort(key=lambda p: p[0])
+    pending_browser_tasks = [t for _, t in pending]
+
+    print(
+        "الحالة: "
+        f"سليم={stats['fresh']} | منتهٍ/يقارب الانتهاء={stats['expired']} | "
+        f"بلا رابط={stats['missing']} | دائم سليم={stats['permanent_ok']} | "
+        f"دائم ميت={stats['permanent_dead']}",
+        flush=True,
+    )
     print(f"عدد الصفحات التي تحتاج المتصفح: {len(pending_browser_tasks)}", flush=True)
     if args.limit and args.limit > 0:
         pending_browser_tasks = pending_browser_tasks[: args.limit]
