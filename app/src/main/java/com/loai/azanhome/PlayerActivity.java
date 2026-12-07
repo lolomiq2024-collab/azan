@@ -184,8 +184,9 @@ public class PlayerActivity extends Activity {
             if (title.equals(prefs.getString(RESUME_TITLE, null))) {
                 positionMs = prefs.getLong(RESUME_MS, 0);
             }
-            reextractIfFails = getIntent().getBooleanExtra(EXTRA_CAN_REEXTRACT, false);
         }
+        // رابط محفوظ قد يكون منتهياً: عند فشل كل الروابط يطلب المشغّل استخراجاً جديداً (لا يشترط المتابعة)
+        reextractIfFails = nativeOnly && getIntent().getBooleanExtra(EXTRA_CAN_REEXTRACT, false);
         parseExtraHeaders(getIntent().getStringExtra(EXTRA_HEADERS));
         loadUrls(getIntent().getStringExtra(EXTRA_URLS));
         if (urls.isEmpty()) {
