@@ -574,14 +574,54 @@ public class MainActivity extends Activity {
         return s.toLowerCase(java.util.Locale.ROOT);
     }
 
-    /** يبحث عن direct_url محفوظ في links.json (المخزّن محلياً أو في الذاكرة) لرابط الصفحة المطلوب. */
-    private String findDirectUrlInLinks(String pageUrl) {
-        if (pageUrl == null || pageUrl.isEmpty()) return null;
-        SharedPreferences sp = getSharedPreferences("extract", MODE_PRIVATE);
-        String raw = sp.getString("links", null);
-        if (raw == null || raw.isEmpty()) {
-            raw = loadRemote("links.json", "links", true);
+    /** رابط مباشر محفوظ في links.json أو links_fast.json مع ما يلزم لتشغيله. */
+    private static final class CachedLink {
+        String url;
+        String referer = "";
+        String userAgent = "";
+        /** انتهاء صلاحية الرابط بالمللي ثانية من وسيط e فيه، أو 0 إن لم يُعرف. */
+        long expiryMs = 0;
+        /** updated_at للملف الذي جاء منه الرابط (للمفاضلة عند غياب وقت الانتهاء). */
+        String stamp = "";
+    }
+
+    /** يُعدّ الرابط منتهياً إن بقي على صلاحيته أقل من هذه المدة. */
+    private static final long LINK_EXPIRY_MARGIN_MS = 120000;
+    private static final java.util.regex.Pattern EXPIRY_PARAM =
+            java.util.regex.Pattern.compile("[?&;/,]e=(\\d{9,13})(?=[&;/,#]|$)");
+
+    /** يقرأ وقت انتهاء الرابط من وسيط e (ثوانٍ أو مللي ثانية). يعيد 0 إن لم يوجد أو لم يبدُ وقتاً. */
+    private static long linkExpiryMs(String url) {
+        if (url == null) return 0;
+        java.util.regex.Matcher m = EXPIRY_PARAM.matcher(url);
+        if (!m.find()) return 0;
+        try {
+            long v = Long.parseLong(m.group(1));
+            if (v >= 1000000000000L) return v;
+            if (v >= 1000000000L) return v * 1000L;
+        } catch (NumberFormatException ignored) {
         }
+        return 0;
+    }
+
+    /** نص الملف المحفوظ من آخر تحديث ناجح، وإلا النسخة المرفقة، وإلا null. لا يستخدم الشبكة. */
+    private String readCachedLinks(String key, String file) {
+        SharedPreferences sp = getSharedPreferences("extract", MODE_PRIVATE);
+        String raw = sp.getString(key, null);
+        if (raw != null && !raw.isEmpty()) return raw;
+        try (java.io.InputStream in = getAssets().open(file)) {
+            java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[4096];
+            int n;
+            while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+            return bos.toString("UTF-8");
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** يبحث في نص ملف links عن حلقة صفحتها pageUrl. يعيد null إن لم يجد رابطاً مباشراً صالح الشكل. */
+    private CachedLink findInLinksJson(String raw, String pageUrl) {
         if (raw == null || raw.isEmpty()) return null;
         try {
             JSONObject rootObj = new JSONObject(raw);
@@ -595,38 +635,100 @@ public class MainActivity extends Activity {
                 JSONObject entry = items.optJSONObject(k);
                 if (entry == null) continue;
                 String epUrl = entry.optString("page_url", "").trim();
-                boolean matched = (!epUrl.isEmpty() && epUrl.equals(targetExact))
-                        || (!epUrl.isEmpty() && normalizeForMatch(epUrl).equals(targetNorm));
-                if (matched) {
-                    String directUrl = entry.optString("direct_url", "").trim();
-                    if (directUrl.startsWith("http://") || directUrl.startsWith("https://")) {
-                        return directUrl;
-                    }
-                }
+                if (epUrl.isEmpty()) continue;
+                if (!epUrl.equals(targetExact) && !normalizeForMatch(epUrl).equals(targetNorm)) continue;
+                String directUrl = entry.optString("direct_url", "").trim();
+                if (!directUrl.startsWith("http://") && !directUrl.startsWith("https://")) continue;
+                CachedLink c = new CachedLink();
+                c.url = directUrl;
+                c.referer = entry.optString("referer", "").trim();
+                c.userAgent = entry.optString("user_agent", "").trim();
+                c.expiryMs = linkExpiryMs(directUrl);
+                c.stamp = rootObj.optString("updated_at", "");
+                return c;
             }
         } catch (Throwable ignored) {
         }
         return null;
     }
 
-    /** يجرّب direct_url من links.json أولاً لتشغيل فوري، ويعود للاستخراج المباشر عند الغياب أو الفشل. */
+    /**
+     * أفضل رابط محفوظ للصفحة من links_fast.json وlinks.json.
+     * المنتهي يُتجاهل، فيعيد null (استخراج حي). عند وجود الاثنين يُفضَّل الأبعد انتهاءً،
+     * وعند غياب وقت الانتهاء الأحدث updated_at، وعند التعادل السريع.
+     */
+    private CachedLink findCachedLink(String pageUrl) {
+        if (pageUrl == null || pageUrl.isEmpty()) return null;
+        CachedLink fast = findInLinksJson(readCachedLinks("links_fast", "links_fast.json"), pageUrl);
+        CachedLink slow = findInLinksJson(readCachedLinks("links", "links.json"), pageUrl);
+        long now = System.currentTimeMillis();
+        if (fast != null && fast.expiryMs > 0 && fast.expiryMs - LINK_EXPIRY_MARGIN_MS < now) fast = null;
+        if (slow != null && slow.expiryMs > 0 && slow.expiryMs - LINK_EXPIRY_MARGIN_MS < now) slow = null;
+        if (fast == null) return slow;
+        if (slow == null) return fast;
+        if (fast.expiryMs > 0 && slow.expiryMs > 0) return slow.expiryMs > fast.expiryMs ? slow : fast;
+        return slow.stamp.compareTo(fast.stamp) > 0 ? slow : fast;
+    }
+
+    /** يحدّث links.json وlinks_fast.json من GitHub (بالتوازي، وبحدّ أقصى نحو 10 ثوانٍ). يُستدعى خارج خيط الواجهة. */
+    private void refreshLinksNow() {
+        Thread a = new Thread(() -> loadRemote("links.json", "links", true));
+        Thread b = new Thread(() -> loadRemote("links_fast.json", "links_fast", true));
+        a.start();
+        b.start();
+        long end = SystemClock.elapsedRealtime() + 10000;
+        try {
+            a.join(Math.max(1, end - SystemClock.elapsedRealtime()));
+            b.join(Math.max(1, end - SystemClock.elapsedRealtime()));
+        } catch (InterruptedException ignored) {
+        }
+    }
+
+    /** true أثناء تحديث الملفات قبل التشغيل، كي لا يبدأ تشغيلان معاً. */
+    private boolean playPreparing = false;
+
+    /**
+     * يحدّث الملفين ثم يجرّب الرابط المحفوظ (مع Referer) لتشغيل فوري.
+     * إن غاب أو انتهت صلاحيته يذهب للاستخراج المباشر، وإن فشل أثناء التشغيل يستخرج المشغّل من جديد.
+     */
     private void playWithDirectFallback(final String pageUrl, final String title, final int maxHeight) {
+        if (playPreparing) return;
         lastFallbackUrl = pageUrl;
         lastFallbackTitle = title;
         lastFallbackMaxHeight = maxHeight;
         usedCachedDirectUrl = false;
-
-        String cachedDirect = findDirectUrlInLinks(pageUrl);
-        if (cachedDirect != null) {
-            usedCachedDirectUrl = true;
-            JSONArray arr = new JSONArray();
-            arr.put(cachedDirect);
-            String host = Uri.parse(pageUrl).getHost();
-            openPlayer(new Playback(title != null ? title : (host == null ? "فيديو" : host),
-                    arr.toString(), true, maxHeight, pageUrl));
-            return;
-        }
-        startExtract(pageUrl, title, maxHeight);
+        playPreparing = true;
+        toast("جارٍ تجهيز الحلقة…");
+        new Thread(() -> {
+            CachedLink found = null;
+            try {
+                refreshLinksNow();
+                found = findCachedLink(pageUrl);
+            } catch (Throwable ignored) {
+            }
+            final CachedLink link = found;
+            runOnUiThread(() -> {
+                playPreparing = false;
+                if (web == null || extractor != null || playerOpen || adhanActive) return;
+                if (link == null) {
+                    startExtract(pageUrl, title, maxHeight);
+                    return;
+                }
+                usedCachedDirectUrl = true;
+                JSONObject entry = new JSONObject();
+                try {
+                    entry.put("url", link.url);
+                    if (!link.referer.isEmpty()) entry.put("referer", link.referer);
+                    if (!link.userAgent.isEmpty()) entry.put("user_agent", link.userAgent);
+                } catch (org.json.JSONException ignored) {
+                }
+                JSONArray arr = new JSONArray();
+                arr.put(entry.toString());
+                String host = Uri.parse(pageUrl).getHost();
+                openPlayer(new Playback(title != null ? title : (host == null ? "فيديو" : host),
+                        arr.toString(), true, maxHeight, pageUrl));
+            });
+        }).start();
     }
 
     // ---------- بوسترات TMDB ----------
@@ -880,7 +982,7 @@ public class MainActivity extends Activity {
         i.putExtra(PlayerActivity.EXTRA_NATIVE_ONLY, p.nativeOnly);
         if (p.maxHeight > 0) i.putExtra(PlayerActivity.EXTRA_MAX_HEIGHT, p.maxHeight);
         i.putExtra(PlayerActivity.EXTRA_RESUME, p.resume);
-        i.putExtra(PlayerActivity.EXTRA_CAN_REEXTRACT, p.resume && !p.fresh && p.pageUrl != null);
+        i.putExtra(PlayerActivity.EXTRA_CAN_REEXTRACT, !p.fresh && p.pageUrl != null);
         try {
             startActivityForResult(i, REQ_PLAYER);
             playerOpen = true;
@@ -918,7 +1020,7 @@ public class MainActivity extends Activity {
             } else if (resultCode == PlayerActivity.RESULT_REEXTRACT
                     && playingNow != null && playingNow.pageUrl != null) {
                 // انتهت صلاحية الرابط أثناء الأذان: يُستخرج من جديد ويُتابَع الفيلم
-                startExtract(playingNow.pageUrl, playingNow.title, playingNow.maxHeight, true);
+                startExtract(playingNow.pageUrl, playingNow.title, playingNow.maxHeight, playingNow.resume);
             }
         } else if (requestCode == REQ_HOME_ROLE) {
             // بعض الأجهزة ترفض الطلب فوراً دون عرض أي نافذة: نفتح الإعدادات
