@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T15:27:33Z",
+  "updated_at": "2026-12-07T22:57:21Z",
   "total": 684,
   "items": {
     "movie_10378": {
@@ -11,7 +11,7 @@
       "direct_url": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4",
       "format": "mp4",
       "referer": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4",
-      "updated_at": "2026-12-07T15:24:17Z"
+      "updated_at": "2026-12-07T22:19:38Z"
     },
     "movie_969880": {
       "key": "movie_969880",
@@ -187,7 +187,7 @@
       "direct_url": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
       "format": "mp4",
       "referer": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
-      "updated_at": "2026-12-07T15:24:17Z"
+      "updated_at": "2026-12-07T22:19:38Z"
     },
     "movie_1228834": {
       "key": "movie_1228834",
@@ -198,7 +198,7 @@
       "direct_url": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
       "format": "mp4",
       "referer": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
-      "updated_at": "2026-12-07T15:24:17Z"
+      "updated_at": "2026-12-07T22:19:38Z"
     },
     "movie_1695360": {
       "key": "movie_1695360",
@@ -298,10 +298,10 @@
       "episode": 1,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 1",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-1/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/03/00001/oz2zsec7kt8x_,l,n,h,.urlset/master.m3u8?t=-PEZX67Y_lxP_QHri3IreHDR_AwU8KH8rPEYwCvG5Bk&s=1796652175&e=43200&v=47452118&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/03/00001/oz2zsec7kt8x_,l,n,h,.urlset/master.m3u8?t=YFadU08Qw_x1F5r9Lo_M71aBWy2j1ftlGelbFhrAiC8&s=1796682574&e=43200&v=47927702&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:03:00Z"
+      "updated_at": "2026-12-07T22:29:37Z"
     },
     "tv_302063_s1_e2": {
       "key": "tv_302063_s1_e2",
@@ -313,10 +313,10 @@
       "episode": 2,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 2",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-2/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/03/00001/cpjqbcpjb6ys_,l,n,h,.urlset/master.m3u8?t=h0LoR-4_afy027QsqvmJobMbMfeiQoxwunsZoKO2n9c&s=1796652193&e=43200&v=47452372&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/03/00001/cpjqbcpjb6ys_,l,n,h,.urlset/master.m3u8?t=LCOINHSHA81FW-XYtYHdk41c1RzqbUAUzFBTZvq7dPU&s=1796682590&e=43200&v=47928014&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:03:16Z"
+      "updated_at": "2026-12-07T22:29:53Z"
     },
     "tv_302063_s1_e3": {
       "key": "tv_302063_s1_e3",
@@ -328,10 +328,10 @@
       "episode": 3,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 3",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-3/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/2phv7gj0b43h_,l,n,h,.urlset/master.m3u8?t=x_dY-pAHar3a07ZG1QcJSFYAb8X98cUSqRVEgEiLTkc&s=1796652209&e=43200&v=47452568&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/2phv7gj0b43h_,l,n,h,.urlset/master.m3u8?t=6LxTu3L7U3_sSJX-PX40z1zmULl-VHh1RX-kK3p_18c&s=1796682605&e=43200&v=47928309&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:03:32Z"
+      "updated_at": "2026-12-07T22:30:08Z"
     },
     "tv_302063_s1_e4": {
       "key": "tv_302063_s1_e4",
@@ -343,10 +343,10 @@
       "episode": 4,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 4",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-4/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/03/00001/9qtnvt73uwyc_,l,n,h,.urlset/master.m3u8?t=BKZyvhstcPy_Th1Wz8vQuVR5TeEFpdvJa-3TjZXEzW0&s=1796652225&e=43200&v=47452772&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/03/00001/9qtnvt73uwyc_,l,n,h,.urlset/master.m3u8?t=EjQ9wVUhjA9Nc_w9wCmQCfZgROGXiYC-iS-W5mwgUOU&s=1796682621&e=43200&v=47928637&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:03:48Z"
+      "updated_at": "2026-12-07T22:30:24Z"
     },
     "tv_302063_s1_e5": {
       "key": "tv_302063_s1_e5",
@@ -358,10 +358,10 @@
       "episode": 5,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 5",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-5/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/fl4dwn9n8lf0_,l,n,h,.urlset/master.m3u8?t=LfAFb8XEYFwGLJMtIRKPdgQij8tOEWnLbtnazel9tQE&s=1796652240&e=43200&v=47452984&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/fl4dwn9n8lf0_,l,n,h,.urlset/master.m3u8?t=h1iMfQDjzUi1TYRSFqCuXc6SJhXApWRDoak1tdBg1sk&s=1796682636&e=43200&v=47928947&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:04:03Z"
+      "updated_at": "2026-12-07T22:30:39Z"
     },
     "tv_302063_s1_e6": {
       "key": "tv_302063_s1_e6",
@@ -373,10 +373,10 @@
       "episode": 6,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 6",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-6/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/dx5cn08phdh3_,l,n,h,.urlset/master.m3u8?t=826FFQnC9Ko8z2OlgWb2MBu51uoahe60N1Kq_rznQyY&s=1796652256&e=43200&v=47453149&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/dx5cn08phdh3_,l,n,h,.urlset/master.m3u8?t=EqQe7vy7M4eb8EY3i7oPYIf2WrNkirzITX6T8dDbc7Y&s=1796682652&e=43200&v=47929228&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:04:19Z"
+      "updated_at": "2026-12-07T22:30:55Z"
     },
     "tv_302063_s1_e7": {
       "key": "tv_302063_s1_e7",
@@ -388,10 +388,10 @@
       "episode": 7,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 7",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-7/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/e0qkn54lcgei_,l,n,h,.urlset/master.m3u8?t=koctg3AEGO7tYDlB5D8VBwaP5-6LTiJLgHDGamGJZP8&s=1796652272&e=43200&v=47453350&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/e0qkn54lcgei_,l,n,h,.urlset/master.m3u8?t=tvB-IObvxz6uulS3Mi3Ih6m0ADDHL8AdC3NWj9F5e3U&s=1796682668&e=43200&v=47929531&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:04:35Z"
+      "updated_at": "2026-12-07T22:31:10Z"
     },
     "tv_302063_s1_e8": {
       "key": "tv_302063_s1_e8",
@@ -403,10 +403,10 @@
       "episode": 8,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 8",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-8/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/7hdwimcgw088_,l,n,h,.urlset/master.m3u8?t=ATmcmokDBaQMSgiuEuq1vqi8ezLt7fWbpN-mpmD-V1A&s=1796652288&e=43200&v=47453549&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/7hdwimcgw088_,l,n,h,.urlset/master.m3u8?t=0w5Pu3-JXP7G2Y7jEdhYeshtWZrI8ol0QzaYQmo4hf0&s=1796682683&e=43200&v=47929865&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:04:51Z"
+      "updated_at": "2026-12-07T22:31:26Z"
     },
     "tv_302063_s1_e9": {
       "key": "tv_302063_s1_e9",
@@ -418,10 +418,10 @@
       "episode": 9,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 9",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-9/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/cjo48cpeu8it_,l,n,h,.urlset/master.m3u8?t=xvmzXBG8zuwkR2Ehz6hveZe9oxEziAgR4CJdoLG-6JI&s=1796652303&e=43200&v=47453755&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/cjo48cpeu8it_,l,n,h,.urlset/master.m3u8?t=eA5nybs1XC_lctMHM41vhCeayCaaGEk_mMbpptGsEW4&s=1796682699&e=43200&v=47930182&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:05:06Z"
+      "updated_at": "2026-12-07T22:31:42Z"
     },
     "tv_302063_s1_e10": {
       "key": "tv_302063_s1_e10",
@@ -433,10 +433,10 @@
       "episode": 10,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 10",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-10/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/7se6egqttgo9_,l,n,h,.urlset/master.m3u8?t=3QazYjt9ks6jriAOx78TFeSKAOWURfd2FTLxun6f9ks&s=1796652319&e=43200&v=47453930&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/7se6egqttgo9_,l,n,h,.urlset/master.m3u8?t=d-lzE9ErMSCRYO48AS_2dKKaY5u6gNgDOVc21vrDDWo&s=1796682714&e=43200&v=47930479&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:05:22Z"
+      "updated_at": "2026-12-07T22:31:57Z"
     },
     "tv_302063_s1_e11": {
       "key": "tv_302063_s1_e11",
@@ -448,10 +448,10 @@
       "episode": 11,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 11",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-11/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/4a74t7vxuhhh_,l,n,h,.urlset/master.m3u8?t=2jR0bBq_TwwxkAS0Xifp9m6YeLpRMjGpfPsH410Tnqo&s=1796652335&e=43200&v=47454114&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/4a74t7vxuhhh_,l,n,h,.urlset/master.m3u8?t=dXD0eEiA_mhg124QDue2qoyeMK1gQ0A48ZXpR_aBtVs&s=1796682730&e=43200&v=47930764&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:05:38Z"
+      "updated_at": "2026-12-07T22:32:13Z"
     },
     "tv_302063_s1_e12": {
       "key": "tv_302063_s1_e12",
@@ -463,10 +463,10 @@
       "episode": 12,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 12",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-12/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/dkzubp8va083_,l,n,h,.urlset/master.m3u8?t=OXZqrsj1iZhLQNz_rkkWGcssAyvpV3pF1YBbjPduU5g&s=1796652351&e=43200&v=47454304&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/dkzubp8va083_,l,n,h,.urlset/master.m3u8?t=N6A-JRiAmnmCy4YE3kuD1VKF8V5Ca918DWVmeYrCSdU&s=1796682745&e=43200&v=47931089&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:05:54Z"
+      "updated_at": "2026-12-07T22:32:28Z"
     },
     "tv_302063_s1_e13": {
       "key": "tv_302063_s1_e13",
@@ -478,10 +478,10 @@
       "episode": 13,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 13",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-13/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/twhcg46fbgux_,l,n,h,.urlset/master.m3u8?t=MJbRoQ-dkDYVlTs3Vq-Eheliexl2ZfXQCJAhvP_3r5s&s=1796652366&e=43200&v=47454514&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/twhcg46fbgux_,l,n,h,.urlset/master.m3u8?t=M1ga5QUHDRvvI400qWaCF-Z67o2rqduBctY9dbjC2Uc&s=1796682761&e=43200&v=47931354&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:06:09Z"
+      "updated_at": "2026-12-07T22:32:44Z"
     },
     "tv_302063_s1_e14": {
       "key": "tv_302063_s1_e14",
@@ -493,10 +493,10 @@
       "episode": 14,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 14",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-14/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/di218xejuf47_,l,n,h,.urlset/master.m3u8?t=hlih-ClEzJO3HSzlL6GzHHF93hbq5vgQFaY0pDkMaA0&s=1796652382&e=43200&v=47454694&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/di218xejuf47_,l,n,h,.urlset/master.m3u8?t=Y8KOT8_q_aSpmgveo3DDrkDdLDbTKQO5a_Hd_Kp-r_c&s=1796682777&e=43200&v=47931671&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:06:25Z"
+      "updated_at": "2026-12-07T22:33:00Z"
     },
     "tv_302063_s1_e15": {
       "key": "tv_302063_s1_e15",
@@ -508,10 +508,10 @@
       "episode": 15,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 15",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-15/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/40y1jhv6gtun_,l,n,h,.urlset/master.m3u8?t=X5dbGpHT3mgGltD0qKQsnDYmTBX6W7e4MnY8FLca6I4&s=1796652398&e=43200&v=47454907&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/40y1jhv6gtun_,l,n,h,.urlset/master.m3u8?t=Etfzzf_mNqdklnvMlNdh5Aunr2q4V62j2kkH3OkqyP0&s=1796682792&e=43200&v=47931964&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:06:41Z"
+      "updated_at": "2026-12-07T22:33:15Z"
     },
     "tv_302063_s1_e16": {
       "key": "tv_302063_s1_e16",
@@ -523,10 +523,10 @@
       "episode": 16,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 16",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-16/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/j4o20gimw1wx_,l,n,h,.urlset/master.m3u8?t=KShKiLbqaEKmP-Mhmx112RvKFI7fsMAgPiW1L7-GnLI&s=1796652414&e=43200&v=47455104&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/j4o20gimw1wx_,l,n,h,.urlset/master.m3u8?t=fkvHxDCgN_OUIGB9V4IhtlaVm7tJn_G3stm6c-SpTJg&s=1796682808&e=43200&v=47932278&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:06:57Z"
+      "updated_at": "2026-12-07T22:33:31Z"
     },
     "tv_302063_s1_e17": {
       "key": "tv_302063_s1_e17",
@@ -538,10 +538,10 @@
       "episode": 17,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 17",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-17/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/tkzr6bgc0e71_,l,n,h,.urlset/master.m3u8?t=7jor0o9P0-INqnJCvN9VToTRSzG5P9eqYsLnCe9tapo&s=1796652429&e=43200&v=47455298&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/tkzr6bgc0e71_,l,n,h,.urlset/master.m3u8?t=aG2uSgt2ERCRa4hm6UYm1bB3yifpmO3cPYCfIhhCsQk&s=1796682823&e=43200&v=47932572&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:07:12Z"
+      "updated_at": "2026-12-07T22:33:46Z"
     },
     "tv_302063_s1_e18": {
       "key": "tv_302063_s1_e18",
@@ -553,10 +553,10 @@
       "episode": 18,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 18",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-18/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/vuvwb04cpkqu_,l,n,h,.urlset/master.m3u8?t=6z0wwwtecwCdMw1FJ2tEDta56Y0LlKlOGi4cCqUjG6A&s=1796652445&e=43200&v=47455484&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/vuvwb04cpkqu_,l,n,h,.urlset/master.m3u8?t=z83l0I5B8XKVhkEE_jaYT-eQ4wXIBaBqRWn0v9cDRsk&s=1796682839&e=43200&v=47932855&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:07:28Z"
+      "updated_at": "2026-12-07T22:34:02Z"
     },
     "tv_302063_s1_e19": {
       "key": "tv_302063_s1_e19",
@@ -568,10 +568,10 @@
       "episode": 19,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 19",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-19/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/b2d1fikkkbq7_,l,n,h,.urlset/master.m3u8?t=-GF27O2IUuDyTMVZv71ysVqfR8iBcK8oxBRQApQ3kzw&s=1796652461&e=43200&v=47455702&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/b2d1fikkkbq7_,l,n,h,.urlset/master.m3u8?t=bD7C-Muly4vLPcSmybF7Kr-chceZf74PuLE7GU38R7Q&s=1796682855&e=43200&v=47933119&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:07:44Z"
+      "updated_at": "2026-12-07T22:34:18Z"
     },
     "tv_302063_s1_e20": {
       "key": "tv_302063_s1_e20",
@@ -583,10 +583,10 @@
       "episode": 20,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 20",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-20/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/djadozvx948i_,l,n,h,.urlset/master.m3u8?t=D5c8x32tMjo_UwveqaEwFtQ0TbUNYVUK84bLuGdlhts&s=1796652477&e=43200&v=47455897&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/djadozvx948i_,l,n,h,.urlset/master.m3u8?t=7yAiT5q09Fdxx4lwOQAx75SDRhmYzY-zjaeTeEZ_NVE&s=1796682870&e=43200&v=47933423&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:08:00Z"
+      "updated_at": "2026-12-07T22:34:33Z"
     },
     "tv_302063_s1_e21": {
       "key": "tv_302063_s1_e21",
@@ -598,10 +598,10 @@
       "episode": 21,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 21",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-21/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/wvkw9atrb5ip_,l,n,h,.urlset/master.m3u8?t=Cp4ZusjmTRq4N1_6dYuGWfwna3CW3bb1s1TqBfmSgRk&s=1796652492&e=43200&v=47456125&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/wvkw9atrb5ip_,l,n,h,.urlset/master.m3u8?t=1gLNM4M2AkwuJ-JkQvYuYH8pDoS-ra3A1h_IfgyTvaQ&s=1796682886&e=43200&v=47933732&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:08:15Z"
+      "updated_at": "2026-12-07T22:34:49Z"
     },
     "tv_302063_s1_e22": {
       "key": "tv_302063_s1_e22",
@@ -613,10 +613,10 @@
       "episode": 22,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 22",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-22/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/vlszriv0ort3_,l,n,h,.urlset/master.m3u8?t=8tPnxPynarLPNsjCd60MyhWMdGoyLrq2tZ6VOEwpkDo&s=1796652508&e=43200&v=47456334&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/vlszriv0ort3_,l,n,h,.urlset/master.m3u8?t=diYjFWWzarj02vZIopG3fLT6Y2kus_WLP8nUiFAcyeE&s=1796682901&e=43200&v=47934043&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:08:31Z"
+      "updated_at": "2026-12-07T22:35:04Z"
     },
     "tv_302063_s1_e23": {
       "key": "tv_302063_s1_e23",
@@ -628,10 +628,10 @@
       "episode": 23,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 23",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-23/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/6grb3eqmnvpo_,l,n,h,.urlset/master.m3u8?t=oOX9mLkVvhjE8AiObT2-Nx4enWxmjHP9QymG9HjlUqQ&s=1796652524&e=43200&v=47456521&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/6grb3eqmnvpo_,l,n,h,.urlset/master.m3u8?t=hxqZ8d5w1y4TnkMy6YtM1URFgyL7HgYwz02-4fzAMuA&s=1796682917&e=43200&v=47934351&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:08:47Z"
+      "updated_at": "2026-12-07T22:35:20Z"
     },
     "tv_302063_s1_e24": {
       "key": "tv_302063_s1_e24",
@@ -643,10 +643,10 @@
       "episode": 24,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 24",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-24/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/k1bzjdoeb8u2_,l,n,h,.urlset/master.m3u8?t=I_bcgHDM-Y4rQfFlkfHzAkzsZDsCSJz9SyG6nfndN7k&s=1796652540&e=43200&v=47456721&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/k1bzjdoeb8u2_,l,n,h,.urlset/master.m3u8?t=XzbOjxGRfdqO5D3lB910y-RFxl2rIhjZN6c4nI2exRA&s=1796682933&e=43200&v=47934662&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:09:02Z"
+      "updated_at": "2026-12-07T22:35:35Z"
     },
     "tv_302063_s1_e25": {
       "key": "tv_302063_s1_e25",
@@ -658,10 +658,10 @@
       "episode": 25,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 25",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-25/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/gbwqx47hzopp_,l,n,h,.urlset/master.m3u8?t=Ly-g34Tc0PRKSdF51e9_y2ebMHH-eEII_YMGHl1U_jo&s=1796652555&e=43200&v=47456937&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/gbwqx47hzopp_,l,n,h,.urlset/master.m3u8?t=-gTCIOvoSW5ZURDXR8NqDOHllVc09aSZRaKbnBP9CqI&s=1796682948&e=43200&v=47934952&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:09:18Z"
+      "updated_at": "2026-12-07T22:35:51Z"
     },
     "tv_302063_s1_e26": {
       "key": "tv_302063_s1_e26",
@@ -673,10 +673,10 @@
       "episode": 26,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 26",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-26/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/ifips6rj4dez_,l,n,h,.urlset/master.m3u8?t=DVVfs8v5qVCkuFlhB5kfaC0DWPypSEEv2tPD2VGCvYU&s=1796652571&e=43200&v=47457145&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/ifips6rj4dez_,l,n,h,.urlset/master.m3u8?t=Gj8HdRPExqU8pYMhbMCOg_Xvr0bMU2OB0JP_ruyFd-s&s=1796682964&e=43200&v=47935237&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:09:34Z"
+      "updated_at": "2026-12-07T22:36:06Z"
     },
     "tv_302063_s1_e27": {
       "key": "tv_302063_s1_e27",
@@ -688,10 +688,10 @@
       "episode": 27,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 27",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-27/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/m587mbkexitv_,l,n,h,.urlset/master.m3u8?t=JejJQVLCmX1gXEIGGrZ2xR4WDxV9LdfFu335ZMviT6s&s=1796652587&e=43200&v=47457334&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/m587mbkexitv_,l,n,h,.urlset/master.m3u8?t=0Bw5qPCVWufDXP7nMrROMPVRF3HUetnXO-P67hRyqwM&s=1796682979&e=43200&v=47935502&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:09:50Z"
+      "updated_at": "2026-12-07T22:36:22Z"
     },
     "tv_302063_s1_e28": {
       "key": "tv_302063_s1_e28",
@@ -703,10 +703,10 @@
       "episode": 28,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 28",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-28/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/hgiwxf7i7g5t_,l,n,h,.urlset/master.m3u8?t=0SX4SdVUH8Q5q3gHJH4W_hTsfHmu3b8pvYX3OdAVKrs&s=1796652603&e=43200&v=47457519&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/hgiwxf7i7g5t_,l,n,h,.urlset/master.m3u8?t=qe8H5SXbPOVeitD_k-oZknYz5861VYNpuWwg_OqGdSE&s=1796682995&e=43200&v=47935828&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:10:05Z"
+      "updated_at": "2026-12-07T22:36:38Z"
     },
     "tv_302063_s1_e29": {
       "key": "tv_302063_s1_e29",
@@ -718,10 +718,10 @@
       "episode": 29,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 29",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-29/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/u23zr1knf2vt_,l,n,h,.urlset/master.m3u8?t=2c2XXP_n9bbctVGiieabUkV4L16gWevu59uiG_3qHm8&s=1796652618&e=43200&v=47457703&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/u23zr1knf2vt_,l,n,h,.urlset/master.m3u8?t=IQ7G3zF1L8MrcfYRx2PPewm9kumwVnuxSth3cdMmeqE&s=1796683010&e=43200&v=47936143&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:10:21Z"
+      "updated_at": "2026-12-07T22:36:53Z"
     },
     "tv_302063_s1_e30": {
       "key": "tv_302063_s1_e30",
@@ -733,10 +733,10 @@
       "episode": 30,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 30",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-30/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/msz5cj6sd9cd_,l,n,h,.urlset/master.m3u8?t=0YsrsN0aATsGNmSZZyc3mwW7zUStPVkxDjjpEl2pSkc&s=1796652634&e=43200&v=47457896&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/msz5cj6sd9cd_,l,n,h,.urlset/master.m3u8?t=F9nyEDvHpwLajsZH23KTfn2kuck0K12EyVCTmwNzJNU&s=1796683026&e=43200&v=47936444&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:10:37Z"
+      "updated_at": "2026-12-07T22:37:09Z"
     },
     "tv_302063_s1_e31": {
       "key": "tv_302063_s1_e31",
@@ -748,10 +748,10 @@
       "episode": 31,
       "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 31",
       "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-31/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/6yoy7491jyv4_,l,n,h,.urlset/master.m3u8?t=AinfK9wFsBo6xADUj0rgWnNtwS90QzC_33GGJSw6Xt8&s=1796652650&e=43200&v=47458090&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/6yoy7491jyv4_,l,n,h,.urlset/master.m3u8?t=uF8adldCwlS3DdwMlIL4b3qwix5FBAIN_oFnwHzX8hg&s=1796683042&e=43200&v=47936728&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:10:53Z"
+      "updated_at": "2026-12-07T22:37:25Z"
     },
     "tv_302063_s2_e1": {
       "key": "tv_302063_s2_e1",
@@ -763,10 +763,10 @@
       "episode": 1,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 1",
       "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-32/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/b92xh76ntmsr_,l,n,h,.urlset/master.m3u8?t=xBPCXF-IjzbIbxIpAwse6N2MNciTDB52j1ZC0VKfwUo&s=1796652665&e=43200&v=47458289&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/b92xh76ntmsr_,l,n,h,.urlset/master.m3u8?t=tgPlTMcA4UgaMMnAWzH7yxTmOtbVL8sbzzPWUhQl9o8&s=1796683057&e=43200&v=47937018&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:11:08Z"
+      "updated_at": "2026-12-07T22:37:40Z"
     },
     "tv_302063_s2_e2": {
       "key": "tv_302063_s2_e2",
@@ -778,10 +778,10 @@
       "episode": 2,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 2",
       "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-33/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/kyk7r5dq6yh6_,l,n,h,.urlset/master.m3u8?t=b-xMh_F8vcHYe10ToGm4v0NKPMMZVJAxiMtN-boJxXg&s=1796652681&e=43200&v=47458481&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/kyk7r5dq6yh6_,l,n,h,.urlset/master.m3u8?t=An0r9I0Hz9FM5w5MrsOdVdpiOrIFrvooI32jNNBF-jo&s=1796683073&e=43200&v=47937284&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:11:24Z"
+      "updated_at": "2026-12-07T22:37:56Z"
     },
     "tv_302063_s2_e3": {
       "key": "tv_302063_s2_e3",
@@ -793,10 +793,10 @@
       "episode": 3,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 3",
       "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-34/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/e3a62983070a_,l,n,h,.urlset/master.m3u8?t=D_cmowe_8VtnHz8d6A5jeYmMLyaZn0gqeeslzNjr9gE&s=1796652697&e=43200&v=47458676&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/e3a62983070a_,l,n,h,.urlset/master.m3u8?t=7DbDqRU6NMnuPxkN8uqoiTaY0yrdVZMK7fd5dhpKwtk&s=1796683088&e=43200&v=47937537&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:11:40Z"
+      "updated_at": "2026-12-07T22:38:11Z"
     },
     "tv_302063_s2_e4": {
       "key": "tv_302063_s2_e4",
@@ -808,10 +808,10 @@
       "episode": 4,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 4",
       "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-35/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/f7n7ieecro5m_,l,n,h,.urlset/master.m3u8?t=8lU9p2y716EEYPN9vf2fN1pxebQdE7JI0WXxbdOFJ3s&s=1796652713&e=43200&v=47458858&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/f7n7ieecro5m_,l,n,h,.urlset/master.m3u8?t=w7V7QO20qg48h-ncjhoPYI1ufUv4pRXHxNXOB0Euyds&s=1796683104&e=43200&v=47937807&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:11:56Z"
+      "updated_at": "2026-12-07T22:38:27Z"
     },
     "tv_302063_s2_e5": {
       "key": "tv_302063_s2_e5",
@@ -823,10 +823,10 @@
       "episode": 5,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 5",
       "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-36/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/tb4pnyg3per9_,l,n,h,.urlset/master.m3u8?t=ESis4pXAC1VCTxoluAGUJcPcWk9ZQd5wbnJ6xt8gP0U&s=1796652728&e=43200&v=47459014&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/tb4pnyg3per9_,l,n,h,.urlset/master.m3u8?t=rxhLmDzi4x7ZHOfY1yVKzvfv39kRWr1jVBFXRBiEg7Q&s=1796683120&e=43200&v=47938103&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:12:11Z"
+      "updated_at": "2026-12-07T22:38:43Z"
     },
     "tv_302063_s2_e6": {
       "key": "tv_302063_s2_e6",
@@ -838,10 +838,10 @@
       "episode": 6,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 6",
       "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-37/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/0948j6etqagj_,l,n,h,.urlset/master.m3u8?t=QkdFfpBRPMhvtqr8F1PL47xa9CmEyw7sWcuHMBfB3RE&s=1796652744&e=43200&v=47459198&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/0948j6etqagj_,l,n,h,.urlset/master.m3u8?t=fxVMksg9VaBogV4oqHp774g_yOnpDGi3y-A2rKsjX94&s=1796683135&e=43200&v=47938387&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:12:27Z"
+      "updated_at": "2026-12-07T22:38:58Z"
     },
     "tv_302063_s2_e7": {
       "key": "tv_302063_s2_e7",
@@ -853,10 +853,10 @@
       "episode": 7,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 7",
       "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-38/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/834drejr6tk7_,l,n,h,.urlset/master.m3u8?t=x8QKnCORWas_euA_GVJkQ1iI9afklhCTBBQsrD-8aX4&s=1796652760&e=43200&v=47459379&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/834drejr6tk7_,l,n,h,.urlset/master.m3u8?t=d22VhFCH7VDJ5phkSrelIaCI7KsJDK4THcq2_3E20aE&s=1796683151&e=43200&v=47938681&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:12:43Z"
+      "updated_at": "2026-12-07T22:39:14Z"
     },
     "tv_302063_s2_e8": {
       "key": "tv_302063_s2_e8",
@@ -868,10 +868,10 @@
       "episode": 8,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 8",
       "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-39/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/7l3led0vq858_,l,n,h,o,.urlset/master.m3u8?t=Simsaxc96eu5_suetfb9FX8GRkXUqp9zW2JbRZu0h3A&s=1796652775&e=43200&v=47459557&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/7l3led0vq858_,l,n,h,o,.urlset/master.m3u8?t=XTTdE-xlpMZSrUSUWQG5D5Sg5aBxLlQTReOBJDAjAF4&s=1796683166&e=43200&v=47938958&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:12:58Z"
+      "updated_at": "2026-12-07T22:39:29Z"
     },
     "tv_302063_s2_e9": {
       "key": "tv_302063_s2_e9",
@@ -883,10 +883,10 @@
       "episode": 9,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 9",
       "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-40/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/j1rvj992khag_,l,n,h,.urlset/master.m3u8?t=nZmxM-1_aZcfCdYMkMlsquu_Y8BnHbQNHu5RgPu0WAs&s=1796652791&e=43200&v=47459766&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/j1rvj992khag_,l,n,h,.urlset/master.m3u8?t=C2xJFQfkzx9AIFp_ltRd2-ZySetUsLUoMFelRhnJLxM&s=1796683182&e=43200&v=47939249&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:13:14Z"
+      "updated_at": "2026-12-07T22:39:45Z"
     },
     "tv_302063_s2_e10": {
       "key": "tv_302063_s2_e10",
@@ -898,10 +898,10 @@
       "episode": 10,
       "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 10",
       "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-41/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/1kgku7xduf5w_,l,n,h,.urlset/master.m3u8?t=Y92H7Cke5JUo6RnGqkKIE5WiDs4TCcHvN7e1SnjlrsU&s=1796652807&e=43200&v=47459956&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/1kgku7xduf5w_,l,n,h,.urlset/master.m3u8?t=W7w2EYxX-t-M1HrUcGrWq6vgf2wC9nz-qk2d7QnMs48&s=1796683197&e=43200&v=47939525&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:13:30Z"
+      "updated_at": "2026-12-07T22:40:00Z"
     },
     "movie_1263337": {
       "key": "movie_1263337",
@@ -1089,10 +1089,10 @@
       "episode": 1,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 1",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-1/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/a0og15s95bdl_,l,n,h,.urlset/master.m3u8?t=5YzQw_4xCN-89HB_PZLiAbuKoT1fu9EjDKoa5vCclb4&s=1796652823&e=43200&v=47460160&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/a0og15s95bdl_,l,n,h,.urlset/master.m3u8?t=x0QXaC70gixleuUHZ90yGonLQT1_NMhMvVfYYDlsuqE&s=1796683213&e=43200&v=47939808&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:13:46Z"
+      "updated_at": "2026-12-07T22:40:16Z"
     },
     "tv_300388_s1_e2": {
       "key": "tv_300388_s1_e2",
@@ -1104,10 +1104,10 @@
       "episode": 2,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 2",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-2/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/03/00001/qqj58ayem22m_,l,n,h,.urlset/master.m3u8?t=y9CMSLX5n-hu-P3gdSYUELw5McKj5pcrJffPvHpbmBQ&s=1796652839&e=43200&v=47460332&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/03/00001/qqj58ayem22m_,l,n,h,.urlset/master.m3u8?t=EmclJfAJ2Gale1CFuwJxW1HbdhjFPm1miuoYz39pmiU&s=1796683229&e=43200&v=47940102&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:14:02Z"
+      "updated_at": "2026-12-07T22:40:32Z"
     },
     "tv_300388_s1_e3": {
       "key": "tv_300388_s1_e3",
@@ -1119,10 +1119,10 @@
       "episode": 3,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 3",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-3/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/h4ubr8kstigz_,l,n,h,.urlset/master.m3u8?t=B85vGhmdHDqFOBTGemoYReI5hjTPmGgPq_-bBLjUl0o&s=1796652854&e=43200&v=47460504&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/h4ubr8kstigz_,l,n,h,.urlset/master.m3u8?t=IfnoZ75c8l3ldLbTiXCDDwqMMs0sHinqMMQvPuwX15g&s=1796683244&e=43200&v=47940345&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:14:17Z"
+      "updated_at": "2026-12-07T22:40:47Z"
     },
     "tv_300388_s1_e4": {
       "key": "tv_300388_s1_e4",
@@ -1134,10 +1134,10 @@
       "episode": 4,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 4",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-4/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/br8onkyyx46v_,l,n,h,.urlset/master.m3u8?t=GoM6Mu153q819b8jSKZYIrc7yfoMbKDKiYHAiSYbRVY&s=1796652870&e=43200&v=47460694&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/br8onkyyx46v_,l,n,h,.urlset/master.m3u8?t=Gv_2Oc4adHrLL6L347Jyi8iUYZJ7d2LLK3duhulyIbY&s=1796683260&e=43200&v=47940636&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:14:33Z"
+      "updated_at": "2026-12-07T22:41:03Z"
     },
     "tv_300388_s1_e5": {
       "key": "tv_300388_s1_e5",
@@ -1149,10 +1149,10 @@
       "episode": 5,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 5",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-5/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/03/00001/y3ccj87mhaba_,l,n,h,.urlset/master.m3u8?t=St0BRniitG_0KKp80AaTtzxqqW_-VyOcAGoXXjG0k-w&s=1796652886&e=43200&v=47460900&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/03/00001/y3ccj87mhaba_,l,n,h,.urlset/master.m3u8?t=HPpU8wAsv-OYp-hYlG9skxrs4-5hjmo7FvBgLOd6fl8&s=1796683275&e=43200&v=47940927&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:14:49Z"
+      "updated_at": "2026-12-07T22:41:18Z"
     },
     "tv_300388_s1_e6": {
       "key": "tv_300388_s1_e6",
@@ -1164,10 +1164,10 @@
       "episode": 6,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 6",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-6/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/ji8pa2in2af9_,l,n,h,.urlset/master.m3u8?t=DLfgOtLMn9BVNPCYZcHgK-cnl6ReO6IEycixibUQ4Lo&s=1796652902&e=43200&v=47461089&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/ji8pa2in2af9_,l,n,h,.urlset/master.m3u8?t=Wj5-UPpZxWI30i0T7ru1V0h1XUqMt196CjSKAVJ9bd4&s=1796683291&e=43200&v=47941208&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:15:04Z"
+      "updated_at": "2026-12-07T22:41:34Z"
     },
     "tv_300388_s1_e7": {
       "key": "tv_300388_s1_e7",
@@ -1179,10 +1179,10 @@
       "episode": 7,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 7",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-7/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/9uosm2jzytr6_,l,n,h,.urlset/master.m3u8?t=eTT_-0rUEKVIenNUZ0GVSHIGuIDQTRH1rDmZGXCUpuA&s=1796652917&e=43200&v=47461262&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/9uosm2jzytr6_,l,n,h,.urlset/master.m3u8?t=U8uSF1zRO04czR2int5Ago1kHRp7vAiWHDmlUvV5orQ&s=1796683307&e=43200&v=47941451&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:15:20Z"
+      "updated_at": "2026-12-07T22:41:49Z"
     },
     "tv_300388_s1_e8": {
       "key": "tv_300388_s1_e8",
@@ -1194,10 +1194,10 @@
       "episode": 8,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 8",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-8/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/om0dwanorrkg_,l,n,h,.urlset/master.m3u8?t=9VVituDIQzjPUUqziuTNZ6YY3Z44KL1BpIKEkd8TYxg&s=1796652933&e=43200&v=47461459&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/om0dwanorrkg_,l,n,h,.urlset/master.m3u8?t=aqmeyVUKUaUup9Crqr6IqAyunPCu9uBKx5ZnCOJlrQg&s=1796683322&e=43200&v=47941731&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:15:36Z"
+      "updated_at": "2026-12-07T22:42:05Z"
     },
     "tv_300388_s1_e9": {
       "key": "tv_300388_s1_e9",
@@ -1209,10 +1209,10 @@
       "episode": 9,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 9",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-9/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/04svr36zlg12_,l,n,h,.urlset/master.m3u8?t=4XX0Kd7QYX0hfeOp8xowbAGLuyZinQMlHCUnvV_vp7c&s=1796652949&e=43200&v=47461659&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/04svr36zlg12_,l,n,h,.urlset/master.m3u8?t=uytm5sWjmWAZnng-gFtftw47OwuWddGjkhK6IVgLEKE&s=1796683337&e=43200&v=47942033&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:15:52Z"
+      "updated_at": "2026-12-07T22:42:21Z"
     },
     "tv_300388_s1_e10": {
       "key": "tv_300388_s1_e10",
@@ -1224,10 +1224,10 @@
       "episode": 10,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 10",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-10/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/ncchfjxbvis1_,l,n,h,.urlset/master.m3u8?t=zUYFUz-Fd8cgw2Vu5RF-4GAmOgDGsl4vOOYI_r_mKxs&s=1796652964&e=43200&v=47461849&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/ncchfjxbvis1_,l,n,h,.urlset/master.m3u8?t=4PDsNy0_ANhqS-RR9CaXzhJ33Z_5NgHPfEc9q4s7-vw&s=1796683353&e=43200&v=47942334&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:16:07Z"
+      "updated_at": "2026-12-07T22:42:36Z"
     },
     "tv_300388_s1_e11": {
       "key": "tv_300388_s1_e11",
@@ -1239,10 +1239,10 @@
       "episode": 11,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 11",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-11/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/qr389pypmucu_,l,n,h,.urlset/master.m3u8?t=eaapnQTNSB8Tbv_ln6KVYxPcvhtIpRzmqn_5nYuHgI4&s=1796652980&e=43200&v=47462020&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/qr389pypmucu_,l,n,h,.urlset/master.m3u8?t=Y8QSjQjNz0Svpqh8IlSRsSTUWhw7N4Z4uqY2b-DnOhw&s=1796683369&e=43200&v=47942612&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:16:23Z"
+      "updated_at": "2026-12-07T22:42:52Z"
     },
     "tv_300388_s1_e12": {
       "key": "tv_300388_s1_e12",
@@ -1254,10 +1254,10 @@
       "episode": 12,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 12",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-12/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/nlp1judf1fht_,l,n,h,.urlset/master.m3u8?t=4fLQWGWSSRuG7cYf81_fkBTHqirZp7FW5im0AXSxDKM&s=1796652996&e=43200&v=47462188&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/nlp1judf1fht_,l,n,h,.urlset/master.m3u8?t=BUVdkeurdojQZSk8Zb8ZlXCClv6VOa8fCaZg9onr0Ic&s=1796683385&e=43200&v=47942906&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:16:39Z"
+      "updated_at": "2026-12-07T22:43:08Z"
     },
     "tv_300388_s1_e13": {
       "key": "tv_300388_s1_e13",
@@ -1269,10 +1269,10 @@
       "episode": 13,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 13",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-13/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/jyar5qjuhnjn_,l,n,h,.urlset/master.m3u8?t=RzSHbxmUhDAXz-9QgyKyf3EjwUuyle012OsBe356NVg&s=1796653012&e=43200&v=47462376&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/jyar5qjuhnjn_,l,n,h,.urlset/master.m3u8?t=sfJf8BDj4JmN-CM8WWUbFBhQ12V-azFQrhnDemAdJsM&s=1796683400&e=43200&v=47943224&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:16:55Z"
+      "updated_at": "2026-12-07T22:43:23Z"
     },
     "tv_300388_s1_e14": {
       "key": "tv_300388_s1_e14",
@@ -1284,10 +1284,10 @@
       "episode": 14,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 14",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-14/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/lb1fhlxqccrc_,l,n,h,.urlset/master.m3u8?t=1aT-etKw4XaqMF-oLgwr1SFkSWRkzyY80__aVDO05OU&s=1796653028&e=43200&v=47462545&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/lb1fhlxqccrc_,l,n,h,.urlset/master.m3u8?t=NTVNJLpR2xXH2CvYBEuMHMpLGnQKBQ-SiXyNz4Iskn4&s=1796683416&e=43200&v=47943510&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:17:10Z"
+      "updated_at": "2026-12-07T22:43:39Z"
     },
     "tv_300388_s1_e15": {
       "key": "tv_300388_s1_e15",
@@ -1299,10 +1299,10 @@
       "episode": 15,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 15",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-ep-15/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/op9ltnq3z973_,l,n,h,.urlset/master.m3u8?t=FgC2QCnvtrFvLhtnG3NE4KbbUz6RsJiuhRyoPKuO1ac&s=1796653043&e=43200&v=47462728&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/op9ltnq3z973_,l,n,h,.urlset/master.m3u8?t=IeG9Dem0jGJm03Cb6qGN6fhV9ZSuicD5WN7Kye3hY0I&s=1796683431&e=43200&v=47943817&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:17:26Z"
+      "updated_at": "2026-12-07T22:43:54Z"
     },
     "tv_300388_s1_e16": {
       "key": "tv_300388_s1_e16",
@@ -1314,10 +1314,10 @@
       "episode": 16,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 16",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-16/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/vlg0phzeaq81_,l,n,h,.urlset/master.m3u8?t=WdsjId8evsYZqnia61Od9U5bwVmXp2E2BasnUNC_t2s&s=1796653059&e=43200&v=47462919&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/vlg0phzeaq81_,l,n,h,.urlset/master.m3u8?t=xHmlyXNSQAGDO1Uy8nkj_IRgTe7WYTiR_W3IVYYL8qY&s=1796683447&e=43200&v=47944092&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:17:42Z"
+      "updated_at": "2026-12-07T22:44:10Z"
     },
     "tv_300388_s1_e17": {
       "key": "tv_300388_s1_e17",
@@ -1329,10 +1329,10 @@
       "episode": 17,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 17",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-17/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/u2685qjeom5b_,l,n,h,.urlset/master.m3u8?t=uNGCty0FQdL8iB_FmT7GzKRiQ7L9d-jonwBKVbquar0&s=1796653075&e=43200&v=47463110&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/u2685qjeom5b_,l,n,h,.urlset/master.m3u8?t=yMpSxHzhYVWiTlaFSM7JQVmUp7CbF32lMOuunVR9zwo&s=1796683462&e=43200&v=47944357&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:17:58Z"
+      "updated_at": "2026-12-07T22:44:25Z"
     },
     "tv_300388_s1_e18": {
       "key": "tv_300388_s1_e18",
@@ -1344,10 +1344,10 @@
       "episode": 18,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 18",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-18/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/t2ia8k94y04u_,l,n,h,.urlset/master.m3u8?t=zaNA8rJqzvS8KrVjvrsLXZHksIKte_9qbIQlSwRnrM4&s=1796653090&e=43200&v=47463282&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/t2ia8k94y04u_,l,n,h,.urlset/master.m3u8?t=C47Lq19iBeZGuK4cWfOqz-GsYAUs0VIfif7XqjhDZfw&s=1796683478&e=43200&v=47944627&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:18:13Z"
+      "updated_at": "2026-12-07T22:44:41Z"
     },
     "tv_300388_s1_e19": {
       "key": "tv_300388_s1_e19",
@@ -1359,10 +1359,10 @@
       "episode": 19,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 19",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-19/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/eirl01s79te2_,l,n,h,.urlset/master.m3u8?t=Cns0oeeudYSravwoRsTEJCltvnt8SsBBRuDw1ABSx6E&s=1796653106&e=43200&v=47463471&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/eirl01s79te2_,l,n,h,.urlset/master.m3u8?t=ufuEGoNkTY9BfT5_8JKB2iMx2f71i3LXuta90zL_LQk&s=1796683494&e=43200&v=47944894&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:18:29Z"
+      "updated_at": "2026-12-07T22:44:57Z"
     },
     "tv_300388_s1_e20": {
       "key": "tv_300388_s1_e20",
@@ -1374,10 +1374,10 @@
       "episode": 20,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 20",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-20/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/f9mlw6mvz53g_,l,n,h,.urlset/master.m3u8?t=r7g17gFR4hLLNoZAcZbPC4SYSZKXndMbM8hWAieAKZ0&s=1796653122&e=43200&v=47463671&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/f9mlw6mvz53g_,l,n,h,.urlset/master.m3u8?t=Xzr7kB7z2EjWNwhOMmsZfG3R_Kloh2WUW2aBs6U_uBc&s=1796683509&e=43200&v=47945161&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:18:45Z"
+      "updated_at": "2026-12-07T22:45:12Z"
     },
     "tv_300388_s1_e21": {
       "key": "tv_300388_s1_e21",
@@ -1389,10 +1389,10 @@
       "episode": 21,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 21",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-21/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/bkqgszyyp8pr_,l,n,h,.urlset/master.m3u8?t=fSkUuHpu5yM7UIVKR3-BI0UhopidLNd01oUCvFaDNx0&s=1796653138&e=43200&v=47463862&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/bkqgszyyp8pr_,l,n,h,.urlset/master.m3u8?t=t2gmGieRJuBUSCUL8UiThkmAJCo23GZ-qAJVp8k1YqE&s=1796683525&e=43200&v=47945458&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:19:01Z"
+      "updated_at": "2026-12-07T22:45:28Z"
     },
     "tv_300388_s1_e22": {
       "key": "tv_300388_s1_e22",
@@ -1404,10 +1404,10 @@
       "episode": 22,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 22",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-22/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/8i1vywqadi8b_,l,n,h,.urlset/master.m3u8?t=ALcLFlgNZb2yM1VCO1yP7NCrDzdEY3zY8i5b7k0GzuE&s=1796653153&e=43200&v=47464045&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/8i1vywqadi8b_,l,n,h,.urlset/master.m3u8?t=aWy7XMD2BVldjpXXXWxfOOESbzFwcm8PBWAi2v5ubNo&s=1796683540&e=43200&v=47945736&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:19:16Z"
+      "updated_at": "2026-12-07T22:45:43Z"
     },
     "tv_300388_s1_e23": {
       "key": "tv_300388_s1_e23",
@@ -1419,10 +1419,10 @@
       "episode": 23,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 23",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-23/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/ocykq4lsr75b_,l,n,h,.urlset/master.m3u8?t=Etyro8ZdrBR0_InljWC0kwWr0MsBMxE0BRmLNDg7Ch0&s=1796653169&e=43200&v=47464265&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/ocykq4lsr75b_,l,n,h,.urlset/master.m3u8?t=BzqSa51LttcsnkRvSZ0AlxiQ4j3zX3vq_VRpHleTHq0&s=1796683556&e=43200&v=47946004&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:19:32Z"
+      "updated_at": "2026-12-07T22:45:59Z"
     },
     "tv_300388_s1_e24": {
       "key": "tv_300388_s1_e24",
@@ -1434,10 +1434,10 @@
       "episode": 24,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 24",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-24/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/ytqut7tghg1g_,l,n,h,.urlset/master.m3u8?t=pL-hAhvrPAibci3Wmyt26CNELRbNEakvq1CdytN0dIc&s=1796653185&e=43200&v=47464463&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/ytqut7tghg1g_,l,n,h,.urlset/master.m3u8?t=4bQSCDVXxrUXYDvARMjclwXTNCPNXGgsQw2IeTomaSg&s=1796683572&e=43200&v=47946276&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:19:48Z"
+      "updated_at": "2026-12-07T22:46:15Z"
     },
     "tv_300388_s1_e25": {
       "key": "tv_300388_s1_e25",
@@ -1449,10 +1449,10 @@
       "episode": 25,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 25",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-25/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/9rvi34q401zy_,l,n,h,.urlset/master.m3u8?t=MhKcIB7D440g58XJF30vYx6eM-gTsoGO9vjVcLcjYo0&s=1796653201&e=43200&v=47464662&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/9rvi34q401zy_,l,n,h,.urlset/master.m3u8?t=ZDoUYqS7t7goCWW9Hy-ULypqyv_TN5GPaNu7gzAhtkg&s=1796683587&e=43200&v=47946522&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:20:04Z"
+      "updated_at": "2026-12-07T22:46:30Z"
     },
     "tv_300388_s1_e26": {
       "key": "tv_300388_s1_e26",
@@ -1464,10 +1464,10 @@
       "episode": 26,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 26",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-26/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/wg4nwh2vjg9f_,l,n,h,.urlset/master.m3u8?t=f_zjnTrH3ukWEIe9_wUg7Z_QHjqpcJgenNlaFGhVz0E&s=1796653217&e=43200&v=47464841&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/wg4nwh2vjg9f_,l,n,h,.urlset/master.m3u8?t=qAkq5gvobyZAfRiUJAi-_YZCwQBnjhX0yBLR1RHukEM&s=1796683603&e=43200&v=47946818&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:20:20Z"
+      "updated_at": "2026-12-07T22:46:46Z"
     },
     "tv_300388_s1_e27": {
       "key": "tv_300388_s1_e27",
@@ -1479,10 +1479,10 @@
       "episode": 27,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 27",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-27/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/14n6y1jbyw2m_,l,n,h,.urlset/master.m3u8?t=hvT_ZZOpegtFwOiF2VS4AjuddPeWQ2IzjleoArZlhTE&s=1796653233&e=43200&v=47465034&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/14n6y1jbyw2m_,l,n,h,.urlset/master.m3u8?t=380eLwOm_8JhkpGnBzMpnXCctJ00AhlNjnahYqMiKBE&s=1796683618&e=43200&v=47947100&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:20:36Z"
+      "updated_at": "2026-12-07T22:47:02Z"
     },
     "tv_300388_s1_e28": {
       "key": "tv_300388_s1_e28",
@@ -1494,10 +1494,10 @@
       "episode": 28,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 28",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-28/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/6jmktk5c3ezc_,l,n,h,.urlset/master.m3u8?t=gj2L7K0I7nDWVODeViW3ojRnEB8DrqvkEoKkSSBvQx8&s=1796653248&e=43200&v=47465199&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/6jmktk5c3ezc_,l,n,h,.urlset/master.m3u8?t=tMsqIdJ5cM-mYJoa6rvu1lM3Z1stK3nuiy_CUL6EZKA&s=1796683634&e=43200&v=47947394&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:20:51Z"
+      "updated_at": "2026-12-07T22:47:17Z"
     },
     "tv_300388_s1_e29": {
       "key": "tv_300388_s1_e29",
@@ -1509,10 +1509,10 @@
       "episode": 29,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 29",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-29/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/1rra489j0c7s_,l,n,h,.urlset/master.m3u8?t=9hTwEUnTmd1B6McCg9PuvDw2Rt2gzucQugGxRJJ8pzU&s=1796653264&e=43200&v=47465394&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/1rra489j0c7s_,l,n,h,.urlset/master.m3u8?t=Jqc8BrO9Cee022vGFQbPLcvqIMVTNI-vMqGywS77xlY&s=1796683650&e=43200&v=47947664&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:21:07Z"
+      "updated_at": "2026-12-07T22:47:33Z"
     },
     "tv_300388_s1_e30": {
       "key": "tv_300388_s1_e30",
@@ -1524,10 +1524,10 @@
       "episode": 30,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 30",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-30/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/bp2atth4lnlm_,l,n,h,.urlset/master.m3u8?t=utAojI7gGWKIy5r06MvP0MmMx7p_sc5deNKvWkfRqJY&s=1796653280&e=43200&v=47465571&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/bp2atth4lnlm_,l,n,h,.urlset/master.m3u8?t=uNx_204BHiVPROPhuayHv4-eWMFvbSjk2KZRxTWW0-A&s=1796683665&e=43200&v=47947955&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:21:23Z"
+      "updated_at": "2026-12-07T22:47:48Z"
     },
     "tv_300388_s1_e31": {
       "key": "tv_300388_s1_e31",
@@ -1539,10 +1539,10 @@
       "episode": 31,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 31",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-31/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/ael4s0qs958a_,l,n,h,.urlset/master.m3u8?t=UUqcHwD5vaC4lk9ObSWjUm1isXtJtVsf_9uPJA3PNQA&s=1796653296&e=43200&v=47465770&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/ael4s0qs958a_,l,n,h,.urlset/master.m3u8?t=oXWJPBNpVcGDJgFRMi6zLJs1m8Oi_upfqV9_f4bXx5M&s=1796683682&e=43200&v=47948229&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:21:39Z"
+      "updated_at": "2026-12-07T22:48:04Z"
     },
     "tv_300388_s1_e32": {
       "key": "tv_300388_s1_e32",
@@ -1554,10 +1554,10 @@
       "episode": 32,
       "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 32",
       "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-32/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/3zubl3moveze_,l,n,h,.urlset/master.m3u8?t=6YdWX-hIm4Ohrg72QKUc-m4wwq4ct512Lv2nJ_6qjIU&s=1796653312&e=43200&v=47465962&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/3zubl3moveze_,l,n,h,.urlset/master.m3u8?t=Vh9WhKZCh5wvPhqpzCK2s8RBUxY4t2hBYs1dzuiRU5Y&s=1796683697&e=43200&v=47948470&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:21:55Z"
+      "updated_at": "2026-12-07T22:48:20Z"
     },
     "tv_300388_s2_e1": {
       "key": "tv_300388_s2_e1",
@@ -1569,10 +1569,10 @@
       "episode": 1,
       "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 1",
       "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-33/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/ff8kyuu2bh29_,l,n,h,.urlset/master.m3u8?t=M25aE1ZlaSEMGSVQAjbbspX_Av4vVIcK2hfpQe4cRB0&s=1796653327&e=43200&v=47466140&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/ff8kyuu2bh29_,l,n,h,.urlset/master.m3u8?t=kzneBf0tMJgy5_ppFU8O-mpGG2L8QbE0uco_JwS5M74&s=1796683712&e=43200&v=47948709&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:22:10Z"
+      "updated_at": "2026-12-07T22:48:35Z"
     },
     "tv_300388_s2_e2": {
       "key": "tv_300388_s2_e2",
@@ -1584,10 +1584,10 @@
       "episode": 2,
       "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 2",
       "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-34/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/a4zq7x2t649t_,l,n,h,.urlset/master.m3u8?t=lrhfCKCfq6GJQ0vuyuBf1PkOqH-4qhLKxK3-Q3OU78g&s=1796653343&e=43200&v=47466329&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/a4zq7x2t649t_,l,n,h,.urlset/master.m3u8?t=O40xPthwz4hU1XghPGPTDmxczzJQ2ANMQXGkSnqMYG0&s=1796683728&e=43200&v=47948999&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:22:26Z"
+      "updated_at": "2026-12-07T22:48:51Z"
     },
     "tv_300388_s2_e3": {
       "key": "tv_300388_s2_e3",
@@ -1599,10 +1599,10 @@
       "episode": 3,
       "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 3",
       "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-35/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/6byntq8bo4jc_,l,n,h,.urlset/master.m3u8?t=H6KlNWqsiB3SU_yhr-Sr0kCMQiBsz0PgkGCvk3mLJZs&s=1796653359&e=43200&v=47466547&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/6byntq8bo4jc_,l,n,h,.urlset/master.m3u8?t=-UXU4rsAjo5x6ZHax4pOehHl7cc8AxJb_-J2qZTW9tY&s=1796683744&e=43200&v=47949241&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:22:42Z"
+      "updated_at": "2026-12-07T22:49:06Z"
     },
     "tv_300388_s2_e4": {
       "key": "tv_300388_s2_e4",
@@ -1614,10 +1614,10 @@
       "episode": 4,
       "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 4",
       "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-36/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/hcwsqc6rmbkw_,l,n,h,.urlset/master.m3u8?t=nmmFRZg_j2f4mKfK3FKIa1mNAW97KhcnTnI0CTjRBkc&s=1796653375&e=43200&v=47466728&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/hcwsqc6rmbkw_,l,n,h,.urlset/master.m3u8?t=uZFEW0SHE6xUwOSPifFwSppW6eyOkxHNfQlDXB1sm50&s=1796683759&e=43200&v=47949496&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:22:58Z"
+      "updated_at": "2026-12-07T22:49:22Z"
     },
     "tv_300388_s2_e5": {
       "key": "tv_300388_s2_e5",
@@ -1629,10 +1629,10 @@
       "episode": 5,
       "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 5",
       "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-37/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/w9eoczjvrjsk_,l,n,h,.urlset/master.m3u8?t=e7djAsNwXZ--0oV7c031QMCdpV1C7saebi58NQ-zcpY&s=1796653390&e=43200&v=47466928&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/w9eoczjvrjsk_,l,n,h,.urlset/master.m3u8?t=TmG_UantWLhNBCME2tt93q_XAN1B6yxYTzOpLMTgJ7U&s=1796683775&e=43200&v=47949777&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:23:13Z"
+      "updated_at": "2026-12-07T22:49:38Z"
     },
     "tv_300388_s2_e6": {
       "key": "tv_300388_s2_e6",
@@ -1644,10 +1644,10 @@
       "episode": 6,
       "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 6",
       "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-38/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/bpjyo40a0b80_,l,n,h,.urlset/master.m3u8?t=bgKqKGPVpRvOFDOlar95b8_R5HofrEuIcFWa3HXdbEo&s=1796653406&e=43200&v=47467114&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/bpjyo40a0b80_,l,n,h,.urlset/master.m3u8?t=gFRzDagxKIqockQk2bjgqgiIMA6j_lmSJQBZn-e-4Nc&s=1796683790&e=43200&v=47950035&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:23:29Z"
+      "updated_at": "2026-12-07T22:49:53Z"
     },
     "tv_300388_s2_e7": {
       "key": "tv_300388_s2_e7",
@@ -1659,10 +1659,10 @@
       "episode": 7,
       "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 7",
       "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-39/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/41defcmq14xr_,l,n,h,.urlset/master.m3u8?t=oMopznyFrrkcvLjuaH3vDY2Xv0fHpVPY1pefsx2ckNs&s=1796653422&e=43200&v=47467303&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/41defcmq14xr_,l,n,h,.urlset/master.m3u8?t=Jp8lB-YYgt9uUi24FCo1IhmE0zPBvPSeSPeiN2wJtkw&s=1796683806&e=43200&v=47950318&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:23:45Z"
+      "updated_at": "2026-12-07T22:50:09Z"
     },
     "tv_300388_s2_e8": {
       "key": "tv_300388_s2_e8",
@@ -1674,10 +1674,10 @@
       "episode": 8,
       "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 8",
       "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-40/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/vlzysls5ujng_,l,n,h,o,.urlset/master.m3u8?t=2cSKHILHR8CQ2F4dMMuZFzzGrTv_J-sPDKVSLGMOm2o&s=1796653438&e=43200&v=47467520&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/vlzysls5ujng_,l,n,h,o,.urlset/master.m3u8?t=MgWfaoTR2RwISUNoErqsyda6BwB5o13tTymGddI18ZM&s=1796683822&e=43200&v=47950607&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:24:01Z"
+      "updated_at": "2026-12-07T22:50:25Z"
     },
     "tv_300388_s2_e9": {
       "key": "tv_300388_s2_e9",
@@ -1689,10 +1689,10 @@
       "episode": 9,
       "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 9",
       "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-41/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/oejl89saqmel_,n,h,o,.urlset/master.m3u8?t=_kHUPTReKAgw2yMvfvTuNClBbD8TsJCaCxjsXHyY8U4&s=1796653453&e=43200&v=47467694&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/oejl89saqmel_,n,h,o,.urlset/master.m3u8?t=VPn_y0khSZ6PbBDCYH7LPmNsEK3Sv73mv9eTkYnKvpE&s=1796683837&e=43200&v=47950928&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:24:16Z"
+      "updated_at": "2026-12-07T22:50:40Z"
     },
     "tv_300388_s2_e10": {
       "key": "tv_300388_s2_e10",
@@ -1704,10 +1704,10 @@
       "episode": 10,
       "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 10",
       "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-42/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/o4vzywqsdi07_,l,n,h,.urlset/master.m3u8?t=liOD81FmooosFMTTmxWAX2BBeAYza4gYdPQO7WWzRow&s=1796653469&e=43200&v=47467885&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/o4vzywqsdi07_,l,n,h,.urlset/master.m3u8?t=W3yFwa8pdnhXqxJ9PbhcMxK7FLhSGDWuxDLXuV5zeKk&s=1796683853&e=43200&v=47951208&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:24:32Z"
+      "updated_at": "2026-12-07T22:50:56Z"
     },
     "tv_300388_s2_e11": {
       "key": "tv_300388_s2_e11",
@@ -1719,10 +1719,10 @@
       "episode": 11,
       "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 11",
       "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-43/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/ag8y8z1aybji_,l,n,h,.urlset/master.m3u8?t=mvFR63_M3SC2xb054beiBd4KGb4jrqWEkgeXHQjOyx8&s=1796653485&e=43200&v=47468077&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/ag8y8z1aybji_,l,n,h,.urlset/master.m3u8?t=vxbkxVae3C-IwAgLWlzuZtFo5qJCq93AQcZ1DCl8IgQ&s=1796683868&e=43200&v=47951455&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:24:48Z"
+      "updated_at": "2026-12-07T22:51:11Z"
     },
     "tv_300388_s2_e12": {
       "key": "tv_300388_s2_e12",
@@ -1734,10 +1734,10 @@
       "episode": 12,
       "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 12",
       "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-44/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/1ev466t4vvf9_,l,n,h,.urlset/master.m3u8?t=kLWr8nFSiCqxfymRRRAKn36ygcU_kqDaM2ByCTXDHQM&s=1796653501&e=43200&v=47468291&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/1ev466t4vvf9_,l,n,h,.urlset/master.m3u8?t=Pe3TyNfZIkk1VL4emlD612307-XdI_FcThKZwo0l0bA&s=1796683884&e=43200&v=47951711&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:25:03Z"
+      "updated_at": "2026-12-07T22:51:27Z"
     },
     "tv_322280_s1_e1": {
       "key": "tv_322280_s1_e1",
@@ -1749,10 +1749,10 @@
       "episode": 1,
       "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 1",
       "page_url": "https://qeseh.net/clarus/omur-usta-episode-1/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/06ab8yxqkmav_,l,n,h,.urlset/master.m3u8?t=KxKU8AannNCkWSUaY_Nh_AExRVcej3Tl4uLPGXgwMmA&s=1796653516&e=43200&v=47468465&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/06ab8yxqkmav_,l,n,h,.urlset/master.m3u8?t=iNr9_Ugc7yazZyW8EvlfXhZEthBICkKdinivf0Caap4&s=1796683899&e=43200&v=47951995&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:25:19Z"
+      "updated_at": "2026-12-07T22:51:42Z"
     },
     "tv_322280_s1_e2": {
       "key": "tv_322280_s1_e2",
@@ -1764,10 +1764,10 @@
       "episode": 2,
       "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 2",
       "page_url": "https://qeseh.net/clarus/omur-usta-episode-2/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/n0f39rw11xs6_,l,n,h,.urlset/master.m3u8?t=lAxE8rrmQGukZFyOjm4maL-AsRRsGqmaoa-sZGtAAbE&s=1796653532&e=43200&v=47468695&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/n0f39rw11xs6_,l,n,h,.urlset/master.m3u8?t=EQ8y0goymTuccvObY6gEmB5tHz6wELX-N8EFODwRFFk&s=1796683915&e=43200&v=47952247&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:25:34Z"
+      "updated_at": "2026-12-07T22:51:58Z"
     },
     "tv_322280_s1_e3": {
       "key": "tv_322280_s1_e3",
@@ -1779,10 +1779,10 @@
       "episode": 3,
       "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 3",
       "page_url": "https://qeseh.net/clarus/omur-usta-episode-3/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/3fu39dvyycsh_,l,n,h,.urlset/master.m3u8?t=iGhsaxZ4LNv7xhcbP24icuOW5G9-W3wDUq1D5OmPlIw&s=1796653547&e=43200&v=47468893&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/3fu39dvyycsh_,l,n,h,.urlset/master.m3u8?t=nv9e2kQZjcqkj6EizRiiY5oDiY9KURIhgMw1sKEsOtU&s=1796683930&e=43200&v=47952526&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:25:50Z"
+      "updated_at": "2026-12-07T22:52:13Z"
     },
     "tv_322280_s1_e4": {
       "key": "tv_322280_s1_e4",
@@ -1794,10 +1794,10 @@
       "episode": 4,
       "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 4",
       "page_url": "https://qeseh.net/clarus/omur-usta-episode-4/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/k8tnhrtb923i_,l,n,h,.urlset/master.m3u8?t=4XPllRK8QhFs5M7XOJo2RCiS6DxBRVHz_XaC1-l6B-A&s=1796653563&e=43200&v=47469085&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/k8tnhrtb923i_,l,n,h,.urlset/master.m3u8?t=DH8GbPuGWMyKGVM0dhRorUVjylHgsziI4qBvu8-mzl0&s=1796683945&e=43200&v=47952799&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:26:05Z"
+      "updated_at": "2026-12-07T22:52:28Z"
     },
     "tv_322280_s1_e5": {
       "key": "tv_322280_s1_e5",
@@ -1809,10 +1809,10 @@
       "episode": 5,
       "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 5",
       "page_url": "https://qeseh.net/clarus/omur-usta-episode-5/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/u35tyebgnqba_,l,n,h,.urlset/master.m3u8?t=-ejGWrh4v3zN5w7xnAIDOTXSSbmS65zbK1QYW-gMxCs&s=1796653578&e=43200&v=47469278&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/u35tyebgnqba_,l,n,h,.urlset/master.m3u8?t=O_ZtYK8ZOik3Y8hLUwvXv9_KpbDFiS6xX8M9Ue4OI4k&s=1796683961&e=43200&v=47953057&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:26:21Z"
+      "updated_at": "2026-12-07T22:52:44Z"
     },
     "tv_322280_s1_e6": {
       "key": "tv_322280_s1_e6",
@@ -1824,10 +1824,10 @@
       "episode": 6,
       "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 6",
       "page_url": "https://qeseh.net/clarus/omur-usta-episode-6/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/yoc85v5y5pvz_,l,n,h,.urlset/master.m3u8?t=fnt7dW2uD94J9jvHuhPXC4I8BzTqP37D5atx8lY0GKE&s=1796653594&e=43200&v=47469477&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/yoc85v5y5pvz_,l,n,h,.urlset/master.m3u8?t=bHpAd0mwFXh8ti01jd670gE5eUQGpy8xBZlJTskW07g&s=1796683976&e=43200&v=47953324&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:26:37Z"
+      "updated_at": "2026-12-07T22:52:59Z"
     },
     "tv_322280_s1_e7": {
       "key": "tv_322280_s1_e7",
@@ -1839,10 +1839,10 @@
       "episode": 7,
       "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 7",
       "page_url": "https://qeseh.net/clarus/omur-usta-episode-7/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/rlemglh63vx6_,l,n,h,.urlset/master.m3u8?t=-ZRvYt2ohtzDEu1Sd8jsXJZ6kXRHbGZcPlSZX9U3PUE&s=1796653609&e=43200&v=47469669&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/rlemglh63vx6_,l,n,h,.urlset/master.m3u8?t=seLZFiMndJrNHuoCeklb49nnMot5vrNheKMYjLHd21I&s=1796683992&e=43200&v=47953585&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:26:52Z"
+      "updated_at": "2026-12-07T22:53:15Z"
     },
     "tv_322280_s1_e8": {
       "key": "tv_322280_s1_e8",
@@ -1854,10 +1854,10 @@
       "episode": 8,
       "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 8",
       "page_url": "https://qeseh.net/clarus/omur-usta-episode-8/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/n7i5mmmj1n85_,l,n,h,.urlset/master.m3u8?t=1wwKw-dG4yPn-esZKC00KNPTjK7CCnn7UO5e0Z-wMr0&s=1796653625&e=43200&v=47469856&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/n7i5mmmj1n85_,l,n,h,.urlset/master.m3u8?t=geTrnBBf8_BgNYyMqt9xMeiEuNpx7FmPyjAZGJL75YY&s=1796684007&e=43200&v=47953844&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:27:08Z"
+      "updated_at": "2026-12-07T22:53:30Z"
     },
     "tv_322280_s1_e9": {
       "key": "tv_322280_s1_e9",
@@ -1869,10 +1869,10 @@
       "episode": 9,
       "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 9",
       "page_url": "https://qeseh.net/clarus/omur-usta-episode-9/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/wkgmrhkmkevt_,l,n,h,.urlset/master.m3u8?t=Y7hUOJbm0RtYQbfQB0M2CDNjZNzuRWdFAeyf6afRT4U&s=1796653640&e=43200&v=47470039&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/wkgmrhkmkevt_,l,n,h,.urlset/master.m3u8?t=EKUaxdMCmUh48QtbgBiZ2NG-EeTc8FW593LNUryBVzQ&s=1796684022&e=43200&v=47954114&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:27:23Z"
+      "updated_at": "2026-12-07T22:53:45Z"
     },
     "tv_322280_s1_e10": {
       "key": "tv_322280_s1_e10",
@@ -1884,10 +1884,10 @@
       "episode": 10,
       "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 10",
       "page_url": "https://qeseh.net/clarus/omur-usta-episode-10/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/bb8p6jdho3xa_,l,n,h,.urlset/master.m3u8?t=tI8un4JImXsz1mtQ-ioCiDpllTqHd-mw9GPC_S-JyUY&s=1796653656&e=43200&v=47470253&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/bb8p6jdho3xa_,l,n,h,.urlset/master.m3u8?t=uqsxKz5-a87umwIXGhE7t-nQ-zWWoLIbLGQglTxirD8&s=1796684038&e=43200&v=47954364&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:27:39Z"
+      "updated_at": "2026-12-07T22:54:01Z"
     },
     "tv_309328_s1_e1": {
       "key": "tv_309328_s1_e1",
@@ -1899,10 +1899,10 @@
       "episode": 1,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 1",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-1/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/ysauua3vw8g1_,l,n,h,.urlset/master.m3u8?t=tT3JETDxK5PeQK8_qo_cDQXGqzo5Sibjd5Wmcm0ST0w&s=1796643502&e=43200&v=47338692&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/ysauua3vw8g1_,l,n,h,.urlset/master.m3u8?t=oTHl3GyJlt5mIhWVdWbeCSeKTwLVMkpYVjOC_1BM24g&s=1796682189&e=43200&v=47920407&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:38:27Z"
+      "updated_at": "2026-12-07T22:23:12Z"
     },
     "tv_309328_s1_e2": {
       "key": "tv_309328_s1_e2",
@@ -1914,10 +1914,10 @@
       "episode": 2,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 2",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-2/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/znwozpdyzg2c_,l,n,h,.urlset/master.m3u8?t=ZyY52_mPqRPGtv6VuYotUEENkkpV-WefqdWIBJN2oNI&s=1796643520&e=43200&v=47338908&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/znwozpdyzg2c_,l,n,h,.urlset/master.m3u8?t=OMVm7ccAN86fal7q-XDjbVtycWUR4SzcmgCnsywRIls&s=1796682204&e=43200&v=47920680&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:38:43Z"
+      "updated_at": "2026-12-07T22:23:27Z"
     },
     "tv_309328_s1_e3": {
       "key": "tv_309328_s1_e3",
@@ -1929,10 +1929,10 @@
       "episode": 3,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 3",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-3/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/zz77ayfihr94_,l,n,h,.urlset/master.m3u8?t=6mjQlXW7cXZQYJ9t7jeM9Lu--MYXUmC1XHToSqDL7OE&s=1796643535&e=43200&v=47339079&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/zz77ayfihr94_,l,n,h,.urlset/master.m3u8?t=ha7aKyf4Jw20xKnKew6EgtbmJLhax7nW6E6D1ddHlbY&s=1796682220&e=43200&v=47920980&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:38:58Z"
+      "updated_at": "2026-12-07T22:23:43Z"
     },
     "tv_309328_s1_e4": {
       "key": "tv_309328_s1_e4",
@@ -1944,10 +1944,10 @@
       "episode": 4,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 4",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-4/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/qhsbbcw3jbkp_,l,n,h,.urlset/master.m3u8?t=sGUy1MdO49Kj7-sygx31xNT2eQwVKST-Ce8f377WUMU&s=1796643551&e=43200&v=47339269&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/qhsbbcw3jbkp_,l,n,h,.urlset/master.m3u8?t=kCtix7wA6n2QDyexYqvDW4IvK3YXcbRT3n8V9HM6WIE&s=1796682235&e=43200&v=47921268&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:39:14Z"
+      "updated_at": "2026-12-07T22:23:58Z"
     },
     "tv_309328_s1_e5": {
       "key": "tv_309328_s1_e5",
@@ -1959,10 +1959,10 @@
       "episode": 5,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 5",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-5/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/vdv8syh646s5_,l,n,h,.urlset/master.m3u8?t=_yXzNNqmMeaSxYTK9Wj6gKHIsIXdOcyfl1MTYJ4BoO8&s=1796643566&e=43200&v=47339461&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/vdv8syh646s5_,l,n,h,.urlset/master.m3u8?t=G0397ZaDUBax-rXeAK5aMdU03V-lp9jBnJFm4q-lZDY&s=1796682250&e=43200&v=47921595&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:39:29Z"
+      "updated_at": "2026-12-07T22:24:13Z"
     },
     "tv_309328_s1_e6": {
       "key": "tv_309328_s1_e6",
@@ -1974,10 +1974,10 @@
       "episode": 6,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 6",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-6/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/ypgeeoyilbx4_,l,n,h,.urlset/master.m3u8?t=XXSO1RMHayosbzpwyG0RK6d917PyhONDENVNhi8RD2g&s=1796643581&e=43200&v=47339640&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/ypgeeoyilbx4_,l,n,h,.urlset/master.m3u8?t=ot7hE2Nz5hwuABJ8qONDtx9wNvXgtzMRZeQKHRvqKM4&s=1796682266&e=43200&v=47921871&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:39:44Z"
+      "updated_at": "2026-12-07T22:24:29Z"
     },
     "tv_309328_s1_e7": {
       "key": "tv_309328_s1_e7",
@@ -1989,10 +1989,10 @@
       "episode": 7,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 7",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-7/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/ty1pmgiplf8e_,l,n,h,.urlset/master.m3u8?t=2YuCK63o3zfRK1tFRPdjAtagKQY5H3xtVZ8RJ3uSYLE&s=1796643597&e=43200&v=47339831&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/ty1pmgiplf8e_,l,n,h,.urlset/master.m3u8?t=sZvqlNX6BdCVJN-vglY8EUtUNljhmzrxagnZhM_BA9A&s=1796682281&e=43200&v=47922169&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:40:00Z"
+      "updated_at": "2026-12-07T22:24:44Z"
     },
     "tv_309328_s1_e8": {
       "key": "tv_309328_s1_e8",
@@ -2004,10 +2004,10 @@
       "episode": 8,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 8",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-8/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/5ss1jf18csdd_,l,n,h,.urlset/master.m3u8?t=mESSb20za6pINikAioNsMY3nVbrfi7P997utgBf-vjU&s=1796643612&e=43200&v=47340008&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/5ss1jf18csdd_,l,n,h,.urlset/master.m3u8?t=fqjIMKfLbh67SDtVHsND7cTKEXGGxwDvsYFfNUej4Ao&s=1796682297&e=43200&v=47922466&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:40:15Z"
+      "updated_at": "2026-12-07T22:25:00Z"
     },
     "tv_309328_s1_e9": {
       "key": "tv_309328_s1_e9",
@@ -2019,10 +2019,10 @@
       "episode": 9,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 9",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-9/",
-      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/drln3coutd70_,l,n,h,.urlset/master.m3u8?t=SK3ukoqqpoayxY2UDy-JSE7O98xTQIe3lca5yphAENY&s=1796643628&e=43200&v=47340218&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/02/00001/drln3coutd70_,l,n,h,.urlset/master.m3u8?t=Otwdpft8RzJEbd4EU_0gJv3zPaWF5G6z_0rBpvweYbA&s=1796682312&e=43200&v=47922758&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:40:30Z"
+      "updated_at": "2026-12-07T22:25:15Z"
     },
     "tv_309328_s1_e10": {
       "key": "tv_309328_s1_e10",
@@ -2034,10 +2034,10 @@
       "episode": 10,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 10",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-10/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/hlziawd5drw5_,l,n,h,.urlset/master.m3u8?t=UaDKa0Ui8mHDfkzgUjR85UxHJLvoMSs1-Q24JY9H0Q8&s=1796643643&e=43200&v=47340412&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/hlziawd5drw5_,l,n,h,.urlset/master.m3u8?t=O4Rf4NXrUfP-8vFm32q2MI-kywxtDPkIoEQHJavT1Mw&s=1796682328&e=43200&v=47923056&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:40:46Z"
+      "updated_at": "2026-12-07T22:25:31Z"
     },
     "tv_309328_s1_e11": {
       "key": "tv_309328_s1_e11",
@@ -2049,10 +2049,10 @@
       "episode": 11,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 11",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-11/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/jgq2h4yxinlk_,l,n,h,.urlset/master.m3u8?t=1juJCG0cUIS0-G1JjPHvCzOSGXjIvDbogH9s7VJRsi4&s=1796643658&e=43200&v=47340603&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/jgq2h4yxinlk_,l,n,h,.urlset/master.m3u8?t=X3khHfRyqSbsQkWlm7z0Dj50s9ibBxHwHadKbZqlRLM&s=1796682343&e=43200&v=47923336&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:41:01Z"
+      "updated_at": "2026-12-07T22:25:46Z"
     },
     "tv_309328_s1_e12": {
       "key": "tv_309328_s1_e12",
@@ -2064,10 +2064,10 @@
       "episode": 12,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 12",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-12/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/t2nfgpwmjfsd_,l,n,h,.urlset/master.m3u8?t=MjSMt-5WQ1P9txNdPrsq-It-lVJ_pf4Gz-cejJ-brEU&s=1796643674&e=43200&v=47340816&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/04/00001/t2nfgpwmjfsd_,l,n,h,.urlset/master.m3u8?t=7zAeiA9CpkgFyRarChrIGAQUJlVY3PB77_AZrJindhc&s=1796682358&e=43200&v=47923600&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:41:17Z"
+      "updated_at": "2026-12-07T22:26:01Z"
     },
     "tv_309328_s1_e13": {
       "key": "tv_309328_s1_e13",
@@ -2079,10 +2079,10 @@
       "episode": 13,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 13",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-13/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/zgrv4akdux3d_,l,n,h,.urlset/master.m3u8?t=W2fTfeIx0HLfc0_4jCcbu2DdI8JXRGZoSi-qYFIsTkA&s=1796643689&e=43200&v=47341018&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/zgrv4akdux3d_,l,n,h,.urlset/master.m3u8?t=gPakwQrAQvdvER89iawKQyikpYLLtXNF-FfU1_lqW88&s=1796682374&e=43200&v=47923870&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:41:32Z"
+      "updated_at": "2026-12-07T22:26:17Z"
     },
     "tv_309328_s1_e14": {
       "key": "tv_309328_s1_e14",
@@ -2094,10 +2094,10 @@
       "episode": 14,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 14",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-14/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/gqm4xpqedtee_,l,n,h,.urlset/master.m3u8?t=NjTsjh1qJvuV9qxbbjaEV4r-9pkLFf22cI0SHnIs4HA&s=1796643704&e=43200&v=47341203&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/gqm4xpqedtee_,l,n,h,.urlset/master.m3u8?t=GKx2uhhnkrh5vUzfN9z1DFZKqQn63BqLlgB3DhqOlGo&s=1796682389&e=43200&v=47924150&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:41:47Z"
+      "updated_at": "2026-12-07T22:26:32Z"
     },
     "tv_309328_s1_e15": {
       "key": "tv_309328_s1_e15",
@@ -2109,10 +2109,10 @@
       "episode": 15,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 15",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-15/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/jn1wcf1nubkv_,l,n,h,.urlset/master.m3u8?t=fXXePIyviMFlfiWHKjpYyC_e8ARPFoXtuoMpoMTxKsQ&s=1796643720&e=43200&v=47341419&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/jn1wcf1nubkv_,l,n,h,.urlset/master.m3u8?t=dUbLtf3RI-2720Xz0AtcXiSjPabZLmqpT9L4oJt908o&s=1796682404&e=43200&v=47924471&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:42:03Z"
+      "updated_at": "2026-12-07T22:26:47Z"
     },
     "tv_309328_s1_e16": {
       "key": "tv_309328_s1_e16",
@@ -2124,10 +2124,10 @@
       "episode": 16,
       "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 16",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-16/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/84t6ht4hrkwk_,l,n,h,.urlset/master.m3u8?t=LHK1EwABMEOYAnk1QecOVcxmnVoBm3aP1PaysUJXWwI&s=1796643735&e=43200&v=47341619&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/84t6ht4hrkwk_,l,n,h,.urlset/master.m3u8?t=cEul9FlAMxlXZat-sqGiKc0j97MjXrnmcg8P6g_KBiE&s=1796682420&e=43200&v=47924736&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:42:18Z"
+      "updated_at": "2026-12-07T22:27:03Z"
     },
     "tv_309328_s2_e1": {
       "key": "tv_309328_s2_e1",
@@ -2139,10 +2139,10 @@
       "episode": 1,
       "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 1",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-17/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/pzzjmcelj3vy_,l,n,h,.urlset/master.m3u8?t=kOmjXldx7n3Z120oKV2TsKBwuLWWcknbNk6SlUO_smA&s=1796643751&e=43200&v=47341818&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/pzzjmcelj3vy_,l,n,h,.urlset/master.m3u8?t=cpMyf-MlvA6ckgBwqE-CXpbtVvJNXflDAV7ftQAN9Sk&s=1796682435&e=43200&v=47925065&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:42:34Z"
+      "updated_at": "2026-12-07T22:27:18Z"
     },
     "tv_309328_s2_e2": {
       "key": "tv_309328_s2_e2",
@@ -2154,10 +2154,10 @@
       "episode": 2,
       "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 2",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-18/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/rgrg8k97elqn_,l,n,h,.urlset/master.m3u8?t=BHZlYzHd51eYtgA9mgORYgvsDBbP1bJdRYxS9JoqVVY&s=1796643766&e=43200&v=47341981&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/rgrg8k97elqn_,l,n,h,.urlset/master.m3u8?t=hWb3Ec9Tmwpo2d7_xwcKWszScjOfCM4EPy8EzO4JdHk&s=1796682451&e=43200&v=47925368&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:42:49Z"
+      "updated_at": "2026-12-07T22:27:34Z"
     },
     "tv_309328_s2_e3": {
       "key": "tv_309328_s2_e3",
@@ -2169,10 +2169,10 @@
       "episode": 3,
       "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 3",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-19/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/v3t6nvpl9y74_,l,n,h,.urlset/master.m3u8?t=rDaEvAhkQhteRS0ZR1HIARxohXWsuEdLYfryYFv8StM&s=1796643782&e=43200&v=47342140&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/v3t6nvpl9y74_,l,n,h,.urlset/master.m3u8?t=i_dZOUqYfkpTWhp9UqYMqKjbQ03565c9N_RcCf-nz_M&s=1796682466&e=43200&v=47925654&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:43:05Z"
+      "updated_at": "2026-12-07T22:27:49Z"
     },
     "tv_309328_s2_e4": {
       "key": "tv_309328_s2_e4",
@@ -2184,10 +2184,10 @@
       "episode": 4,
       "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 4",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-20/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/ydl9mz1vqxiq_,l,n,h,.urlset/master.m3u8?t=yUP1YLWepeUtUiNY1ZQdNGxr5PFVD6ld3tCgID2PbnA&s=1796643797&e=43200&v=47342330&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/ydl9mz1vqxiq_,l,n,h,.urlset/master.m3u8?t=WXm-wpA9pSQ8fZmNXsGxxAx8NnK9xasWjWQLlDdlYkk&s=1796682481&e=43200&v=47925941&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:43:20Z"
+      "updated_at": "2026-12-07T22:28:04Z"
     },
     "tv_309328_s2_e5": {
       "key": "tv_309328_s2_e5",
@@ -2199,10 +2199,10 @@
       "episode": 5,
       "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 5",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-21/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/kq3n2qbqefta_,l,n,h,.urlset/master.m3u8?t=_zFmpXlLIWFXCcAKyPA-y54FHknSrMUDE1ZYQM8vWZg&s=1796643812&e=43200&v=47342561&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/kq3n2qbqefta_,l,n,h,.urlset/master.m3u8?t=RAs4I2DEWshrPTB1cqYu3b3V1136zfWvi8bHfxV0zbg&s=1796682497&e=43200&v=47926249&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:43:35Z"
+      "updated_at": "2026-12-07T22:28:20Z"
     },
     "tv_309328_s2_e6": {
       "key": "tv_309328_s2_e6",
@@ -2214,10 +2214,10 @@
       "episode": 6,
       "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 6",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-22/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/63yqqibqlk16_,l,n,h,.urlset/master.m3u8?t=PDJgf_i3cvz_pKgDvljaVNnxcJ_CJOlhgLliml4wzJg&s=1796643828&e=43200&v=47342782&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/63yqqibqlk16_,l,n,h,.urlset/master.m3u8?t=0Tfv5Pdj8s6apEjr7qeFDnuxpP9gYDXSOJnKJefV4jA&s=1796682512&e=43200&v=47926520&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:43:51Z"
+      "updated_at": "2026-12-07T22:28:35Z"
     },
     "tv_309328_s2_e7": {
       "key": "tv_309328_s2_e7",
@@ -2229,10 +2229,10 @@
       "episode": 7,
       "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 7",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-23/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/ketw5ei4ijjg_,l,n,h,.urlset/master.m3u8?t=0L1AgFzEvbmHxRvYPnaGmHT_kqF3Ej5jnm6kV08eSoc&s=1796643843&e=43200&v=47342992&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/ketw5ei4ijjg_,l,n,h,.urlset/master.m3u8?t=c_gnsFVNtydVdYi-cZdixo_BDUaPu7Lptv1TppvRMQU&s=1796682528&e=43200&v=47926828&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:44:06Z"
+      "updated_at": "2026-12-07T22:28:51Z"
     },
     "tv_309328_s2_e8": {
       "key": "tv_309328_s2_e8",
@@ -2244,10 +2244,10 @@
       "episode": 8,
       "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 8",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-24/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/mt85ps0f0ijh_,l,n,h,.urlset/master.m3u8?t=Qo3uwAPNgwPmRUSFRzCowVuSFFVjr9jAUrtEifSzhao&s=1796643859&e=43200&v=47343205&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/mt85ps0f0ijh_,l,n,h,.urlset/master.m3u8?t=J3pF8l-B-wuaG5BalKg-UT7DYKBBnM0l7LbpqcH9nq8&s=1796682543&e=43200&v=47927104&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:44:21Z"
+      "updated_at": "2026-12-07T22:29:06Z"
     },
     "tv_309328_s2_e9": {
       "key": "tv_309328_s2_e9",
@@ -2259,10 +2259,10 @@
       "episode": 9,
       "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 9",
       "page_url": "https://qeseh.net/clarus/yeralti-episode-25/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/1edov4pm9pzu_,l,n,h,.urlset/master.m3u8?t=me2ridXEdESeo2OqAwFroUZeSzp754vYcj8HSIJjvCM&s=1796643874&e=43200&v=47343408&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/1edov4pm9pzu_,l,n,h,.urlset/master.m3u8?t=-l7gikD0IufV1tfIEarWMEfw3ICwT0cgfiyIsCXlJts&s=1796682558&e=43200&v=47927378&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T11:44:37Z"
+      "updated_at": "2026-12-07T22:29:21Z"
     },
     "tv_330784_s1_e1": {
       "key": "tv_330784_s1_e1",
@@ -2274,10 +2274,10 @@
       "episode": 1,
       "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 1",
       "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-1/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/he3wn5z97eqm_,l,n,h,.urlset/master.m3u8?t=XluWpBO_9d382jWhTvniWGR6c_-lHYM3a6Lsgw5BPmw&s=1796653672&e=43200&v=47470475&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/02/00001/he3wn5z97eqm_,l,n,h,.urlset/master.m3u8?t=gh6ySZ0z91kSoPYz2trwtBkyIh4pIm7C3aX9LBeTTJ4&s=1796684053&e=43200&v=47954602&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:27:54Z"
+      "updated_at": "2026-12-07T22:54:16Z"
     },
     "tv_330784_s1_e2": {
       "key": "tv_330784_s1_e2",
@@ -2289,10 +2289,10 @@
       "episode": 2,
       "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 2",
       "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-2/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/svb9e3l846ob_,l,n,h,.urlset/master.m3u8?t=fnRELyYHKm_iyhTCOhbNc4gVfvhlLc51DXr1U7A77Gk&s=1796653687&e=43200&v=47470674&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/svb9e3l846ob_,l,n,h,.urlset/master.m3u8?t=fVcSBHwnY_zrzKpwq5ZpMZnmfIrPC7sj3AeyCTD2ejg&s=1796684069&e=43200&v=47954855&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:28:10Z"
+      "updated_at": "2026-12-07T22:54:32Z"
     },
     "tv_330784_s1_e3": {
       "key": "tv_330784_s1_e3",
@@ -2304,10 +2304,10 @@
       "episode": 3,
       "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 3",
       "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-3/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/57t4ljl0wupa_,l,n,h,.urlset/master.m3u8?t=WSjegrV7jaEjjzntmvkoeEi-w-NkKbLojeBiZeVgppg&s=1796653703&e=43200&v=47470855&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/57t4ljl0wupa_,l,n,h,.urlset/master.m3u8?t=jSulYVXqf0v9jLx-0vDH5tjvGe010CFheICBjjILGJU&s=1796684084&e=43200&v=47955104&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:28:26Z"
+      "updated_at": "2026-12-07T22:54:47Z"
     },
     "tv_330784_s1_e4": {
       "key": "tv_330784_s1_e4",
@@ -2319,10 +2319,10 @@
       "episode": 4,
       "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 4",
       "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-4/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/5uwkr4lsj6ey_,l,n,h,.urlset/master.m3u8?t=WT26pnnkM0sbHRQV3CTh0ehWZv3uer8lgHkqdbYdtn0&s=1796653718&e=43200&v=47471034&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/02/00001/5uwkr4lsj6ey_,l,n,h,.urlset/master.m3u8?t=GBpLL5zpHzYS4OJJfo4ymaeyYCGZrwq2ALJS9vDXFI0&s=1796684099&e=43200&v=47955343&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:28:41Z"
+      "updated_at": "2026-12-07T22:55:02Z"
     },
     "tv_330784_s1_e5": {
       "key": "tv_330784_s1_e5",
@@ -2334,10 +2334,10 @@
       "episode": 5,
       "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 5",
       "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-5/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/huk6h6nqjpln_,l,n,h,.urlset/master.m3u8?t=QTP_G6Ja9_QTs9bbO2dH6hzKkfMbTpTbiK65FgjXclo&s=1796653734&e=43200&v=47471220&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/huk6h6nqjpln_,l,n,h,.urlset/master.m3u8?t=-lQSTvN_apbjlQg8hWf0jfBbCoYxckUdtQG_rNOdsIc&s=1796684115&e=43200&v=47955561&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:28:57Z"
+      "updated_at": "2026-12-07T22:55:18Z"
     },
     "tv_330784_s1_e6": {
       "key": "tv_330784_s1_e6",
@@ -2349,10 +2349,10 @@
       "episode": 6,
       "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 6",
       "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-6/",
-      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/l5agtt92pdm0_,l,n,h,.urlset/master.m3u8?t=gS3cVJwnCB5zQeBVTZdZre6hCUd251dJcVw_FusrRf0&s=1796653749&e=43200&v=47471414&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/02/00001/l5agtt92pdm0_,l,n,h,.urlset/master.m3u8?t=FLx_V6ci7eDGpao8SGVtUbzSLvUbnwR-LRxL60yNgNI&s=1796684130&e=43200&v=47955821&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:29:12Z"
+      "updated_at": "2026-12-07T22:55:33Z"
     },
     "tv_330784_s1_e7": {
       "key": "tv_330784_s1_e7",
@@ -2364,10 +2364,10 @@
       "episode": 7,
       "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 7",
       "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-7/",
-      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/01/00001/v04zntu0e133_,l,n,h,.urlset/master.m3u8?t=Kc0CfvOKM3GqJmELCC0Vb7ooAklAQ6c2bcrg_m_BFeI&s=1796653765&e=43200&v=47471601&i=0.0&sp=0",
+      "direct_url": "https://trkarb-plus2-xcr.artrk.online/hls2/01/00001/v04zntu0e133_,l,n,h,.urlset/master.m3u8?t=FhpfU1clmbjHX7F7uYF36__R6v3QxH_o6kAQ3kIkJFY&s=1796684146&e=43200&v=47956098&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:29:28Z"
+      "updated_at": "2026-12-07T22:55:49Z"
     },
     "tv_330784_s1_e8": {
       "key": "tv_330784_s1_e8",
@@ -2379,10 +2379,10 @@
       "episode": 8,
       "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 8",
       "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-8/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/ythbnccwjqvs_,l,n,h,.urlset/master.m3u8?t=Tj1xy-IkIO7VcH8xgMxHRmXUatotwyXDX1w2FkCuDAA&s=1796653780&e=43200&v=47471785&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/ythbnccwjqvs_,l,n,h,.urlset/master.m3u8?t=O6VyzfIRvU_d2jzgQ7gnYIsh1KRqCrdhVBefBDLTx1M&s=1796684161&e=43200&v=47956341&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:29:43Z"
+      "updated_at": "2026-12-07T22:56:04Z"
     },
     "tv_330784_s1_e9": {
       "key": "tv_330784_s1_e9",
@@ -2394,10 +2394,10 @@
       "episode": 9,
       "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 9",
       "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-9/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/yfswfdmpflh7_,l,n,h,.urlset/master.m3u8?t=2iZU6UPttVIR5j6XowXZsu5lZIMXa51DOJUETu3Ujhg&s=1796653796&e=43200&v=47471989&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/yfswfdmpflh7_,l,n,h,.urlset/master.m3u8?t=LCv4mUzwiaT3naYfhF09ZHF6ikkSKy0p10YG4tFEjLI&s=1796684176&e=43200&v=47956609&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:29:59Z"
+      "updated_at": "2026-12-07T22:56:19Z"
     },
     "tv_330784_s1_e10": {
       "key": "tv_330784_s1_e10",
@@ -2409,10 +2409,10 @@
       "episode": 10,
       "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 10",
       "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-10/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/9v9qxsvqbre0_,l,n,h,.urlset/master.m3u8?t=ooO6-allX__5lWoIVWgHoz47-blMaVYSXFNwdZr_rc4&s=1796653811&e=43200&v=47472198&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/9v9qxsvqbre0_,l,n,h,.urlset/master.m3u8?t=hTuZFdQXjXffrqXfhzbeGQ1UW2kqojAZEmqOC34wR8E&s=1796684192&e=43200&v=47956846&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:30:14Z"
+      "updated_at": "2026-12-07T22:56:35Z"
     },
     "tv_330784_s1_e11": {
       "key": "tv_330784_s1_e11",
@@ -2424,10 +2424,10 @@
       "episode": 11,
       "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 11",
       "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-11/",
-      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/i0cs1121ki1x_,l,n,h,.urlset/master.m3u8?t=uL_LIB8NcV5CgbSQ6SgjexHc_Bu-iPLAJldzfoK7YKY&s=1796653827&e=43200&v=47472373&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/i0cs1121ki1x_,l,n,h,.urlset/master.m3u8?t=_rXVRqQTtEjnRSbJCGYUq6cBawJHXHgeAnQ7r0InRuA&s=1796684207&e=43200&v=47957125&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:30:30Z"
+      "updated_at": "2026-12-07T22:56:50Z"
     },
     "tv_330784_s1_e12": {
       "key": "tv_330784_s1_e12",
@@ -2439,10 +2439,10 @@
       "episode": 12,
       "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 12",
       "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-12/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/vzrib35v0rjp_,l,n,h,.urlset/master.m3u8?t=YPoNSYjkR6esJDaAbG12RDXGY2bhHeoz5V9GxmwHuSw&s=1796653842&e=43200&v=47472568&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/vzrib35v0rjp_,l,n,h,.urlset/master.m3u8?t=5zMVScy5Oft5aYJ7a8JyvQ3mfLACC-bjUxaWJCU6QPM&s=1796684222&e=43200&v=47957403&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:30:45Z"
+      "updated_at": "2026-12-07T22:57:05Z"
     },
     "tv_330784_s1_e13": {
       "key": "tv_330784_s1_e13",
@@ -2454,10 +2454,10 @@
       "episode": 13,
       "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 13",
       "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-13/",
-      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/xmr0wm8jyz6l_,l,n,h,.urlset/master.m3u8?t=XKseU5_zL4RNZYqF-cw7Lcc0fnZQyYUhTDYHzG5l0gM&s=1796653858&e=43200&v=47472741&i=0.0&sp=0",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/xmr0wm8jyz6l_,l,n,h,.urlset/master.m3u8?t=X_99Tn2Rluea26FXxWlw9Xk6pjH75WI96PG3Pk2sH7s&s=1796684238&e=43200&v=47957676&i=0.0&sp=0",
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
-      "updated_at": "2026-12-07T14:31:01Z"
+      "updated_at": "2026-12-07T22:57:21Z"
     },
     "tv_309165_s1_e1": {
       "key": "tv_309165_s1_e1",
