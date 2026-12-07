@@ -1,0 +1,99 @@
+name: Batch Extract Fast Links
+
+# المسلسلات ذات الروابط القصيرة (okprimeone: ساعتان) تُستخرج كل ساعة
+# وتُدفع إلى channels/links_fast.json بشكل منفصل عن links.json
+
+on:
+  workflow_dispatch:
+    inputs:
+      tmdb_ids:
+        description: "أرقام TMDB مفصولة بفواصل"
+        required: false
+        default: "336153,309165,307825,76456"
+        type: string
+      max_minutes:
+        description: "الحد الزمني للدفعة بالدقائق"
+        required: false
+        default: "55"
+        type: string
+  schedule:
+    - cron: "5 * * * *"
+
+permissions:
+  contents: write
+
+# مجموعة تزامن مستقلة عن batch-extract
+concurrency:
+  group: batch-extract-fast
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f tools/requirements.txt ]; then
+            pip install -r tools/requirements.txt
+          else
+            pip install playwright
+          fi
+          python -m playwright install --with-deps chromium
+
+      - name: Run fast extractor
+        env:
+          PYTHONPATH: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          IDS="${{ inputs.tmdb_ids || '336153,309165,307825,76456' }}"
+          MAX_MINS="${{ inputs.max_minutes || '55' }}"
+
+          # --safety-minutes 100: الرابط عمره ساعتان، فيُعاد استخراج أي رابط عمره أكبر من 20 دقيقة
+          # والترتيب بالأقدم انتهاءً أولاً، فلا يتجمد آخر القائمة إن توقفت الدفعة مبكراً
+          python tools/batch_extract.py \
+            --input channels/extract_list.json \
+            --series-input channels/series_list.json \
+            --output channels/links_fast.json \
+            --tmdb "$IDS" \
+            --safety-minutes 100 \
+            --skip-alive-check \
+            --push-every 10 \
+            --max-minutes "$MAX_MINS"
+
+      - name: Commit and push result
+        if: always()
+        run: |
+          OUT_FILE="channels/links_fast.json"
+          if [ ! -f "$OUT_FILE" ]; then
+            echo "لا يوجد ملف إخراج للحفظ."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT_FILE"
+          if git diff --staged --quiet; then
+            echo "لا توجد تغييرات جديدة للحفظ."
+            exit 0
+          fi
+          git commit -m "Update fast direct links"
+          for i in 1 2 3; do
+            if git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }}; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 3))
+          done
+          echo "فشل الدفع بعد 3 محاولات"
+          exit 1
