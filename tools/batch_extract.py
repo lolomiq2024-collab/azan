@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -133,7 +134,7 @@ def link_expiry_ts(entry: dict, default_ttl: float):
       1) s + e   : s = وقت التوقيع، e = المدة بالثواني (مثل trkarb...artrk.online)
       2) expires / exp / e : وقت انتهاء مطلق
       3) X-Amz-Date + X-Amz-Expires
-      4) tms (روابط dimakids) + المدة الافتراضية
+      4) tms : وقت انتهاء مطلق (روابط foupix)
       5) وجود tkn / token / sig ... بدون وقت صريح: updated_at + المدة الافتراضية
     """
     url = entry.get("direct_url") or ""
@@ -161,11 +162,10 @@ def link_expiry_ts(entry: dict, default_ttl: float):
         except Exception:
             pass
 
+    # روابط foupix: tms = وقت الانتهاء المطلق (tms - v = 21600 ثانية = 6 ساعات)
     tms = as_num("tms")
     if tms and tms > EPOCH_MIN:
-        if tms > 100_000_000_000:  # ميلي ثانية
-            tms //= 1000
-        return tms + default_ttl
+        return tms // 1000 if tms > 100_000_000_000 else tms
 
     if any(k in q for k in TEMP_KEYS):
         base = _parse_iso(entry.get("updated_at", ""))
@@ -362,13 +362,51 @@ def save_output_file(output_path: str, results: dict[str, dict]):
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
 
-def build_tasks(movies_data: list, series_data: list, target_tmdb: str = "") -> list[dict]:
+def parse_ids(value) -> set[str]:
+    """يحوّل "1,2; 3" إلى {"1","2","3"}."""
+    return {x.strip() for x in str(value or "").replace(";", ",").split(",") if x.strip()}
+
+
+def git_publish(path: str, message: str, retries: int = 3) -> bool:
+    """
+    يدفع ملفاً واحداً إلى الفرع الحالي أثناء التشغيل (دفع دوري).
+    يعيد المحاولة مع pull --rebase، ولا يلمس غير هذا الملف.
+    """
+    branch = os.environ.get("GITHUB_REF_NAME") or "main"
+
+    def run(*args):
+        return subprocess.run(args, capture_output=True, text=True)
+
+    run("git", "add", path)
+    if run("git", "diff", "--staged", "--quiet").returncode == 0:
+        return True  # لا تغييرات
+    commit = run("git", "commit", "-m", message)
+    if commit.returncode != 0:
+        print(f"    [git] فشل commit: {commit.stderr.strip()[:120]}", flush=True)
+        return False
+    for attempt in range(1, retries + 1):
+        pull = run("git", "pull", "--rebase", "origin", branch)
+        if pull.returncode != 0:
+            run("git", "rebase", "--abort")
+            print(f"    [git] فشل rebase (محاولة {attempt}): {pull.stderr.strip()[:120]}", flush=True)
+        else:
+            push = run("git", "push", "origin", f"HEAD:{branch}")
+            if push.returncode == 0:
+                print(f"    [git] تم دفع {path}", flush=True)
+                return True
+            print(f"    [git] فشل push (محاولة {attempt}): {push.stderr.strip()[:120]}", flush=True)
+        time.sleep(3 * attempt)
+    return False
+
+
+def build_tasks(movies_data: list, series_data: list, target_tmdb: str = "", exclude_tmdb: str = "") -> list[dict]:
     tasks = []
-    target_tmdb = str(target_tmdb or "").strip()
+    include = parse_ids(target_tmdb)
+    exclude = parse_ids(exclude_tmdb)
 
     for m in movies_data or []:
         tmdb = str(m.get("tmdb", "")).strip()
-        if not tmdb or (target_tmdb and tmdb != target_tmdb):
+        if not tmdb or (include and tmdb not in include) or tmdb in exclude:
             continue
         page_url = (m.get("url") or m.get("page_url") or "").strip()
         if not page_url:
@@ -385,7 +423,7 @@ def build_tasks(movies_data: list, series_data: list, target_tmdb: str = "") -> 
 
     for s in series_data or []:
         tmdb = str(s.get("tmdb", "")).strip()
-        if not tmdb or (target_tmdb and tmdb != target_tmdb):
+        if not tmdb or (include and tmdb not in include) or tmdb in exclude:
             continue
         series_title = s.get("title", "")
         for season in s.get("seasons") or []:
@@ -441,7 +479,14 @@ def main():
     )
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--force", action="store_true")
-    parser.add_argument("--tmdb", default="")
+    parser.add_argument("--tmdb", default="", help="رقم TMDB واحد أو عدة أرقام مفصولة بفواصل")
+    parser.add_argument("--exclude-tmdb", default="", help="أرقام TMDB تُستثنى من هذا التشغيل (مفصولة بفواصل)")
+    parser.add_argument(
+        "--push-every",
+        type=int,
+        default=0,
+        help="ادفع ملف الإخراج إلى git كل N عنصر أثناء التشغيل (0 = لا دفع دوري)",
+    )
     args = parser.parse_args()
 
     start_monotonic = time.monotonic()
@@ -462,7 +507,7 @@ def main():
                 k: v for k, v in existing_raw.items() if isinstance(v, dict) and "direct_url" in v
             }
 
-    tasks = build_tasks(movies_data, series_data, target_tmdb=args.tmdb)
+    tasks = build_tasks(movies_data, series_data, target_tmdb=args.tmdb, exclude_tmdb=args.exclude_tmdb)
     print(f"إجمالي العناصر المطلوب معالجتها: {len(tasks)}", flush=True)
 
     results: dict[str, dict] = dict(existing_items)
@@ -576,6 +621,9 @@ def main():
 
                 if idx % 3 == 0 or idx == len(pending_browser_tasks):
                     save_output_file(args.output, results)
+                if args.push_every and idx % args.push_every == 0:
+                    save_output_file(args.output, results)
+                    git_publish(args.output, f"Update {os.path.basename(args.output)} ({idx}/{len(pending_browser_tasks)})")
 
             browser.close()
 
