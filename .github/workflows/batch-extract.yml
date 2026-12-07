@@ -19,9 +19,14 @@ on:
         default: "channels/links.json"
         type: string
       tmdb_only:
-        description: "اختياري: رقم TMDB لفيلم أو مسلسل واحد للاختبار السريع"
+        description: "اختياري: رقم TMDB لفيلم أو مسلسل واحد (أو عدة أرقام مفصولة بفواصل) للاختبار السريع"
         required: false
         default: ""
+        type: string
+      exclude_tmdb:
+        description: "أرقام TMDB المستثناة (تُعالَج في workflow السريع links_fast.json)"
+        required: false
+        default: "336153,309165,307825,76456"
         type: string
       batch_limit:
         description: "اختياري: أقصى عدد للعناصر في الدفعة الواحدة (0 = بلا حد، يعتمد على max_minutes)"
@@ -34,7 +39,7 @@ on:
         default: "150"
         type: string
       skip_alive_check:
-        description: "تخطي فحص صلاحية الروابط القديمة لتسريع الاستئناف"
+        description: "تخطي الفحص الشبكي للروابط الدائمة (فحص انتهاء الروابط المؤقتة يعمل دائماً)"
         required: false
         default: true
         type: boolean
@@ -55,8 +60,8 @@ on:
         type: boolean
 
   schedule:
-    # يعمل تلقائياً كل 4 ساعات
-    - cron: "15 */4 * * *"
+    # يعمل تلقائياً كل 7 ساعات (الروابط صالحة 12 ساعة)
+    - cron: "15 */7 * * *"
 
   push:
     branches:
@@ -109,8 +114,14 @@ jobs:
           WAIT_SEC="${{ inputs.wait_seconds || '5' }}"
           BATCH_LIMIT="${{ inputs.batch_limit || '0' }}"
           MAX_MINS="${{ inputs.max_minutes || '150' }}"
+          EXCLUDE="${{ inputs.exclude_tmdb || '336153,309165,307825,76456' }}"
 
-          EXTRA=""
+          # --safety-minutes 480: الدورة كل 7 ساعات والرابط صالح 12 ساعة،
+          # فيُجدَّد كل رابط مؤقت في كل دورة ولا يبلغ عمره 12 ساعة قبل الدورة التالية
+          EXTRA="--safety-minutes 480"
+          if [ -n "$EXCLUDE" ]; then
+            EXTRA="$EXTRA --exclude-tmdb $EXCLUDE"
+          fi
           USE_BROWSER="${{ inputs.use_browser }}"
           if [ "$USE_BROWSER" = "false" ]; then
             EXTRA="$EXTRA --no-browser"
@@ -159,8 +170,15 @@ jobs:
           git add "$OUT_FILE"
           if git diff --staged --quiet; then
             echo "لا توجد تغييرات جديدة للحفظ."
-          else
-            git commit -m "Update extracted direct links"
-            git pull --rebase origin ${{ github.ref_name }}
-            git push origin HEAD:${{ github.ref_name }}
+            exit 0
           fi
+          git commit -m "Update extracted direct links"
+          for i in 1 2 3; do
+            if git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }}; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 3))
+          done
+          echo "فشل الدفع بعد 3 محاولات"
+          exit 1
