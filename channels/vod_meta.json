@@ -9,16 +9,6 @@
     "title": "أفنجرز: ظهور دكتور دووم",
     "year": "2026"
   },
-  "movie:10378": {
-    "genres": "رسوم متحركة، كوميديا، عائلي",
-    "overview": "حياة أرنب كبير عندما يلتقي بثلاثة قوارض متنمرة: فرانك، ورينكي، وجاميرا. تُسلي القوارض نفسها بمضايقة المخلوقات العاجزة برمي الفواكه والمكسرات والصخور عليها. بعد موت اثنتين من فراشات باني المفضلة، وهجوم شرس على أرنب كبير نفسه، يتخلى أرنب كبيرعن لطفه ويضع خطة معقدة للانتقام.",
-    "poster": "https://image.tmdb.org/t/p/w500/8PhHEigs5ziWFmSjNbZEHibUWvQ.jpg",
-    "rating": "6.5",
-    "runtime": 8,
-    "seasons": 0,
-    "title": "أرنب كبير",
-    "year": "2008"
-  },
   "movie:1084244": {
     "genres": "رسوم متحركة، عائلي، كوميديا، مغامرة",
     "overview": "عندما تحصل \"بوني\" على جهاز \"ليلي باد\" اللوحي كهدية وتنجذب إليه بشكلٍ كبير، يجد \"وودي\" و\"باز\" و\"جيسي\" وبقية الألعاب أنفسهم أمام تحدٍ غير مسبوق، إذ تصبح مهمتهم في لفت انتباهها أصعب من أي وقت مضى، بينما يواجهون تهديدًا جديدًا يهدد عالم اللعب الذي اعتادوا عليه.",
@@ -69,16 +59,6 @@
     "title": "تاد والمصباح السحري",
     "year": "2026"
   },
-  "movie:1197989": {
-    "genres": "كوميديا، دراما",
-    "overview": "تضطر الظروف الشاب ماجد إلى تغيير حياته من الرفاهية إلى الانتقال من مدرسته الخاصة إلى مدرسة حكومية. مع مرور الوقت، يكتسب احترام زملائه بفضل مهاراته الاستثنائية في لعبة كرة القدم. ينضم إلى فريق المدرسة في مسابقة بهدف الفوز بجائزة كبيرة.",
-    "poster": "https://image.tmdb.org/t/p/w500/axSYk7WkvRgVdNFWgzgV4CLn7qA.jpg",
-    "rating": "6.8",
-    "runtime": 117,
-    "seasons": 0,
-    "title": "الحريفة",
-    "year": "2024"
-  },
   "movie:1228834": {
     "genres": "حركة، إثارة",
     "overview": "بعد أن خاب أملهم بنهاية الحرب في أفغانستان، تنطلق مجموعة من العملاء السابقين في الاستخبارات المركزية، ممن فقدوا سمعتهم وأنهكتهم الحروب، إلى طهران لتنفيذ عملية قد تغيّر حياتهم إلى الأبد.",
@@ -98,6 +78,26 @@
     "seasons": 0,
     "title": "الخطاة",
     "year": "2025"
+  },
+  "movie:1244523": {
+    "genres": "مغامرة، رعب، إثارة",
+    "overview": "في رحلة إنسانية عبر غابات الأمازون المطيرة، يكتشف فريق من الأطباء الشبان أن وجودهم لم يكن مرحبًا به من الجميع، إذ يلفت وصولهم انتباه مفترس قديم يسيطر على البر والماء معًا. فيتحول عملهم الطبي إلى صراع يائس من أجل البقاء على ضفاف نهر برازيلي ناءٍ.",
+    "poster": "https://image.tmdb.org/t/p/w500/tENVMxKvOkslv8kagVNdIEQ13RT.jpg",
+    "rating": "5.9",
+    "runtime": 103,
+    "seasons": 0,
+    "title": "Beware Boiúna",
+    "year": "2026"
+  },
+  "movie:1255833": {
+    "genres": "إثارة",
+    "overview": "بعد وفاة والده، يغوص شاب قبالة سواحل كاليفورنيا بحثًا عن رفاته، فيبتلعه حوت عنبر ضخم. وبينما يقبع في جوفه ولم يبقَ في خزانه سوى ساعة من الأكسجين، يدرك أن الدروس التي علّمه إياها والده قد تكون مفتاح نجاته.",
+    "poster": "https://image.tmdb.org/t/p/w500/cCCYjrJZp1pVs0p9DyDHII7iIdS.jpg",
+    "rating": "7.2",
+    "runtime": 106,
+    "seasons": 0,
+    "title": "سقوط الحوت",
+    "year": "2026"
   },
   "movie:1263337": {
     "genres": "مغامرة، إثارة",
@@ -133,7 +133,7 @@
     "genres": "حركة، كوميديا",
     "overview": "تتمحور الأحداث حول (خالد العزازي)، عميل الإنتربول، الذي يجد نفسه مضطرًا للتعاون مع (غالي أبو داود)، أحد أعضاء عصابة (الكلاب السبعة)، في مهمة مشتركة لمكافحة تجارة المخدرات، مما يضعهما في مواجهة سلسلة من الأزمات المعقدة.",
     "poster": "https://image.tmdb.org/t/p/w500/sqtFKaktHBb52pR3jygsjDAPJ1o.jpg",
-    "rating": "5.3",
+    "rating": "5.4",
     "runtime": 123,
     "seasons": 0,
     "title": "الكلاب السبعة",
@@ -159,14 +159,44 @@
     "title": "الأوديسة",
     "year": "2026"
   },
+  "movie:1376400": {
+    "genres": "رعب، إثارة",
+    "overview": "يجد سكان مجمع سكني أنفسهم في مواجهة غزو مميت من العناكب، ويبدو أن مدير المبنى الداهية هو أملهم الوحيد في النجاة.",
+    "poster": "https://image.tmdb.org/t/p/w500/lNXeEpg4yLSRwXwOeR5lbPgwbqL.jpg",
+    "rating": "6.2",
+    "runtime": 80,
+    "seasons": 0,
+    "title": "Crawlers",
+    "year": "2026"
+  },
   "movie:1400940": {
     "genres": "رعب، إثارة، خيال علمي",
     "overview": "يصعد \"مات هايغن\" بسرعة مذهلة من طفل شوارع في مدينة غوثام إلى نجم سينمائي لامع في هوليوود، لكن مسيرته تنتهي بشكل مأساوي عندما تتسبب أفعال أحد زعماء الجريمة المحليين في تشويه وجهه بشكل مروّع. وبعد أن يتخلى عنه فريقه ويجد نفسه بلا أي شيء، يلجأ مات إلى علاج متطور بتقنيات حديثة يعيده بأعجوبة إلى هيئته السابقة... لكنه يُحدث أيضًا تأثيرًا غير متوقع على قدرته على التمييز بين الواقع والخيال، ليدخل في دوامة مدمرة من الانتقام الأعمى الذي يلتهم كل شيء في طريقه.",
     "poster": "https://image.tmdb.org/t/p/w500/4r5H5jVJoEDf5sakGeOTQ9jMsxZ.jpg",
-    "rating": "7.6",
+    "rating": "7.7",
     "runtime": 109,
     "seasons": 0,
     "title": "كلايفيس",
+    "year": "2026"
+  },
+  "movie:1473878": {
+    "genres": "رعب",
+    "overview": "Aboard a high-speed train, a nun who has lost her faith must perform her first exorcism on a possessed passenger hellbent on crashing the runaway train.",
+    "poster": "https://image.tmdb.org/t/p/w500/gP7maqMVoQPXYi1rtCJ1kpSpNTA.jpg",
+    "rating": "4.7",
+    "runtime": 93,
+    "seasons": 0,
+    "title": "Speed Demon",
+    "year": "2026"
+  },
+  "movie:1493123": {
+    "genres": "حرب، حركة، دراما، إثارة، تاريخ",
+    "overview": "After a civilian couple ventures out to exhange their POW daughter for money, they're surrounded by Russian forces and the husband is mortally wounded. But, rescue comes when they're quickly noticed by a Ukrainian platoon, who plan on using drones to rescue the couple.",
+    "poster": "https://image.tmdb.org/t/p/w500/vSVzVlqgc2qZVb86bEXLq1iot0s.jpg",
+    "rating": "6.7",
+    "runtime": 152,
+    "seasons": 0,
+    "title": "Killhouse",
     "year": "2026"
   },
   "movie:1532997": {
@@ -179,6 +209,26 @@
     "title": "Dead Howling",
     "year": "2026"
   },
+  "movie:1595325": {
+    "genres": "حركة، مغامرة، رعب",
+    "overview": "Explorers in Mexico uncover the ruins of an ancient snake-worshiping civilization. Celebration turns to horror when they awaken an ever-growing anaconda, starved of human sacrifices for centuries. Now, the team must band together to survive.",
+    "poster": "https://image.tmdb.org/t/p/w500/yphysF14qWFvrIbFVg3vEnbudwT.jpg",
+    "rating": "3.7",
+    "runtime": 90,
+    "seasons": 0,
+    "title": "The Anacondas",
+    "year": "2025"
+  },
+  "movie:1596275": {
+    "genres": "رومنسية، إثارة",
+    "overview": "تتظاهر ميكانيكية شابة لسيارات السباق بخطبتها لأكثر نجوم الحلبات إثارة للفضائح؛ في العلن لإنقاذ سمعته، وفي الخفاء لتظفر بفرصتها الذهبية للجلوس خلف المقود. غير أن هذه الكذبة سرعان ما تنذر بانهيار كل شيء، بما في ذلك تلك المشاعر الجارفة التي تجاوزت حدود الاتفاق لتغدو أعمق بكثير من مجرد صفقة عابرة.",
+    "poster": "https://image.tmdb.org/t/p/w500/zNqEMAiZ1KawQcn3oTp3tjVDjfy.jpg",
+    "rating": "7.5",
+    "runtime": 103,
+    "seasons": 0,
+    "title": "السباق - الحب الزائف",
+    "year": "2026"
+  },
   "movie:1651563": {
     "genres": "كوميديا",
     "overview": "تدور الأحداث حول (فاروق)، مدير متجر يستحوذ العمل على معظم وقته، فلا يجد مجالا للاهتمام بمنزله وزوجته (مي) وأطفاله. وتتفاقم مشكلاته مع انتقال شقيق زوجته العاطل عن العمل (جلال) للإقامة معهم، لتتحول حياته إلى سلسلة من المواقف المعقدة والمآزق التي يصعب الخروج منها.",
@@ -189,14 +239,14 @@
     "title": "مطلوب عائليا",
     "year": "2026"
   },
-  "movie:1695360": {
-    "genres": "رعب، مغامرة، إثارة",
-    "overview": "Stranded at a remote cabin, a grieving family faces a relentless bear that tests their shelter and forces a final stand.",
-    "poster": "https://image.tmdb.org/t/p/w500/6XMvAhNdDKP1lIP3pZn8Apbg0Qh.jpg",
-    "rating": "",
-    "runtime": 0,
+  "movie:1659441": {
+    "genres": "إثارة",
+    "overview": "In the remote Scottish Highlands, a desperate mother searches for her missing son, finding herself trapped in a twisted struggle for survival.",
+    "poster": "https://image.tmdb.org/t/p/w500/jVSp9Ks90t1YGCy7Umt2haEmzCV.jpg",
+    "rating": "6.5",
+    "runtime": 90,
     "seasons": 0,
-    "title": "Grizzly Attack",
+    "title": "Savage Prey",
     "year": "2026"
   },
   "movie:172385": {
@@ -208,6 +258,36 @@
     "seasons": 0,
     "title": "ريو 2",
     "year": "2014"
+  },
+  "movie:1780005": {
+    "genres": "دراما",
+    "overview": "Two estranged brothers struggle to survive Hurricane Otis in Acapulco, where their bond and courage turn adversity into hope.",
+    "poster": "https://image.tmdb.org/t/p/w500/lFaMt4I8LiQAGW9Rb5gfGFXbvOY.jpg",
+    "rating": "7.3",
+    "runtime": 97,
+    "seasons": 0,
+    "title": "Contra el huracán",
+    "year": "2026"
+  },
+  "movie:195053": {
+    "genres": "رعب، إثارة",
+    "overview": "When the dead body of a young co-ed is found haven been beaten and brutalized, the small town isn't ready to panic, until a second body is found. A skillful and creative serial killer is on the loose, hell bent on creating havoc and fear. It's a psychopath orchestrating his deadly game of cat and mouse, with young co-eds as the pawns, against a cop broken with his addiction to pills and booze. Written by Jodie Jones",
+    "poster": "",
+    "rating": "1.0",
+    "runtime": 117,
+    "seasons": 0,
+    "title": "Punishment",
+    "year": "2013"
+  },
+  "movie:21452": {
+    "genres": "رسوم متحركة، جريمة، غموض، مغامرة",
+    "overview": "تدور أحداث الفيلم حول الجرائم المتسلسلة، ويستخدم المجرم من أجلها أوراق اللعب بشكل تنازلي لاختيار ضحاياه بالترتيب، بحيث يحوي اسم الضحية على دلالة لورقة من أوراق اللعب. الضحية الأولى كانت المفتش جوزو ميغوري والذي يدل اسمه على الرقم 13 وهو الملك في ورق اللعب، حيث استطاع النجاة بعدما أصيب بواسطة سيف بشبه السيف الموجود بصورة الملك في ورق اللعب.",
+    "poster": "https://image.tmdb.org/t/p/w500/AnplKRkZIYPG2sHUvXymIbkFcsb.jpg",
+    "rating": "7.2",
+    "runtime": 100,
+    "seasons": 0,
+    "title": "المحقق كونان: الهدف الرابع عشر",
+    "year": "1998"
   },
   "movie:332718": {
     "genres": "رسوم متحركة، حركة، مغامرة، تاريخ",
@@ -229,15 +309,15 @@
     "title": "ولاد رزق",
     "year": "2015"
   },
-  "movie:391559": {
-    "genres": "حركة، كوميديا",
-    "overview": "A balls to the wall action film about Fast, the fastest person alive, who is also named Fast.",
-    "poster": "https://image.tmdb.org/t/p/w500/p8c0a159yKnpciQCFsR8BaC23po.jpg",
-    "rating": "7.9",
-    "runtime": 2,
+  "movie:374856": {
+    "genres": "رسوم متحركة، غموض، حركة، جريمة",
+    "overview": "تعد كيرسو أحد أهم أفراد المنظمة السوداء ومخزن معلوماتها بما تمتلكه من ذاكرةٍ مميزة، لكنها تتعرض لحادث يقلب حياتها رأساً على عقب لتصبح ذاكرتها فجأةً صفحة بيضاء لا شيء فيها. يقابلها كونان والأطفال عند زيارتهم معرض الأسماك وهي بحالةٍ مزرية ويبدأ الجميع بمحاولة مساعدتها على استعادة ذاكرتها، ومن هنا تبدأ تلك الصفحة البيضاء تمتلئ بالألوان الجميلة التي يضيفها أولئك الأطفال الصغار، مما يجعلها تأبى العودة إلى تلك الحياة السوداء التي كانت تعيشها، حيث أظهر لها الأطفال للمرة الأولى في حياتها كيف تكون الحياة",
+    "poster": "https://image.tmdb.org/t/p/w500/aLDxoeRGJREoZoDqHxkOAkNiGAh.jpg",
+    "rating": "6.8",
+    "runtime": 112,
     "seasons": 0,
-    "title": "Fast",
-    "year": "2010"
+    "title": "أطياف ملونة",
+    "year": "2016"
   },
   "movie:414906": {
     "genres": "جريمة، غموض، إثارة",
@@ -289,16 +369,6 @@
     "title": "الشقيقان  رحلة خيالية",
     "year": "2020"
   },
-  "movie:521265": {
-    "genres": "وثائقي",
-    "overview": "Following a 20-year absence, acclaimed filmmaker Katja Fedulova returns home to reconcile her grandmother's heroic war efforts with the country she left behind. Inserting herself into the narrative, Fedulova asks: Are there still heroines in Putin's Russia?",
-    "poster": "https://image.tmdb.org/t/p/w500/aqyh0gLe5lxQsqQsJHXNHeAhJ5G.jpg",
-    "rating": "5.8",
-    "runtime": 97,
-    "seasons": 0,
-    "title": "Drei Engel für Russland - Glaube, Hoffnung, Liebe",
-    "year": "2017"
-  },
   "movie:527774": {
     "genres": "رسوم متحركة، حركة، مغامرة، فانتازيا، عائلي",
     "overview": "السعي لإنقاذ عالمها.\r منذ فترة طويلة ، في عالم كوماندرا الخيالي ، عاش البشر والتنانين معا في وئام. ولكن عندما هددت قوة شريرة الأرض ، ضحت التنانين بنفسها لإنقاذ البشرية. الآن ، بعد 500 عام ، عاد هذا الشر نفسه والأمر متروك لمحارب وحيد ، رايا ، لتعقب التنين الأخير الأسطوري لاستعادة الأرض الممزقة وشعبها المنقسم.",
@@ -308,16 +378,6 @@
     "seasons": 0,
     "title": "رايا وآخر تنين",
     "year": "2021"
-  },
-  "movie:62127": {
-    "genres": "كوميديا، موسيقى، رومنسية",
-    "overview": "مراهقان على مزرعتين متجاورتين يخفيان حبهما عن والديهما المتخاصمين، لكن الوالدين صديقان في الحقيقة ويخططان مع سيرك متجول غامض لجمعهما، في اقتباس للمسرحية الموسيقية الشهيرة.",
-    "poster": "https://image.tmdb.org/t/p/w500/hfO64mXz3DgUxkBVU7no2UWRP7x.jpg",
-    "rating": "5.5",
-    "runtime": 86,
-    "seasons": 0,
-    "title": "The Fantasticks",
-    "year": "2000"
   },
   "movie:641951": {
     "genres": "رسوم متحركة، حركة، فانتازيا",
