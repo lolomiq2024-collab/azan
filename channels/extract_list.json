@@ -1,11 +1,5 @@
 [
   {
-    "title": "Big Buck Bunny",
-    "tmdb": 10378,
-    "type": "movie",
-    "url": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4"
-  },
-  {
     "title": "heart-of-the-beast",
     "tmdb": 1263337,
     "type": "movie",
@@ -70,12 +64,6 @@
     "tmdb": 362739,
     "type": "movie",
     "url": "https://akwam.ss/watch/48895/3082/%D9%88%D9%84%D8%A7%D8%AF-%D8%B1%D8%B2%D9%82-11"
-  },
-  {
-    "title": "الحريفة",
-    "tmdb": 1197989,
-    "type": "movie",
-    "url": "https://akwam.ss/watch/161387/9627/%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D9%81%D8%A9"
   },
   {
     "title": "الهوى سلطان",
@@ -169,19 +157,19 @@
   },
   {
     "title": "كونان فيلم 22 | قضية زيرو",
-    "tmdb": 521265,
+    "tmdb": 195053,
     "type": "movie",
     "url": "https://carateen.tv/watch/sp/260"
   },
   {
     "title": "كونان فيلم 13 | مطاردة الغراب",
-    "tmdb": 62127,
+    "tmdb": 21452,
     "type": "movie",
     "url": "https://carateen.tv/watch/sp/1148159749/97402659"
   },
   {
     "title": "كونان فيلم 20 | أطياف ملونة",
-    "tmdb": 391559,
+    "tmdb": 374856,
     "type": "movie",
     "url": "https://carateen.tv/watch/sp/447"
   },
@@ -202,12 +190,6 @@
     "tmdb": 1228834,
     "type": "movie",
     "url": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4"
-  },
-  {
-    "title": "Grizzly Attack",
-    "tmdb": 1695360,
-    "type": "movie",
-    "url": "https://akwam.ss/watch/183363/11568/grizzly-attack"
   },
   {
     "title": "فيلم رايا والتنين الاخير",
@@ -250,5 +232,59 @@
     "tmdb": 172385,
     "type": "movie",
     "url": "https://www.dimakids.com/rio-s2-24747-movies-streaming.html"
+  },
+  {
+    "title": "Killhouse",
+    "tmdb": 1493123,
+    "type": "movie",
+    "url": "https://aflamstream.com/watch/?id=14877"
+  },
+  {
+    "title": "Drive the Pretenders",
+    "tmdb": 1596275,
+    "type": "movie",
+    "url": "https://aflamstream.com/watch/?id=14560"
+  },
+  {
+    "title": "Beware Boiuna",
+    "tmdb": 1244523,
+    "type": "movie",
+    "url": "https://aflamstream.com/watch/?id=14310"
+  },
+  {
+    "title": "Crawlers",
+    "tmdb": 1376400,
+    "type": "movie",
+    "url": "https://aflamstream.com/watch/?id=14314"
+  },
+  {
+    "title": "Speed Demon",
+    "tmdb": 1473878,
+    "type": "movie",
+    "url": "https://aflamstream.com/watch/?id=13935"
+  },
+  {
+    "title": "Whalefall",
+    "tmdb": 1255833,
+    "type": "movie",
+    "url": "https://shhed4u.net/watch/%D9%81%D9%8A%D9%84%D9%85-whalefall-2026-%D9%85%D8%AA%D8%B1%D8%AC%D9%85-%D8%A7%D9%88%D9%86-%D9%84%D8%A7%D9%8A%D9%86"
+  },
+  {
+    "title": "Savage Prey",
+    "tmdb": 1659441,
+    "type": "movie",
+    "url": "https://shhed4u.net/watch/%D9%81%D9%8A%D9%84%D9%85-savage-prey-2026-%D9%85%D8%AA%D8%B1%D8%AC%D9%85"
+  },
+  {
+    "title": "Contra el huracán",
+    "tmdb": 1780005,
+    "type": "movie",
+    "url": "https://shhed4u.net/watch/%D9%81%D9%8A%D9%84%D9%85-surviving-hurricane-otis-2026-%D9%85%D8%AA%D8%B1%D8%AC%D9%85"
+  },
+  {
+    "title": "The Anacondas",
+    "tmdb": 1595325,
+    "type": "movie",
+    "url": "https://shhed4u.net/watch/%D9%81%D9%8A%D9%84%D9%85-the-anacondas-2025-%D9%85%D8%AA%D8%B1%D8%AC%D9%85"
   }
 ]
