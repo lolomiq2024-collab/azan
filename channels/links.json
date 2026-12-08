@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-08T09:17:38Z",
-  "total": 684,
+  "updated_at": "2026-12-08T11:44:05Z",
+  "total": 696,
   "items": {
     "movie_10378": {
       "key": "movie_10378",
@@ -187,7 +187,7 @@
       "direct_url": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
       "format": "mp4",
       "referer": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
-      "updated_at": "2026-12-08T08:39:29Z"
+      "updated_at": "2026-12-08T11:34:57Z"
     },
     "movie_1228834": {
       "key": "movie_1228834",
@@ -198,7 +198,7 @@
       "direct_url": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
       "format": "mp4",
       "referer": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
-      "updated_at": "2026-12-08T08:39:29Z"
+      "updated_at": "2026-12-08T11:34:57Z"
     },
     "movie_1695360": {
       "key": "movie_1695360",
@@ -10093,6 +10093,138 @@
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
       "updated_at": "2026-12-07T02:47:35Z"
+    },
+    "movie_195053": {
+      "key": "movie_195053",
+      "type": "movie",
+      "tmdb": 195053,
+      "title": "كونان فيلم 22 | قضية زيرو",
+      "page_url": "https://carateen.tv/watch/sp/260",
+      "direct_url": "https://pegasus.5387692.xyz/api/sp/hls/9601259b-1828-480f-926a-e2d9e6ef1356/1080p/playlist.m3u8",
+      "format": "m3u8",
+      "referer": "https://carateen.tv/",
+      "updated_at": "2026-12-08T11:35:27Z"
+    },
+    "movie_21452": {
+      "key": "movie_21452",
+      "type": "movie",
+      "tmdb": 21452,
+      "title": "كونان فيلم 13 | مطاردة الغراب",
+      "page_url": "https://carateen.tv/watch/sp/1148159749/97402659",
+      "direct_url": "https://pegasus.5387692.xyz/api/sp/hls/b8631f9a-1363-43a7-ab05-b29546e4764c/1080p/playlist.m3u8",
+      "format": "m3u8",
+      "referer": "https://carateen.tv/",
+      "updated_at": "2026-12-08T11:35:41Z"
+    },
+    "movie_374856": {
+      "key": "movie_374856",
+      "type": "movie",
+      "tmdb": 374856,
+      "title": "كونان فيلم 20 | أطياف ملونة",
+      "page_url": "https://carateen.tv/watch/sp/447",
+      "direct_url": "https://pegasus.5387692.xyz/api/sp/hls/f9faaf57-2231-4e82-a738-e6213a3e2404/1080p/playlist.m3u8",
+      "format": "m3u8",
+      "referer": "https://carateen.tv/",
+      "updated_at": "2026-12-08T11:35:55Z"
+    },
+    "movie_1493123": {
+      "key": "movie_1493123",
+      "type": "movie",
+      "tmdb": 1493123,
+      "title": "Killhouse",
+      "page_url": "https://aflamstream.com/watch/?id=14877",
+      "direct_url": "https://rap7c5roebejl0.streamruby.net/hls2/04/00509/flg4oxbsrvyg_,l,n,h,o,.urlset/master.m3u8?t=tW0gH5Hah2kR20fzV3gi64df3WIx9V5QFj6Zp6OvT6I&s=1796729756&e=32400&v=2009726351&i=0.3&sp=0",
+      "format": "m3u8",
+      "referer": "https://nuvorel.top/",
+      "updated_at": "2026-12-08T11:36:23Z"
+    },
+    "movie_1596275": {
+      "key": "movie_1596275",
+      "type": "movie",
+      "tmdb": 1596275,
+      "title": "Drive the Pretenders",
+      "page_url": "https://aflamstream.com/watch/?id=14560",
+      "direct_url": "https://rap7c5roebejl0.streamruby.net/hls2/04/00506/hgpy391geaxd_,l,n,h,o,.urlset/master.m3u8?t=Lnl4tdncqJOwI5uLEDX1jVD_s0WnUiUYIZ2GPTA9L_8&s=1796729784&e=32400&v=2009726942&i=0.3&sp=0",
+      "format": "m3u8",
+      "referer": "https://nuvorel.top/",
+      "updated_at": "2026-12-08T11:36:44Z"
+    },
+    "movie_1244523": {
+      "key": "movie_1244523",
+      "type": "movie",
+      "tmdb": 1244523,
+      "title": "Beware Boiuna",
+      "page_url": "https://aflamstream.com/watch/?id=14310",
+      "direct_url": "https://rap7c5roebejl0.streamruby.net/hls2/02/00503/t788mh2sgik1_,l,n,h,o,.urlset/master.m3u8?t=ZYgLZP3_7Rd6Xc_iM-osRWzyYijvP9sbkmFt9V2qrwQ&s=1796729804&e=32400&v=2009727387&i=0.3&sp=0",
+      "format": "m3u8",
+      "referer": "https://nuvorel.top/",
+      "updated_at": "2026-12-08T11:37:04Z"
+    },
+    "movie_1376400": {
+      "key": "movie_1376400",
+      "type": "movie",
+      "tmdb": 1376400,
+      "title": "Crawlers",
+      "page_url": "https://aflamstream.com/watch/?id=14314",
+      "direct_url": "https://rap7c5roebejl0.streamruby.net/hls2/02/00503/qt5ocd49mw05_,l,n,h,o,.urlset/master.m3u8?t=wnGJ5IuBK7yJSsC_S-0EpZBiogNUq9NbPy4kth15aAs&s=1796729825&e=32400&v=2009727866&i=0.3&sp=0",
+      "format": "m3u8",
+      "referer": "https://nuvorel.top/",
+      "updated_at": "2026-12-08T11:37:25Z"
+    },
+    "movie_1473878": {
+      "key": "movie_1473878",
+      "type": "movie",
+      "tmdb": 1473878,
+      "title": "Speed Demon",
+      "page_url": "https://aflamstream.com/watch/?id=13935",
+      "direct_url": "https://rap7c5roebejl0.streamruby.net/hls2/03/00500/bq42tfu3ub0f_,l,n,h,o,.urlset/master.m3u8?t=qSSVmdTfpPzLogxEtIRfqZAxk8-hw7LCgtDjTDw-cdI&s=1796729845&e=32400&v=2009728398&i=0.3&sp=0",
+      "format": "m3u8",
+      "referer": "https://nuvorel.top/",
+      "updated_at": "2026-12-08T11:37:45Z"
+    },
+    "movie_1255833": {
+      "key": "movie_1255833",
+      "type": "movie",
+      "tmdb": 1255833,
+      "title": "Whalefall",
+      "page_url": "https://shhed4u.net/watch/%D9%81%D9%8A%D9%84%D9%85-whalefall-2026-%D9%85%D8%AA%D8%B1%D8%AC%D9%85-%D8%A7%D9%88%D9%86-%D9%84%D8%A7%D9%8A%D9%86",
+      "direct_url": "https://storage.googleapis.com/mediastorage/1796729879584/l4qgg1z8aq/2148741831.mp4#mp4/chunk/1/2148741831/2097152/1080p/h264?maxChunkSize=5242880&isUseFristData=0",
+      "format": "mp4",
+      "referer": "https://player.abyssplayer.com/r-FNlZGNy",
+      "updated_at": "2026-12-08T11:38:29Z"
+    },
+    "movie_1659441": {
+      "key": "movie_1659441",
+      "type": "movie",
+      "tmdb": 1659441,
+      "title": "Savage Prey",
+      "page_url": "https://shhed4u.net/watch/%D9%81%D9%8A%D9%84%D9%85-savage-prey-2026-%D9%85%D8%AA%D8%B1%D8%AC%D9%85",
+      "direct_url": "https://fastvid.cam/stream/uyv4ERDa2PmnTnoyPyh9HQ/hjkrhuihghfvu/1796773112/43892533/master.m3u8",
+      "format": "m3u8",
+      "referer": "https://fastvid.cam/embed/e1b6f7z2i12w",
+      "updated_at": "2026-12-08T11:39:12Z"
+    },
+    "movie_1780005": {
+      "key": "movie_1780005",
+      "type": "movie",
+      "tmdb": 1780005,
+      "title": "Contra el huracán",
+      "page_url": "https://shhed4u.net/watch/%D9%81%D9%8A%D9%84%D9%85-surviving-hurricane-otis-2026-%D9%85%D8%AA%D8%B1%D8%AC%D9%85",
+      "direct_url": "https://fastvid.cam/stream/wAgwI0IzpnGdeduhDJSdLg/hjkrhuihghfvu/1796773153/43684754/master.m3u8",
+      "format": "m3u8",
+      "referer": "https://fastvid.cam/embed/4goqldybqzw4",
+      "updated_at": "2026-12-08T11:40:01Z"
+    },
+    "movie_1595325": {
+      "key": "movie_1595325",
+      "type": "movie",
+      "tmdb": 1595325,
+      "title": "The Anacondas",
+      "page_url": "https://shhed4u.net/watch/%D9%81%D9%8A%D9%84%D9%85-the-anacondas-2025-%D9%85%D8%AA%D8%B1%D8%AC%D9%85",
+      "direct_url": "https://fastvid.cam/stream/H2ecVqfjkdN9LCkiezDXiw/hjkrhuihghfvu/1796773203/39149069/master.m3u8",
+      "format": "m3u8",
+      "referer": "https://fastvid.cam/embed/l2tcq5pclmhf",
+      "updated_at": "2026-12-08T11:40:51Z"
     }
   }
 }
