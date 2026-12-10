@@ -177,6 +177,19 @@ def link_expiry_ts(entry: dict, default_ttl: float):
 def pick_best_stream(videos: list[dict]) -> dict | None:
     if not videos:
         return None
+    # قد يسبق إعلان VAST الحلقة الكاملة في طلبات الشبكة. مدة قائمة HLS
+    # أكثر موثوقية من ترتيب الطلب أو كلمات مثل master و 1080.
+    measured = []
+    for v in videos:
+        duration = hls_duration_seconds(v.get("url", ""), v.get("referer", ""))
+        measured.append((duration, v))
+    known = [(duration, v) for duration, v in measured if duration is not None]
+    long_streams = [(duration, v) for duration, v in known if duration >= 600]
+    if long_streams:
+        return max(long_streams, key=lambda item: item[0])[1]
+    if known:
+        return max(known, key=lambda item: item[0])[1]
+
     for kw in ("master", "1080", "720"):
         for v in videos:
             if kw in v.get("url", "").lower():
@@ -186,6 +199,41 @@ def pick_best_stream(videos: list[dict]) -> dict | None:
             if v.get("format") == ext:
                 return v
     return videos[0]
+
+
+def hls_duration_seconds(url: str, referer: str = "", depth: int = 0) -> float | None:
+    """يقرأ مدة m3u8، ويتبع أول variant عند كونها قائمة master."""
+    if not url or ".m3u8" not in url.lower() or depth > 1:
+        return None
+    headers = {"User-Agent": USER_AGENT}
+    if referer:
+        headers["Referer"] = referer
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            text = resp.read(2_000_000).decode("utf-8", errors="replace")
+        durations = []
+        for line in text.splitlines():
+            if line.startswith("#EXTINF:"):
+                try:
+                    durations.append(float(line.split(":", 1)[1].split(",", 1)[0]))
+                except ValueError:
+                    pass
+        if durations:
+            return sum(durations)
+        variants = []
+        lines = text.splitlines()
+        for i, line in enumerate(lines):
+            if line.startswith("#EXT-X-STREAM-INF:") and i + 1 < len(lines):
+                candidate = lines[i + 1].strip()
+                if candidate and not candidate.startswith("#"):
+                    from urllib.parse import urljoin
+                    variants.append(urljoin(url, candidate))
+        if variants:
+            return hls_duration_seconds(variants[0], url, depth + 1)
+    except Exception:
+        return None
+    return None
 
 
 def wait_for_media(page, found: dict, max_seconds: float = POST_PLAY_WAIT_SECONDS) -> None:

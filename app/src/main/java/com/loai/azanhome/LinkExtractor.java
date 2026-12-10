@@ -51,7 +51,8 @@ final class LinkExtractor {
     private static final int MAX_EMBEDS = 10;
     private static final long TOTAL_TIMEOUT_MS = 75_000;
     private static final long PAGE_WAIT_MS = 7_000;
-    private static final long GRACE_AFTER_FOUND_MS = 2_500;
+    // الإعلان القصير قد يصل قبل manifest الحلقة الكاملة.
+    private static final long GRACE_AFTER_FOUND_MS = 8_000;
 
     /** يضغط على أزرار التشغيل الشائعة ويشغّل عناصر video، ويعيد روابط iframe الموجودة. */
     private static final String PLAY_JS =
@@ -287,6 +288,8 @@ final class LinkExtractor {
     /** master أولاً ثم بقية m3u8 ثم mp4، كلٌّ مع الترويسات. */
     private List<String> buildEntries() {
         List<String> urls = new ArrayList<>(found.keySet());
+        // أبعد روابط VAST والإعلانات الدعائية عن بداية القائمة.
+        java.util.Collections.sort(urls, (a, b) -> adScore(a) - adScore(b));
         List<String> sorted = new ArrayList<>();
         for (String u : urls) if (isMaster(u)) sorted.add(u);
         for (String u : urls) if (!sorted.contains(u) && u.toLowerCase(Locale.ROOT).contains(".m3u8")) sorted.add(u);
@@ -341,5 +344,13 @@ final class LinkExtractor {
     private static boolean isMaster(String u) {
         Matcher m = Pattern.compile("master|playlist", Pattern.CASE_INSENSITIVE).matcher(u);
         return m.find() && u.toLowerCase(Locale.ROOT).contains(".m3u8");
+    }
+
+    private static int adScore(String u) {
+        String s = u == null ? "" : u.toLowerCase(Locale.ROOT);
+        int score = 0;
+        String[] markers = {"vast", "advert", "adserver", "ads/", "ads.", "promo", "trailer", "teaser", "preview"};
+        for (String marker : markers) if (s.contains(marker)) score += 10;
+        return score;
     }
 }
