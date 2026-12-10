@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import shutil
 import html as html_lib
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 from bs4 import BeautifulSoup
 import requests
 
@@ -151,11 +151,13 @@ def resolve_video_url(watch_url: str) -> str | None:
         return None
     return sorted(candidates, key=video_rank)[0]
 
-def scrape_episodes(series_url, series_title, season_num, default_duration):
-    resp = requests.get(series_url, headers=HEADERS, timeout=25)
+def fetch_soup(url: str) -> BeautifulSoup:
+    resp = requests.get(url, headers=HEADERS, timeout=25)
     resp.raise_for_status()
     resp.encoding = resp.apparent_encoding or "utf-8"
-    soup = BeautifulSoup(resp.text, "html.parser")
+    return BeautifulSoup(resp.text, "html.parser")
+
+def scrape_episodes(soup, series_url, series_title, season_num, default_duration):
     found: dict[int, dict] = {}
     for link in soup.find_all("a", href=True):
         href = link.get("href", "").strip()
@@ -182,6 +184,80 @@ def scrape_episodes(series_url, series_title, season_num, default_duration):
         }
     return [found[num] for num in sorted(found.keys())]
 
+# ---------- اكتشاف المواسم الجديدة تلقائياً ----------
+ARABIC_ORDINALS = {
+    "الاول": 1, "الأول": 1, "الثاني": 2, "الثالث": 3, "الرابع": 4, "الخامس": 5,
+    "السادس": 6, "السابع": 7, "الثامن": 8, "التاسع": 9, "العاشر": 10,
+}
+
+def _clean(text: str) -> str:
+    text = normalize_digits(unquote(text)).replace("-", " ").replace("_", " ")
+    text = re.sub(r"[أإآ]", "ا", text)
+    return " ".join(text.split())
+
+def season_number_from(text: str) -> int | None:
+    text = _clean(text)
+    m = re.search(r"(?:الموسم|موسم|season)\s*(\d+)", text, flags=re.IGNORECASE)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"(?:الموسم|موسم)\s*(\S+)", text)
+    if m:
+        word = m.group(1)
+        for ordinal, num in ARABIC_ORDINALS.items():
+            if word == _clean(ordinal):
+                return num
+    return None
+
+def find_newer_seasons(soup, series_url, series_title, current_season) -> list[tuple[int, str]]:
+    """يبحث في صفحة المسلسل عن روابط مواسم أحدث لنفس المسلسل (مثل: بيت بابا الموسم الثاني)."""
+    base_title = _clean(series_title.replace("مسلسل", ""))
+    current_path = urlparse(series_url).path.rstrip("/")
+    found: dict[int, str] = {}
+    for link in soup.find_all("a", href=True):
+        full_url = urljoin(series_url, link["href"].strip()).split("#")[0]
+        path = urlparse(full_url).path
+        if "/series/" not in path.lower() or path.rstrip("/") == current_path:
+            continue
+        label = f"{link.get_text(' ', strip=True)} {link.get('title', '')} {path}"
+        if base_title and base_title not in _clean(label):
+            continue
+        num = season_number_from(label)
+        if num and num > current_season and num not in found:
+            found[num] = full_url
+    return sorted(found.items())
+
+def sync_season(soup, page_url, series_title, season) -> list[dict]:
+    """يضيف الحلقات الجديدة إلى الموسم ويعيد قائمة المضاف."""
+    season_num = season.get("season_number", 1)
+    episodes = season.setdefault("episodes", [])
+    default_duration = episodes[-1].get("duration", "42:00") if episodes else "42:00"
+    existing_numbers = {ep.get("episode_number") for ep in episodes}
+    existing_urls = {ep.get("page_url") for ep in episodes}
+    new_items = []
+    for ep in scrape_episodes(soup, page_url, series_title, season_num, default_duration):
+        if (ep["episode_number"] not in existing_numbers
+                and ep["page_url"] not in existing_urls):
+            new_items.append(ep)
+            existing_numbers.add(ep["episode_number"])
+            existing_urls.add(ep["page_url"])
+    # لكل حلقة جديدة: استخراج رابط الفيديو المباشر (mkv/mp4/m3u8...) وإلا يبقى رابط الصفحة
+    for ep in new_items:
+        watch_url = ep["page_url"]
+        video_url = resolve_video_url(watch_url)
+        if video_url:
+            ep["page_url"] = video_url
+            print(f"     [فيديو] الحلقة {ep['episode_number']}: {video_url}")
+        else:
+            print(f"     [بدون رابط فيديو] الحلقة {ep['episode_number']}: "
+                  f"سيُحفظ رابط الصفحة {watch_url}")
+    if new_items:
+        print(f"[مكتشف] يوجد {len(new_items)} حلقة جديدة لـ ({series_title}) "
+              f"الموسم {season_num}: {[e['episode_number'] for e in new_items]}")
+        if not DRY_RUN:
+            episodes.extend(new_items)
+            episodes.sort(key=lambda x: x.get("episode_number", 0))
+    return new_items
+
 def main() -> None:
     if not DATA_FILE.exists():
         raise FileNotFoundError(f"لم يتم العثور على الملف: {DATA_FILE}")
@@ -196,41 +272,34 @@ def main() -> None:
         seasons = item.get("seasons", [])
         if not series_url or not seasons:
             continue
-        target_season = seasons[-1]
-        season_num = target_season.get("season_number", 1)
-        episodes = target_season.setdefault("episodes", [])
-        default_duration = episodes[-1].get("duration", "42:00") if episodes else "42:00"
-        existing_numbers = {ep.get("episode_number") for ep in episodes}
-        existing_urls = {ep.get("page_url") for ep in episodes}
+        added_any = False
         try:
-            scraped = scrape_episodes(series_url, series_title, season_num, default_duration)
+            soup = fetch_soup(series_url)
         except Exception as exc:
             print(f"[تخطي آمن] تعذر فحص ({series_title}): {exc}")
             continue
-        new_items = []
-        for ep in scraped:
-            if (ep["episode_number"] not in existing_numbers
-                    and ep["page_url"] not in existing_urls):
-                new_items.append(ep)
-                existing_numbers.add(ep["episode_number"])
-                existing_urls.add(ep["page_url"])
-        # لكل حلقة جديدة: استخراج رابط الفيديو المباشر (mkv/mp4/m3u8...) وإلا يبقى رابط الصفحة
-        for ep in new_items:
-            watch_url = ep["page_url"]
-            video_url = resolve_video_url(watch_url)
-            if video_url:
-                ep["page_url"] = video_url
-                print(f"     [فيديو] الحلقة {ep['episode_number']}: {video_url}")
-            else:
-                print(f"     [بدون رابط فيديو] الحلقة {ep['episode_number']}: "
-                      f"سيُحفظ رابط الصفحة {watch_url}")
-        if new_items:
-            print(f"[مكتشف] يوجد {len(new_items)} حلقة جديدة لـ ({series_title}): "
-                  f"{[e['episode_number'] for e in new_items]}")
+        if sync_season(soup, series_url, series_title, seasons[-1]):
+            added_any = True
+        # مواسم أحدث مرتبطة من صفحة الموسم الحالي
+        for num, season_url in find_newer_seasons(
+                soup, series_url, series_title, seasons[-1].get("season_number", 1)):
+            print(f"[موسم جديد] ({series_title}) الموسم {num}: {season_url}")
+            try:
+                season_soup = fetch_soup(season_url)
+            except Exception as exc:
+                print(f"[تخطي آمن] تعذر فتح الموسم {num} لـ ({series_title}): {exc}")
+                break
+            new_season = {"season_number": num, "episodes": []}
+            if not sync_season(season_soup, season_url, series_title, new_season):
+                print(f"[تخطي] لم تُعثر حلقات في الموسم {num} لـ ({series_title}).")
+                break
             if not DRY_RUN:
-                episodes.extend(new_items)
-                episodes.sort(key=lambda x: x.get("episode_number", 0))
-                has_changes = True
+                seasons.append(new_season)
+                # من الآن فصاعداً يُفحص الموسم الأحدث
+                item["series_page_url"] = season_url
+            added_any = True
+        if added_any:
+            has_changes = True
         else:
             print(f"[مستقر] لا توجد حلقات جديدة لـ ({series_title}).")
     if DRY_RUN:
