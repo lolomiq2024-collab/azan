@@ -1,75 +1,1479 @@
 [
   {
-    "series_id": "5943",
-    "title": "جزيرة الضباب",
-    "tmdb": 314098,
+    "series_id": "69977",
+    "title": "هذا البحر سوف يفيض",
+    "tmdb": 302063,
     "type": "tv",
-    "series_page_url": "https://akwam.ss/series/5943/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8",
-    "poster": "https://example.com/poster.jpg",
-    "description": "مسلسل جزيرة الضباب بجميع أجزائه وحلقاته.",
+    "series_page_url": "https://qeseh.net/yeni-show/tasacak-bu-deniz-mreku/",
+    "poster": "https://qeseh.net/wp-content/uploads/2025/11/Bahr-S02-large.jpg",
+    "description": "دراما مشحونة بين عائلتين متعاديتين منذ سنوات طويلة. تنشأ بين الشخصيتين الرئيسيتين علاقة معقدة تجمع بين حب عاصف وكراهية متوارثة من الماضي. وبين قسوة الطبيعة والأجواء العاصفة، تتشابك خيوط الحب المستحيل والعداوة العميقة ومحاولات النجاة، لتتشكل رحلة عاطفية في أعماق البحر الأسود.",
     "seasons": [
       {
         "season_number": 1,
         "episodes": [
           {
             "episode_number": 1,
-            "title": "جزيرة الضباب - الموسم 1 - الحلقة 1",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/184259/104845/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1"
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 1",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-1/"
           },
           {
             "episode_number": 2,
-            "title": "جزيرة الضباب - الموسم 1 - الحلقة 2",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/184741/105236/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2"
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 2",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-2/"
           },
           {
             "episode_number": 3,
-            "title": "جزيرة الضباب - الموسم 1 - الحلقة 3",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/184738/105237/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3"
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 3",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-3/"
           },
           {
             "episode_number": 4,
-            "title": "جزيرة الضباب - الموسم 1 - الحلقة 4",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/185083/105552/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4"
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 4",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-4/"
           },
           {
             "episode_number": 5,
-            "title": "جزيرة الضباب - الموسم 1 - الحلقة 5",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/185369/105778/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5"
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 5",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-5/"
           },
           {
             "episode_number": 6,
-            "title": "جزيرة الضباب - الموسم 1 - الحلقة 6",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/185808/106148/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6"
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 6",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-6/"
           },
           {
             "episode_number": 7,
-            "title": "جزيرة الضباب - الموسم 1 - الحلقة 7",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/185809/106149/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7"
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 7",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-7/"
           },
           {
             "episode_number": 8,
-            "title": "جزيرة الضباب - الموسم 1 - الحلقة 8",
-            "duration": "44:00",
-            "page_url": "https://akwam.ss/watch/186048/106353/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8"
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 8",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-8/"
           },
           {
             "episode_number": 9,
-            "title": "جزيرة الضباب - الموسم 1 - الحلقة 9",
-            "duration": "44:00",
-            "page_url": "https://akwam.ss/watch/186247/106542/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-9"
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 9",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-9/"
           },
           {
             "episode_number": 10,
-            "title": "جزيرة الضباب - الموسم 1 - الحلقة 10",
-            "duration": "44:00",
-            "page_url": "https://akwam.ss/watch/186419/106683/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%A8/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-10"
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 10",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 11",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 12",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 13",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-13/"
+          },
+          {
+            "episode_number": 14,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 14",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-14/"
+          },
+          {
+            "episode_number": 15,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 15",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-15/"
+          },
+          {
+            "episode_number": 16,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 16",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-16/"
+          },
+          {
+            "episode_number": 17,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 17",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-17/"
+          },
+          {
+            "episode_number": 18,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 18",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-18/"
+          },
+          {
+            "episode_number": 19,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 19",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-19/"
+          },
+          {
+            "episode_number": 20,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 20",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-20/"
+          },
+          {
+            "episode_number": 21,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 21",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-21/"
+          },
+          {
+            "episode_number": 22,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 22",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-22/"
+          },
+          {
+            "episode_number": 23,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 23",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-23/"
+          },
+          {
+            "episode_number": 24,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 24",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-24/"
+          },
+          {
+            "episode_number": 25,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 25",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-25/"
+          },
+          {
+            "episode_number": 26,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 26",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-26/"
+          },
+          {
+            "episode_number": 27,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 27",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-27/"
+          },
+          {
+            "episode_number": 28,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 28",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-28/"
+          },
+          {
+            "episode_number": 29,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 29",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-29/"
+          },
+          {
+            "episode_number": 30,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 30",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-30/"
+          },
+          {
+            "episode_number": 31,
+            "title": "هذا البحر سوف يفيض - الموسم 1 - الحلقة 31",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasacak-bu-deniz-episode-31/"
+          }
+        ]
+      },
+      {
+        "season_number": 2,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 1",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-32/"
+          },
+          {
+            "episode_number": 2,
+            "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 2",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-33/"
+          },
+          {
+            "episode_number": 3,
+            "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 3",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-34/"
+          },
+          {
+            "episode_number": 4,
+            "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 4",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-35/"
+          },
+          {
+            "episode_number": 5,
+            "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 5",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-36/"
+          },
+          {
+            "episode_number": 6,
+            "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 6",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-37/"
+          },
+          {
+            "episode_number": 7,
+            "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 7",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-38/"
+          },
+          {
+            "episode_number": 8,
+            "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 8",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-39/"
+          },
+          {
+            "episode_number": 9,
+            "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 9",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-40/"
+          },
+          {
+            "episode_number": 10,
+            "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 10",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tasak-bu-deniz-episode-41/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series_id": "69391",
+    "title": "مسلسل ورود و ذنوب",
+    "tmdb": 300388,
+    "type": "tv",
+    "series_page_url": "https://qeseh.net/yeni-show/guller-ve-gunahlar-raxil/",
+    "poster": "https://qeseh.net/wp-content/uploads/2025/08/Zunub-large.jpg",
+    "description": "تبدو حياة سرحات، رجل الأعمال الناجح الذي بنى عالمه على الصدق والثقة، مستقرة إلى أن يكتشف أن زوجته بيراك كانت تخفي عنه سرًا كبيرًا لسنوات. وقبل أن يواجهها بالحقيقة، تتعرض بيراك لحادث مأساوي يدخلها في غيبوبة طويلة، تاركة وراءها أسرارًا تهدد استقرار الأسرة بأكملها. وبينما يحاول سرحات لملمة حياته المنهارة، تدخل عالمه زينب، شابة جريئة وصريحة قادمة من حي فقير.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 1",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 2",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 3",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 4",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 5",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 6",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 7",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 8",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 9",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 10",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 11",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 12",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 13",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-13/"
+          },
+          {
+            "episode_number": 14,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 14",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-14/"
+          },
+          {
+            "episode_number": 15,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 15",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-ep-15/"
+          },
+          {
+            "episode_number": 16,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 16",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-16/"
+          },
+          {
+            "episode_number": 17,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 17",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-17/"
+          },
+          {
+            "episode_number": 18,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 18",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-18/"
+          },
+          {
+            "episode_number": 19,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 19",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-19/"
+          },
+          {
+            "episode_number": 20,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 20",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-20/"
+          },
+          {
+            "episode_number": 21,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 21",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-21/"
+          },
+          {
+            "episode_number": 22,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 22",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-22/"
+          },
+          {
+            "episode_number": 23,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 23",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-23/"
+          },
+          {
+            "episode_number": 24,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 24",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-24/"
+          },
+          {
+            "episode_number": 25,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 25",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-25/"
+          },
+          {
+            "episode_number": 26,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 26",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-26/"
+          },
+          {
+            "episode_number": 27,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 27",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-27/"
+          },
+          {
+            "episode_number": 28,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 28",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-28/"
+          },
+          {
+            "episode_number": 29,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 29",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-29/"
+          },
+          {
+            "episode_number": 30,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 30",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-30/"
+          },
+          {
+            "episode_number": 31,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 31",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-31/"
+          },
+          {
+            "episode_number": 32,
+            "title": "مسلسل ورود و ذنوب - الموسم 1 - الحلقة 32",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-gunahlar-episode-32/"
+          }
+        ]
+      },
+      {
+        "season_number": 2,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 1",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-33/"
+          },
+          {
+            "episode_number": 2,
+            "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 2",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-34/"
+          },
+          {
+            "episode_number": 3,
+            "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 3",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-35/"
+          },
+          {
+            "episode_number": 4,
+            "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 4",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-36/"
+          },
+          {
+            "episode_number": 5,
+            "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 5",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-37/"
+          },
+          {
+            "episode_number": 6,
+            "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 6",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-38/"
+          },
+          {
+            "episode_number": 7,
+            "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 7",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-39/"
+          },
+          {
+            "episode_number": 8,
+            "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 8",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-40/"
+          },
+          {
+            "episode_number": 9,
+            "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 9",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-41/"
+          },
+          {
+            "episode_number": 10,
+            "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 10",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-42/"
+          },
+          {
+            "episode_number": 11,
+            "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 11",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-43/"
+          },
+          {
+            "episode_number": 12,
+            "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 12",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-44/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series_id": "78555",
+    "title": "مسلسل المعلم أومور",
+    "tmdb": 322280,
+    "type": "tv",
+    "series_page_url": "https://qeseh.net/yeni-show/omur-usta/",
+    "poster": "https://qeseh.net/wp-content/uploads/2026/08/Omur-large.jpg",
+    "description": "تدور أحداث المسلسل حول \"أومور\"، وهي أم مكافحة تعمل حرفية تصليح، تفني حياتها وتواجه أعباءً معيشية قاسية بمفردها في سبيل حماية ورعاية أبنائها الثلاثة، وسط نظرات الازدراء الطبقي من أصحاب الطبقات الثرية كـ \"نيفرا\"، وفي ظل علاقة إنسانية عميقة تربطها بـ \"تونتش\".",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 1",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/omur-usta-episode-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 2",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/omur-usta-episode-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 3",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/omur-usta-episode-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 4",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/omur-usta-episode-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 5",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/omur-usta-episode-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 6",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/omur-usta-episode-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 7",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/omur-usta-episode-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 8",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/omur-usta-episode-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 9",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/omur-usta-episode-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 10",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/omur-usta-episode-10/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series_id": "75720",
+    "title": "مسلسل تحت الأرض",
+    "tmdb": 309328,
+    "type": "tv",
+    "series_page_url": "https://qeseh.net/yeni-show/yeralti-qovem/",
+    "poster": "https://qeseh.net/wp-content/uploads/2025/12/Taht-ard-large.jpg",
+    "description": "يندفع شاب تحركه نار الثأر إلى الاقتصاص ممن أبادوا عائلته، فيرتكب جريمة تغيّر مسار حياته بالكامل. يقوده انتقامه إلى السجن، حيث يجد نفسه محاطًا بإحدى أخطر شبكات الجريمة المنظمة في تركيا. بعد ثلاث سنوات، يخرج ليواجه حقيقة أقسى من السجن نفسه: المرأة التي ما زال قلبه متعلقًا بها أصبحت زوجة أقرب الناس إليه.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 1",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 2",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 3",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 4",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 5",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 6",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 7",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 8",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 9",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 10",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 11",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 12",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 13",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-13/"
+          },
+          {
+            "episode_number": 14,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 14",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-14/"
+          },
+          {
+            "episode_number": 15,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 15",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-15/"
+          },
+          {
+            "episode_number": 16,
+            "title": "مسلسل تحت الأرض - الموسم 1 - الحلقة 16",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-16/"
+          }
+        ]
+      },
+      {
+        "season_number": 2,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 1",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-17/"
+          },
+          {
+            "episode_number": 2,
+            "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 2",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-18/"
+          },
+          {
+            "episode_number": 3,
+            "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 3",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-19/"
+          },
+          {
+            "episode_number": 4,
+            "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 4",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-20/"
+          },
+          {
+            "episode_number": 5,
+            "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 5",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-21/"
+          },
+          {
+            "episode_number": 6,
+            "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 6",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-22/"
+          },
+          {
+            "episode_number": 7,
+            "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 7",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-23/"
+          },
+          {
+            "episode_number": 8,
+            "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 8",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-24/"
+          },
+          {
+            "episode_number": 9,
+            "title": "مسلسل تحت الأرض - الموسم 2 - الحلقة 9",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-25/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series_id": "78548",
+    "title": "مسلسل القهوة المالحة",
+    "tmdb": 330784,
+    "type": "tv",
+    "series_page_url": "https://qeseh.net/yeni-show/tuzlu-kahve/",
+    "poster": "https://qeseh.net/wp-content/uploads/2026/08/Coffe-large.jpg",
+    "description": "تتقاطع مسارات الشابة \"ديرين\" العالقة بضغوط الزواج وتوقعات عائلتها مع العائد من الغربة \"محمد\" إثر تحضيرات زفاف شقيقه. يروي العمل قصة تجمع بين الكوميديا الرومانسية والدراما العائلية؛ حيث يُختبر الحب وسط صراعات الماضي، والأسرار، والتقاليد الاجتماعية.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 1",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 2",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 3",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 4",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 5",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 6",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 7",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 8",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 9",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 10",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 11",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 12",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 13",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-13/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series_id": "2b57be879",
+    "title": "مسلسل بيت بابا",
+    "tmdb": 309165,
+    "type": "tv",
+    "series_page_url": "https://laroza-tv.bond/view-serie1.php?ser=2b57be879",
+    "poster": "https://laroza-tv.bond/uploads/thumbs/ebfacda71-2.webp",
+    "description": "في إطار كوميدي، وبعد تقاعده من عمله كناظر لإحدى المدارس لسنوات طويلة، يتفرغ الناظر لرعاية عائلته، لكنه يكتشف الفوضى الكبيرة والخلل الذي أصبح من الصعب إصلاحه، ليكتشف أن إدارة شؤون الأسرة أصعب بكثير من إدارة مدرسة بأكملها.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 1",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=8bbb82190"
+          },
+          {
+            "episode_number": 2,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 2",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=0ed3931ba"
+          },
+          {
+            "episode_number": 3,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 3",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=5f8c50a20"
+          },
+          {
+            "episode_number": 4,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 4",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=7930343df"
+          },
+          {
+            "episode_number": 5,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 5",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=16d8692ec"
+          },
+          {
+            "episode_number": 6,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 6",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=5c493aa22"
+          },
+          {
+            "episode_number": 7,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 7",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=0edeee725"
+          },
+          {
+            "episode_number": 8,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 8",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=1765b99a6"
+          },
+          {
+            "episode_number": 9,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 9",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=705a4289a"
+          },
+          {
+            "episode_number": 10,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 10",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=c0c99223f"
+          },
+          {
+            "episode_number": 11,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 11",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=cf962e4ae"
+          },
+          {
+            "episode_number": 12,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 12",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=ce275f4af"
+          },
+          {
+            "episode_number": 13,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 13",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=YxUEHbcpZ"
+          },
+          {
+            "episode_number": 14,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 14",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=YSRHFEWu7"
+          },
+          {
+            "episode_number": 15,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 15",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=0d9c3c503"
+          },
+          {
+            "episode_number": 16,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 16",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=25e4be9a1"
+          },
+          {
+            "episode_number": 17,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 17",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=621e5b17b"
+          },
+          {
+            "episode_number": 18,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 18",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=adc9be0e6"
+          },
+          {
+            "episode_number": 19,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 19",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=Yz4aoYAuO"
+          },
+          {
+            "episode_number": 20,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 20",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=YgNvvNRWW"
+          },
+          {
+            "episode_number": 21,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 21",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=f3965caab"
+          },
+          {
+            "episode_number": 22,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 22",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=3e2df9f58"
+          },
+          {
+            "episode_number": 23,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 23",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=624fbc61f"
+          },
+          {
+            "episode_number": 24,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 24",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=d681c2180"
+          },
+          {
+            "episode_number": 25,
+            "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 25",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=946d63baf"
+          }
+        ]
+      },
+      {
+        "season_number": 2,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 1",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=45ced3dde"
+          },
+          {
+            "episode_number": 2,
+            "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 2",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=906e37360"
+          },
+          {
+            "episode_number": 3,
+            "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 3",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=9feebf583"
+          },
+          {
+            "episode_number": 4,
+            "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 4",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=ebfacda71"
+          },
+          {
+            "episode_number": 5,
+            "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 5",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=3e1d989ee"
+          },
+          {
+            "episode_number": 6,
+            "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 6",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=1500b0206"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series_id": "203221bd5",
+    "title": "مسلسل عنبر الموت",
+    "tmdb": 307825,
+    "type": "tv",
+    "series_page_url": "https://laroza-tv.bond/view-serie1.php?ser=203221bd5",
+    "poster": "https://laroza-tv.bond/uploads/thumbs/acc00563f-2.webp",
+    "description": "بعد إدانتها بقتل ثلاثين مريضا عمدا في المستشفى التي تعمل بها، يظهر لنادية بصيص أخير من الأمل في هيئة رأفت",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 1",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=a47af022a"
+          },
+          {
+            "episode_number": 2,
+            "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 2",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=db9e19763"
+          },
+          {
+            "episode_number": 3,
+            "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 3",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=b36f2658a"
+          },
+          {
+            "episode_number": 4,
+            "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 4",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=006bfe0ab"
+          },
+          {
+            "episode_number": 5,
+            "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 5",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=cc3908921"
+          },
+          {
+            "episode_number": 6,
+            "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 6",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=YHrAlzpKW"
+          },
+          {
+            "episode_number": 7,
+            "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 7",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=b8a2af732"
+          },
+          {
+            "episode_number": 8,
+            "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 8",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=0a54bc1f4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series_id": "zqdao36nb",
+    "title": "مسلسل أحلى نصيب",
+    "tmdb": 336153,
+    "type": "tv",
+    "series_page_url": "https://laroza-tv.bond/view-serie1.php?ser=zqdao36nb",
+    "poster": "https://laroza-tv.bond/uploads/thumbs/ee02d8816-1.jpg",
+    "description": "زوج مؤقت. ومأزق يبدو مقيما. وبينما يحاول ركان ونورة إبقاء تمثيليتهما متقدمة بخطوة على الألسن والأقاويل",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "مسلسل احلى نصيب الحلقة 1 الاولي",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=a56534df3"
+          },
+          {
+            "episode_number": 2,
+            "title": "مسلسل احلى نصيب الحلقة 2 الثانية",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=1fd4f731a"
+          },
+          {
+            "episode_number": 3,
+            "title": "مسلسل احلى نصيب الحلقة 3 الثالثة",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=0ba048a5d"
+          },
+          {
+            "episode_number": 4,
+            "title": "مسلسل احلى نصيب الحلقة 4 الرابعة",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=368dce443"
+          },
+          {
+            "episode_number": 5,
+            "title": "مسلسل احلى نصيب الحلقة 5 الخامسة",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=6d8394b99"
+          },
+          {
+            "episode_number": 6,
+            "title": "مسلسل احلى نصيب الحلقة 6 السادسة",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=4d8a0f6cd"
+          },
+          {
+            "episode_number": 7,
+            "title": "مسلسل احلى نصيب الحلقة 7 السابعة",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=022e891cd"
+          },
+          {
+            "episode_number": 8,
+            "title": "مسلسل احلى نصيب الحلقة 8 الثامنة",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=b32aa476f"
+          },
+          {
+            "episode_number": 9,
+            "title": "مسلسل احلى نصيب الحلقة 9 التاسعة",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=0a6aacd0b"
+          },
+          {
+            "episode_number": 10,
+            "title": "مسلسل احلى نصيب الحلقة 10 العاشرة",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=159075dee"
+          },
+          {
+            "episode_number": 11,
+            "title": "مسلسل احلى نصيب الحلقة 11 الحادية عشر",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=8234d2eab"
+          },
+          {
+            "episode_number": 12,
+            "title": "مسلسل احلى نصيب الحلقة 12 الثانية عشر",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=80fb42bfd"
+          },
+          {
+            "episode_number": 13,
+            "title": "مسلسل احلى نصيب الحلقة 13 الثالثة عشر",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=80aea8dd2"
+          },
+          {
+            "episode_number": 14,
+            "title": "مسلسل احلى نصيب الحلقة 14 الرابعة عشر",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=01f4c39e8"
+          },
+          {
+            "episode_number": 15,
+            "title": "مسلسل احلى نصيب الحلقة 15 الخامسة عشر",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=f4a95b243"
+          },
+          {
+            "episode_number": 16,
+            "title": "مسلسل احلى نصيب الحلقة 16 السادسة عشر",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=aa10d518b"
+          },
+          {
+            "episode_number": 17,
+            "title": "مسلسل احلى نصيب الحلقة 17 السابعة عشر",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=502d029ad"
+          },
+          {
+            "episode_number": 18,
+            "title": "مسلسل احلى نصيب الحلقة 18 الثامنة عشر",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=a628f09fa"
+          },
+          {
+            "episode_number": 19,
+            "title": "مسلسل احلى نصيب الحلقة 19 التاسعة عشر",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=034a6aa2a"
+          },
+          {
+            "episode_number": 20,
+            "title": "مسلسل احلى نصيب الحلقة 20 العشرون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=04d811926"
+          },
+          {
+            "episode_number": 21,
+            "title": "مسلسل احلى نصيب الحلقة 21 الحادية والعشرون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=d1596c819"
+          },
+          {
+            "episode_number": 22,
+            "title": "مسلسل احلى نصيب الحلقة 22 الثانية والعشرون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=16184b46e"
+          },
+          {
+            "episode_number": 23,
+            "title": "مسلسل احلى نصيب الحلقة 23 الثالثة والعشرون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=2560bd7f1"
+          },
+          {
+            "episode_number": 24,
+            "title": "مسلسل احلى نصيب الحلقة 24 الرابعة والعشرون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=2f096b305"
+          },
+          {
+            "episode_number": 25,
+            "title": "مسلسل احلى نصيب الحلقة 25 الخامسة والعشرون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=5aca83b8c"
+          },
+          {
+            "episode_number": 26,
+            "title": "مسلسل احلى نصيب الحلقة 26 السادسة والعشرون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=41154d344"
+          },
+          {
+            "episode_number": 27,
+            "title": "مسلسل احلى نصيب الحلقة 27 السابعة والعشرون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=7e0c813ca"
+          },
+          {
+            "episode_number": 28,
+            "title": "مسلسل احلى نصيب الحلقة 28 الثامنة والعشرون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=6adde896c"
+          },
+          {
+            "episode_number": 29,
+            "title": "مسلسل احلى نصيب الحلقة 29 التاسعة والعشرون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=969927934"
+          },
+          {
+            "episode_number": 30,
+            "title": "مسلسل احلى نصيب الحلقة 30 الثلاثون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=3705ee6ce"
+          },
+          {
+            "episode_number": 31,
+            "title": "مسلسل احلى نصيب الحلقة 31 الحادية والثلاثون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=68fa0f734"
+          },
+          {
+            "episode_number": 32,
+            "title": "مسلسل احلى نصيب الحلقة 32 الثانية والثلاثون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=2b2193f99"
+          },
+          {
+            "episode_number": 33,
+            "title": "مسلسل احلى نصيب الحلقة 33 الثالثة والثلاثون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=e2206825a"
+          },
+          {
+            "episode_number": 34,
+            "title": "مسلسل احلى نصيب الحلقة 34 الرابعة والثلاثون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=1c8ddd675"
+          },
+          {
+            "episode_number": 35,
+            "title": "مسلسل احلى نصيب الحلقة 35 الخامسة والثلاثون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=09d4df4fc"
+          },
+          {
+            "episode_number": 36,
+            "title": "مسلسل احلى نصيب الحلقة 36 السادسة والثلاثون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=12c3ba73b"
+          },
+          {
+            "episode_number": 37,
+            "title": "مسلسل احلى نصيب الحلقة 37 السابعة والثلاثون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=143efabbd"
+          },
+          {
+            "episode_number": 38,
+            "title": "مسلسل احلى نصيب الحلقة 38 الثامنة والثلاثون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=5734097cf"
+          },
+          {
+            "episode_number": 39,
+            "title": "مسلسل احلى نصيب الحلقة 39 التاسعة والثلاثون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=4a15deea7"
+          },
+          {
+            "episode_number": 40,
+            "title": "مسلسل احلى نصيب الحلقة 40 الاربعون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=91322bc67"
+          },
+          {
+            "episode_number": 41,
+            "title": "مسلسل احلى نصيب الحلقة 41 الحادية والاربعون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=e9703135f"
+          },
+          {
+            "episode_number": 42,
+            "title": "مسلسل احلى نصيب الحلقة 42 الثانية والاربعون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=2ef238c1a"
+          },
+          {
+            "episode_number": 43,
+            "title": "مسلسل احلى نصيب الحلقة 43 الثالثة والاربعون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=32f6c83a7"
+          },
+          {
+            "episode_number": 44,
+            "title": "مسلسل احلى نصيب الحلقة 44 الرابعة والاربعون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=149f38bd0"
+          },
+          {
+            "episode_number": 45,
+            "title": "مسلسل احلى نصيب الحلقة 45 الخامسة والاربعون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=30ef2d65d"
+          },
+          {
+            "episode_number": 46,
+            "title": "مسلسل احلى نصيب الحلقة 46 السادسة والاربعون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=0bf992d79"
+          },
+          {
+            "episode_number": 47,
+            "title": "مسلسل احلى نصيب الحلقة 47 السابعة والاربعون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=a45d9cc0f"
+          },
+          {
+            "episode_number": 48,
+            "title": "مسلسل احلى نصيب الحلقة 48 الثامنة والاربعون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=078694ede"
+          },
+          {
+            "episode_number": 49,
+            "title": "مسلسل احلى نصيب الحلقة 49 التاسعة والاربعون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=120db9b8b"
+          },
+          {
+            "episode_number": 50,
+            "title": "مسلسل احلى نصيب الحلقة 50 الخمسون",
+            "duration": "134:00",
+            "page_url": "https://laroza-tv.bond/video.php?vid=99a4d725b"
           }
         ]
       }
@@ -97,7 +1501,7 @@
             "episode_number": 2,
             "title": "المحامية - الموسم 1 - الحلقة 2",
             "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/165881/89525/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2"
+            "page_url": "https://akwam.ss/watch/165881/89525/%D8%A7%D9%84%D8%85%D8%AD%D8%A7%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2"
           },
           {
             "episode_number": 3,
@@ -152,518 +1556,2583 @@
     ]
   },
   {
-    "series_id": "3251",
-    "title": "وش وضهر",
-    "tmdb": 203393,
+    "series_id": "detective-conan",
+    "title": "المحقق كونان",
+    "tmdb": 30983,
     "type": "tv",
-    "series_page_url": "https://akwam.ss/series/3251/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1-17",
-    "poster": "https://img-akwam.dl365s.com/uploads/98Kib.jpg",
-    "description": "After stealing money from his company and running away, Jamal starts a medical practice under a fake name, but the nurse he hires has a secret of her own.",
+    "series_page_url": "https://kartoney.com/cartoon/detective-conan/",
+    "poster": "",
+    "description": "شينيتشي كودو، المحقق الثانوي العبقري، يتحول إلى طفل بعد إجباره على تناول عقار سام من قبل منظمة غامضة، ويواصل حل الجرائم تحت هوية 'كونان إيدوغاوا' بحثاً عن المنظمة لاستعادة جسده.",
     "seasons": [
       {
         "season_number": 1,
+        "season_title": "الموسم الأول",
+        "episode_count": 41,
         "episodes": [
           {
             "episode_number": 1,
-            "title": "وش وضهر - الموسم 1 - الحلقة 1",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/114163/62195/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 1",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-1/"
           },
           {
             "episode_number": 2,
-            "title": "وش وضهر - الموسم 1 - الحلقة 2",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/114165/62196/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 2",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-2/"
           },
           {
             "episode_number": 3,
-            "title": "وش وضهر - الموسم 1 - الحلقة 3",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/114791/62571/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 3",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-3/"
           },
           {
             "episode_number": 4,
-            "title": "وش وضهر - الموسم 1 - الحلقة 4",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/114827/62602/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 4",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-4/"
           },
           {
             "episode_number": 5,
-            "title": "وش وضهر - الموسم 1 - الحلقة 5",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/115278/62860/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 5",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-5/"
           },
           {
             "episode_number": 6,
-            "title": "وش وضهر - الموسم 1 - الحلقة 6",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/115277/62861/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 6",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-6/"
           },
           {
             "episode_number": 7,
-            "title": "وش وضهر - الموسم 1 - الحلقة 7",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/115837/63187/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 7",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-7/"
           },
           {
             "episode_number": 8,
-            "title": "وش وضهر - الموسم 1 - الحلقة 8",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/115846/63189/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 8",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-8/"
           },
           {
             "episode_number": 9,
-            "title": "وش وضهر - الموسم 1 - الحلقة 9",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/116388/63576/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-9"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 9",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-9/"
           },
           {
             "episode_number": 10,
-            "title": "وش وضهر - الموسم 1 - الحلقة 10",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/116389/63577/%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-10"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "series_id": "omur-usta",
-    "title": "Ömür Usta",
-    "tmdb": 322280,
-    "type": "tv",
-    "series_page_url": "https://akwam.ss/series/5792/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1",
-    "poster": "",
-    "description": "مسلسل تركي درامي يدور حول امرأة تُدعى أمور، تخلى عنها زوجها وتعين عليها إعالة ثلاثة أطفال بمفردها، فتعمل في ورشة تصليح سيارات وتصبح في النهاية ميكانيكية خبيرة.",
-    "seasons": [
-      {
-        "season_number": 1,
-        "episodes": [
-          {
-            "episode_number": 1,
-            "title": "Ömür Usta - الموسم 1 - الحلقة 1",
-            "duration": "134:00",
-            "page_url": "https://akwam.ss/watch/181799/102772/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1"
-          },
-          {
-            "episode_number": 2,
-            "title": "Ömür Usta - الموسم 1 - الحلقة 2",
-            "duration": "134:00",
-            "page_url": "https://akwam.ss/watch/182234/103145/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2"
-          },
-          {
-            "episode_number": 3,
-            "title": "Ömür Usta - الموسم 1 - الحلقة 3",
-            "duration": "134:00",
-            "page_url": "https://akwam.ss/watch/182660/103487/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3"
-          },
-          {
-            "episode_number": 4,
-            "title": "Ömür Usta - الموسم 1 - الحلقة 4",
-            "duration": "134:00",
-            "page_url": "https://akwam.ss/watch/183018/103794/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4"
-          },
-          {
-            "episode_number": 5,
-            "title": "Ömür Usta - الموسم 1 - الحلقة 5",
-            "duration": "134:00",
-            "page_url": "https://akwam.ss/watch/183531/104249/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5"
-          },
-          {
-            "episode_number": 6,
-            "title": "Ömür Usta - الموسم 1 - الحلقة 6",
-            "duration": "134:00",
-            "page_url": "https://akwam.ss/watch/184401/104955/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6"
-          },
-          {
-            "episode_number": 7,
-            "title": "Ömür Usta - الموسم 1 - الحلقة 7",
-            "duration": "134:00",
-            "page_url": "https://akwam.ss/watch/184402/104956/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7"
-          },
-          {
-            "episode_number": 8,
-            "title": "Ömür Usta - الموسم 1 - الحلقة 8",
-            "duration": "134:00",
-            "page_url": "https://akwam.ss/watch/184877/105354/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8"
-          },
-          {
-            "episode_number": 9,
-            "title": "Ömür Usta - 9. Bölüm",
-            "duration": "134:00",
-            "page_url": "https://akwam.ss/watch/185399/105803/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-9"
-          },
-          {
-            "episode_number": 10,
-            "title": "Ömür Usta - الموسم 1 - الحلقة 10",
-            "duration": "134:00",
-            "page_url": "https://akwam.ss/watch/186071/106376/%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A9-%D8%A7%D9%88%D9%85%D9%88%D8%B1/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-10"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "series_id": "5810",
-    "title": "هذا البحر سوف يفيض - الموسم الثاني",
-    "tmdb": 302063,
-    "type": "tv",
-    "series_page_url": "https://akwam.ss/series/5810/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A",
-    "poster": "",
-    "description": "مسلسل هذا البحر سوف يفيض الموسم الثاني يقدم مسلسل دراما وعائلي واوبرا صابونية \"Tasacak Bu Deniz\" فصلا جديدا من التشويق والاثارة والدراما الاجتماعية العميقة التي تأسر قلوب المتابعين. يتميز العمل بأجواء فريدة وانتاج ضخم يعكس روعة الدراما التركية، مع حبكة درامية محكمة تجمع بين الصراعات العائلية العميقة والمشاعر الانسانية المعقدة وسط مناظر طبيعية ساحرة تزيد من جمال وروعة الأحداث.",
-    "seasons": [
-      {
-        "season_number": 2,
-        "episodes": [
-          {
-            "episode_number": 1,
-            "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 1",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/182167/103083/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1"
-          },
-          {
-            "episode_number": 2,
-            "title": "هذا البحر سوف يفيض - الموسم 2 - الحلقة 2",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/184223/104818/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2"
-          },
-          {
-            "episode_number": 3,
-            "title": "هذا البحر سوف يفيض - الموسم الثاني - الموسم 2 - الحلقة 3",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/184219/104819/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3"
-          },
-          {
-            "episode_number": 4,
-            "title": "هذا البحر سوف يفيض - الموسم الثاني - الموسم 2 - الحلقة 4",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/184224/104820/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4"
-          },
-          {
-            "episode_number": 5,
-            "title": "هذا البحر سوف يفيض - الموسم الثاني - الموسم 2 - الحلقة 5",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/184221/104821/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5"
-          },
-          {
-            "episode_number": 6,
-            "title": "هذا البحر سوف يفيض - الموسم الثاني - الموسم 2 - الحلقة 6",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/184222/104822/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6"
-          },
-          {
-            "episode_number": 7,
-            "title": "هذا البحر سوف يفيض - الموسم الثاني - الموسم 2 - الحلقة 7",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/184804/105283/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7"
-          },
-          {
-            "episode_number": 8,
-            "title": "هذا البحر سوف يفيض - الموسم الثاني - الموسم 2 - الحلقة 8",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/186076/106378/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8"
-          },
-          {
-            "episode_number": 9,
-            "title": "هذا البحر سوف يفيض - الموسم الثاني - الموسم 2 - الحلقة 9",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/186075/106379/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-9"
-          },
-          {
-            "episode_number": 10,
-            "title": "هذا البحر سوف يفيض - الموسم الثاني - الموسم 2 - الحلقة 10",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/186341/106611/%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%B3%D9%88%D9%81-%D9%8A%D9%81%D9%8A%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-10"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "series_id": "5830",
-    "title": "تحت الارض - الموسم الثاني",
-    "tmdb": 309328,
-    "type": "tv",
-    "series_page_url": "https://akwam.ss/series/5830/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A#series-episodes",
-    "poster": "",
-    "description": "مسلسل تحت الارض الموسم الثاني يقدم مسلسل دراما وحركة ومغامرة \"Yeraltı\" فصلا جديدا كليا من الاثارة والتشويق في موسمه الثاني، مستعرضا طابعا بصريا فريدا واجواء مليئة بالمخاطر والغموض. يعود العمل ليغوص في اعماق العالم السفلي للجريمة، حيث تتشابك مصائر الشخصيات وتتقاطع خطوط الانتقام مع اختبارات قاسية للمبادئ والاخلاق، مما يجعل المشاهد في حالة ترقب مستمر وتفاعل دائم مع الاحداث المتصاعدة.",
-    "seasons": [
-      {
-        "season_number": 2,
-        "episodes": [
-          {
-            "episode_number": 1,
-            "title": "تحت الارض - الموسم 2 - الحلقة 1",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/182410/103281/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1"
-          },
-          {
-            "episode_number": 2,
-            "title": "تحت الارض - الموسم الثاني - الموسم 2 - الحلقة 2",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/183304/104057/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2"
-          },
-          {
-            "episode_number": 3,
-            "title": "تحت الارض - الموسم الثاني - الموسم 2 - الحلقة 3",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/183305/104058/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3"
-          },
-          {
-            "episode_number": 4,
-            "title": "تحت الارض - الموسم الثاني - الموسم 2 - الحلقة 4",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/183722/104417/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4"
-          },
-          {
-            "episode_number": 5,
-            "title": "تحت الارض - الموسم الثاني - الموسم 2 - الحلقة 5",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/184661/105179/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5"
-          },
-          {
-            "episode_number": 6,
-            "title": "تحت الارض - الموسم الثاني - الموسم 2 - الحلقة 6",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/184662/105180/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6"
-          },
-          {
-            "episode_number": 7,
-            "title": "تحت الارض - الموسم الثاني - الموسم 2 - الحلقة 7",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/185807/106143/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7"
-          },
-          {
-            "episode_number": 8,
-            "title": "تحت الارض - الموسم الثاني - الموسم 2 - الحلقة 8",
-            "duration": "45:00",
-            "page_url": "https://akwam.ss/watch/185804/106144/%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "series_id": "5221",
-    "title": "بيت بابا",
-    "tmdb": 309165,
-    "type": "tv",
-    "series_page_url": "https://akwam.ss/series/6009/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A#series-episodes",
-    "poster": "",
-    "description": "مشاهدة و تحميل مسلسل بيت بابا يدور العمل حول يتقاعد ناظر مدرسة ويحول اهتمامه إلى منزله وعائلته \"المثالية\"، ليكتشف أن التفاحة لم تسقط بعيدا عن الشجرة فحسب، بل تدحرجت نحو الفوضى. تنكشف الأسرار وتسقط الهالات وتصبح معالجة الخلل أصعب من إدارة مدرسة بأكملها.",
-    "seasons": [
-      {
-        "season_number": 1,
-        "season_page_url": "https://akwam.ss/series/5221/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7#series-episodes",
-        "episodes": [
-          {
-            "episode_number": 1,
-            "title": "بيت بابا - الموسم 1 - الحلقة 1",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/169822/92370/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1"
-          },
-          {
-            "episode_number": 2,
-            "title": "بيت بابا - الموسم 1 - الحلقة 2",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/169823/92371/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2"
-          },
-          {
-            "episode_number": 3,
-            "title": "بيت بابا - الموسم 1 - الحلقة 3",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/169824/92372/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3"
-          },
-          {
-            "episode_number": 4,
-            "title": "بيت بابا - الموسم 1 - الحلقة 4",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/169875/92411/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4"
-          },
-          {
-            "episode_number": 5,
-            "title": "بيت بابا - الموسم 1 - الحلقة 5",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/169922/92452/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5"
-          },
-          {
-            "episode_number": 6,
-            "title": "بيت بابا - الموسم 1 - الحلقة 6",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/169985/92507/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6"
-          },
-          {
-            "episode_number": 7,
-            "title": "بيت بابا - الموسم 1 - الحلقة 7",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/170044/92563/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7"
-          },
-          {
-            "episode_number": 8,
-            "title": "بيت بابا - الموسم 1 - الحلقة 8",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/170138/92625/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8"
-          },
-          {
-            "episode_number": 9,
-            "title": "بيت بابا - الموسم 1 - الحلقة 9",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/170179/92657/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-9"
-          },
-          {
-            "episode_number": 10,
-            "title": "بيت بابا - الموسم 1 - الحلقة 10",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/170226/92699/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-10"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 10",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-10/"
           },
           {
             "episode_number": 11,
-            "title": "بيت بابا - الموسم 1 - الحلقة 11",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/170293/92756/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-11"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 11",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-11/"
           },
           {
             "episode_number": 12,
-            "title": "بيت بابا - الموسم 1 - الحلقة 12",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/170327/92787/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-12"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 12",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-12/"
           },
           {
             "episode_number": 13,
-            "title": "بيت بابا - الموسم 1 - الحلقة 13",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/170463/92879/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-13"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 13",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-13/"
           },
           {
             "episode_number": 14,
-            "title": "بيت بابا - الموسم 1 - الحلقة 14",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/170542/92932/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-14"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 14",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-14/"
           },
           {
             "episode_number": 15,
-            "title": "بيت بابا - الموسم 1 - الحلقة 15",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/170606/92972/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-15"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 15",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-15/"
           },
           {
             "episode_number": 16,
-            "title": "بيت بابا - الموسم 1 - الحلقة 16",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/170692/93055/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-16"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 16",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-16/"
           },
           {
             "episode_number": 17,
-            "title": "بيت بابا - الموسم 1 - الحلقة 17",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/170725/93075/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-17"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 17",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-17/"
           },
           {
             "episode_number": 18,
-            "title": "بيت بابا - الموسم 1 - الحلقة 18",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/170823/93167/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-18"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 18",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-18/"
           },
           {
             "episode_number": 19,
-            "title": "بيت بابا - الموسم 1 - الحلقة 19",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/170865/93210/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-19"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 19",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-19/"
           },
           {
             "episode_number": 20,
-            "title": "بيت بابا - الموسم 1 - الحلقة 20",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/170936/93246/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-20"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 20",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-20/"
           },
           {
             "episode_number": 21,
-            "title": "بيت بابا - الموسم 1 - الحلقة 21",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/171034/93325/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-21"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 21",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-21/"
           },
           {
             "episode_number": 22,
-            "title": "بيت بابا - الموسم 1 - الحلقة 22",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/171067/93347/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-22"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 22",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-22/"
           },
           {
             "episode_number": 23,
-            "title": "بيت بابا - الموسم 1 - الحلقة 23",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/171189/93432/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-23"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 23",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-23/"
           },
           {
             "episode_number": 24,
-            "title": "بيت بابا - الموسم 1 - الحلقة 24",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/171238/93478/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-24"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 24",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-24/"
           },
           {
             "episode_number": 25,
-            "title": "بيت بابا - الموسم 1 - الحلقة 25",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/171285/93525/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-25"
+            "title": "المحقق كونان - الموسم 1 - الحلقة 25",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-25/"
+          },
+          {
+            "episode_number": 26,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 26",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-26/"
+          },
+          {
+            "episode_number": 27,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 27",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-27/"
+          },
+          {
+            "episode_number": 28,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 28",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-28/"
+          },
+          {
+            "episode_number": 29,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 29",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-29/"
+          },
+          {
+            "episode_number": 30,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 30",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-30/"
+          },
+          {
+            "episode_number": 31,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 31",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-31/"
+          },
+          {
+            "episode_number": 32,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 32",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-32/"
+          },
+          {
+            "episode_number": 33,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 33",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-33/"
+          },
+          {
+            "episode_number": 34,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 34",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-34/"
+          },
+          {
+            "episode_number": 35,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 35",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-35/"
+          },
+          {
+            "episode_number": 36,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 36",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-36/"
+          },
+          {
+            "episode_number": 37,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 37",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-37/"
+          },
+          {
+            "episode_number": 38,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 38",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-38/"
+          },
+          {
+            "episode_number": 39,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 39",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-39/"
+          },
+          {
+            "episode_number": 40,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 40",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-40/"
+          },
+          {
+            "episode_number": 41,
+            "title": "المحقق كونان - الموسم 1 - الحلقة 41",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/1-41/"
           }
         ]
       },
       {
         "season_number": 2,
+        "season_title": "الموسم الثاني",
+        "episode_count": 38,
         "episodes": [
           {
             "episode_number": 1,
-            "title": "بيت بابا - الموسم 2 - الحلقة 1",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/186051/106356/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1"
+            "title": "المحقق كونان - الموسم 2 - الحلقة 1",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-1/"
           },
           {
             "episode_number": 2,
-            "title": "بيت بابا - الموسم 2 - الحلقة 2",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/186052/106357/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-2"
+            "title": "المحقق كونان - الموسم 2 - الحلقة 2",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-2/"
           },
           {
             "episode_number": 3,
-            "title": "بيت بابا - الموسم 2 - الحلقة 3",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/186053/106358/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-3"
+            "title": "المحقق كونان - الموسم 2 - الحلقة 3",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-3/"
           },
           {
             "episode_number": 4,
-            "title": "بيت بابا - الموسم 2 - الحلقة 4",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/186149/106445/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-4"
+            "title": "المحقق كونان - الموسم 2 - الحلقة 4",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-4/"
           },
           {
             "episode_number": 5,
-            "title": "بيت بابا - الموسم 2 - الحلقة 5",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/186185/106481/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-5"
+            "title": "المحقق كونان - الموسم 2 - الحلقة 5",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-5/"
           },
           {
             "episode_number": 6,
-            "title": "بيت بابا - الموسم 2 - الحلقة 6",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/186349/106618/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-6"
+            "title": "المحقق كونان - الموسم 2 - الحلقة 6",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-6/"
           },
           {
             "episode_number": 7,
-            "title": "بيت بابا - الموسم 2 - الحلقة 7",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/186421/106685/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-7"
+            "title": "المحقق كونان - الموسم 2 - الحلقة 7",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-7/"
           },
           {
             "episode_number": 8,
-            "title": "بيت بابا - الموسم 2 - الحلقة 8",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/186474/106730/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-8"
+            "title": "المحقق كونان - الموسم 2 - الحلقة 8",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-8/"
           },
           {
             "episode_number": 9,
-            "title": "بيت بابا - الموسم 2 - الحلقة 9",
-            "duration": "42:00",
-            "page_url": "https://akwam.ss/watch/186509/106763/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-9"
+            "title": "المحقق كونان - الموسم 2 - الحلقة 9",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 10",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 11",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 12",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 13",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-13/"
+          },
+          {
+            "episode_number": 14,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 14",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-14/"
+          },
+          {
+            "episode_number": 15,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 15",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-15/"
+          },
+          {
+            "episode_number": 16,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 16",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-16/"
+          },
+          {
+            "episode_number": 17,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 17",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-17/"
+          },
+          {
+            "episode_number": 18,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 18",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-18/"
+          },
+          {
+            "episode_number": 19,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 19",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-19/"
+          },
+          {
+            "episode_number": 20,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 20",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-20/"
+          },
+          {
+            "episode_number": 21,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 21",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-21/"
+          },
+          {
+            "episode_number": 22,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 22",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-22/"
+          },
+          {
+            "episode_number": 23,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 23",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-23/"
+          },
+          {
+            "episode_number": 24,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 24",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-24/"
+          },
+          {
+            "episode_number": 25,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 25",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-25/"
+          },
+          {
+            "episode_number": 26,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 26",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-26/"
+          },
+          {
+            "episode_number": 27,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 27",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-27/"
+          },
+          {
+            "episode_number": 28,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 28",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-28/"
+          },
+          {
+            "episode_number": 29,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 29",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-29/"
+          },
+          {
+            "episode_number": 30,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 30",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-30/"
+          },
+          {
+            "episode_number": 31,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 31",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-31/"
+          },
+          {
+            "episode_number": 32,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 32",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-32/"
+          },
+          {
+            "episode_number": 33,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 33",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-33/"
+          },
+          {
+            "episode_number": 34,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 34",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-34/"
+          },
+          {
+            "episode_number": 35,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 35",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-35/"
+          },
+          {
+            "episode_number": 36,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 36",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-36/"
+          },
+          {
+            "episode_number": 37,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 37",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-37/"
+          },
+          {
+            "episode_number": 38,
+            "title": "المحقق كونان - الموسم 2 - الحلقة 38",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/2-38/"
+          }
+        ]
+      },
+      {
+        "season_number": 3,
+        "season_title": "الموسم الثالث",
+        "episode_count": 38,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 1",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 2",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 3",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 4",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 5",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 6",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 7",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 8",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 9",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 10",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 11",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 12",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 13",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-13/"
+          },
+          {
+            "episode_number": 14,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 14",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-14/"
+          },
+          {
+            "episode_number": 15,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 15",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-15/"
+          },
+          {
+            "episode_number": 16,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 16",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-16/"
+          },
+          {
+            "episode_number": 17,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 17",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-17/"
+          },
+          {
+            "episode_number": 18,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 18",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-18/"
+          },
+          {
+            "episode_number": 19,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 19",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-19/"
+          },
+          {
+            "episode_number": 20,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 20",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-20/"
+          },
+          {
+            "episode_number": 21,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 21",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-21/"
+          },
+          {
+            "episode_number": 22,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 22",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-22/"
+          },
+          {
+            "episode_number": 23,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 23",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-23/"
+          },
+          {
+            "episode_number": 24,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 24",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-24/"
+          },
+          {
+            "episode_number": 25,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 25",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-25/"
+          },
+          {
+            "episode_number": 26,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 26",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-26/"
+          },
+          {
+            "episode_number": 27,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 27",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-27/"
+          },
+          {
+            "episode_number": 28,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 28",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-28/"
+          },
+          {
+            "episode_number": 29,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 29",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-29/"
+          },
+          {
+            "episode_number": 30,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 30",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-30/"
+          },
+          {
+            "episode_number": 31,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 31",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-31/"
+          },
+          {
+            "episode_number": 32,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 32",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-32/"
+          },
+          {
+            "episode_number": 33,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 33",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-33/"
+          },
+          {
+            "episode_number": 34,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 34",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-34/"
+          },
+          {
+            "episode_number": 35,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 35",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-35/"
+          },
+          {
+            "episode_number": 36,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 36",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-36/"
+          },
+          {
+            "episode_number": 37,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 37",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-37/"
+          },
+          {
+            "episode_number": 38,
+            "title": "المحقق كونان - الموسم 3 - الحلقة 38",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/3-38/"
+          }
+        ]
+      },
+      {
+        "season_number": 4,
+        "season_title": "الموسم الرابع",
+        "episode_count": 38,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 1",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 2",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 3",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 4",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 5",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 6",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 7",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 8",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 9",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 10",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 11",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 12",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 13",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-13/"
+          },
+          {
+            "episode_number": 14,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 14",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-14/"
+          },
+          {
+            "episode_number": 15,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 15",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-15/"
+          },
+          {
+            "episode_number": 16,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 16",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-16/"
+          },
+          {
+            "episode_number": 17,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 17",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-17/"
+          },
+          {
+            "episode_number": 18,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 18",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-18/"
+          },
+          {
+            "episode_number": 19,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 19",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-19/"
+          },
+          {
+            "episode_number": 20,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 20",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-20/"
+          },
+          {
+            "episode_number": 21,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 21",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-21/"
+          },
+          {
+            "episode_number": 22,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 22",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-22/"
+          },
+          {
+            "episode_number": 23,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 23",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-23/"
+          },
+          {
+            "episode_number": 24,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 24",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-24/"
+          },
+          {
+            "episode_number": 25,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 25",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-25/"
+          },
+          {
+            "episode_number": 26,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 26",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-26/"
+          },
+          {
+            "episode_number": 27,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 27",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-27/"
+          },
+          {
+            "episode_number": 28,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 28",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-28/"
+          },
+          {
+            "episode_number": 29,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 29",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-29/"
+          },
+          {
+            "episode_number": 30,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 30",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-30/"
+          },
+          {
+            "episode_number": 31,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 31",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-31/"
+          },
+          {
+            "episode_number": 32,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 32",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-32/"
+          },
+          {
+            "episode_number": 33,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 33",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-33/"
+          },
+          {
+            "episode_number": 34,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 34",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-34/"
+          },
+          {
+            "episode_number": 35,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 35",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-35/"
+          },
+          {
+            "episode_number": 36,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 36",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-36/"
+          },
+          {
+            "episode_number": 37,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 37",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-37/"
+          },
+          {
+            "episode_number": 38,
+            "title": "المحقق كونان - الموسم 4 - الحلقة 38",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/detective-conan/4-38/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series_id": "slam-dunk",
+    "title": "سلام دانك",
+    "tmdb": 42573,
+    "type": "tv",
+    "series_page_url": "https://kartoney.com/cartoon/slam-dunk/",
+    "poster": "",
+    "description": "ساكوراغي هاناميتشي وحبه لكرة السلة ورحلته ليصبح لاعباً محترفاً.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "season_title": "سلام دانك 1",
+        "episode_count": 53,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "سلام دانك المقدمة شارة البداية",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "سلام دانك الجزء الأول الحلقة 1",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "سلام دانك الجزء الأول الحلقة 2",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "سلام دانك الجزء الأول الحلقة 3",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "سلام دانك الجزء الأول الحلقة 4",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "سلام دانك الجزء الأول الحلقة 5",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "سلام دانك الجزء الأول الحلقة 6",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "سلام دانك الجزء الأول الحلقة 7",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "سلام دانك الجزء الأول الحلقة 8",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "سلام دانك الجزء الأول الحلقة 9",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "سلام دانك الجزء الأول الحلقة 10",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "سلام دانك الجزء الأول الحلقة 11",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "سلام دانك الجزء الأول الحلقة 12",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-13/"
+          },
+          {
+            "episode_number": 14,
+            "title": "سلام دانك الجزء الأول الحلقة 13",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-14/"
+          },
+          {
+            "episode_number": 15,
+            "title": "سلام دانك الجزء الأول الحلقة 14",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-15/"
+          },
+          {
+            "episode_number": 16,
+            "title": "سلام دانك الجزء الأول الحلقة 15",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-16/"
+          },
+          {
+            "episode_number": 17,
+            "title": "سلام دانك الجزء الأول الحلقة 16",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-17/"
+          },
+          {
+            "episode_number": 18,
+            "title": "سلام دانك الجزء الأول الحلقة 17",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-18/"
+          },
+          {
+            "episode_number": 19,
+            "title": "سلام دانك الجزء الأول الحلقة 18",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-19/"
+          },
+          {
+            "episode_number": 20,
+            "title": "سلام دانك الجزء الأول الحلقة 19",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-20/"
+          },
+          {
+            "episode_number": 21,
+            "title": "سلام دانك الجزء الأول الحلقة 20",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-21/"
+          },
+          {
+            "episode_number": 22,
+            "title": "سلام دانك الجزء الأول الحلقة 21",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-22/"
+          },
+          {
+            "episode_number": 23,
+            "title": "سلام دانك الجزء الأول الحلقة 22",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-23/"
+          },
+          {
+            "episode_number": 24,
+            "title": "سلام دانك الجزء الأول الحلقة 23",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-24/"
+          },
+          {
+            "episode_number": 25,
+            "title": "سلام دانك الجزء الأول الحلقة 24 مترجم",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-25/"
+          },
+          {
+            "episode_number": 26,
+            "title": "سلام دانك الجزء الأول الحلقة 25",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-26/"
+          },
+          {
+            "episode_number": 27,
+            "title": "سلام دانك الجزء الأول الحلقة 26 مترجم",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-27/"
+          },
+          {
+            "episode_number": 28,
+            "title": "سلام دانك الجزء الأول الحلقة 27",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-28/"
+          },
+          {
+            "episode_number": 29,
+            "title": "سلام دانك الجزء الأول الحلقة 28",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-29/"
+          },
+          {
+            "episode_number": 30,
+            "title": "سلام دانك الجزء الأول الحلقة 29",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-30/"
+          },
+          {
+            "episode_number": 31,
+            "title": "سلام دانك الجزء الأول الحلقة 30",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-31/"
+          },
+          {
+            "episode_number": 32,
+            "title": "سلام دانك الجزء الأول الحلقة 31",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-32/"
+          },
+          {
+            "episode_number": 33,
+            "title": "سلام دانك الجزء الأول الحلقة 32",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-33/"
+          },
+          {
+            "episode_number": 34,
+            "title": "سلام دانك الجزء الأول الحلقة 33",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-34/"
+          },
+          {
+            "episode_number": 35,
+            "title": "سلام دانك الجزء الأول الحلقة 34",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-35/"
+          },
+          {
+            "episode_number": 36,
+            "title": "سلام دانك الجزء الأول الحلقة 35",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-36/"
+          },
+          {
+            "episode_number": 37,
+            "title": "سلام دانك الجزء الأول الحلقة 36",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-37/"
+          },
+          {
+            "episode_number": 38,
+            "title": "سلام دانك الجزء الأول الحلقة 37",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-38/"
+          },
+          {
+            "episode_number": 39,
+            "title": "سلام دانك الجزء الأول الحلقة 38",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-39/"
+          },
+          {
+            "episode_number": 40,
+            "title": "سلام دانك الجزء الأول الحلقة 39",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-40/"
+          },
+          {
+            "episode_number": 41,
+            "title": "سلام دانك الجزء الأول الحلقة 40",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-41/"
+          },
+          {
+            "episode_number": 42,
+            "title": "سلام دانك الجزء الأول الحلقة 41",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-42/"
+          },
+          {
+            "episode_number": 43,
+            "title": "سلام دانك الجزء الأول الحلقة 42",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-43/"
+          },
+          {
+            "episode_number": 44,
+            "title": "سلام دانك الجزء الأول الحلقة 43",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-44/"
+          },
+          {
+            "episode_number": 45,
+            "title": "سلام دانك الجزء الأول الحلقة 44",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-45/"
+          },
+          {
+            "episode_number": 46,
+            "title": "سلام دانك الجزء الأول الحلقة 45",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-46/"
+          },
+          {
+            "episode_number": 47,
+            "title": "سلام دانك الجزء الأول الحلقة 46",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-47/"
+          },
+          {
+            "episode_number": 48,
+            "title": "سلام دانك الجزء الأول الحلقة 47",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-48/"
+          },
+          {
+            "episode_number": 49,
+            "title": "سلام دانك الجزء الأول الحلقة 48",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-49/"
+          },
+          {
+            "episode_number": 50,
+            "title": "سلام دانك الجزء الأول الحلقة 49",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-50/"
+          },
+          {
+            "episode_number": 51,
+            "title": "سلام دانك الجزء الأول الحلقة 50",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-51/"
+          },
+          {
+            "episode_number": 52,
+            "title": "سلام دانك الجزء الأول الحلقة 51",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-52/"
+          },
+          {
+            "episode_number": 53,
+            "title": "سلام دانك الجزء الأول الحلقة 52",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/slam-dunk/1-53/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series_id": "pokemon",
+    "title": "بوكيمون",
+    "tmdb": 60572,
+    "type": "tv",
+    "series_page_url": "https://kartoney.com/cartoon/pokemon/",
+    "poster": "",
+    "description": "انطلق مع آش وبيكاتشو في مغامرات شيقة مليئة بالتحديات والصداقة والمنافسات في عالم البوكيمونات الرائع.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "season_title": "الموسم الأول",
+        "episode_count": 81,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "بوكيمون - الموسم 1 - الحلقة 1",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "بوكيمون - الموسم 1 - الحلقة 2",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "بوكيمون - الموسم 1 - الحلقة 3",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "بوكيمون - الموسم 1 - الحلقة 4",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "بوكيمون - الموسم 1 - الحلقة 5",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "بوكيمون - الموسم 1 - الحلقة 6",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "بوكيمون - الموسم 1 - الحلقة 7",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "بوكيمون - الموسم 1 - الحلقة 8",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "بوكيمون - الموسم 1 - الحلقة 9",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "بوكيمون - الموسم 1 - الحلقة 10",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "بوكيمون - الموسم 1 - الحلقة 11",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "بوكيمون - الموسم 1 - الحلقة 12",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "بوكيمون - الموسم 1 - الحلقة 13",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-13/"
+          },
+          {
+            "episode_number": 14,
+            "title": "بوكيمون - الموسم 1 - الحلقة 14",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-14/"
+          },
+          {
+            "episode_number": 15,
+            "title": "بوكيمون - الموسم 1 - الحلقة 15",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-15/"
+          },
+          {
+            "episode_number": 16,
+            "title": "بوكيمون - الموسم 1 - الحلقة 16",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-16/"
+          },
+          {
+            "episode_number": 17,
+            "title": "بوكيمون - الموسم 1 - الحلقة 17",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-17/"
+          },
+          {
+            "episode_number": 18,
+            "title": "بوكيمون - الموسم 1 - الحلقة 18",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-18/"
+          },
+          {
+            "episode_number": 19,
+            "title": "بوكيمون - الموسم 1 - الحلقة 19",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-19/"
+          },
+          {
+            "episode_number": 20,
+            "title": "بوكيمون - الموسم 1 - الحلقة 20",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-20/"
+          },
+          {
+            "episode_number": 21,
+            "title": "بوكيمون - الموسم 1 - الحلقة 21",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-21/"
+          },
+          {
+            "episode_number": 22,
+            "title": "بوكيمون - الموسم 1 - الحلقة 22",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-22/"
+          },
+          {
+            "episode_number": 23,
+            "title": "بوكيمون - الموسم 1 - الحلقة 23",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-23/"
+          },
+          {
+            "episode_number": 24,
+            "title": "بوكيمون - الموسم 1 - الحلقة 24",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-24/"
+          },
+          {
+            "episode_number": 25,
+            "title": "بوكيمون - الموسم 1 - الحلقة 25",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-25/"
+          },
+          {
+            "episode_number": 26,
+            "title": "بوكيمون - الموسم 1 - الحلقة 26",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-26/"
+          },
+          {
+            "episode_number": 27,
+            "title": "بوكيمون - الموسم 1 - الحلقة 27",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-27/"
+          },
+          {
+            "episode_number": 28,
+            "title": "بوكيمون - الموسم 1 - الحلقة 28",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-28/"
+          },
+          {
+            "episode_number": 29,
+            "title": "بوكيمون - الموسم 1 - الحلقة 29",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-29/"
+          },
+          {
+            "episode_number": 30,
+            "title": "بوكيمون - الموسم 1 - الحلقة 30",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-30/"
+          },
+          {
+            "episode_number": 31,
+            "title": "بوكيمون - الموسم 1 - الحلقة 31",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-31/"
+          },
+          {
+            "episode_number": 32,
+            "title": "بوكيمون - الموسم 1 - الحلقة 32",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-32/"
+          },
+          {
+            "episode_number": 33,
+            "title": "بوكيمون - الموسم 1 - الحلقة 33",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-33/"
+          },
+          {
+            "episode_number": 34,
+            "title": "بوكيمون - الموسم 1 - الحلقة 34",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-34/"
+          },
+          {
+            "episode_number": 35,
+            "title": "بوكيمون - الموسم 1 - الحلقة 35",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-35/"
+          },
+          {
+            "episode_number": 36,
+            "title": "بوكيمون - الموسم 1 - الحلقة 36",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-36/"
+          },
+          {
+            "episode_number": 37,
+            "title": "بوكيمون - الموسم 1 - الحلقة 37",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-37/"
+          },
+          {
+            "episode_number": 38,
+            "title": "بوكيمون - الموسم 1 - الحلقة 38",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-38/"
+          },
+          {
+            "episode_number": 39,
+            "title": "بوكيمون - الموسم 1 - الحلقة 39",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-39/"
+          },
+          {
+            "episode_number": 40,
+            "title": "بوكيمون - الموسم 1 - الحلقة 40",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-40/"
+          },
+          {
+            "episode_number": 41,
+            "title": "بوكيمون - الموسم 1 - الحلقة 41",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-41/"
+          },
+          {
+            "episode_number": 42,
+            "title": "بوكيمون - الموسم 1 - الحلقة 42",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-42/"
+          },
+          {
+            "episode_number": 43,
+            "title": "بوكيمون - الموسم 1 - الحلقة 43",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-43/"
+          },
+          {
+            "episode_number": 44,
+            "title": "بوكيمون - الموسم 1 - الحلقة 44",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-44/"
+          },
+          {
+            "episode_number": 45,
+            "title": "بوكيمون - الموسم 1 - الحلقة 45",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-45/"
+          },
+          {
+            "episode_number": 46,
+            "title": "بوكيمون - الموسم 1 - الحلقة 46",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-46/"
+          },
+          {
+            "episode_number": 47,
+            "title": "بوكيمون - الموسم 1 - الحلقة 47",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-47/"
+          },
+          {
+            "episode_number": 48,
+            "title": "بوكيمون - الموسم 1 - الحلقة 48",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-48/"
+          },
+          {
+            "episode_number": 49,
+            "title": "بوكيمون - الموسم 1 - الحلقة 49",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-49/"
+          },
+          {
+            "episode_number": 50,
+            "title": "بوكيمون - الموسم 1 - الحلقة 50",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-50/"
+          },
+          {
+            "episode_number": 51,
+            "title": "بوكيمون - الموسم 1 - الحلقة 51",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-51/"
+          },
+          {
+            "episode_number": 52,
+            "title": "بوكيمون - الموسم 1 - الحلقة 52",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-52/"
+          },
+          {
+            "episode_number": 53,
+            "title": "بوكيمون - الموسم 1 - الحلقة 53",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-53/"
+          },
+          {
+            "episode_number": 54,
+            "title": "بوكيمون - الموسم 1 - الحلقة 54",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-54/"
+          },
+          {
+            "episode_number": 55,
+            "title": "بوكيمون - الموسم 1 - الحلقة 55",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-55/"
+          },
+          {
+            "episode_number": 56,
+            "title": "بوكيمون - الموسم 1 - الحلقة 56",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-56/"
+          },
+          {
+            "episode_number": 57,
+            "title": "بوكيمون - الموسم 1 - الحلقة 57",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-57/"
+          },
+          {
+            "episode_number": 58,
+            "title": "بوكيمون - الموسم 1 - الحلقة 58",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-58/"
+          },
+          {
+            "episode_number": 59,
+            "title": "بوكيمون - الموسم 1 - الحلقة 59",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-59/"
+          },
+          {
+            "episode_number": 60,
+            "title": "بوكيمون - الموسم 1 - الحلقة 60",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-60/"
+          },
+          {
+            "episode_number": 61,
+            "title": "بوكيمون - الموسم 1 - الحلقة 61",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-61/"
+          },
+          {
+            "episode_number": 62,
+            "title": "بوكيمون - الموسم 1 - الحلقة 62",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-62/"
+          },
+          {
+            "episode_number": 63,
+            "title": "بوكيمون - الموسم 1 - الحلقة 63",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-63/"
+          },
+          {
+            "episode_number": 64,
+            "title": "بوكيمون - الموسم 1 - الحلقة 64",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-64/"
+          },
+          {
+            "episode_number": 65,
+            "title": "بوكيمون - الموسم 1 - الحلقة 65",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-65/"
+          },
+          {
+            "episode_number": 66,
+            "title": "بوكيمون - الموسم 1 - الحلقة 66",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-66/"
+          },
+          {
+            "episode_number": 67,
+            "title": "بوكيمون - الموسم 1 - الحلقة 67",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-67/"
+          },
+          {
+            "episode_number": 68,
+            "title": "بوكيمون - الموسم 1 - الحلقة 68",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-68/"
+          },
+          {
+            "episode_number": 69,
+            "title": "بوكيمون - الموسم 1 - الحلقة 69",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-69/"
+          },
+          {
+            "episode_number": 70,
+            "title": "بوكيمون - الموسم 1 - الحلقة 70",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-70/"
+          },
+          {
+            "episode_number": 71,
+            "title": "بوكيمون - الموسم 1 - الحلقة 71",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-71/"
+          },
+          {
+            "episode_number": 72,
+            "title": "بوكيمون - الموسم 1 - الحلقة 72",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-72/"
+          },
+          {
+            "episode_number": 73,
+            "title": "بوكيمون - الموسم 1 - الحلقة 73",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-73/"
+          },
+          {
+            "episode_number": 74,
+            "title": "بوكيمون - الموسم 1 - الحلقة 74",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-74/"
+          },
+          {
+            "episode_number": 75,
+            "title": "بوكيمون - الموسم 1 - الحلقة 75",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-75/"
+          },
+          {
+            "episode_number": 76,
+            "title": "بوكيمون - الموسم 1 - الحلقة 76",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-76/"
+          },
+          {
+            "episode_number": 77,
+            "title": "بوكيمون - الموسم 1 - الحلقة 77",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-77/"
+          },
+          {
+            "episode_number": 78,
+            "title": "بوكيمون - الموسم 1 - الحلقة 78",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-78/"
+          },
+          {
+            "episode_number": 79,
+            "title": "بوكيمون - الموسم 1 - الحلقة 79",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-79/"
+          },
+          {
+            "episode_number": 80,
+            "title": "بوكيمون - الموسم 1 - الحلقة 80",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-80/"
+          },
+          {
+            "episode_number": 81,
+            "title": "بوكيمون - الموسم 1 - الحلقة 81",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/1-81/"
+          }
+        ]
+      },
+      {
+        "season_number": 2,
+        "season_title": "الموسم الثاني",
+        "episode_count": 36,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "بوكيمون - الموسم 2 - الحلقة 1",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "بوكيمون - الموسم 2 - الحلقة 2",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "بوكيمون - الموسم 2 - الحلقة 3",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "بوكيمون - الموسم 2 - الحلقة 4",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "بوكيمون - الموسم 2 - الحلقة 5",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "بوكيمون - الموسم 2 - الحلقة 6",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "بوكيمون - الموسم 2 - الحلقة 7",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "بوكيمون - الموسم 2 - الحلقة 8",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "بوكيمون - الموسم 2 - الحلقة 9",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "بوكيمون - الموسم 2 - الحلقة 10",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "بوكيمون - الموسم 2 - الحلقة 11",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "بوكيمون - الموسم 2 - الحلقة 12",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "بوكيمون - الموسم 2 - الحلقة 13",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-13/"
+          },
+          {
+            "episode_number": 14,
+            "title": "بوكيمون - الموسم 2 - الحلقة 14",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-14/"
+          },
+          {
+            "episode_number": 15,
+            "title": "بوكيمون - الموسم 2 - الحلقة 15",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-15/"
+          },
+          {
+            "episode_number": 16,
+            "title": "بوكيمون - الموسم 2 - الحلقة 16",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-16/"
+          },
+          {
+            "episode_number": 17,
+            "title": "بوكيمون - الموسم 2 - الحلقة 17",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-17/"
+          },
+          {
+            "episode_number": 18,
+            "title": "بوكيمون - الموسم 2 - الحلقة 18",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-18/"
+          },
+          {
+            "episode_number": 19,
+            "title": "بوكيمون - الموسم 2 - الحلقة 19",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-19/"
+          },
+          {
+            "episode_number": 20,
+            "title": "بوكيمون - الموسم 2 - الحلقة 20",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-20/"
+          },
+          {
+            "episode_number": 21,
+            "title": "بوكيمون - الموسم 2 - الحلقة 21",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-21/"
+          },
+          {
+            "episode_number": 22,
+            "title": "بوكيمون - الموسم 2 - الحلقة 22",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-22/"
+          },
+          {
+            "episode_number": 23,
+            "title": "بوكيمون - الموسم 2 - الحلقة 23",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-23/"
+          },
+          {
+            "episode_number": 24,
+            "title": "بوكيمون - الموسم 2 - الحلقة 24",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-24/"
+          },
+          {
+            "episode_number": 25,
+            "title": "بوكيمون - الموسم 2 - الحلقة 25",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-25/"
+          },
+          {
+            "episode_number": 26,
+            "title": "بوكيمون - الموسم 2 - الحلقة 26",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-26/"
+          },
+          {
+            "episode_number": 27,
+            "title": "بوكيمون - الموسم 2 - الحلقة 27",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-27/"
+          },
+          {
+            "episode_number": 28,
+            "title": "بوكيمون - الموسم 2 - الحلقة 28",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-28/"
+          },
+          {
+            "episode_number": 29,
+            "title": "بوكيمون - الموسم 2 - الحلقة 29",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-29/"
+          },
+          {
+            "episode_number": 30,
+            "title": "بوكيمون - الموسم 2 - الحلقة 30",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-30/"
+          },
+          {
+            "episode_number": 31,
+            "title": "بوكيمون - الموسم 2 - الحلقة 31",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-31/"
+          },
+          {
+            "episode_number": 32,
+            "title": "بوكيمون - الموسم 2 - الحلقة 32",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-32/"
+          },
+          {
+            "episode_number": 33,
+            "title": "بوكيمون - الموسم 2 - الحلقة 33",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-33/"
+          },
+          {
+            "episode_number": 34,
+            "title": "بوكيمون - الموسم 2 - الحلقة 34",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-34/"
+          },
+          {
+            "episode_number": 35,
+            "title": "بوكيمون - الموسم 2 - الحلقة 35",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-35/"
+          },
+          {
+            "episode_number": 36,
+            "title": "بوكيمون - الموسم 2 - الحلقة 36",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/2-36/"
+          }
+        ]
+      },
+      {
+        "season_number": 3,
+        "season_title": "الموسم الثالث",
+        "episode_count": 30,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "بوكيمون - الموسم 3 - الحلقة 1",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "بوكيمون - الموسم 3 - الحلقة 2",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "بوكيمون - الموسم 3 - الحلقة 3",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "بوكيمون - الموسم 3 - الحلقة 4",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "بوكيمون - الموسم 3 - الحلقة 5",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "بوكيمون - الموسم 3 - الحلقة 6",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "بوكيمون - الموسم 3 - الحلقة 7",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "بوكيمون - الموسم 3 - الحلقة 8",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "بوكيمون - الموسم 3 - الحلقة 9",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "بوكيمون - الموسم 3 - الحلقة 10",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "بوكيمون - الموسم 3 - الحلقة 11",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "بوكيمون - الموسم 3 - الحلقة 12",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "بوكيمون - الموسم 3 - الحلقة 13",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-13/"
+          },
+          {
+            "episode_number": 14,
+            "title": "بوكيمون - الموسم 3 - الحلقة 14",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-14/"
+          },
+          {
+            "episode_number": 15,
+            "title": "بوكيمون - الموسم 3 - الحلقة 15",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-15/"
+          },
+          {
+            "episode_number": 16,
+            "title": "بوكيمون - الموسم 3 - الحلقة 16",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-16/"
+          },
+          {
+            "episode_number": 17,
+            "title": "بوكيمون - الموسم 3 - الحلقة 17",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-17/"
+          },
+          {
+            "episode_number": 18,
+            "title": "بوكيمون - الموسم 3 - الحلقة 18",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-18/"
+          },
+          {
+            "episode_number": 19,
+            "title": "بوكيمون - الموسم 3 - الحلقة 19",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-19/"
+          },
+          {
+            "episode_number": 20,
+            "title": "بوكيمون - الموسم 3 - الحلقة 20",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-20/"
+          },
+          {
+            "episode_number": 21,
+            "title": "بوكيمون - الموسم 3 - الحلقة 21",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-21/"
+          },
+          {
+            "episode_number": 22,
+            "title": "بوكيمون - الموسم 3 - الحلقة 22",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-22/"
+          },
+          {
+            "episode_number": 23,
+            "title": "بوكيمون - الموسم 3 - الحلقة 23",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-23/"
+          },
+          {
+            "episode_number": 24,
+            "title": "بوكيمون - الموسم 3 - الحلقة 24",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-24/"
+          },
+          {
+            "episode_number": 25,
+            "title": "بوكيمون - الموسم 3 - الحلقة 25",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-25/"
+          },
+          {
+            "episode_number": 26,
+            "title": "بوكيمون - الموسم 3 - الحلقة 26",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-26/"
+          },
+          {
+            "episode_number": 27,
+            "title": "بوكيمون - الموسم 3 - الحلقة 27",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-27/"
+          },
+          {
+            "episode_number": 28,
+            "title": "بوكيمون - الموسم 3 - الحلقة 28",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-28/"
+          },
+          {
+            "episode_number": 29,
+            "title": "بوكيمون - الموسم 3 - الحلقة 29",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-29/"
+          },
+          {
+            "episode_number": 30,
+            "title": "بوكيمون - الموسم 3 - الحلقة 30",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/pokemon/3-30/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series_id": "naruto",
+    "title": "ناروتو عربي",
+    "tmdb": 46260,
+    "type": "tv",
+    "series_page_url": "https://kartoney.com/cartoon/naruto/",
+    "poster": "",
+    "description": "ناروتو أوزوماكي، النينجا الشاب الذي يحلم بأن يصبح الهوكاجي، زعيم قريته. انضم إليه في مغامراته المثيرة.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "season_title": "ناروتو عربي 1",
+        "episode_count": 53,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "ناروتو الجزء الأول شارة البداية",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "ناروتو الجزء الأول الحلقة 1",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "ناروتو الجزء الأول الحلقة 2",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "ناروتو الجزء الأول الحلقة 3",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "ناروتو الجزء الأول الحلقة 4",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "ناروتو الجزء الأول الحلقة 5",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "ناروتو الجزء الأول الحلقة 6",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "ناروتو الجزء الأول الحلقة 7",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "ناروتو الجزء الأول الحلقة 8",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "ناروتو الجزء الأول الحلقة 9",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "ناروتو الجزء الأول الحلقة 10",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "ناروتو الجزء الأول الحلقة 11",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "ناروتو الجزء الأول الحلقة 12",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-13/"
+          },
+          {
+            "episode_number": 14,
+            "title": "ناروتو الجزء الأول الحلقة 13",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-14/"
+          },
+          {
+            "episode_number": 15,
+            "title": "ناروتو الجزء الأول الحلقة 14",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-15/"
+          },
+          {
+            "episode_number": 16,
+            "title": "ناروتو الجزء الأول الحلقة 15",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-16/"
+          },
+          {
+            "episode_number": 17,
+            "title": "ناروتو الجزء الأول الحلقة 16",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-17/"
+          },
+          {
+            "episode_number": 18,
+            "title": "ناروتو الجزء الأول الحلقة 17",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-18/"
+          },
+          {
+            "episode_number": 19,
+            "title": "ناروتو الجزء الأول الحلقة 18",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-19/"
+          },
+          {
+            "episode_number": 20,
+            "title": "ناروتو الجزء الأول الحلقة 19",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-20/"
+          },
+          {
+            "episode_number": 21,
+            "title": "ناروتو الجزء الأول الحلقة 20",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-21/"
+          },
+          {
+            "episode_number": 22,
+            "title": "ناروتو الجزء الأول الحلقة 21",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-22/"
+          },
+          {
+            "episode_number": 23,
+            "title": "ناروتو الجزء الأول الحلقة 22",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-23/"
+          },
+          {
+            "episode_number": 24,
+            "title": "ناروتو الجزء الأول الحلقة 23",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-24/"
+          },
+          {
+            "episode_number": 25,
+            "title": "ناروتو الجزء الأول الحلقة 24",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-25/"
+          },
+          {
+            "episode_number": 26,
+            "title": "ناروتو الجزء الأول الحلقة 25",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-26/"
+          },
+          {
+            "episode_number": 27,
+            "title": "ناروتو الجزء الأول الحلقة 26",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-27/"
+          },
+          {
+            "episode_number": 28,
+            "title": "ناروتو الجزء الأول الحلقة 27",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-28/"
+          },
+          {
+            "episode_number": 29,
+            "title": "ناروتو الجزء الأول الحلقة 28",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-29/"
+          },
+          {
+            "episode_number": 30,
+            "title": "ناروتو الجزء الأول الحلقة 29",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-30/"
+          },
+          {
+            "episode_number": 31,
+            "title": "ناروتو الجزء الأول الحلقة 30",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-31/"
+          },
+          {
+            "episode_number": 32,
+            "title": "ناروتو الجزء الأول الحلقة 31",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-32/"
+          },
+          {
+            "episode_number": 33,
+            "title": "ناروتو الجزء الأول الحلقة 32",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-33/"
+          },
+          {
+            "episode_number": 34,
+            "title": "ناروتو الجزء الأول الحلقة 33",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-34/"
+          },
+          {
+            "episode_number": 35,
+            "title": "ناروتو الجزء الأول الحلقة 34",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-35/"
+          },
+          {
+            "episode_number": 36,
+            "title": "ناروتو الجزء الأول الحلقة 35",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-36/"
+          },
+          {
+            "episode_number": 37,
+            "title": "ناروتو الجزء الأول الحلقة 36",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-37/"
+          },
+          {
+            "episode_number": 38,
+            "title": "ناروتو الجزء الأول الحلقة 37",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-38/"
+          },
+          {
+            "episode_number": 39,
+            "title": "ناروتو الجزء الأول الحلقة 38",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-39/"
+          },
+          {
+            "episode_number": 40,
+            "title": "ناروتو الجزء الأول الحلقة 39",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-40/"
+          },
+          {
+            "episode_number": 41,
+            "title": "ناروتو الجزء الأول الحلقة 40",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-41/"
+          },
+          {
+            "episode_number": 42,
+            "title": "ناروتو الجزء الأول الحلقة 41",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-42/"
+          },
+          {
+            "episode_number": 43,
+            "title": "ناروتو الجزء الأول الحلقة 42",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-43/"
+          },
+          {
+            "episode_number": 44,
+            "title": "ناروتو الجزء الأول الحلقة 43",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-44/"
+          },
+          {
+            "episode_number": 45,
+            "title": "ناروتو الجزء الأول الحلقة 44",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-45/"
+          },
+          {
+            "episode_number": 46,
+            "title": "ناروتو الجزء الأول الحلقة 45",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-46/"
+          },
+          {
+            "episode_number": 47,
+            "title": "ناروتو الجزء الأول الحلقة 46",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-47/"
+          },
+          {
+            "episode_number": 48,
+            "title": "ناروتو الجزء الأول الحلقة 47",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-48/"
+          },
+          {
+            "episode_number": 49,
+            "title": "ناروتو الجزء الأول الحلقة 48",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-49/"
+          },
+          {
+            "episode_number": 50,
+            "title": "ناروتو الجزء الأول الحلقة 49",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-50/"
+          },
+          {
+            "episode_number": 51,
+            "title": "ناروتو الجزء الأول الحلقة 50",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-51/"
+          },
+          {
+            "episode_number": 52,
+            "title": "ناروتو الجزء الأول الحلقة 51",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-52/"
+          },
+          {
+            "episode_number": 53,
+            "title": "ناروتو الجزء الأول الحلقة 52",
+            "duration": "25:00",
+            "page_url": "https://kartoney.com/watch/naruto/1-53/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series_id": "161AB4A05",
+    "title": "برنامج توب شيف",
+    "tmdb": 76456,
+    "type": "tv",
+    "series_page_url": "https://laroza-tv.bond/view-serie1.php?ser=161AB4A05",
+    "poster": "https://laroza-tv.bond/uploads/thumbs/5ff133034-1.webp?thumbv=6b105001-1437c",
+    "description": "مشاهدة برنامج توب شيف في اي بي Top Chef Vip الموسم 10 العاشر الحلقة 1 الاولي كاملة برنامد الطبخ العالمي الذي يزاع علي قناة MBC Chef مباشر وتحميل اون لاين كامل برنامج تلفزيون واقع تبثه قناة برافو الأمريكية و يتسابق فيه موهوبون في الطبخ لنيل لقب توب شيف طهاة محترفون وحكام لا يقبلون أقل من التميز ومفاجآت غير متوقعة وهدف واحد: الفوز باللقب. هذا هو باختصار الحلقة 1 الاولي الموسم العاشر من توب شيف..تحدي الصندوق الغامض . \"Top Chef Vip\". النجوم: مارون شديد, منى موصلي , بوبي تشين",
+    "seasons": [
+      {
+        "season_number": 10,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "برنامج توب شيف Top Chef Vip الحلقة 1 الاولي",
+            "duration": "1:14:15",
+            "page_url": "https://laroza-tv.bond/video.php?vid=5ff133034"
+          },
+          {
+            "episode_number": 2,
+            "title": "برنامج توب شيف Top Chef Vip الحلقة 2 الثانية",
+            "duration": "1:14:15",
+            "page_url": "https://laroza-tv.bond/video.php?vid=769ddd2e2"
           }
         ]
       }
