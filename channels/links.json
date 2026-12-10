@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-10T15:12:59Z",
-  "total": 702,
+  "updated_at": "2026-12-10T16:29:47Z",
+  "total": 703,
   "items": {
     "movie_10378": {
       "key": "movie_10378",
@@ -10291,6 +10291,21 @@
       "format": "mp4",
       "referer": "https://akwam.ss/",
       "updated_at": "2026-12-08T13:14:18Z"
+    },
+    "tv_322280_s1_e11": {
+      "key": "tv_322280_s1_e11",
+      "type": "tv",
+      "tmdb": 322280,
+      "series_id": "78555",
+      "series_title": "مسلسل المعلم أومور",
+      "season": 1,
+      "episode": 11,
+      "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 11",
+      "page_url": "https://qeseh.net/clarus/omur-usta-episode-11/",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/cydj95enge4b_,l,n,h,.urlset/master.m3u8?t=ggcsRWyDscqJZri8Nnkoa9LkOmH3NImt-pbgV0TEYEM&s=1796920177&e=43200&v=50291313&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://arabhd.onl/",
+      "updated_at": "2026-12-10T16:29:47Z"
     }
   }
 }
