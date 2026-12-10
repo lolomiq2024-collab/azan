@@ -1,4 +1,4 @@
-name: Sync Episodes (extractor-player)
+name: Sync Episodes (main)
 
 on:
   schedule:
@@ -12,10 +12,10 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout branch
+      - name: Checkout main branch
         uses: actions/checkout@v4
         with:
-          ref: extractor-player
+          ref: main
           fetch-depth: 0
 
       - name: Set up Python
@@ -39,6 +39,6 @@ jobs:
             echo "No changes to series_list.json."
           else
             git commit -m "chore: sync new episodes in series_list.json"
-            git pull --rebase origin extractor-player
-            git push origin extractor-player
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
