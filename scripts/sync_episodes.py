@@ -203,7 +203,14 @@ def scrape_episodes(series_url, series_title, season_num, default_duration):
     resp.encoding = resp.apparent_encoding or "utf-8"
     soup = BeautifulSoup(resp.text, "html.parser")
     found: dict[int, dict] = {}
-    for link in soup.find_all("a", href=True):
+    # بعض صفحات لاروزا تعرض جميع المواسم داخل HTML واحد. إذا وجدت الصفحة
+    # أقساماً موسمية صريحة، لا نقرأ إلا القسم المطابق للموسم المطلوب؛ وإلا
+    # ستُفسَّر حلقات المواسم السابقة على أنها حلقات الموسم الأخير.
+    season_panels = soup.select(
+        f"section.ls-season-panel[data-season='{season_num}']"
+    )
+    link_scope = season_panels[0] if season_panels else soup
+    for link in link_scope.find_all("a", href=True):
         href = link.get("href", "").strip()
         if not href or href.startswith("#") or href.startswith("javascript:"):
             continue
