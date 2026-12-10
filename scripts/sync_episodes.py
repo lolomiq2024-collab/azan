@@ -216,6 +216,11 @@ def scrape_episodes(series_url, series_title, season_num, default_duration):
             f"     [تخطي آمن] لم يتم العثور على قسم الموسم {season_num} في {series_url}"
         )
         return []
+    if not season_panels:
+        print(
+            f"     [تخطي آمن] الصفحة لا تحتوي على قسم موسم واضح: {series_url}"
+        )
+        return []
     link_scope = season_panels[0] if season_panels else soup
     for link in link_scope.find_all("a", href=True):
         href = link.get("href", "").strip()
