@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-10T16:29:47Z",
-  "total": 703,
+  "updated_at": "2026-12-10T17:51:39Z",
+  "total": 704,
   "items": {
     "movie_10378": {
       "key": "movie_10378",
@@ -10306,6 +10306,21 @@
       "format": "m3u8",
       "referer": "https://arabhd.onl/",
       "updated_at": "2026-12-10T16:29:47Z"
+    },
+    "tv_330784_s1_e14": {
+      "key": "tv_330784_s1_e14",
+      "type": "tv",
+      "tmdb": 330784,
+      "series_id": "78548",
+      "series_title": "مسلسل القهوة المالحة",
+      "season": 1,
+      "episode": 14,
+      "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 14",
+      "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-14/",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/hbla31oa0xju_,l,n,h,.urlset/master.m3u8?t=AmVSqwkQuU04UKIZSPpCAQkPUaIGB6IqiwJs7qBPi_Q&s=1796925091&e=43200&v=50345602&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://arabhd.onl/",
+      "updated_at": "2026-12-10T17:51:38Z"
     }
   }
 }
