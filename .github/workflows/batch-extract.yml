@@ -147,6 +147,7 @@ jobs:
             --series-input "$IN_SERIES" \
             --output "$OUT_FILE" \
             --wait "$WAIT_SEC" \
+            --push-every 10 \
             $EXTRA
 
       - name: Upload result as artifact

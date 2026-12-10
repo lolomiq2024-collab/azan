@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# تشغيل مزامنة واحدة فقط حتى لا تتعارض دفعات تحديث series_list.json.
+concurrency:
+  group: sync-episodes
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
