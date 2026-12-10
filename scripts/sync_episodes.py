@@ -216,18 +216,32 @@ def scrape_episodes(series_url, series_title, season_num, default_duration):
             f"     [تخطي آمن] لم يتم العثور على قسم الموسم {season_num} في {series_url}"
         )
         return []
-    if not season_panels:
-        print(
-            f"     [تخطي آمن] الصفحة لا تحتوي على قسم موسم واضح: {series_url}"
-        )
-        return []
     link_scope = season_panels[0] if season_panels else soup
+    # صفحات qeseh.net الجديدة لا تعرض أحياناً أقسام المواسم، لكنها تستخدم
+    # slug المسلسل نفسه في روابط /clarus/<slug>-episode-N/. نقرأ هذه الروابط
+    # فقط، ونبقي التخطي الآمن للمواقع الأخرى التي قد تجمع عدة مسلسلات.
+    fallback_slug = ""
+    if not season_panels:
+        host = (urlparse(series_url).hostname or "").lower()
+        path_parts = [p for p in urlparse(series_url).path.split("/") if p]
+        if host.endswith("qeseh.net") and path_parts:
+            fallback_slug = path_parts[-1].lower()
+        if not fallback_slug:
+            print(
+                f"     [تخطي آمن] الصفحة لا تحتوي على قسم موسم واضح: {series_url}"
+            )
+            return []
     for link in link_scope.find_all("a", href=True):
         href = link.get("href", "").strip()
         if not href or href.startswith("#") or href.startswith("javascript:"):
             continue
         full_url = urljoin(series_url, href)
         parsed_path = urlparse(full_url).path.lower()
+        if fallback_slug and (
+            f"/clarus/{fallback_slug}-episode-" not in parsed_path
+            and f"/{fallback_slug}-episode-" not in parsed_path
+        ):
+            continue
         raw_text = " ".join(link.get_text(" ", strip=True).split())
         if not (
             "/watch/" in parsed_path
