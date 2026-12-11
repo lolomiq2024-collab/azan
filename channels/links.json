@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-11T12:42:18Z",
-  "total": 820,
+  "updated_at": "2026-12-11T12:54:54Z",
+  "total": 821,
   "items": {
     "movie_10378": {
       "key": "movie_10378",
@@ -12049,6 +12049,17 @@
       "format": "mp4",
       "referer": "https://as.akwam.tube/",
       "updated_at": "2026-12-11T12:19:52Z"
+    },
+    "movie_19995": {
+      "key": "movie_19995",
+      "type": "movie",
+      "tmdb": 19995,
+      "title": "Avatar",
+      "page_url": "https://as.akwam.tube/ar/video/watch-avatar-2009-translated-online-akoam-27920/?see=watch",
+      "direct_url": "https://prd.jwpltx.com/v1/jwplayer6/ping.gif?h=-434696735&e=s&n=2364270948935159&aid=GCCG&amp=0&at=1&c=-1&ccp=0&cp=0&d=0&eb=0&ed=6&emi=ovoxlsbfz612&gfb=0&gifr=0&gios=0&i=1&lid=r90uivk7tzfp&lsa=read&mt=1&pbd=1&pbr=1&pgi=19bzehui7jas&ph=0&pii=0&pl=395&plc=1&pli=vcr6h8r96nw5&pp=html5&ppm=VOD&prc=1&ps=3&pss=1&pt=&pu=https%3A%2F%2Fw.aflamy.pro%2F&pv=8.9.5&pyc=1&s=1&sdk=0&stc=1&stpe=0&t=Avatar%202009%201080p&tv=3.26.1&vb=1&vi=1&vl=90&wd=792&abm=0&cae=0&cct=0&cdid=vplayer&drm=0&ff=0&fsm=0&l=4&mk=mp4&mu=https%3A%2F%2Faflm-tmp1-lfa.cdnz.quest%2Fyh5ccbrppxikjnl75zqkr7b4wmhq4hxr6zkg36asfgdvm6juuw6oo2opulcq%2Fv.mp4&pd=3&plng=en-US&pni=0&pnl=37&pr=0&q=32&qcr=initial%20choice&sp=0&tb=143.8&tt=0&vd=10689&vh=480&vs=3&vw=853&sa=1796993686325",
+      "format": "mp4",
+      "referer": "https://mp4plus.cyou/",
+      "updated_at": "2026-12-11T12:54:54Z"
     }
   }
 }
