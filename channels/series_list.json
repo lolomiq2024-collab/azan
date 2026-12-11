@@ -799,6 +799,12 @@
             "title": "مسلسل في الظل - الموسم 2 - الحلقة 9",
             "duration": "134:00",
             "page_url": "https://qeseh.net/clarus/yeralti-episode-25/"
+          },
+          {
+            "episode_number": 10,
+            "title": "مسلسل في الظل - الموسم 2 - الحلقة 10",
+            "duration": "134:00",
+            "page_url": "https://qeseh.net/clarus/yeralti-episode-26/"
           }
         ]
       }
@@ -1124,9 +1130,20 @@
             "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 9",
             "duration": "134:00",
             "page_url": "https://akwam.ss/episode/106763/بيت-بابا-الموسم-الثاني/الحلقة-9"
+          },
+          {
+            "episode_number": 10,
+            "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 10",
+            "duration": "134:00",
+            "page_url": "https://laroza1.hair/video.php?vid=5ade31ccb"
+          },
+          {
+            "episode_number": 11,
+            "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 11",
+            "duration": "134:00",
+            "page_url": "https://laroza1.hair/video.php?vid=cdc3f0228"
           }
-        ],
-        "season_page_url": "https://akwam.ss/series/6009/%D8%A8%D9%8A%D8%AA-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A#series-episodes"
+        ]
       }
     ]
   },
