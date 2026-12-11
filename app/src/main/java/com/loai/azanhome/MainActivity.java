@@ -232,7 +232,10 @@ public class MainActivity extends Activity {
                     pageFocus(false);
                     movies.release();
                 }
+                // قد يحتاج PlayerActivity دورة واجهة إضافية بعد finishActivity؛
+                // أعد المحاولة فوراً ثم بعد مهلة قصيرة كي لا يضيع الاستئناف.
                 resumePending();
+                adhanHandler.postDelayed(() -> resumePending(), 350);
             });
         }
 

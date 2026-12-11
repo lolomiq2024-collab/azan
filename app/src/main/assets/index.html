@@ -2741,10 +2741,13 @@ function tick(){
 /* ================= الأذان ================= */
 var adhanOn=false,adhanTimer=null,adhanAudio=null;
 /* قناة مشغّل WebView التي أوقفها الأذان وتُعاد بعده (المشغّل المدمج يعيده التطبيق نفسه) */
-var adhanCh=null;
+var adhanCh=null,adhanWebWasPlaying=false;
 function triggerAdhan(name){
   adhanOn=true;
-  if(scr==='video'&&V&&vTile&&vTile.live&&!V.paused){adhanCh=vTile;}
+  /* احتفظ بحالة فيديو WebView؛ البث الحي يُعاد فتحه، أما الفيلم/الحلقة
+     فيُستأنف من نفس عنصر الفيديو وموضعه بدل تركه متوقفاً بعد الأذان. */
+  adhanWebWasPlaying=false;
+  if(scr==='video'&&V&&vTile&&!V.paused){adhanCh=vTile;adhanWebWasPlaying=true;}
   try{if(window.HomeBridge&&window.HomeBridge.adhanStarted){window.HomeBridge.adhanStarted();}}catch(e){}
   try{if(window.HomeBridge&&window.HomeBridge.stopVideo){window.HomeBridge.stopVideo();}}catch(e){}
   $('aname').innerHTML=name;$('adhan').className='show';
@@ -2763,9 +2766,13 @@ function hideAdhan(){
   adhanOn=false;$('adhan').className='';
   try{if(window.HomeBridge&&window.HomeBridge.adhanEnded){window.HomeBridge.adhanEnded();}}catch(e){}
   try{if(window.AndroidBridge){AndroidBridge.hideAdhanOverlay();AndroidBridge.stopAdhanAudio();} if(adhanAudio){adhanAudio.pause();}}catch(e){}
-  /* يعاد تحميل القناة كي يستأنف البث من اللحظة الحالية */
-  var t=adhanCh;adhanCh=null;
-  if(t&&scr==='video'&&vTile===t){closeVideo();openVideo(t,true);}
+  /* يعاد تحميل البث الحي، بينما يُستأنف الفيلم/الحلقة من نفس الموضع. */
+  var t=adhanCh,wasPlaying=adhanWebWasPlaying,vv=V;
+  adhanCh=null;adhanWebWasPlaying=false;
+  if(t&&scr==='video'&&vTile===t&&wasPlaying){
+    if(t.live){closeVideo();openVideo(t,true);}
+    else if(vv===V&&!vDead){var pr=V.play();if(pr&&pr.catch){pr.catch(function(){});}vShow();vUpd();}
+  }
 }
 $('adhan').onclick=hideAdhan;
 
@@ -2888,4 +2895,3 @@ function applyMainDefaults(){
 </script>
 </body>
 </html>
-
