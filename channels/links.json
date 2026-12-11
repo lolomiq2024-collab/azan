@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-11T12:54:54Z",
-  "total": 821,
+  "updated_at": "2026-12-11T13:04:36Z",
+  "total": 822,
   "items": {
     "movie_10378": {
       "key": "movie_10378",
@@ -12060,6 +12060,17 @@
       "format": "mp4",
       "referer": "https://as.akwam.tube/",
       "updated_at": "2026-12-11T12:54:54Z"
+    },
+    "movie_1381071": {
+      "key": "movie_1381071",
+      "type": "movie",
+      "tmdb": 1381071,
+      "title": "Godzilla Minus One/Minus Color",
+      "page_url": "https://as.akwam.tube/ar/video/watch-godzilla-minus-one-minus-color-2024-translated-online-akoam-116764/?see=watch",
+      "direct_url": "https://afast-trk2-y7l.cdnz.quest/yh5co6f4pxikjnl75znkrlj35vlddygebkakhuryuobexqhnoyt3vhtvxyeq/v.mp4",
+      "format": "mp4",
+      "referer": "https://mp4plus.cyou/",
+      "updated_at": "2026-12-11T13:04:36Z"
     }
   }
 }
