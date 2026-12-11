@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "default": "arabic",
+  "sections": [
+    {
+      "id": "arabic",
+      "title": "مسلسلات عربية",
+      "unit": "مسلسل"
+    },
+    {
+      "id": "turkish",
+      "title": "مسلسلات تركية",
+      "unit": "مسلسل"
+    },
+    {
+      "id": "kids",
+      "title": "مسلسلات أطفال",
+      "unit": "مسلسل"
+    }
+  ],
+  "items": {
+    "302063": "turkish",
+    "300388": "turkish",
+    "322280": "turkish",
+    "309328": "turkish",
+    "330784": "turkish",
+    "309165": "arabic",
+    "307825": "arabic",
+    "336153": "arabic",
+    "299984": "arabic",
+    "30983": "kids",
+    "42573": "kids",
+    "60572": "kids",
+    "46260": "kids",
+    "76456": "arabic",
+    "65930": "kids"
+  }
+}

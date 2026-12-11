@@ -764,6 +764,12 @@ function openMovies(){
 /* ================= تشغيل من رابط / VOD: شبكة بوسترات ومعلومات TMDB =================
    القائمة channels/extract_list.json، ومعلومات الأفلام channels/vod_meta.json (تولّدها GitHub). */
 var VD={id:0,items:[],sel:0,top:0,view:'load',iptv:0,kind:'vod',stack:[],head:''};
+var VOD_SECTION_URL='https://raw.githubusercontent.com/lolomiq2024-collab/azan/final/channels/vod_sections.json';
+var SERIES_SECTION_URL='https://raw.githubusercontent.com/lolomiq2024-collab/azan/final/channels/series_sections.json';
+var VOD_SECTION_FALLBACK={"version":1,"default":"foreign","sections":[{"id":"foreign","title":"أفلام أجنبية","unit":"فيلم"},{"id":"arabic","title":"أفلام عربية","unit":"فيلم"},{"id":"kids","title":"أفلام أطفال","unit":"فيلم"}],"items":{"1263337":"foreign","1187326":"kids","1288445":"foreign","1156989":"foreign","969681":"foreign","1368337":"foreign","1003596":"foreign","1651563":"arabic","969880":"arabic","1084660":"arabic","362739":"arabic","1282417":"arabic","76600":"foreign","414906":"foreign","693134":"foreign","1233413":"foreign","687163":"foreign","454639":"foreign","1084244":"kids","585511":"kids","1022796":"kids","1075794":"kids","400155":"kids","585083":"kids","1084242":"kids","1101412":"foreign","1400940":"foreign","1318447":"foreign","906126":"foreign","994441":"foreign","766507":"foreign","653346":"foreign","195053":"kids","21452":"kids","374856":"kids","1316427":"arabic","1532997":"foreign","1228834":"foreign","527774":"kids","332718":"kids","641951":"kids","47166":"kids","508439":"kids","46195":"kids","172385":"kids","1493123":"foreign","1596275":"foreign","1244523":"foreign","1376400":"foreign","1473878":"foreign","1255833":"foreign","1659441":"foreign","1595325":"foreign","177572":"kids","269149":"kids","443463":"foreign","19995":"foreign","1381071":"foreign"}};
+var SERIES_SECTION_FALLBACK={"version":1,"default":"arabic","sections":[{"id":"arabic","title":"مسلسلات عربية","unit":"مسلسل"},{"id":"turkish","title":"مسلسلات تركية","unit":"مسلسل"},{"id":"kids","title":"مسلسلات أطفال","unit":"مسلسل"}],"items":{"302063":"turkish","300388":"turkish","322280":"turkish","309328":"turkish","330784":"turkish","309165":"arabic","307825":"arabic","336153":"arabic","299984":"arabic","30983":"kids","42573":"kids","60572":"kids","46260":"kids","76456":"arabic","65930":"kids"}};
+var VD_CFG_TTL=21600000;
+
 /* kind='series' هي بلاطة series: النظام نفسه بقائمتها channels/series_list.json ومعلوماتها channels/series_meta.json */
 function openExtract(kind){
   var ser=(kind==='series');
@@ -775,9 +781,38 @@ function openExtract(kind){
   vodRender();
   if(ser){window.HomeBridge.loadSeries(VD.id);}else{window.HomeBridge.loadVod(VD.id);}
 }
+function vodCfgFallback(){return VD.kind==='series'?SERIES_SECTION_FALLBACK:VOD_SECTION_FALLBACK;}
+function vodCfgApply(cfg,items){
+  var map=(cfg&&cfg.items)||{},sec=(cfg&&cfg.sections)||[],i,n,real=[],cards=[],manual=(VD.kind==='vod'?{manual:1,t:'إدخال رابط يدوي'}:null);
+  if(!sec.length){VD.items=items;VD.view='grid';VD.sel=items.length>1?1:0;vodRender();return;}
+  for(i=0;i<items.length;i++){n=String(items[i].id||'');if(map[n])real.push(items[i]);}
+  VD.allItems=items;
+  if(manual)cards.push(manual);
+  for(i=0;i<sec.length;i++){
+    n=sec[i]||{};var count=0,j;
+    for(j=0;j<items.length;j++){if(map[String(items[j].id||'')]===n.id)count++;}
+    cards.push({section:1,sectionId:String(n.id||''),t:String(n.title||n.id||''),count:count,unit:String(n.unit||'عنصر')});
+  }
+  VD.items=cards;VD.view='grid';VD.sel=manual?1:0;VD.top=0;vodRender();
+}
+function vodCfgGet(url,key,cb){
+  var done=0,tm,cache=null;
+  try{cache=JSON.parse(localStorage.getItem(key)||'null');if(cache&&cache.ts&&Date.now()-cache.ts<VD_CFG_TTL)cb(cache.data); }catch(e){}
+  if(cache&&cache.ts&&Date.now()-cache.ts<VD_CFG_TTL)return;
+  function fin(data){if(done)return;done=1;clearTimeout(tm);if(data){try{localStorage.setItem(key,JSON.stringify({ts:Date.now(),data:data}));}catch(e){}}cb(data);}
+  function xhr(){var x;try{x=new XMLHttpRequest();x.open('GET',url,true);x.timeout=10000;x.onload=function(){var d=null;try{if(x.status===200)d=JSON.parse(x.responseText);}catch(e){}fin(d);};x.onerror=function(){fin(null);};x.ontimeout=function(){fin(null);};x.send();}catch(e){fin(null);}}
+  tm=setTimeout(function(){fin(null);},22000);
+  if(window.HomeBridge&&HomeBridge.fetchText){var id=++NF.n;NF.cb[id]=function(t){var d=null;try{if(t)d=JSON.parse(t);}catch(e){}if(d)fin(d);else{xhr();}};try{HomeBridge.fetchText(url,id);}catch(e){delete NF.cb[id];xhr();}}else xhr();
+}
+function vodDownSection(it){
+  var map=(VD.sectionCfg&&VD.sectionCfg.items)||{},items=[],i;
+  VD.stack.push({items:VD.items,sel:VD.sel,top:VD.top,head:VD.head});
+  for(i=0;i<VD.allItems.length;i++){if(map[String(VD.allItems[i].id||'')]===it.sectionId)items.push(VD.allItems[i]);}
+  VD.items=items;VD.sel=0;VD.top=0;VD.head=it.t;VD.view='grid';vodRender();
+}
 window.__vod=function(id,listTxt,metaTxt){
   if(scr!=='vod'||id!==VD.id)return;
-  var list=[],meta={},i,o,u,t,m,ty,out=[{manual:1,t:'إدخال رابط يدوي'}];
+  var list=[],meta={},i,o,u,t,m,ty,out=[];
   try{list=JSON.parse(listTxt)||[];}catch(e){}
   try{meta=JSON.parse(metaTxt)||{};}catch(e){}
   for(i=0;i<list.length;i++){
@@ -786,12 +821,13 @@ window.__vod=function(id,listTxt,metaTxt){
     ty=(o.type||(VD.kind==='series'?'tv':'movie'))==='tv'?'tv':'movie';
     m=o.tmdb?meta[ty+':'+o.tmdb]:null;
     /* مسلسل بمواسم وحلقات: seasons[].episodes[] وفي كل حلقة page_url */
-    if(o.seasons&&o.seasons.length){out.push({t:t,seasons:o.seasons,m:m||null});continue;}
+    if(o.seasons&&o.seasons.length){out.push({id:String(o.tmdb||''),t:t,seasons:o.seasons,m:m||null});continue;}
     if(u.indexOf('http')!==0)continue;
-    out.push({t:t,u:u,m:m||null});
+    out.push({id:String(o.tmdb||''),t:t,u:u,m:m||null});
   }
-  VD.items=out;VD.view='grid';VD.sel=out.length>1?1:0;
-  vodRender();
+  var cfg=vodCfgFallback();VD.sectionCfg=cfg;vodCfgGet(VD.kind==='series'?SERIES_SECTION_URL:VOD_SECTION_URL,VD.kind==='series'?'series_sections_remote':'vod_sections_remote',function(remote){
+    if(scr!=='vod'||id!==VD.id)return;VD.sectionCfg=remote||cfg;vodCfgApply(VD.sectionCfg,out);
+  });
 };
 function vodEsc(s){return String(s===undefined||s===null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function vodImg(m){
@@ -832,7 +868,7 @@ function vodRender(){
       h+='<div id="vdV"><div id="vdG">';
       for(i=0;i<VD.items.length;i++){
         it=VD.items[i];
-        h+='<div class="vdc'+((it.ep&&!it.u)?' vdn':'')+'" id="vd'+i+'"><div class="vdx">'+(it.manual?'✏':((it.seasons||it.eps)?'☰':'▶'))+'</div>'+vodImg(it.m||it.pm)+'<div class="vdt">'+vodEsc(it.t)+'</div></div>';
+        h+='<div class="vdc'+((it.ep&&!it.u)?' vdn':'')+'" id="vd'+i+'"><div class="vdx">'+(it.manual?'✏':(it.section?'▦':((it.seasons||it.eps)?'☰':'▶')))+'</div>'+vodImg(it.m||it.pm)+'<div class="vdt">'+vodEsc(it.t)+'</div></div>';
       }
       h+='</div></div>';
     }
@@ -887,6 +923,7 @@ function vodOk(){
   var it=VD.items[VD.sel];
   if(!it)return;
   if(it.manual){window.HomeBridge.askExtractUrl();}
+  else if(it.section){vodDownSection(it);}
   else if(it.m){VD.view='info';vodRender();}
   else{vodPlay();}
 }
