@@ -583,27 +583,71 @@ public class MainActivity extends Activity {
         String url;
         String referer = "";
         String userAgent = "";
-        /** انتهاء صلاحية الرابط بالمللي ثانية من وسيط e فيه، أو 0 إن لم يُعرف. */
+        /** انتهاء صلاحية الرابط بالمللي ثانية، أو 0 إن لم يُعرف. */
         long expiryMs = 0;
-        /** updated_at للملف الذي جاء منه الرابط (للمفاضلة عند غياب وقت الانتهاء). */
+        /** updated_at الخاص بالرابط (ثم ختم الملف كاحتياط). */
         String stamp = "";
     }
 
     /** يُعدّ الرابط منتهياً إن بقي على صلاحيته أقل من هذه المدة. */
     private static final long LINK_EXPIRY_MARGIN_MS = 120000;
-    private static final java.util.regex.Pattern EXPIRY_PARAM =
-            java.util.regex.Pattern.compile("[?&;/,]e=(\\d{9,13})(?=[&;/,#]|$)");
+    private static String queryParameterIgnoreCase(String url, String wanted) {
+        try {
+            String query = Uri.parse(url).getEncodedQuery();
+            if (query == null) return null;
+            for (String part : query.split("[&;]")) {
+                int equals = part.indexOf('=');
+                if (equals < 0) continue;
+                String key = Uri.decode(part.substring(0, equals));
+                if (wanted.equalsIgnoreCase(key)) {
+                    return Uri.decode(part.substring(equals + 1));
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
 
-    /** يقرأ وقت انتهاء الرابط من وسيط e (ثوانٍ أو مللي ثانية). يعيد 0 إن لم يوجد أو لم يبدُ وقتاً. */
+    private static long parseLongOrZero(String value) {
+        try { return value == null ? 0 : Long.parseLong(value.trim()); }
+        catch (NumberFormatException ignored) { return 0; }
+    }
+
+    private static long epochToMillis(long value) {
+        if (value >= 1000000000000L) return value;
+        if (value >= 1000000000L && value <= Long.MAX_VALUE / 1000L) return value * 1000L;
+        return 0;
+    }
+
+    /** يدعم توقيع s+e، وأوقات الانتهاء المطلقة، وAWS X-Amz، وtms. */
     private static long linkExpiryMs(String url) {
         if (url == null) return 0;
-        java.util.regex.Matcher m = EXPIRY_PARAM.matcher(url);
-        if (!m.find()) return 0;
-        try {
-            long v = Long.parseLong(m.group(1));
-            if (v >= 1000000000000L) return v;
-            if (v >= 1000000000L) return v * 1000L;
-        } catch (NumberFormatException ignored) {
+        long signedAt = parseLongOrZero(queryParameterIgnoreCase(url, "s"));
+        long expires = parseLongOrZero(queryParameterIgnoreCase(url, "e"));
+        if (signedAt >= 1000000000L && expires > 0) {
+            long absolute = epochToMillis(expires);
+            if (absolute > 0) return absolute;
+            if (signedAt <= Long.MAX_VALUE - expires) return epochToMillis(signedAt + expires);
+        }
+
+        for (String key : new String[] {"expires", "expire", "exp", "expiry", "e", "tms"}) {
+            long absolute = epochToMillis(parseLongOrZero(queryParameterIgnoreCase(url, key)));
+            if (absolute > 0) return absolute;
+        }
+
+        String amzDate = queryParameterIgnoreCase(url, "X-Amz-Date");
+        long amzSeconds = parseLongOrZero(queryParameterIgnoreCase(url, "X-Amz-Expires"));
+        if (amzDate != null && amzSeconds > 0 && amzSeconds <= Long.MAX_VALUE / 1000L) {
+            try {
+                java.text.SimpleDateFormat format = new java.text.SimpleDateFormat(
+                        "yyyyMMdd'T'HHmmss'Z'", java.util.Locale.US);
+                format.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+                java.util.Date parsed = format.parse(amzDate);
+                if (parsed != null && parsed.getTime() <= Long.MAX_VALUE - amzSeconds * 1000L) {
+                    return parsed.getTime() + amzSeconds * 1000L;
+                }
+            } catch (Throwable ignored) {
+            }
         }
         return 0;
     }
@@ -648,7 +692,7 @@ public class MainActivity extends Activity {
                 c.referer = entry.optString("referer", "").trim();
                 c.userAgent = entry.optString("user_agent", "").trim();
                 c.expiryMs = linkExpiryMs(directUrl);
-                c.stamp = rootObj.optString("updated_at", "");
+                c.stamp = entry.optString("updated_at", rootObj.optString("updated_at", ""));
                 return c;
             }
         } catch (Throwable ignored) {

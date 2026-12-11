@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -15,6 +16,17 @@ BACKUP_FILE = Path("channels/series_list.backup.json")
 # اجعلها True في أول تشغيل لمعاينة الحلقات في السجل دون تعديل الملف
 # ثم اجعلها False لتفعيل الكتابة الفعلية في channels/series_list.json
 DRY_RUN = False
+
+# أسماء slug التي تستعملها صفحات حلقات qeseh.net وتختلف عن slug صفحة المسلسل.
+QESSEH_EPISODE_SLUGS = {
+    "302063": ("tasak-bu-deniz", "tasacak-bu-deniz"),
+    "300388": ("guller-ve-gunahlar", "guller-gunahlar"),
+    "309328": ("yeralti",),
+}
+
+# صفحات محددة لا تحتوي على أقسام مواسم، لكن صفحتها مخصصة لمسلسل واحد.
+FLAT_AKWAM_SERIES = {"299984"}
+PROMO_MARKERS = ("إعلان", "اعلان", "fragman", "trailer", "promo")
 
 HEADERS = {
     "User-Agent": (
@@ -197,12 +209,37 @@ def resolve_video_url(watch_url: str) -> str | None:
     return sorted(candidates, key=video_rank)[0]
 
 
-def scrape_episodes(series_url, series_title, season_num, default_duration):
+def previous_season_global_max(seasons) -> int:
+    """يستنتج فاصل الترقيم العالمي من روابط المواسم السابقة عند الحاجة."""
+    nums = []
+    for season in seasons[:-1]:
+        for ep in season.get("episodes", []):
+            num = extract_episode_number("", ep.get("page_url", ""))
+            if num is not None:
+                nums.append(num)
+    return max(nums, default=0)
+
+
+def write_new_episode_keys(keys: list[str]) -> None:
+    """يكتب مفاتيح الحلقات الجديدة لخطوة الاستخراج في GitHub Actions عند ضبط المسار."""
+    output = os.environ.get("NEW_EPISODE_KEYS_PATH")
+    if not output:
+        return
+    path = Path(output)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(keys, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def scrape_episodes(series_url, series_title, season_num, default_duration,
+                    series_id="", episode_offset=0):
     resp = requests.get(series_url, headers=HEADERS, timeout=25)
     resp.raise_for_status()
     resp.encoding = resp.apparent_encoding or "utf-8"
     soup = BeautifulSoup(resp.text, "html.parser")
     found: dict[int, dict] = {}
+    # استخدم عنوان الصفحة النهائي عند حل الروابط النسبية؛ بعض صفحات Laroza تحوّل
+    # من نطاق قديم إلى نطاق نشط مختلف.
+    page_url = resp.url or series_url
     # بعض صفحات لاروزا تعرض جميع المواسم داخل HTML واحد. إذا وجدت الصفحة
     # أقساماً موسمية صريحة، لا نقرأ إلا القسم المطابق للموسم المطلوب؛ وإلا
     # ستُفسَّر حلقات المواسم السابقة على أنها حلقات الموسم الأخير.
@@ -217,41 +254,60 @@ def scrape_episodes(series_url, series_title, season_num, default_duration):
         )
         return []
     link_scope = season_panels[0] if season_panels else soup
-    # صفحات qeseh.net الجديدة لا تعرض أحياناً أقسام المواسم، لكنها تستخدم
-    # slug المسلسل نفسه في روابط /clarus/<slug>-episode-N/. نقرأ هذه الروابط
-    # فقط، ونبقي التخطي الآمن للمواقع الأخرى التي قد تجمع عدة مسلسلات.
-    fallback_slug = ""
+    # بعض المصادر تعرض قائمة مسطحة بلا أقسام موسم. نسمح فقط بالعناوين
+    # المعروفة وبأنماط slug الموثقة حتى لا نلتقط روابط مسلسلات مقترحة أخرى.
+    allowed_slugs: tuple[str, ...] = ()
+    host = (urlparse(page_url).hostname or "").lower()
+    is_qeseh_flat = not season_panels and (
+        host == "qeseh.net" or host.endswith(".qeseh.net")
+    )
     if not season_panels:
-        host = (urlparse(series_url).hostname or "").lower()
-        path_parts = [p for p in urlparse(series_url).path.split("/") if p]
-        if host.endswith("qeseh.net") and path_parts:
-            fallback_slug = path_parts[-1].lower()
-        if not fallback_slug:
+        if is_qeseh_flat:
+            path_parts = [p for p in urlparse(page_url).path.split("/") if p]
+            page_slug = path_parts[-1].lower() if path_parts else ""
+            allowed_slugs = QESSEH_EPISODE_SLUGS.get(str(series_id), (page_slug,))
+        elif str(series_id) not in FLAT_AKWAM_SERIES or not (
+            host == "akwam.ss" or host.endswith(".akwam.ss")
+        ):
             print(
-                f"     [تخطي آمن] الصفحة لا تحتوي على قسم موسم واضح: {series_url}"
+                f"     [تخطي آمن] الصفحة لا تحتوي على قسم موسم مدعوم: {page_url}"
             )
             return []
     for link in link_scope.find_all("a", href=True):
         href = link.get("href", "").strip()
         if not href or href.startswith("#") or href.startswith("javascript:"):
             continue
-        full_url = urljoin(series_url, href)
+        full_url = urljoin(page_url, href)
         parsed_path = urlparse(full_url).path.lower()
-        if fallback_slug and (
-            f"/clarus/{fallback_slug}-episode-" not in parsed_path
-            and f"/{fallback_slug}-episode-" not in parsed_path
+        raw_text = " ".join(link.get_text(" ", strip=True).split())
+        decoded_path = unquote(parsed_path).lower()
+        if allowed_slugs and not any(
+            re.search(rf"(?:^|/){re.escape(slug)}-(?:episode|ep)-\d+", decoded_path)
+            for slug in allowed_slugs
         ):
             continue
-        raw_text = " ".join(link.get_text(" ", strip=True).split())
+        if any(marker in f"{raw_text} {full_url}".lower() for marker in PROMO_MARKERS):
+            continue
         if not (
             "/watch/" in parsed_path
+            or "/episode/" in parsed_path
             or "episode" in parsed_path
             or "الحلقة" in normalize_digits(raw_text)
             or "الحلقة" in normalize_digits(full_url)
         ):
             continue
-        ep_num = extract_episode_number(raw_text, full_url)
-        if ep_num is None or ep_num in found:
+        source_num = extract_episode_number(raw_text, full_url)
+        if source_num is None:
+            continue
+        # صفحات qeseh المسطحة ترقم الحلقات عبر المواسم. حوّل إلى رقم محلي
+        # للموسم الجاري، واستبعد روابط المواسم السابقة.
+        if is_qeseh_flat:
+            if source_num <= episode_offset:
+                continue
+            ep_num = source_num - episode_offset
+        else:
+            ep_num = source_num
+        if ep_num in found:
             continue
         found[ep_num] = {
             "episode_number": ep_num,
@@ -268,6 +324,8 @@ def main() -> None:
     series_list = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     original_count = len(series_list)
     has_changes = False
+    new_task_keys: list[str] = []
+    write_new_episode_keys([])
     for item in series_list:
         if item.get("type") != "tv":
             continue
@@ -282,10 +340,15 @@ def main() -> None:
         default_duration = episodes[-1].get("duration", "42:00") if episodes else "42:00"
         existing_numbers = {ep.get("episode_number") for ep in episodes}
         existing_urls = {ep.get("page_url") for ep in episodes}
+        series_id = str(item.get("tmdb", ""))
+        episode_offset = previous_season_global_max(seasons)
         try:
             # لو للموسم الأخير رابط صفحة خاص به (season_page_url) نستخدمه بدل رابط المسلسل
             scrape_url = target_season.get("season_page_url") or series_url
-            scraped = scrape_episodes(scrape_url, series_title, season_num, default_duration)
+            scraped = scrape_episodes(
+                scrape_url, series_title, season_num, default_duration,
+                series_id=series_id, episode_offset=episode_offset,
+            )
         except Exception as exc:
             print(f"[تخطي آمن] تعذر فحص ({series_title}): {exc}")
             continue
@@ -309,6 +372,11 @@ def main() -> None:
                 episodes.extend(new_items)
                 episodes.sort(key=lambda x: x.get("episode_number", 0))
                 has_changes = True
+                if series_id:
+                    new_task_keys.extend(
+                        f"tv_{series_id}_s{season_num}_e{ep['episode_number']}"
+                        for ep in new_items
+                    )
         else:
             print(f"[مستقر] لا توجد حلقات جديدة لـ ({series_title}).")
     if DRY_RUN:
@@ -316,8 +384,10 @@ def main() -> None:
         return
     if has_changes:
         safe_save(DATA_FILE, series_list, original_count)
+        write_new_episode_keys(new_task_keys)
         print("[نجاح] تم تحديث channels/series_list.json بأمان.")
     else:
+        write_new_episode_keys([])
         print("[لا تغيير] لم تتم إضافة حلقات جديدة.")
 
 

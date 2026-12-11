@@ -415,6 +415,11 @@ def parse_ids(value) -> set[str]:
     return {x.strip() for x in str(value or "").replace(";", ",").split(",") if x.strip()}
 
 
+def filter_tasks_by_keys(tasks: list[dict], requested_keys: set[str]) -> list[dict]:
+    """يُبقي المهام ذات المفاتيح المطلوبة ويحافظ على ترتيب القائمة الأصلية."""
+    return [task for task in tasks if task.get("key") in requested_keys]
+
+
 def git_publish(path: str, message: str, retries: int = 3) -> bool:
     """
     يدفع ملفاً واحداً إلى الفرع الحالي أثناء التشغيل (دفع دوري).
@@ -532,6 +537,11 @@ def main():
     parser.add_argument("--tmdb", default="", help="رقم TMDB واحد أو عدة أرقام مفصولة بفواصل")
     parser.add_argument("--exclude-tmdb", default="", help="أرقام TMDB تُستثنى من هذا التشغيل (مفصولة بفواصل)")
     parser.add_argument(
+        "--keys-file",
+        default="",
+        help="ملف JSON يحوي مفاتيح مهام محددة لاستخراجها فقط (مثال tv_123_s1_e4)",
+    )
+    parser.add_argument(
         "--push-every",
         type=int,
         default=0,
@@ -558,6 +568,13 @@ def main():
             }
 
     tasks = build_tasks(movies_data, series_data, target_tmdb=args.tmdb, exclude_tmdb=args.exclude_tmdb)
+    if args.keys_file:
+        requested_keys = load_json_file(args.keys_file, [])
+        if not isinstance(requested_keys, list):
+            raise ValueError(f"يجب أن يحتوي {args.keys_file} على مصفوفة JSON من مفاتيح المهام.")
+        requested_keys = {str(key) for key in requested_keys}
+        tasks = filter_tasks_by_keys(tasks, requested_keys)
+        print(f"تم تقييد الدفعة إلى {len(tasks)} مفتاح حلقة مكتشف.", flush=True)
     print(f"إجمالي العناصر المطلوب معالجتها: {len(tasks)}", flush=True)
 
     results: dict[str, dict] = dict(existing_items)

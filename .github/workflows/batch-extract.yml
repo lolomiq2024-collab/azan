@@ -73,9 +73,9 @@ on:
 permissions:
   contents: write
 
-# تشغيل واحد في كل مرة لتفادي تعارض الدفع إلى links.json
+# يتشارك القفل مع مزامنة الحلقات التي تستخرج الروابط الجديدة إلى links.json.
 concurrency:
-  group: batch-extract
+  group: extract-and-sync
   cancel-in-progress: false
 
 jobs:

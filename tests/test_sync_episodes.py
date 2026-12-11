@@ -1,0 +1,129 @@
+import importlib.util
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+spec = importlib.util.spec_from_file_location(
+    "sync_episodes", ROOT / "scripts" / "sync_episodes.py"
+)
+sync_episodes = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(sync_episodes)
+
+from tools.batch_extract import filter_tasks_by_keys
+
+
+class FakeResponse:
+    def __init__(self, text, url):
+        self.text = text
+        self.url = url
+        self.encoding = "utf-8"
+        self.apparent_encoding = "utf-8"
+
+    def raise_for_status(self):
+        return None
+
+
+class SyncEpisodeTests(unittest.TestCase):
+    def scrape(self, url, series_id, season=1, offset=0, html="", final_url=None):
+        response = FakeResponse(html, final_url or url)
+        with patch.object(sync_episodes.requests, "get", return_value=response):
+            return sync_episodes.scrape_episodes(
+                url,
+                "مسلسل اختبار",
+                season,
+                "42:00",
+                series_id=series_id,
+                episode_offset=offset,
+            )
+
+    def test_under_ground_global_episode_26_maps_to_s2e10(self):
+        html = "".join(
+            f'<a href="/clarus/yeralti-episode-{n}/">الحلقة {n}</a>'
+            for n in range(1, 27)
+        )
+        episodes = self.scrape(
+            "https://qeseh.net/yeni-show/yeralti-qovem/",
+            "309328",
+            season=2,
+            offset=16,
+            html=html,
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], list(range(1, 11)))
+        self.assertEqual(episodes[-1]["page_url"], "https://qeseh.net/clarus/yeralti-episode-26/")
+        self.assertEqual(episodes[-1]["title"], "مسلسل اختبار - الموسم 2 - الحلقة 10")
+
+    def test_qeseh_slug_aliases_are_supported_and_promo_is_filtered(self):
+        html = (
+            '<a href="/clarus/tasak-bu-deniz-episode-41/">الحلقة 41</a>'
+            '<a href="/clarus/tasacak-bu-deniz-episode-42/">الحلقة 42</a>'
+            '<a href="/clarus/tasak-bu-deniz-episode-43-promo/">Promo الحلقة 43</a>'
+            '<a href="/clarus/unrelated-show-episode-44/">الحلقة 44</a>'
+        )
+        episodes = self.scrape(
+            "https://qeseh.net/yeni-show/tasacak-bu-deniz-mreku/",
+            "302063",
+            season=2,
+            offset=40,
+            html=html,
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], [1, 2])
+        self.assertTrue(episodes[0]["page_url"].endswith("episode-41/"))
+
+    def test_laroza_uses_matching_season_and_final_redirect_base(self):
+        html = (
+            '<section class="ls-season-panel" data-season="1">'
+            '<a href="video.php?vid=old">الحلقة 55</a></section>'
+            '<section class="ls-season-panel" data-season="2">'
+            '<a href="video.php?vid=s2e1">الحلقة 1</a>'
+            '<a href="video.php?vid=s2e2">الحلقة 2</a></section>'
+        )
+        episodes = self.scrape(
+            "https://laroza-tv.bond/view-serie1.php?ser=abc",
+            "309165",
+            season=2,
+            html=html,
+            final_url="https://laroza1.hair/view-serie1.php?ser=abc",
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], [1, 2])
+        self.assertEqual(
+            episodes[0]["page_url"],
+            "https://laroza1.hair/video.php?vid=s2e1",
+        )
+
+    def test_akwam_flat_listing_is_limited_to_allowlisted_series(self):
+        html = (
+            '<a href="/episode/5105/المحامية/الحلقة-1">الحلقة 1</a>'
+            '<a href="/episode/5105/المحامية/الحلقة-2">الحلقة 2</a>'
+            '<a href="/episode/5105/المحامية/الحلقة-3">إعلان الحلقة 3</a>'
+        )
+        episodes = self.scrape(
+            "https://akwam.ss/series/5105/المحامية",
+            "299984",
+            html=html,
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], [1, 2])
+        blocked = self.scrape(
+            "https://akwam.ss/series/5105/المحامية",
+            "888888",
+            html=html,
+        )
+        self.assertEqual(blocked, [])
+
+    def test_extraction_key_filter_keeps_only_requested_new_episodes(self):
+        tasks = [
+            {"key": "tv_309328_s2_e10"},
+            {"key": "tv_322280_s1_e12"},
+            {"key": "movie_123"},
+        ]
+        self.assertEqual(
+            filter_tasks_by_keys(tasks, {"tv_309328_s2_e10", "movie_123"}),
+            [tasks[0], tasks[2]],
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
