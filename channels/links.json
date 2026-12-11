@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-11T12:42:18Z",
-  "total": 821,
+  "total": 820,
   "items": {
     "movie_10378": {
       "key": "movie_10378",
@@ -12016,17 +12016,6 @@
       "format": "mkv",
       "referer": "https://archive.org/download/my-hero-academia-sx/S05E25.mkv",
       "updated_at": "2026-12-11T09:09:23Z"
-    },
-    "movie_2062": {
-      "key": "movie_2062",
-      "type": "movie",
-      "tmdb": 2062,
-      "title": "خلطة بيطة بالصلصة",
-      "page_url": "https://www.egybest.co.in/watch/649",
-      "direct_url": "https://s1.egybestvid.com/hls2/02/00000/ixckw52wxw4p_n/master.m3u8?t=JRHNqbWmsO82FxskLGE6yAKIfTLWCO4cypOiT-6Ochs&s=1796992909&e=50400&v=51452914&i=0.3&sp=0",
-      "format": "m3u8",
-      "referer": "https://egybestvid.com/",
-      "updated_at": "2026-12-11T12:42:18Z"
     },
     "movie_177572": {
       "key": "movie_177572",
