@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-11T16:40:18Z",
-  "total": 825,
+  "updated_at": "2026-12-11T21:59:46Z",
+  "total": 826,
   "items": {
     "movie_10378": {
       "key": "movie_10378",
@@ -12116,6 +12116,21 @@
       "format": "m3u8",
       "referer": "https://laroza1.hair/video.php?vid=cdc3f0228",
       "updated_at": "2026-12-11T16:17:43Z"
+    },
+    "tv_307825_s1_e11": {
+      "key": "tv_307825_s1_e11",
+      "type": "tv",
+      "tmdb": 307825,
+      "series_id": "203221bd5",
+      "series_title": "مسلسل عنبر الموت",
+      "season": 1,
+      "episode": 11,
+      "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 11",
+      "page_url": "https://laroza1.hair/video.php?vid=d32bc647b",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/hisk2llcdkbu_n/master.m3u8?t=Dzf2xE2Fuuuv-bVRH3VsfTMDwXBpAuzLjKppJXOA7qI&s=1797026372&e=7200&v=44887&i=0.0&sp=350",
+      "format": "m3u8",
+      "referer": "https://laroza1.hair/video.php?vid=d32bc647b",
+      "updated_at": "2026-12-11T21:59:46Z"
     }
   }
 }
