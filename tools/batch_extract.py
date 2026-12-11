@@ -441,6 +441,8 @@ def git_publish(path: str, message: str, retries: int = 3) -> bool:
             push = run("git", "push", "origin", f"HEAD:{branch}")
             if push.returncode == 0:
                 print(f"    [git] تم دفع {path}", flush=True)
+                if branch == "final":
+                    subprocess.run(["python3", "tools/mirror_data.py"], check=False)
                 return True
             print(f"    [git] فشل push (محاولة {attempt}): {push.stderr.strip()[:120]}", flush=True)
         time.sleep(3 * attempt)

@@ -3,7 +3,7 @@ name: TMDB info
 # عند تعديل قائمة VOD أو series: تجلب البوسترات والمعلومات وتحفظها في channels/vod_meta.json وchannels/series_meta.json
 on:
   push:
-    branches: [ main, final, extractor-player ]
+    branches: [ final, extractor-player ]
     paths:
       - 'channels/extract_list.json'
       - 'channels/series_list.json'
@@ -37,3 +37,7 @@ jobs:
           git commit -m "تحديث معلومات VOD وseries من TMDB" channels/vod_meta.json channels/series_meta.json
           git pull --rebase origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}
+
+      - name: Mirror data to other branches
+        if: success() && github.ref_name == 'final'
+        run: python3 tools/mirror_data.py
