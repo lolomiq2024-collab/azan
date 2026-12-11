@@ -47,3 +47,7 @@ jobs:
             git pull --rebase origin final
             git push origin HEAD:final
           fi
+
+      - name: Mirror data to other branches
+        if: success()
+        run: python3 tools/mirror_data.py
