@@ -1,4 +1,4 @@
-name: Sync Episodes (main)
+name: Sync Episodes (final)
 
 on:
   schedule:
@@ -17,10 +17,10 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main branch
+      - name: Checkout final branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: final
           fetch-depth: 0
 
       - name: Set up Python
@@ -44,6 +44,6 @@ jobs:
             echo "No changes to series_list.json."
           else
             git commit -m "chore: sync new episodes in series_list.json"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            git pull --rebase origin final
+            git push origin HEAD:final
           fi

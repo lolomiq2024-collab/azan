@@ -66,6 +66,7 @@ on:
   push:
     branches:
       - main
+      - final
     paths:
       - "channels/extract_list.json"
       - "channels/series_list.json"
@@ -82,9 +83,14 @@ jobs:
   extract:
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    env:
+      # التشغيل المجدول يعمل على final (الفرع الذي يقرأ منه التطبيق)
+      TARGET_BRANCH: ${{ github.event_name == 'schedule' && 'final' || github.ref_name }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TARGET_BRANCH }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -108,6 +114,9 @@ jobs:
         env:
           PYTHONPATH: .
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           IN_MOVIES="${{ inputs.input_file || 'channels/extract_list.json' }}"
           IN_SERIES="${{ inputs.series_file || 'channels/series_list.json' }}"
           OUT_FILE="${{ inputs.output_file || 'channels/links.json' }}"
@@ -175,7 +184,7 @@ jobs:
           fi
           git commit -m "Update extracted direct links"
           for i in 1 2 3; do
-            if git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }}; then
+            if git pull --rebase origin "$TARGET_BRANCH" && git push origin "HEAD:$TARGET_BRANCH"; then
               exit 0
             fi
             git rebase --abort 2>/dev/null || true

@@ -420,7 +420,7 @@ def git_publish(path: str, message: str, retries: int = 3) -> bool:
     يدفع ملفاً واحداً إلى الفرع الحالي أثناء التشغيل (دفع دوري).
     يعيد المحاولة مع pull --rebase، ولا يلمس غير هذا الملف.
     """
-    branch = os.environ.get("GITHUB_REF_NAME") or "main"
+    branch = os.environ.get("TARGET_BRANCH") or os.environ.get("GITHUB_REF_NAME") or "main"
 
     def run(*args):
         return subprocess.run(args, capture_output=True, text=True)

@@ -3,7 +3,7 @@ name: TMDB info
 # عند تعديل قائمة VOD أو series: تجلب البوسترات والمعلومات وتحفظها في channels/vod_meta.json وchannels/series_meta.json
 on:
   push:
-    branches: [ main, extractor-player ]
+    branches: [ main, final, extractor-player ]
     paths:
       - 'channels/extract_list.json'
       - 'channels/series_list.json'
