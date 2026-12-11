@@ -532,6 +532,7 @@ public class MainActivity extends Activity {
 
     /** ملفات channels/ تُقرأ من GitHub عند كل فتح (فلا حاجة لإعادة البناء)، وإلا من آخر نسخة محفوظة، وإلا من النسخة المرفقة. */
     private static final String[] CHANNELS_URLS = {
+            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/final/channels/",
             "https://raw.githubusercontent.com/lolomiq2024-collab/azan/main/channels/",
             "https://raw.githubusercontent.com/lolomiq2024-collab/azan/extractor-player/channels/"
     };
