@@ -555,7 +555,13 @@ public class MainActivity extends Activity {
             else if (lower.endsWith(".mp4")) type = "video/mp4";
             else if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) type = "image/jpeg";
             else if (lower.endsWith(".png")) type = "image/png";
+            else if (lower.endsWith(".pdf")) type = "application/pdf";
+            else if (lower.endsWith(".mp3")) type = "audio/mpeg";
+            else if (lower.endsWith(".m3u") || lower.endsWith(".m3u8")) type = "audio/x-mpegurl";
+            else if (lower.endsWith(".txt")) type = "text/plain";
+            else if (lower.endsWith(".zip")) type = "application/zip";
             final String contentType = type;
+            final boolean isApk = lower.endsWith(".apk");
             runOnUiThread(new Runnable() {
                 @Override public void run() {
                     try {
@@ -563,10 +569,24 @@ public class MainActivity extends Activity {
                                 MainActivity.this, getPackageName() + ".files", file);
                         Intent view = new Intent(Intent.ACTION_VIEW);
                         view.setDataAndType(uri, contentType);
-                        view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-                        startActivity(view);
+                        view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                                | Intent.FLAG_ACTIVITY_NEW_TASK);
+                        if (android.os.Build.VERSION.SDK_INT >= 16) {
+                            view.setClipData(android.content.ClipData.newRawUri(file.getName(), uri));
+                        }
+                        android.content.pm.PackageManager pm = getPackageManager();
+                        if (pm.queryIntentActivities(view, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY).isEmpty()
+                                && !"*/*".equals(contentType)) {
+                            view.setType("*/*");
+                        }
+                        if (pm.queryIntentActivities(view, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY).isEmpty()) {
+                            toast("تم حفظ الملف، لكن لا يوجد تطبيق مناسب لفتحه: " + file.getName());
+                            return;
+                        }
+                        startActivity(Intent.createChooser(view, isApk ? "تثبيت التطبيق" : "فتح الملف"));
                     } catch (Throwable e) {
-                        toast("تم حفظ الملف لكن لا يوجد تطبيق لفتحه: " + file.getName());
+                        toast("تم حفظ الملف لكن تعذر فتحه: " + file.getName());
                     }
                 }
             });
