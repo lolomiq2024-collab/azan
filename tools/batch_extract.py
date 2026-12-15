@@ -186,35 +186,19 @@ def pick_best_stream(videos: list[dict]) -> dict | None:
     known = [(duration, v) for duration, v in measured if duration is not None]
     long_streams = [(duration, v) for duration, v in known if duration >= 600]
     if long_streams:
-        return max(long_streams, key=lambda item: (stream_source_score(item[1]), item[0]))[1]
+        return max(long_streams, key=lambda item: item[0])[1]
     if known:
-        return max(known, key=lambda item: (stream_source_score(item[1]), item[0]))[1]
+        return max(known, key=lambda item: item[0])[1]
 
     for kw in ("master", "1080", "720"):
-        for v in sorted(videos, key=stream_source_score, reverse=True):
+        for v in videos:
             if kw in v.get("url", "").lower():
                 return v
     for ext in ("m3u8", "mp4"):
-        for v in sorted(videos, key=stream_source_score, reverse=True):
+        for v in videos:
             if v.get("format") == ext:
                 return v
-    return max(videos, key=stream_source_score)
-
-
-def stream_source_score(video: dict) -> int:
-    """يفضل مشغل الحلقة المعروف على روابط الإعلانات أو المصادر العامة."""
-    url = str(video.get("url", "")).lower()
-    host = (urlparse(url).hostname or "").lower()
-    if "dailymotion.com" in host or "dmcdn.net" in host:
-        return -1000
-    if any(marker in url for marker in ("vast", "advert", "adserver", "ads/", "ads.",
-                                        "promo", "trailer", "teaser", "preview", "preroll")):
-        return -500
-    if host == "arabhd.onl" or host.endswith(".arabhd.onl"):
-        return 300
-    if "trkarb" in host or host.endswith("artrk.online"):
-        return 250
-    return 0
+    return videos[0]
 
 
 def hls_duration_seconds(url: str, referer: str = "", depth: int = 0) -> float | None:
@@ -272,7 +256,7 @@ def extract_with_shared_browser(
 
     def add(url: str, referer: str, source: str, fmt: str | None = None):
         url = clean(url)
-        if url and url not in found and stream_source_score({"url": url}) > -500:
+        if url and url not in found:
             found[url] = {
                 "url": url,
                 "format": fmt or detect_format(url),

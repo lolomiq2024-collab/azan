@@ -16,12 +16,9 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.Color;
-import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.Settings;
 import android.view.KeyEvent;
@@ -36,17 +33,9 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 
-import com.google.zxing.BarcodeFormat;
-import com.google.zxing.MultiFormatWriter;
-import com.google.zxing.common.BitMatrix;
-
 import java.io.File;
-import java.io.ByteArrayOutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLDecoder;
@@ -81,8 +70,6 @@ public class MainActivity extends Activity {
     private String lastFallbackTitle = null;
     private int lastFallbackMaxHeight = 0;
     private boolean usedCachedDirectUrl = false;
-    /** ريموت الهاتف المحلي: يعمل حتى لو كان التطبيق هو اللانشر الرئيسي. */
-    private RemoteServer remoteServer;
 
     /** جسر بين الصفحة والتطبيق: يُعرَّف في الصفحة باسم window.HomeBridge. */
     public class HomeBridge {
@@ -495,7 +482,6 @@ public class MainActivity extends Activity {
                         + "document.body.appendChild(s);"
                         + "})();";
                 view.evaluateJavascript(inject, null);
-                injectRemoteQr();
             }
 
             /** بوسترات TMDB يحمّلها التطبيق نفسه: بعض الأجهزة القديمة لا يثق WebView فيها بشهادة الموقع. */
@@ -517,210 +503,7 @@ public class MainActivity extends Activity {
 
         web.loadUrl(START_URL);
         web.requestFocus();
-        remoteServer = new RemoteServer(new RemoteServer.Listener() {
-            @Override public void onRemoteCommand(final String command, final String value) {
-                runOnUiThread(new Runnable() {
-                    @Override public void run() { handleRemoteCommand(command, value); }
-                });
-            }
-
-            @Override public void onRemoteFile(final String name, final String mime, final byte[] data) {
-                new Thread(new Runnable() {
-                    @Override public void run() { saveAndOpenRemoteFile(name, mime, data); }
-                }, "remote-file").start();
-            }
-        });
-        remoteServer.start();
-        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
-            @Override public void run() { injectRemoteQr(); }
-        }, 1800);
         adhanHandler.postDelayed(adhanWatch, 2000);
-    }
-
-    /** يحفظ الملف في مساحة التطبيق ثم يطلب من Android فتحه؛ APK يعرض شاشة التثبيت المعتادة. */
-    private void saveAndOpenRemoteFile(String originalName, String mime, byte[] data) {
-        if (data == null || data.length == 0 || data.length > 100 * 1024 * 1024) return;
-        String name = originalName == null ? "remote-file" : originalName.replaceAll("[^A-Za-z0-9._-]", "_");
-        if (name.isEmpty() || name.equals(".") || name.equals("..")) name = "remote-file";
-        File dir = new File(getFilesDir(), "remote-files");
-        File file = new File(dir, name);
-        try {
-            if (!dir.exists() && !dir.mkdirs()) return;
-            java.io.FileOutputStream out = new java.io.FileOutputStream(file);
-            out.write(data);
-            out.close();
-            String lower = name.toLowerCase(java.util.Locale.ROOT);
-            String type = mime == null || mime.isEmpty() ? "application/octet-stream" : mime;
-            if (lower.endsWith(".apk")) type = "application/vnd.android.package-archive";
-            else if (lower.endsWith(".mp4")) type = "video/mp4";
-            else if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) type = "image/jpeg";
-            else if (lower.endsWith(".png")) type = "image/png";
-            else if (lower.endsWith(".pdf")) type = "application/pdf";
-            else if (lower.endsWith(".mp3")) type = "audio/mpeg";
-            else if (lower.endsWith(".m3u") || lower.endsWith(".m3u8")) type = "audio/x-mpegurl";
-            else if (lower.endsWith(".txt")) type = "text/plain";
-            else if (lower.endsWith(".zip")) type = "application/zip";
-            final String contentType = type;
-            final boolean isApk = lower.endsWith(".apk");
-            runOnUiThread(new Runnable() {
-                @Override public void run() {
-                    try {
-                        android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(
-                                MainActivity.this, getPackageName() + ".files", file);
-                        Intent view = new Intent(Intent.ACTION_VIEW);
-                        view.setDataAndType(uri, contentType);
-                        view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
-                                | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                                | Intent.FLAG_ACTIVITY_NEW_TASK);
-                        if (android.os.Build.VERSION.SDK_INT >= 16) {
-                            view.setClipData(android.content.ClipData.newRawUri(file.getName(), uri));
-                        }
-                        android.content.pm.PackageManager pm = getPackageManager();
-                        if (pm.queryIntentActivities(view, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY).isEmpty()
-                                && !"*/*".equals(contentType)) {
-                            view.setType("*/*");
-                        }
-                        if (pm.queryIntentActivities(view, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY).isEmpty()) {
-                            toast("تم حفظ الملف، لكن لا يوجد تطبيق مناسب لفتحه: " + file.getName());
-                            return;
-                        }
-                        startActivity(Intent.createChooser(view, isApk ? "تثبيت التطبيق" : "فتح الملف"));
-                    } catch (Throwable e) {
-                        toast("تم حفظ الملف لكن تعذر فتحه: " + file.getName());
-                    }
-                }
-            });
-        } catch (Throwable e) {
-            runOnUiThread(new Runnable() {
-                @Override public void run() { toast("تعذر حفظ الملف المستلم"); }
-            });
-        }
-    }
-
-    /** يعرض العنوان بشكل ثابت حتى يتمكن المستخدم من قراءته على الشاشة القديمة. */
-    private void showRemoteAddress(final String address) {
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
-        int pad = (int) (16 * getResources().getDisplayMetrics().density);
-        box.setPadding(pad, pad / 2, pad, 0);
-        TextView hint = new TextView(this);
-        hint.setText("صوّر الرمز بكاميرا الهاتف المتصل بنفس Wi‑Fi لفتح الريموت");
-        hint.setTextColor(Color.WHITE);
-        hint.setTextSize(16);
-        hint.setGravity(android.view.Gravity.CENTER);
-        box.addView(hint, new LinearLayout.LayoutParams(-1, -2));
-        try {
-            ImageView qr = new ImageView(this);
-            qr.setImageBitmap(makeQrBitmap(address, 560));
-            qr.setBackgroundColor(Color.WHITE);
-            LinearLayout.LayoutParams qrParams = new LinearLayout.LayoutParams(560, 560);
-            qrParams.gravity = android.view.Gravity.CENTER_HORIZONTAL;
-            qrParams.topMargin = pad / 2;
-            qrParams.bottomMargin = pad / 2;
-            box.addView(qr, qrParams);
-        } catch (Throwable ignored) {
-            hint.setText("تعذر إنشاء رمز الاقتران");
-        }
-        new AlertDialog.Builder(this)
-                .setTitle("اربط الهاتف بالشاشة")
-                .setView(box)
-                .setPositiveButton("حسناً", null)
-                .setCancelable(false)
-                .show();
-    }
-
-    private Bitmap makeQrBitmap(String value, int size) throws Exception {
-        BitMatrix matrix = new MultiFormatWriter().encode(value, BarcodeFormat.QR_CODE, size, size);
-        Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
-        for (int y = 0; y < size; y++) {
-            for (int x = 0; x < size; x++) {
-                bitmap.setPixel(x, y, matrix.get(x, y) ? Color.BLACK : Color.WHITE);
-            }
-        }
-        return bitmap;
-    }
-
-    /** يولّد QR صغيراً داخل التطبيق ويضعه في بلاطة الصفحة الرئيسية. */
-    private void injectRemoteQr() {
-        if (remoteServer == null || web == null) return;
-        final String address = remoteServer.url();
-        new Thread(new Runnable() {
-            @Override public void run() {
-                try {
-                    Bitmap bitmap = makeQrBitmap(address, 420);
-                    ByteArrayOutputStream out = new ByteArrayOutputStream();
-                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
-                    final String data = "data:image/png;base64," +
-                            android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP);
-                    runOnUiThread(new Runnable() {
-                        @Override public void run() {
-                            js("if(window.setRemoteQr)window.setRemoteQr(" + JSONObject.quote(data) + ");");
-                        }
-                    });
-                } catch (Throwable ignored) {
-                }
-            }
-        }, "remote-qr").start();
-    }
-
-    /** ينفذ أوامر الريموت على الصفحة، أو يمرر أوامر المشغّل إلى عملية PlayerActivity. */
-    private void handleRemoteCommand(String command, String value) {
-        if (command == null) return;
-        if (playerOpen) {
-            Intent i = new Intent(PlayerActivity.ACTION_REMOTE);
-            i.setPackage(getPackageName());
-            i.putExtra("command", command);
-            sendBroadcast(i);
-            return;
-        }
-        if ("text".equals(command)) {
-            String text = value == null ? "" : value;
-            js("(function(){var e=document.activeElement||document.querySelector('input,textarea');"
-                    + "if(!e)return;try{var s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');"
-                    + "if(s&&s.set)s.set.call(e," + JSONObject.quote(text) + ");else e.value="
-                    + JSONObject.quote(text) + ";}catch(x){e.value=" + JSONObject.quote(text) + ";}"
-                    + "e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));"
-                    + "e.focus();})()" );
-            return;
-        }
-        if ("mouse".equals(command)) {
-            try {
-                String[] xy = (value == null ? "0,0" : value).split(",");
-                float dx = Float.parseFloat(xy[0]), dy = Float.parseFloat(xy[1]);
-                js("if(window.remotePointer)remotePointer(" + dx + "," + dy + ",false);");
-            } catch (Throwable ignored) {
-            }
-            return;
-        }
-        if ("home".equals(command)) {
-            js("if(window.remoteHome)remoteHome();");
-            return;
-        }
-        int key = remoteKey(command);
-        if (key == -1) return;
-        if ("back".equals(command)) {
-            js("if(window.remoteBack)remoteBack();");
-            return;
-        }
-        if ("menu".equals(command)) {
-            js("if(window.remoteMenu)remoteMenu();");
-            return;
-        }
-        js("if(window.remoteKey)window.remoteKey(" + JSONObject.quote(command) + ");");
-    }
-
-    private int remoteKey(String command) {
-        if ("up".equals(command)) return KeyEvent.KEYCODE_DPAD_UP;
-        if ("down".equals(command)) return KeyEvent.KEYCODE_DPAD_DOWN;
-        if ("left".equals(command)) return KeyEvent.KEYCODE_DPAD_LEFT;
-        if ("right".equals(command)) return KeyEvent.KEYCODE_DPAD_RIGHT;
-        if ("ok".equals(command)) return KeyEvent.KEYCODE_DPAD_CENTER;
-        if ("play".equals(command)) return KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE;
-        if ("menu".equals(command)) return KeyEvent.KEYCODE_MENU;
-        if ("seekback".equals(command)) return KeyEvent.KEYCODE_MEDIA_REWIND;
-        if ("seekforward".equals(command)) return KeyEvent.KEYCODE_MEDIA_FAST_FORWARD;
-        return -1;
     }
 
     /** يفتح أول لانشر في الجهاز غير هذا التطبيق. إن لم يوجد يبقى التطبيق ظاهراً. */
@@ -1490,10 +1273,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         adhanHandler.removeCallbacksAndMessages(null);
-        if (remoteServer != null) {
-            remoteServer.stop();
-            remoteServer = null;
-        }
         if (movies != null) {
             movies.destroy();
             movies = null;
