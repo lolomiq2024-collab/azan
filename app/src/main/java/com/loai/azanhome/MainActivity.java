@@ -36,6 +36,8 @@ import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import java.io.File;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.net.URLDecoder;
 import java.util.Iterator;
 import java.util.List;
@@ -652,6 +654,40 @@ public class MainActivity extends Activity {
         return 0;
     }
 
+    /**
+     * يتحقق من أن الرابط المحفوظ يعيد ملف فيديو فعلياً، لا صفحة HTML منتهية.
+     * بعض خوادم الفيديو تستخدم روابط مؤقتة بلا معامل expires، لذلك لا يكفي
+     * الاعتماد على تحليل query string وحده.
+     */
+    private static boolean isCachedVideoAlive(CachedLink link) {
+        if (link == null || link.url == null || link.url.isEmpty()) return false;
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new URL(link.url).openConnection();
+            c.setConnectTimeout(6000);
+            c.setReadTimeout(6000);
+            c.setInstanceFollowRedirects(true);
+            c.setRequestMethod("GET");
+            c.setRequestProperty("Range", "bytes=0-1023");
+            c.setRequestProperty("User-Agent", link.userAgent.isEmpty()
+                    ? "Mozilla/5.0 (Linux; Android 10) AzanHome" : link.userAgent);
+            if (!link.referer.isEmpty()) c.setRequestProperty("Referer", link.referer);
+            int code = c.getResponseCode();
+            String type = c.getContentType();
+            if (code != HttpURLConnection.HTTP_OK && code != HttpURLConnection.HTTP_PARTIAL) return false;
+            if (type == null) return false;
+            String lower = type.toLowerCase(java.util.Locale.ROOT);
+            return lower.startsWith("video/")
+                    || lower.contains("application/octet-stream")
+                    || lower.contains("application/vnd.apple.mpegurl")
+                    || lower.contains("application/x-mpegurl");
+        } catch (Throwable ignored) {
+            return false;
+        } finally {
+            if (c != null) c.disconnect();
+        }
+    }
+
     /** نص الملف المحفوظ من آخر تحديث ناجح، وإلا النسخة المرفقة، وإلا null. لا يستخدم الشبكة. */
     private String readCachedLinks(String key, String file) {
         SharedPreferences sp = getSharedPreferences("extract", MODE_PRIVATE);
@@ -752,6 +788,10 @@ public class MainActivity extends Activity {
             try {
                 refreshLinksNow();
                 found = findCachedLink(pageUrl);
+                if (found != null && !isCachedVideoAlive(found)) {
+                    // الرابط قد يبدو دائماً لأنه بلا expires، لكن الخادم قد يعيد HTML.
+                    found = null;
+                }
             } catch (Throwable ignored) {
             }
             final CachedLink link = found;
