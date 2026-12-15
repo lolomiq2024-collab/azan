@@ -94,6 +94,31 @@ class SyncEpisodeTests(unittest.TestCase):
             "https://laroza1.hair/video.php?vid=s2e1",
         )
 
+    def test_laroza_current_season_collects_all_new_top_chef_episodes(self):
+        html = (
+            '<section class="ls-season-panel" data-season="9">'
+            '<a href="video.php?vid=old">الحلقة 14 الموسم 9</a></section>'
+            '<section class="ls-season-panel" data-season="10">'
+            '<a href="video.php?vid=e1">الحلقة 1 الموسم 10</a>'
+            '<a href="video.php?vid=e2">الحلقة 2 الموسم 10</a>'
+            '<a href="video.php?vid=e3">الحلقة 3 الموسم 10</a>'
+            '<a href="video.php?vid=e4">الحلقة 4 الموسم 10</a>'
+            '</section>'
+        )
+        episodes = self.scrape(
+            "https://laroza-tv.bond/view-serie1.php?ser=top-chef",
+            "76456",
+            season=10,
+            html=html,
+            final_url="https://laroza1.hair/view-serie1.php?ser=top-chef",
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], [1, 2, 3, 4])
+        self.assertEqual(
+            episodes[-1]["page_url"],
+            "https://laroza1.hair/video.php?vid=e4",
+        )
+        self.assertTrue(all("الموسم 10" in ep["title"] for ep in episodes))
+
     def test_akwam_flat_listing_is_limited_to_allowlisted_series(self):
         html = (
             '<a href="/episode/5105/المحامية/الحلقة-1">الحلقة 1</a>'
