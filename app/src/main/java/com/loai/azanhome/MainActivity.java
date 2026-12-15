@@ -641,15 +641,27 @@ public class MainActivity extends Activity {
                     + "e.focus();})()" );
             return;
         }
+        if ("mouse".equals(command)) {
+            try {
+                String[] xy = (value == null ? "0,0" : value).split(",");
+                float dx = Float.parseFloat(xy[0]), dy = Float.parseFloat(xy[1]);
+                js("if(window.remotePointer)remotePointer(" + dx + "," + dy + ",false);");
+            } catch (Throwable ignored) {
+            }
+            return;
+        }
         if ("home".equals(command)) {
-            js("if(typeof goHome==='function')goHome();else if(typeof home==='function')home();");
+            js("if(window.remoteHome)remoteHome();");
             return;
         }
         int key = remoteKey(command);
         if (key == -1) return;
         if ("back".equals(command)) {
-            dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK));
-            dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK));
+            js("if(window.remoteBack)remoteBack();");
+            return;
+        }
+        if ("menu".equals(command)) {
+            js("if(window.remoteMenu)remoteMenu();");
             return;
         }
         dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, key));

@@ -148,7 +148,7 @@ public class PlayerActivity extends Activity {
             if ("ok".equals(command) || "play".equals(command)) toggle();
             else if ("seekback".equals(command) || "left".equals(command)) seekBy(-SEEK_STEP_MS);
             else if ("seekforward".equals(command) || "right".equals(command)) seekBy(SEEK_STEP_MS);
-            else if ("back".equals(command)) finish();
+            else if ("back".equals(command) || "home".equals(command)) finish();
         }
     };
 

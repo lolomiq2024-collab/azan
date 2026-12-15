@@ -47,8 +47,9 @@ final class RemoteServer {
             + "document.getElementById('send').onclick=function(){cmd('text',document.getElementById('text').value)};"
             + "document.getElementById('paste').onclick=function(){if(navigator.clipboard){navigator.clipboard.readText().then(function(t){document.getElementById('text').value=t;cmd('text',t);});}else{alert('اكتب النص ثم اضغط إرسال');}};"
             + "document.getElementById('upload').onclick=function(){var f=document.getElementById('file').files[0],s=document.getElementById('status');if(!f){s.textContent='اختر ملفاً أولاً';return;}if(f.size>104857600){s.textContent='الحد الأقصى 100 MB';return;}var x=new XMLHttpRequest();x.open('POST','/upload',true);x.onload=function(){s.textContent=x.status==200?'تم الإرسال وفتح الملف على الشاشة':'فشل الإرسال';};x.onerror=function(){s.textContent='تعذر الاتصال بالشاشة';};s.textContent='جارٍ الرفع…';var d=new FormData();d.append('file',f,f.name);x.send(d);};"
-            + "var t=document.getElementById('touch'),sx=0,sy=0,down=false;t.addEventListener('touchstart',function(e){var p=e.touches[0];sx=p.clientX;sy=p.clientY;down=true;e.preventDefault();},{passive:false});"
-            + "t.addEventListener('touchend',function(e){if(!down)return;down=false;var p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<25)cmd('ok');else if(Math.abs(dx)>Math.abs(dy))cmd(dx>0?'right':'left');else cmd(dy>0?'down':'up');e.preventDefault();},{passive:false});</script></body></html>";
+            + "var t=document.getElementById('touch'),sx=0,sy=0,lx=0,ly=0,down=false,moved=false;t.addEventListener('touchstart',function(e){var p=e.touches[0];sx=lx=p.clientX;sy=ly=p.clientY;down=true;moved=false;e.preventDefault();},{passive:false});"
+            + "t.addEventListener('touchmove',function(e){if(!down)return;var p=e.touches[0],dx=p.clientX-lx,dy=p.clientY-ly;if(Math.abs(dx)+Math.abs(dy)>1){cmd('mouse',dx*2+','+dy*2);lx=p.clientX;ly=p.clientY;moved=true;}e.preventDefault();},{passive:false});"
+            + "t.addEventListener('touchend',function(e){if(!down)return;down=false;if(!moved&&Math.max(Math.abs(e.changedTouches[0].clientX-sx),Math.abs(e.changedTouches[0].clientY-sy))<25)cmd('ok');e.preventDefault();},{passive:false});</script></body></html>";
 
     private final Listener listener;
     private volatile boolean running;
