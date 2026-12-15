@@ -687,8 +687,7 @@ public class MainActivity extends Activity {
             js("if(window.remoteMenu)remoteMenu();");
             return;
         }
-        dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, key));
-        dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, key));
+        js("if(window.remoteKey)window.remoteKey(" + JSONObject.quote(command) + ");");
     }
 
     private int remoteKey(String command) {
