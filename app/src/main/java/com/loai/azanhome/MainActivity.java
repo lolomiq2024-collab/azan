@@ -523,7 +523,7 @@ public class MainActivity extends Activity {
         remoteServer.start();
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
             @Override public void run() {
-                if (remoteServer != null) toast("ريموت الهاتف: " + remoteServer.url());
+                if (remoteServer != null) showRemoteAddress(remoteServer.url());
             }
         }, 1800);
         adhanHandler.postDelayed(adhanWatch, 2000);
@@ -567,6 +567,24 @@ public class MainActivity extends Activity {
                 @Override public void run() { toast("تعذر حفظ الملف المستلم"); }
             });
         }
+    }
+
+    /** يعرض العنوان بشكل ثابت حتى يتمكن المستخدم من قراءته على الشاشة القديمة. */
+    private void showRemoteAddress(final String address) {
+        new AlertDialog.Builder(this)
+                .setTitle("ريموت الهاتف يعمل")
+                .setMessage("افتح هذا العنوان من الهاتف المتصل بنفس Wi‑Fi:\n\n" + address)
+                .setNeutralButton("نسخ العنوان", (dialog, which) -> {
+                    try {
+                        ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                        cm.setPrimaryClip(ClipData.newPlainText("Azan Remote", address));
+                        toast("تم نسخ العنوان");
+                    } catch (Throwable ignored) {
+                    }
+                })
+                .setPositiveButton("حسناً", null)
+                .setCancelable(false)
+                .show();
     }
 
     /** ينفذ أوامر الريموت على الصفحة، أو يمرر أوامر المشغّل إلى عملية PlayerActivity. */
