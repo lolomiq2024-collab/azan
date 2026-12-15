@@ -743,6 +743,7 @@ window.remoteMenu=function(){if(typeof chOn==='function'&&chOn()&&window.onMenuK
 window.remoteHome=function(){var n=0;while(scr!=='home'&&n++<12&&typeof back==='function')back();};
 window.setRemoteQr=function(data){var i=document.getElementById('remoteQrImage');if(i)i.src=data||'';};
 function frame(inner){
+  var qr=$('remoteQrTile');if(qr)qr.style.display='none';
   $('screen').innerHTML='<div class="sx" id="sx">✕</div>'+inner;
   $('screen').className='show';$('veil').className='show';
   $('sx').onclick=back;
@@ -756,6 +757,7 @@ function back(){
   }
   if(scr==='video'){closeVideo();if(vRet){vRet=0;openDuroos('list',dsel);return;}}
   scr='home';$('screen').className='';$('veil').className='';$('screen').innerHTML='';
+  var qr=$('remoteQrTile');if(qr)qr.style.display='block';
   paintHome();
 }
 function openTile(i){
