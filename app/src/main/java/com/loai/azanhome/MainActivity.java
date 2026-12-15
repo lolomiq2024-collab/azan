@@ -46,6 +46,7 @@ import com.google.zxing.MultiFormatWriter;
 import com.google.zxing.common.BitMatrix;
 
 import java.io.File;
+import java.io.ByteArrayOutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLDecoder;
@@ -494,6 +495,7 @@ public class MainActivity extends Activity {
                         + "document.body.appendChild(s);"
                         + "})();";
                 view.evaluateJavascript(inject, null);
+                injectRemoteQr();
             }
 
             /** بوسترات TMDB يحمّلها التطبيق نفسه: بعض الأجهزة القديمة لا يثق WebView فيها بشهادة الموقع. */
@@ -530,9 +532,7 @@ public class MainActivity extends Activity {
         });
         remoteServer.start();
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
-            @Override public void run() {
-                if (remoteServer != null) showRemoteAddress(remoteServer.url());
-            }
+            @Override public void run() { injectRemoteQr(); }
         }, 1800);
         adhanHandler.postDelayed(adhanWatch, 2000);
     }
@@ -619,6 +619,29 @@ public class MainActivity extends Activity {
             }
         }
         return bitmap;
+    }
+
+    /** يولّد QR صغيراً داخل التطبيق ويضعه في بلاطة الصفحة الرئيسية. */
+    private void injectRemoteQr() {
+        if (remoteServer == null || web == null) return;
+        final String address = remoteServer.url();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                try {
+                    Bitmap bitmap = makeQrBitmap(address, 420);
+                    ByteArrayOutputStream out = new ByteArrayOutputStream();
+                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
+                    final String data = "data:image/png;base64," +
+                            android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP);
+                    runOnUiThread(new Runnable() {
+                        @Override public void run() {
+                            js("if(window.setRemoteQr)window.setRemoteQr(" + JSONObject.quote(data) + ");");
+                        }
+                    });
+                } catch (Throwable ignored) {
+                }
+            }
+        }, "remote-qr").start();
     }
 
     /** ينفذ أوامر الريموت على الصفحة، أو يمرر أوامر المشغّل إلى عملية PlayerActivity. */

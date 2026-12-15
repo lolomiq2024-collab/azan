@@ -214,6 +214,9 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 #wm{position:absolute;left:0;right:0;bottom:8px;text-align:center;direction:ltr;font-family:Roboto,Arial,sans-serif;font-size:20px;letter-spacing:.14em;color:#fff;opacity:.36;z-index:30;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.8)}
 #remoteCursor{position:fixed;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border:3px solid #ffe48a;border-radius:50%;z-index:9999;pointer-events:none;box-shadow:0 0 0 2px #10203b,0 0 18px #ffe48a;display:none}
 #remoteCursor.on{display:block}
+#remoteQrTile{position:absolute;right:46px;bottom:286px;width:166px;height:190px;border-radius:30px;padding:12px;background:rgba(15,38,65,.92);border:3px solid rgba(255,255,255,.35);box-shadow:0 10px 28px rgba(0,0,0,.55);z-index:4;text-align:center;direction:rtl;pointer-events:none}
+#remoteQrTile img{display:block;width:142px;height:142px;margin:0 auto;background:#fff}
+#remoteQrTile .rt{font-size:18px;font-weight:700;margin-top:5px;color:#fff}
 </style>
 </head>
 <body>
@@ -248,6 +251,7 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
   </div>
 
   <div id="ft"><div id="ft1"></div><div id="ft2"></div></div>
+  <div id="remoteQrTile"><img id="remoteQrImage" alt="QR"><div class="rt">ريموت الهاتف</div></div>
   <div id="tiles"></div>
 </div>
 
@@ -737,6 +741,7 @@ function remotePointer(dx,dy,click){
 window.remoteBack=function(){if(typeof back==='function')back();};
 window.remoteMenu=function(){if(typeof chOn==='function'&&chOn()&&window.onMenuKey)onMenuKey();else if(typeof openSettings==='function')openSettings();};
 window.remoteHome=function(){var n=0;while(scr!=='home'&&n++<12&&typeof back==='function')back();};
+window.setRemoteQr=function(data){var i=document.getElementById('remoteQrImage');if(i)i.src=data||'';};
 function frame(inner){
   $('screen').innerHTML='<div class="sx" id="sx">✕</div>'+inner;
   $('screen').className='show';$('veil').className='show';
