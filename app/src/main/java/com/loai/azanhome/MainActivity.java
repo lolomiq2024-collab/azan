@@ -19,6 +19,8 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.Settings;
 import android.view.KeyEvent;
@@ -70,6 +72,8 @@ public class MainActivity extends Activity {
     private String lastFallbackTitle = null;
     private int lastFallbackMaxHeight = 0;
     private boolean usedCachedDirectUrl = false;
+    /** ريموت الهاتف المحلي: يعمل حتى لو كان التطبيق هو اللانشر الرئيسي. */
+    private RemoteServer remoteServer;
 
     /** جسر بين الصفحة والتطبيق: يُعرَّف في الصفحة باسم window.HomeBridge. */
     public class HomeBridge {
@@ -503,7 +507,68 @@ public class MainActivity extends Activity {
 
         web.loadUrl(START_URL);
         web.requestFocus();
+        remoteServer = new RemoteServer(new RemoteServer.Listener() {
+            @Override public void onRemoteCommand(final String command, final String value) {
+                runOnUiThread(new Runnable() {
+                    @Override public void run() { handleRemoteCommand(command, value); }
+                });
+            }
+        });
+        remoteServer.start();
+        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+            @Override public void run() {
+                if (remoteServer != null) toast("ريموت الهاتف: " + remoteServer.url());
+            }
+        }, 1800);
         adhanHandler.postDelayed(adhanWatch, 2000);
+    }
+
+    /** ينفذ أوامر الريموت على الصفحة، أو يمرر أوامر المشغّل إلى عملية PlayerActivity. */
+    private void handleRemoteCommand(String command, String value) {
+        if (command == null) return;
+        if (playerOpen) {
+            Intent i = new Intent(PlayerActivity.ACTION_REMOTE);
+            i.setPackage(getPackageName());
+            i.putExtra("command", command);
+            sendBroadcast(i);
+            return;
+        }
+        if ("text".equals(command)) {
+            String text = value == null ? "" : value;
+            js("(function(){var e=document.activeElement||document.querySelector('input,textarea');"
+                    + "if(!e)return;try{var s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');"
+                    + "if(s&&s.set)s.set.call(e," + JSONObject.quote(text) + ");else e.value="
+                    + JSONObject.quote(text) + ";}catch(x){e.value=" + JSONObject.quote(text) + ";}"
+                    + "e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));"
+                    + "e.focus();})()" );
+            return;
+        }
+        if ("home".equals(command)) {
+            js("if(typeof goHome==='function')goHome();else if(typeof home==='function')home();");
+            return;
+        }
+        int key = remoteKey(command);
+        if (key == -1) return;
+        if ("back".equals(command)) {
+            dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK));
+            dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK));
+            return;
+        }
+        dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, key));
+        dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, key));
+    }
+
+    private int remoteKey(String command) {
+        if ("up".equals(command)) return KeyEvent.KEYCODE_DPAD_UP;
+        if ("down".equals(command)) return KeyEvent.KEYCODE_DPAD_DOWN;
+        if ("left".equals(command)) return KeyEvent.KEYCODE_DPAD_LEFT;
+        if ("right".equals(command)) return KeyEvent.KEYCODE_DPAD_RIGHT;
+        if ("ok".equals(command)) return KeyEvent.KEYCODE_DPAD_CENTER;
+        if ("play".equals(command)) return KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE;
+        if ("menu".equals(command)) return KeyEvent.KEYCODE_MENU;
+        if ("seekback".equals(command)) return KeyEvent.KEYCODE_MEDIA_REWIND;
+        if ("seekforward".equals(command)) return KeyEvent.KEYCODE_MEDIA_FAST_FORWARD;
+        return -1;
     }
 
     /** يفتح أول لانشر في الجهاز غير هذا التطبيق. إن لم يوجد يبقى التطبيق ظاهراً. */
@@ -1273,6 +1338,10 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         adhanHandler.removeCallbacksAndMessages(null);
+        if (remoteServer != null) {
+            remoteServer.stop();
+            remoteServer = null;
+        }
         if (movies != null) {
             movies.destroy();
             movies = null;

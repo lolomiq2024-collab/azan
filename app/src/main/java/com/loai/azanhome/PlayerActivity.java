@@ -1,7 +1,9 @@
 package com.loai.azanhome;
 
 import android.app.Activity;
+import android.content.BroadcastReceiver;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
@@ -60,6 +62,9 @@ import javax.net.ssl.X509TrustManager;
  * الرابط الذي سبّب انهياراً يُؤخَّر في المرة التالية ويُجرَّب بفك ترميز برمجي.
  */
 public class PlayerActivity extends Activity {
+
+    /** قناة أوامر الريموت المحلي القادمة من MainActivity. */
+    static final String ACTION_REMOTE = "com.loai.azanhome.REMOTE_COMMAND";
 
     static final String EXTRA_TITLE = "title";
     static final String EXTRA_URLS = "urls";
@@ -137,10 +142,20 @@ public class PlayerActivity extends Activity {
     private final Runnable advance = this::advance;
     private final Runnable start = () -> open(0);
     private final Runnable hideStatus = () -> status.setVisibility(View.GONE);
+    private final BroadcastReceiver remoteReceiver = new BroadcastReceiver() {
+        @Override public void onReceive(android.content.Context context, Intent intent) {
+            String command = intent.getStringExtra("command");
+            if ("ok".equals(command) || "play".equals(command)) toggle();
+            else if ("seekback".equals(command) || "left".equals(command)) seekBy(-SEEK_STEP_MS);
+            else if ("seekforward".equals(command) || "right".equals(command)) seekBy(SEEK_STEP_MS);
+            else if ("back".equals(command)) finish();
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        registerReceiver(remoteReceiver, new IntentFilter(ACTION_REMOTE));
         // أعاد النظام إنشاء الشاشة بعد موت العملية: لا نعيد تشغيل ما أسقطها
         if (savedInstanceState != null) {
             finish();
@@ -508,6 +523,7 @@ public class PlayerActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        try { unregisterReceiver(remoteReceiver); } catch (Throwable ignored) {}
         restoreSsl();
         super.onDestroy();
     }
