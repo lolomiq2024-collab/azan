@@ -51,8 +51,9 @@ final class LinkExtractor {
     private static final int MAX_EMBEDS = 10;
     private static final long TOTAL_TIMEOUT_MS = 75_000;
     private static final long PAGE_WAIT_MS = 7_000;
-    // الإعلان القصير قد يصل قبل manifest الحلقة الكاملة.
-    private static final long GRACE_AFTER_FOUND_MS = 8_000;
+    // الإعلان القصير قد يصل قبل manifest الحلقة الكاملة؛ ننتظر بما يكفي
+    // لالتقاط مشغل Arab HD قبل إنهاء الجمع.
+    private static final long GRACE_AFTER_FOUND_MS = 15_000;
 
     /** يضغط على أزرار التشغيل الشائعة ويشغّل عناصر video، ويعيد روابط iframe الموجودة. */
     private static final String PLAY_JS =
@@ -182,10 +183,24 @@ final class LinkExtractor {
         return path.endsWith(".m3u8") || path.endsWith(".mp4") || path.endsWith(".mkv") || path.endsWith(".m3u");
     }
 
+    /** روابط إعلانات شائعة قد تظهر قبل رابط الحلقة في صفحة المشاهدة. */
+    private static boolean isLikelyAdUrl(String u) {
+        if (u == null) return false;
+        String s = u.toLowerCase(Locale.ROOT);
+        String host = Uri.parse(u).getHost();
+        host = host == null ? "" : host.toLowerCase(Locale.ROOT);
+        if (host.contains("dailymotion.com") || host.contains("dmcdn.net")) return true;
+        String[] markers = {"vast", "advert", "adserver", "ads/", "ads.",
+                "promo", "trailer", "teaser", "preview", "preroll"};
+        for (String marker : markers) if (s.contains(marker)) return true;
+        return false;
+    }
+
     /** يُستدعى من خيط الشبكة. */
     private void record(final String url, final String referer) {
         ui.post(() -> {
-            if (finished || found.containsKey(url)) return;
+            // لا تسجل الإعلان أصلاً؛ تسجيله قد يجعله المصدر الأول في المشغل.
+            if (finished || found.containsKey(url) || isLikelyAdUrl(url)) return;
             found.put(url, referer != null && !referer.isEmpty() ? referer : currentPage);
             if (foundAt == 0) {
                 foundAt = SystemClock.uptimeMillis();
@@ -288,8 +303,12 @@ final class LinkExtractor {
     /** master أولاً ثم بقية m3u8 ثم mp4، كلٌّ مع الترويسات. */
     private List<String> buildEntries() {
         List<String> urls = new ArrayList<>(found.keySet());
-        // أبعد روابط VAST والإعلانات الدعائية عن بداية القائمة.
-        java.util.Collections.sort(urls, (a, b) -> adScore(a) - adScore(b));
+        // Arab HD/trkarb هما مشغلا الحلقة في هذا المصدر؛ قد تظهر إعلانات
+        // من نطاقات أخرى قبل الحلقة، لذلك نرتب حسب موثوقية المصدر أولاً.
+        java.util.Collections.sort(urls, (a, b) -> {
+            int score = candidateScore(b) - candidateScore(a);
+            return score != 0 ? score : adScore(a) - adScore(b);
+        });
         List<String> sorted = new ArrayList<>();
         for (String u : urls) if (isMaster(u)) sorted.add(u);
         for (String u : urls) if (!sorted.contains(u) && u.toLowerCase(Locale.ROOT).contains(".m3u8")) sorted.add(u);
@@ -352,5 +371,14 @@ final class LinkExtractor {
         String[] markers = {"vast", "advert", "adserver", "ads/", "ads.", "promo", "trailer", "teaser", "preview"};
         for (String marker : markers) if (s.contains(marker)) score += 10;
         return score;
+    }
+
+    private static int candidateScore(String u) {
+        if (isLikelyAdUrl(u)) return -1000;
+        String host = Uri.parse(u).getHost();
+        host = host == null ? "" : host.toLowerCase(Locale.ROOT);
+        if (host.equals("arabhd.onl") || host.endsWith(".arabhd.onl")) return 300;
+        if (host.contains("trkarb") || host.endsWith("artrk.online")) return 250;
+        return 0;
     }
 }
