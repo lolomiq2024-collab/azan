@@ -16,6 +16,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.Color;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -35,7 +36,14 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
+
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.MultiFormatWriter;
+import com.google.zxing.common.BitMatrix;
 
 import java.io.File;
 import java.net.HttpURLConnection;
@@ -571,20 +579,46 @@ public class MainActivity extends Activity {
 
     /** يعرض العنوان بشكل ثابت حتى يتمكن المستخدم من قراءته على الشاشة القديمة. */
     private void showRemoteAddress(final String address) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        box.setPadding(pad, pad / 2, pad, 0);
+        TextView hint = new TextView(this);
+        hint.setText("صوّر الرمز بكاميرا الهاتف المتصل بنفس Wi‑Fi لفتح الريموت");
+        hint.setTextColor(Color.WHITE);
+        hint.setTextSize(16);
+        hint.setGravity(android.view.Gravity.CENTER);
+        box.addView(hint, new LinearLayout.LayoutParams(-1, -2));
+        try {
+            ImageView qr = new ImageView(this);
+            qr.setImageBitmap(makeQrBitmap(address, 560));
+            qr.setBackgroundColor(Color.WHITE);
+            LinearLayout.LayoutParams qrParams = new LinearLayout.LayoutParams(560, 560);
+            qrParams.gravity = android.view.Gravity.CENTER_HORIZONTAL;
+            qrParams.topMargin = pad / 2;
+            qrParams.bottomMargin = pad / 2;
+            box.addView(qr, qrParams);
+        } catch (Throwable ignored) {
+            hint.setText("تعذر إنشاء رمز الاقتران");
+        }
         new AlertDialog.Builder(this)
-                .setTitle("ريموت الهاتف يعمل")
-                .setMessage("افتح هذا العنوان من الهاتف المتصل بنفس Wi‑Fi:\n\n" + address)
-                .setNeutralButton("نسخ العنوان", (dialog, which) -> {
-                    try {
-                        ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-                        cm.setPrimaryClip(ClipData.newPlainText("Azan Remote", address));
-                        toast("تم نسخ العنوان");
-                    } catch (Throwable ignored) {
-                    }
-                })
+                .setTitle("اربط الهاتف بالشاشة")
+                .setView(box)
                 .setPositiveButton("حسناً", null)
                 .setCancelable(false)
                 .show();
+    }
+
+    private Bitmap makeQrBitmap(String value, int size) throws Exception {
+        BitMatrix matrix = new MultiFormatWriter().encode(value, BarcodeFormat.QR_CODE, size, size);
+        Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        for (int y = 0; y < size; y++) {
+            for (int x = 0; x < size; x++) {
+                bitmap.setPixel(x, y, matrix.get(x, y) ? Color.BLACK : Color.WHITE);
+            }
+        }
+        return bitmap;
     }
 
     /** ينفذ أوامر الريموت على الصفحة، أو يمرر أوامر المشغّل إلى عملية PlayerActivity. */

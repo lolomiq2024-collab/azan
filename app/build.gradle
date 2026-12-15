@@ -55,6 +55,7 @@ android {
 
 dependencies {
 	implementation 'androidx.core:core:1.13.1'
+	implementation 'com.google.zxing:core:3.5.3'
 
 	// مشغّل Media3 (ExoPlayer) لقنوات IPTV / HLS
     implementation 'androidx.media3:media3-exoplayer:1.3.1'
