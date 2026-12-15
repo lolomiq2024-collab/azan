@@ -3,7 +3,6 @@ package com.loai.azanhome;
 import android.net.Uri;
 
 import java.io.BufferedReader;
-import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
@@ -11,7 +10,6 @@ import java.net.Inet4Address;
 import java.net.NetworkInterface;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.net.URLDecoder;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -20,13 +18,15 @@ import java.util.Map;
 final class RemoteServer {
     interface Listener {
         void onRemoteCommand(String command, String value);
+        void onRemoteFile(String name, String mime, byte[] data);
     }
 
     private static final int PORT = 8765;
+    private static final int MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
     private static final String PAGE = "<!doctype html><html lang='ar' dir='rtl'><head>"
             + "<meta name='viewport' content='width=device-width,initial-scale=1,user-scalable=no'>"
             + "<meta name='theme-color' content='#071225'><title>Azan Remote</title>"
-            + "<style>" 
+            + "<style>"
             + "*{box-sizing:border-box}body{margin:0;background:#071225;color:#eef5ff;font-family:Arial,sans-serif;user-select:none}"
             + ".wrap{max-width:520px;margin:auto;padding:18px}.brand{font-size:24px;font-weight:bold;margin:4px 0 18px}.sub{color:#8fa8c8;font-size:13px;margin-top:-12px;margin-bottom:16px}"
             + ".pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:0 auto 14px}.btn{border:0;border-radius:14px;background:#142a49;color:#fff;min-height:58px;font-size:24px;box-shadow:0 3px 0 #09182c}.btn:active{background:#2b5a8d;transform:translateY(2px)}"
@@ -40,11 +40,13 @@ final class RemoteServer {
             + "<div class='row'><button class='btn wide' data-c='seekback'>-10 ثوانٍ</button><button class='btn wide' data-c='seekforward'>+10 ثوانٍ</button></div>"
             + "<input id='text' class='input' placeholder='اكتب نصاً لإرساله إلى الشاشة' autocomplete='off'>"
             + "<div class='row'><button id='send' class='btn wide'>إرسال النص</button><button id='paste' class='btn wide'>لصق من الهاتف</button></div>"
+            + "<input id='file' class='input' type='file' style='margin-top:10px'><div class='row'><button id='upload' class='btn wide'>إرسال وفتح الملف</button></div><div id='status' class='hint'></div>"
             + "<div class='hint'>الهاتف والشاشة يجب أن يكونا على شبكة Wi‑Fi واحدة</div></div>"
             + "<script>function cmd(c,v){var x=new XMLHttpRequest();x.open('GET','/cmd?c='+encodeURIComponent(c)+(v?'&v='+encodeURIComponent(v):''),true);x.send();}"
             + "document.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){cmd(b.getAttribute('data-c'));}});"
             + "document.getElementById('send').onclick=function(){cmd('text',document.getElementById('text').value)};"
             + "document.getElementById('paste').onclick=function(){if(navigator.clipboard){navigator.clipboard.readText().then(function(t){document.getElementById('text').value=t;cmd('text',t);});}else{alert('اكتب النص ثم اضغط إرسال');}};"
+            + "document.getElementById('upload').onclick=function(){var f=document.getElementById('file').files[0],s=document.getElementById('status');if(!f){s.textContent='اختر ملفاً أولاً';return;}if(f.size>104857600){s.textContent='الحد الأقصى 100 MB';return;}var x=new XMLHttpRequest();x.open('POST','/upload',true);x.onload=function(){s.textContent=x.status==200?'تم الإرسال وفتح الملف على الشاشة':'فشل الإرسال';};x.onerror=function(){s.textContent='تعذر الاتصال بالشاشة';};s.textContent='جارٍ الرفع…';var d=new FormData();d.append('file',f,f.name);x.send(d);};"
             + "var t=document.getElementById('touch'),sx=0,sy=0,down=false;t.addEventListener('touchstart',function(e){var p=e.touches[0];sx=p.clientX;sy=p.clientY;down=true;e.preventDefault();},{passive:false});"
             + "t.addEventListener('touchend',function(e){if(!down)return;down=false;var p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<25)cmd('ok');else if(Math.abs(dx)>Math.abs(dy))cmd(dx>0?'right':'left');else cmd(dy>0?'down':'up');e.preventDefault();},{passive:false});</script></body></html>";
 
@@ -98,12 +100,19 @@ final class RemoteServer {
 
     private void handle(Socket socket) {
         try {
-            socket.setSoTimeout(5000);
-            BufferedReader r = new BufferedReader(new InputStreamReader(socket.getInputStream(), "UTF-8"));
+            socket.setSoTimeout(10000);
+            InputStream input = socket.getInputStream();
+            BufferedReader r = new BufferedReader(new InputStreamReader(input, "UTF-8"));
             String line = r.readLine();
             if (line == null) return;
             String[] p = line.split(" ");
             String target = p.length > 1 ? p[1] : "/";
+            Map<String, String> headers = new HashMap<>();
+            String h;
+            while ((h = r.readLine()) != null && h.length() > 0) {
+                int colon = h.indexOf(':');
+                if (colon > 0) headers.put(h.substring(0, colon).trim().toLowerCase(), h.substring(colon + 1).trim());
+            }
             Uri uri = Uri.parse(target);
             String path = uri.getPath();
             if ("/cmd".equals(path)) {
@@ -111,11 +120,50 @@ final class RemoteServer {
                 String value = uri.getQueryParameter("v");
                 if (command != null && listener != null) listener.onRemoteCommand(command, value == null ? "" : value);
                 write(socket, "text/plain; charset=utf-8", "ok");
+            } else if ("/upload".equals(path) && "POST".equalsIgnoreCase(p[0])) {
+                int length;
+                try { length = Integer.parseInt(headers.get("content-length")); } catch (Throwable e) { length = -1; }
+                String contentType = headers.get("content-type");
+                if (length <= 0 || length > MAX_UPLOAD_BYTES || contentType == null || !contentType.contains("boundary=")) {
+                    write(socket, "text/plain; charset=utf-8", "invalid upload");
+                    return;
+                }
+                byte[] body = readBody(input, length);
+                String boundary = contentType.substring(contentType.indexOf("boundary=") + 9).trim();
+                if (boundary.startsWith("\"")) boundary = boundary.substring(1, boundary.length() - 1);
+                String text = new String(body, "ISO-8859-1");
+                int headEnd = text.indexOf("\r\n\r\n");
+                int fileEnd = text.lastIndexOf("\r\n--" + boundary);
+                String disposition = headEnd > 0 ? text.substring(0, headEnd) : "";
+                int nameAt = disposition.indexOf("filename=\"");
+                int quoteEnd = nameAt >= 0 ? disposition.indexOf('"', nameAt + 10) : -1;
+                String name = nameAt >= 0 && quoteEnd > nameAt ? disposition.substring(nameAt + 10, quoteEnd) : "upload.bin";
+                String mime = "application/octet-stream";
+                for (String lineHeader : disposition.split("\\r\\n")) if (lineHeader.toLowerCase().startsWith("content-type:")) mime = lineHeader.substring(13).trim();
+                if (headEnd < 0 || fileEnd <= headEnd) {
+                    write(socket, "text/plain; charset=utf-8", "invalid multipart");
+                    return;
+                }
+                byte[] file = new byte[fileEnd - headEnd - 4];
+                System.arraycopy(body, headEnd + 4, file, 0, file.length);
+                if (listener != null) listener.onRemoteFile(name, mime, file);
+                write(socket, "text/plain; charset=utf-8", "ok");
             } else {
                 write(socket, "text/html; charset=utf-8", PAGE);
             }
         } catch (Throwable ignored) {
         } finally { try { socket.close(); } catch (Throwable ignored) {} }
+    }
+
+    private byte[] readBody(InputStream in, int length) throws Exception {
+        byte[] out = new byte[length];
+        int at = 0;
+        while (at < length) {
+            int n = in.read(out, at, length - at);
+            if (n < 0) throw new java.io.EOFException();
+            at += n;
+        }
+        return out;
     }
 
     private void write(Socket socket, String type, String body) throws Exception {

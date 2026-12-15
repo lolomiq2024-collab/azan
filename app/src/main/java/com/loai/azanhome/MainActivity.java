@@ -513,6 +513,12 @@ public class MainActivity extends Activity {
                     @Override public void run() { handleRemoteCommand(command, value); }
                 });
             }
+
+            @Override public void onRemoteFile(final String name, final String mime, final byte[] data) {
+                new Thread(new Runnable() {
+                    @Override public void run() { saveAndOpenRemoteFile(name, mime, data); }
+                }, "remote-file").start();
+            }
         });
         remoteServer.start();
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
@@ -521,6 +527,46 @@ public class MainActivity extends Activity {
             }
         }, 1800);
         adhanHandler.postDelayed(adhanWatch, 2000);
+    }
+
+    /** يحفظ الملف في مساحة التطبيق ثم يطلب من Android فتحه؛ APK يعرض شاشة التثبيت المعتادة. */
+    private void saveAndOpenRemoteFile(String originalName, String mime, byte[] data) {
+        if (data == null || data.length == 0 || data.length > 100 * 1024 * 1024) return;
+        String name = originalName == null ? "remote-file" : originalName.replaceAll("[^A-Za-z0-9._-]", "_");
+        if (name.isEmpty() || name.equals(".") || name.equals("..")) name = "remote-file";
+        File dir = new File(getFilesDir(), "remote-files");
+        File file = new File(dir, name);
+        try {
+            if (!dir.exists() && !dir.mkdirs()) return;
+            java.io.FileOutputStream out = new java.io.FileOutputStream(file);
+            out.write(data);
+            out.close();
+            String lower = name.toLowerCase(java.util.Locale.ROOT);
+            String type = mime == null || mime.isEmpty() ? "application/octet-stream" : mime;
+            if (lower.endsWith(".apk")) type = "application/vnd.android.package-archive";
+            else if (lower.endsWith(".mp4")) type = "video/mp4";
+            else if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) type = "image/jpeg";
+            else if (lower.endsWith(".png")) type = "image/png";
+            final String contentType = type;
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    try {
+                        android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(
+                                MainActivity.this, getPackageName() + ".files", file);
+                        Intent view = new Intent(Intent.ACTION_VIEW);
+                        view.setDataAndType(uri, contentType);
+                        view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(view);
+                    } catch (Throwable e) {
+                        toast("تم حفظ الملف لكن لا يوجد تطبيق لفتحه: " + file.getName());
+                    }
+                }
+            });
+        } catch (Throwable e) {
+            runOnUiThread(new Runnable() {
+                @Override public void run() { toast("تعذر حفظ الملف المستلم"); }
+            });
+        }
     }
 
     /** ينفذ أوامر الريموت على الصفحة، أو يمرر أوامر المشغّل إلى عملية PlayerActivity. */
