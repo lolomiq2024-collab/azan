@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T22:56:52Z",
-  "total": 837,
+  "updated_at": "2026-12-16T23:56:54Z",
+  "total": 841,
   "items": {
     "movie_10378": {
       "key": "movie_10378",
@@ -12296,6 +12296,66 @@
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
       "updated_at": "2026-12-16T18:00:08Z"
+    },
+    "tv_309328_s2_e11": {
+      "key": "tv_309328_s2_e11",
+      "type": "tv",
+      "tmdb": 309328,
+      "series_id": "75720",
+      "series_title": "مسلسل في الظل",
+      "season": 2,
+      "episode": 11,
+      "title": "مسلسل في الظل - الموسم 2 - الحلقة 11",
+      "page_url": "https://qeseh.net/clarus/yeralti-episode-27/",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/tjar47ksxc79_,l,n,h,.urlset/master.m3u8?t=xBaAQv7eBDd8EzaOy0F8N4knzRaDIFHQaLIfLtwSRME&s=1797465339&e=43200&v=55725175&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://arabhd.onl/",
+      "updated_at": "2026-12-16T23:55:43Z"
+    },
+    "tv_309165_s2_e15": {
+      "key": "tv_309165_s2_e15",
+      "type": "tv",
+      "tmdb": 309165,
+      "series_id": "2b57be879",
+      "series_title": "مسلسل بيت بابا",
+      "season": 2,
+      "episode": 15,
+      "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 15",
+      "page_url": "https://laroza1.asia/video.php?vid=3559c58b7",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/qp80s0aaeq5m_n/index-v1-a1.m3u8?t=Wld8u1v7bVAxfb8gWkpzCMlW_7u_mvb7q15HfxGpMbU&s=1797465364&e=7200&v=269934&i=0.0&sp=350",
+      "format": "m3u8",
+      "referer": "https://mp5.okhd.site/",
+      "updated_at": "2026-12-16T23:56:07Z"
+    },
+    "tv_307825_s1_e12": {
+      "key": "tv_307825_s1_e12",
+      "type": "tv",
+      "tmdb": 307825,
+      "series_id": "203221bd5",
+      "series_title": "مسلسل عنبر الموت",
+      "season": 1,
+      "episode": 12,
+      "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 12",
+      "page_url": "https://laroza1.asia/video.php?vid=d342e8548",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/774cayvz7jna_n/index-v1-a1.m3u8?t=B2gIfx-9XYDNS2KZLxrn3epU3UyYqyLUQvNTR9QUwsE&s=1797465388&e=7200&v=270570&i=0.0&sp=350",
+      "format": "m3u8",
+      "referer": "https://mp5.okhd.site/",
+      "updated_at": "2026-12-16T23:56:31Z"
+    },
+    "tv_76456_s10_e4": {
+      "key": "tv_76456_s10_e4",
+      "type": "tv",
+      "tmdb": 76456,
+      "series_id": "161AB4A05",
+      "series_title": "برنامج توب شيف",
+      "season": 10,
+      "episode": 4,
+      "title": "برنامج توب شيف - الموسم 10 - الحلقة 4",
+      "page_url": "https://laroza1.asia/video.php?vid=b8387b52d",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/wl8kj901xqvv_n/index-v1-a1.m3u8?t=-flo-QWVj0QOU_XAKoILq2c7hqqGKWaL7AoDek1R7yg&s=1797465411&e=7200&v=271181&i=0.0&sp=350",
+      "format": "m3u8",
+      "referer": "https://mp5.okhd.site/",
+      "updated_at": "2026-12-16T23:56:54Z"
     }
   }
 }
