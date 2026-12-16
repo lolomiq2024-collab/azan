@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T20:11:06Z",
-  "total": 832,
+  "updated_at": "2026-12-16T07:14:04Z",
+  "total": 834,
   "items": {
     "movie_10378": {
       "key": "movie_10378",
@@ -12221,6 +12221,36 @@
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
       "updated_at": "2026-12-14T17:18:24Z"
+    },
+    "tv_330784_s1_e15": {
+      "key": "tv_330784_s1_e15",
+      "type": "tv",
+      "tmdb": 330784,
+      "series_id": "78548",
+      "series_title": "مسلسل القهوة المالحة",
+      "season": 1,
+      "episode": 15,
+      "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 15",
+      "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-15/",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/c7fgtdc0slim_,l,n,h,o,.urlset/master.m3u8?t=91j7p_RN1rg5bj9WQd4Y2Uh5KzBuT6VV-eNg1qQvaSs&s=1797405211&e=43200&v=54950862&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://arabhd.onl/",
+      "updated_at": "2026-12-16T07:13:40Z"
+    },
+    "tv_336153_s1_e58": {
+      "key": "tv_336153_s1_e58",
+      "type": "tv",
+      "tmdb": 336153,
+      "series_id": "zqdao36nb",
+      "series_title": "مسلسل أحلى نصيب",
+      "season": 1,
+      "episode": 58,
+      "title": "مسلسل أحلى نصيب - الموسم 1 - الحلقة 58",
+      "page_url": "https://laroza-tv.rest/video.php?vid=8c416d1d3",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/0mhmi75nq6xm_n/index-v1-a1.m3u8?t=4DDtEdMFUkMl1OsurE0tbbbh99kwQ8XDIwtNyV5D1as&s=1797405241&e=7200&v=500290&i=0.0&sp=350",
+      "format": "m3u8",
+      "referer": "https://mp5.okhd.site/",
+      "updated_at": "2026-12-16T07:14:04Z"
     }
   }
 }
