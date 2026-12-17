@@ -45,7 +45,6 @@ jobs:
       - name: Extract each tile into its own file
         env:
           PYTHONPATH: .
-        env:
           EPISODE_KEYS: ${{ inputs.episode_keys }}
         run: |
           set -e
