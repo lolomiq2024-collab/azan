@@ -1,23 +1,21 @@
-name: Sync and Extract New Episodes (final)
+name: Discover new episodes
 
 on:
   schedule:
-    # فحص دوري قريب من الوقت الحقيقي؛ يبدأ استخراج الحلقات الجديدة في هذا التشغيل نفسه.
     - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
-# يتشارك القفل مع استخراج الروابط العام لتفادي دفع links.json بالتزامن.
 concurrency:
-  group: extract-and-sync
+  group: azan-final-writer
   cancel-in-progress: false
 
 jobs:
-  sync:
+  discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 30
     steps:
       - name: Checkout final branch
         uses: actions/checkout@v4
@@ -25,93 +23,26 @@ jobs:
           ref: final
           fetch-depth: 0
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: "pip"
-
-      - name: Install sync dependencies
+      - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Detect new episodes
-        id: sync_episodes
-        env:
-          NEW_EPISODE_KEYS_PATH: ${{ runner.temp }}/new_episode_keys.json
+      - name: Discover and save new episodes
         run: python scripts/sync_episodes.py
 
-      - name: Install browser tools when new episodes were found
-        id: prepare_browser
-        if: success()
-        run: |
-          KEYS_FILE="$RUNNER_TEMP/new_episode_keys.json"
-          if [ -s "$KEYS_FILE" ] && [ "$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))) if __import__("os").path.exists(sys.argv[1]) else 0)' "$KEYS_FILE")" -gt 0 ]; then
-            pip install -r tools/requirements.txt
-            python -m playwright install --with-deps chromium
-            echo "has_new_episodes=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_new_episodes=false" >> "$GITHUB_OUTPUT"
-            echo "لم تُكتشف حلقات جديدة؛ تخطي تثبيت المتصفح والاستخراج."
-          fi
-
-      - name: Extract links for newly discovered episodes
-        id: extract_links
-        if: steps.prepare_browser.outputs.has_new_episodes == 'true'
-        env:
-          PYTHONPATH: .
-        run: |
-          python tools/batch_extract.py \
-            --input channels/extract_list.json \
-            --series-input channels/series_list.json \
-            --output channels/links.json \
-            --keys-file "$RUNNER_TEMP/new_episode_keys.json" \
-            --wait 8 \
-            --page-timeout 20 \
-            --max-minutes 60 \
-            --skip-alive-check
-
-      - name: Verify every new episode has an extracted link
-        id: validate_links
-        if: steps.prepare_browser.outputs.has_new_episodes == 'true'
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          keys = json.loads((Path(__import__('os').environ['RUNNER_TEMP']) / 'new_episode_keys.json').read_text())
-          links = json.loads(Path('channels/links.json').read_text(encoding='utf-8'))
-          items = links.get('items', {})
-          missing = [key for key in keys if not str(items.get(key, {}).get('direct_url', '')).startswith(('http://', 'https://'))]
-          if missing:
-              raise SystemExit('Missing extracted direct links for: ' + ', '.join(missing))
-          print(f'Validated {len(keys)} extracted episode links.')
-          PY
-
-      - name: Commit and push episode list and extracted links
-        if: >-
-          always() && steps.sync_episodes.outcome == 'success' &&
-          steps.prepare_browser.outcome == 'success' &&
-          (steps.prepare_browser.outputs.has_new_episodes != 'true' ||
-          (steps.extract_links.outcome == 'success' &&
-          steps.validate_links.outcome == 'success'))
+      - name: Commit episode list once
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add channels/series_list.json channels/links.json
+          git add channels/series_list.json
           if git diff --staged --quiet; then
-            echo "No changes to episode list or links."
+            echo "لم تكتشف حلقات جديدة."
             exit 0
           fi
-          git commit -m "chore: sync episodes and extract new links"
+          git commit -m "chore: sync new episodes"
           for i in 1 2 3; do
-            if git pull --rebase origin final && git push origin HEAD:final; then
-              exit 0
-            fi
+            if git pull --rebase origin final && git push origin HEAD:final; then exit 0; fi
             git rebase --abort 2>/dev/null || true
-            sleep $((i * 3))
+            sleep $((i * 5))
           done
-          echo "Failed to push episode data after 3 attempts"
+          echo "فشل دفع قائمة الحلقات الجديدة"
           exit 1
-
-      - name: Mirror data to other branches
-        if: success()
-        run: python3 tools/mirror_data.py

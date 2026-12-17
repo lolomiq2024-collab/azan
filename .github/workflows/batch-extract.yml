@@ -59,9 +59,6 @@ on:
         default: true
         type: boolean
 
-  schedule:
-    # يعمل تلقائياً كل 7 ساعات (الروابط صالحة 12 ساعة)
-    - cron: "15 */7 * * *"
 
   push:
     branches:
@@ -75,7 +72,7 @@ permissions:
 
 # يتشارك القفل مع مزامنة الحلقات التي تستخرج الروابط الجديدة إلى links.json.
 concurrency:
-  group: extract-and-sync
+  group: azan-final-writer
   cancel-in-progress: false
 
 jobs:
@@ -155,7 +152,6 @@ jobs:
             --series-input "$IN_SERIES" \
             --output "$OUT_FILE" \
             --wait "$WAIT_SEC" \
-            --push-every 10 \
             $EXTRA
 
       - name: Upload result as artifact

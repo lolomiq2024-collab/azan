@@ -9,22 +9,20 @@ on:
       tmdb_ids:
         description: "أرقام TMDB مفصولة بفواصل"
         required: false
-        default: "336153,309165,307825,76456"
+        default: "336153,309165,307825,76456,330784"
         type: string
       max_minutes:
         description: "الحد الزمني للدفعة بالدقائق"
         required: false
         default: "55"
         type: string
-  schedule:
-    - cron: "5 * * * *"
 
 permissions:
   contents: write
 
 # مجموعة تزامن مستقلة عن batch-extract
 concurrency:
-  group: batch-extract-fast
+  group: azan-final-writer
   cancel-in-progress: false
 
 jobs:
@@ -62,7 +60,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          IDS="${{ inputs.tmdb_ids || '336153,309165,307825,76456' }}"
+          IDS="${{ inputs.tmdb_ids || '336153,309165,307825,76456,330784' }}"
           MAX_MINS="${{ inputs.max_minutes || '55' }}"
 
           # --safety-minutes 100: الرابط عمره ساعتان، فيُعاد استخراج أي رابط عمره أكبر من 20 دقيقة
@@ -74,7 +72,6 @@ jobs:
             --tmdb "$IDS" \
             --safety-minutes 100 \
             --skip-alive-check \
-            --push-every 10 \
             --max-minutes "$MAX_MINS"
 
       - name: Commit and push result

@@ -4,8 +4,6 @@ name: Refresh Top Chef VIP Links
 # يعمل من الفرع الافتراضي، لكنه يقرأ ويكتب بيانات الفرع final الذي يقرأ منه التطبيق.
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -13,7 +11,7 @@ permissions:
 
 # لا يتعارض مع مزامنة الحلقات أو استخراج الروابط العام.
 concurrency:
-  group: extract-and-sync
+  group: azan-final-writer
   cancel-in-progress: false
 
 jobs:
@@ -50,7 +48,6 @@ jobs:
             --force \
             --safety-minutes 100 \
             --skip-alive-check \
-            --push-every 10 \
             --max-minutes 25
 
       - name: Commit and push refreshed links
