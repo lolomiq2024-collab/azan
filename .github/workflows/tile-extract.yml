@@ -1,0 +1,98 @@
+name: Extract links by app tile
+
+on:
+  schedule:
+    # فحص دوري سريع؛ القرار الفعلي يعتمد على انتهاء كل رابط.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "إعادة استخراج كل الروابط في البلاطات"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+# الكاتب الوحيد لملفات روابط البلاطات والملفات التجميعية القديمة.
+concurrency:
+  group: azan-final-writer
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout final branch
+        uses: actions/checkout@v4
+        with:
+          ref: final
+          fetch-depth: 0
+
+      - name: Install browser tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r tools/requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Extract each tile into its own file
+        env:
+          PYTHONPATH: .
+        run: |
+          set -e
+          FORCE=""
+          if [ "${{ inputs.force }}" = "true" ]; then FORCE="--force"; fi
+          # 12-hour links: refreshed about five hours before expiry.
+          # 2-hour links: refreshed about thirty minutes before expiry.
+          # The extractor chooses the margin from each URL; the 300-minute value
+          # is only the fallback for signed URLs with no explicit TTL.
+          for tile in series-arabic series-turkish series-kids movies-arabic movies-foreign movies-kids; do
+            python tools/tile_extract.py \
+              --tile "$tile" \
+              --safety-minutes 300 \
+              --max-minutes 35 \
+              --wait 5 \
+              --page-timeout 20 \
+              $FORCE
+          done
+
+      - name: Rebuild legacy aggregate files for the current APK
+        run: |
+          python tools/tile_links.py merge --output links.json
+          python tools/tile_links.py merge --output links_fast.json
+
+      - name: Validate all JSON files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          files = list(Path('channels/links').glob('*.json')) + [Path('channels/links.json'), Path('channels/links_fast.json')]
+          for path in files:
+              data = json.loads(path.read_text(encoding='utf-8'))
+              assert isinstance(data.get('items'), dict), path
+          print(f'Validated {len(files)} link files.')
+          PY
+
+      - name: Commit and push once
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add channels/links channels/links.json channels/links_fast.json
+          if git diff --staged --quiet; then
+            echo "لا توجد تغييرات في الروابط."
+            exit 0
+          fi
+          git commit -m "Refresh links by app tile"
+          for i in 1 2 3; do
+            if git pull --rebase origin final && git push origin HEAD:final; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "فشل دفع روابط البلاطات بعد 3 محاولات"
+          exit 1
+
+      - name: Mirror data after the single final push
+        if: success()
+        run: python3 tools/mirror_data.py

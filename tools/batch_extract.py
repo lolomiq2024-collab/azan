@@ -174,6 +174,34 @@ def link_expiry_ts(entry: dict, default_ttl: float):
     return None
 
 
+def adaptive_safety_seconds(entry: dict, fallback: float) -> float:
+    """هامش التجديد حسب مدة الرابط: الطويل يجدد مبكرًا، والقصير قبل انتهائه بنصف ساعة."""
+    url = entry.get("direct_url", "")
+    try:
+        q = {k.lower(): v[0] for k, v in parse_qs(urlparse(url).query).items() if v}
+        ttl = int(float(q.get("e", "0")))
+        if ttl >= 8 * 3600:
+            return 5 * 3600
+        if ttl >= 4 * 3600:
+            return 2 * 3600
+        if ttl >= 90 * 60:
+            return 30 * 60
+        if ttl > 0:
+            return 15 * 60
+        ttl = int(float(q.get("x-amz-expires", "0")))
+        if ttl >= 8 * 3600:
+            return 5 * 3600
+        if ttl >= 4 * 3600:
+            return 2 * 3600
+        if ttl >= 90 * 60:
+            return 30 * 60
+        if ttl > 0:
+            return 15 * 60
+    except (TypeError, ValueError):
+        pass
+    return fallback
+
+
 def pick_best_stream(videos: list[dict]) -> dict | None:
     if not videos:
         return None
@@ -534,6 +562,7 @@ def main():
     )
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--adaptive-safety", action="store_true", help="اختيار هامش التجديد من مدة كل رابط")
     parser.add_argument("--tmdb", default="", help="رقم TMDB واحد أو عدة أرقام مفصولة بفواصل")
     parser.add_argument("--exclude-tmdb", default="", help="أرقام TMDB تُستثنى من هذا التشغيل (مفصولة بفواصل)")
     parser.add_argument(
@@ -615,7 +644,8 @@ def main():
 
         expiry = link_expiry_ts(old_entry, default_ttl)
         if expiry is not None:
-            if now_ts >= expiry - safety_seconds:
+            margin = adaptive_safety_seconds(old_entry, safety_seconds) if args.adaptive_safety else safety_seconds
+            if now_ts >= expiry - margin:
                 stats["expired"] += 1
                 pending.append(((1, float(expiry)), task))
             else:

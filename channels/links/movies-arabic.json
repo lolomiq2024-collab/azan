@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "tile": "movies-arabic",
+  "updated_at": "",
+  "total": 6,
+  "items": {
+    "movie_969880": {
+      "key": "movie_969880",
+      "type": "movie",
+      "tmdb": 969880,
+      "title": "بحبك",
+      "page_url": "https://akwam.ss/watch/130776/6735/%D8%A8%D8%AD%D8%A8%D9%83",
+      "direct_url": "https://s302d5.dl365s.com/download/1797571857/6b237391a0516/Bahebek.2022.1080P.WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:31:37Z"
+    },
+    "movie_1084660": {
+      "key": "movie_1084660",
+      "type": "movie",
+      "tmdb": 1084660,
+      "title": "بيت الروبي",
+      "page_url": "https://akwam.ss/watch/148032/9031/%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D8%B1%D9%88%D8%A8%D9%8A-5",
+      "direct_url": "https://s302d2.dl365s.com/download/1797571898/6b2373ba70506/Ruby.2023.1080P.WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:32:18Z"
+    },
+    "movie_362739": {
+      "key": "movie_362739",
+      "type": "movie",
+      "tmdb": 362739,
+      "title": "ولاد رزق ",
+      "page_url": "https://akwam.ss/watch/48895/3082/%D9%88%D9%84%D8%A7%D8%AF-%D8%B1%D8%B2%D9%82-11",
+      "direct_url": "https://s301d3.dl365s.com/download/1797571939/6b2373e31335c/Welad.Rizq.2015.1080P.HDTV.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:32:58Z"
+    },
+    "movie_1282417": {
+      "key": "movie_1282417",
+      "type": "movie",
+      "tmdb": 1282417,
+      "title": "الهوى سلطان",
+      "page_url": "https://akwam.ss/watch/162136/9713/%D8%A7%D9%84%D9%87%D9%88%D9%8A-%D8%B3%D9%84%D8%B7%D8%A7%D9%86",
+      "direct_url": "https://s302d1.dl365s.com/download/1797571979/6b23740b964ea/El.Hawa.Sotan.1080p.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:33:39Z"
+    },
+    "movie_1651563": {
+      "key": "movie_1651563",
+      "type": "movie",
+      "tmdb": 1651563,
+      "title": "مطلوب عائليا",
+      "page_url": "https://akwam.ss/watch/183830/11613/%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%B9%D8%A7%D8%A6%D9%84%D9%8A%D8%A7",
+      "direct_url": "https://s203d1.dl365s.com/download/1797571816/6b237368f3fc4/Matloub.Aaeleyan.2026.720.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:30:56Z"
+    },
+    "movie_1316427": {
+      "key": "movie_1316427",
+      "type": "movie",
+      "tmdb": 1316427,
+      "title": "الكلاب السبعة",
+      "page_url": "https://akwam.ss/watch/185704/11745/%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D8%B3%D8%A8%D8%B9%D8%A9",
+      "direct_url": "https://s204d1.dl365s.com/download/1797572910/6b2377ae90898/7.Dogs.2026.720.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/watch/185704/11745/%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D8%B3%D8%A8%D8%B9%D8%A9",
+      "updated_at": "2026-12-17T05:49:11Z"
+    }
+  }
+}

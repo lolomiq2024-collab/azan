@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "tile": "movies-kids",
+  "updated_at": "",
+  "total": 20,
+  "items": {
+    "movie_527774": {
+      "key": "movie_527774",
+      "type": "movie",
+      "tmdb": 527774,
+      "title": "فيلم رايا والتنين الاخير",
+      "page_url": "https://www.dimakids.com/fylm-raya-waltnyn-alakhyr-37389-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/raya_and_the_last_dragon.mp4?tkn=aecb0304ef1dec5f12550667779c8186&tms=1797480886&ua=9c1ce27f08b16479d2e17743062b28ed&ips=5904bbb8682e60e9a23798e8191e5dbb&v=1797459286&_=1797459286719",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "updated_at": "2026-12-16T22:15:00Z"
+    },
+    "movie_332718": {
+      "key": "movie_332718",
+      "type": "movie",
+      "tmdb": 332718,
+      "title": "فيلم بلال: سلالة جديدة من البطل",
+      "page_url": "https://www.dimakids.com/fylm-blal-slal-jdyd-mn-albtl-37368-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/bilal.mp4?tkn=4dc57404f9c9702ed278ad1d6459cbc3&tms=1797480904&ua=9c1ce27f08b16479d2e17743062b28ed&ips=5904bbb8682e60e9a23798e8191e5dbb&v=1797459304&_=1797459304605",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "updated_at": "2026-12-16T22:15:18Z"
+    },
+    "movie_641951": {
+      "key": "movie_641951",
+      "type": "movie",
+      "tmdb": 641951,
+      "title": "فيلم الرحلة",
+      "page_url": "https://akwam.ss/watch/73542/4902/%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A9",
+      "direct_url": "https://s302d6.dl365s.com/download/1797573007/6b23780fa742d/The.Journey.2021.1080P.WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:50:48Z"
+    },
+    "movie_47166": {
+      "key": "movie_47166",
+      "type": "movie",
+      "tmdb": 47166,
+      "title": "فيلم فرديناند",
+      "page_url": "https://www.dimakids.com/fylm-frdynand-36742-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/ferdinand.mp4?tkn=50a4a8b2a74a688819641f27c586ec42&tms=1797480922&ua=9c1ce27f08b16479d2e17743062b28ed&ips=5904bbb8682e60e9a23798e8191e5dbb&v=1797459322&_=1797459322515",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "updated_at": "2026-12-16T22:15:36Z"
+    },
+    "movie_508439": {
+      "key": "movie_508439",
+      "type": "movie",
+      "tmdb": 508439,
+      "title": "فيلم الشقيقان رحلة خيالية",
+      "page_url": "https://akwam.ss/watch/14490/1158/%D8%A7%D9%84%D8%B4%D9%82%D9%8A%D9%82%D8%A7%D9%86-%D8%B1%D8%AD%D9%84%D8%A9-%D8%AE%D9%8A%D8%A7%D9%84%D9%8A%D8%A9",
+      "direct_url": "https://s302d6.dl365s.com/download/1797573077/6b23785523efe/Onward.2020.1080p.WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:51:57Z"
+    },
+    "movie_46195": {
+      "key": "movie_46195",
+      "type": "movie",
+      "tmdb": 46195,
+      "title": "فيلم ريو الجزء 1",
+      "page_url": "https://www.dimakids.com/rio-31148-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/rio_s1.mp4?tkn=15d8230e9fcc87d3fada7d5952666d99&tms=1797480940&ua=9c1ce27f08b16479d2e17743062b28ed&ips=5904bbb8682e60e9a23798e8191e5dbb&v=1797459340&_=1797459340364",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "updated_at": "2026-12-16T22:15:54Z"
+    },
+    "movie_172385": {
+      "key": "movie_172385",
+      "type": "movie",
+      "tmdb": 172385,
+      "title": "ريو الجزء 2",
+      "page_url": "https://www.dimakids.com/rio-s2-24747-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/rio_s2.mp4?tkn=6ca44d2adc7a66d7fef2566a1d3bd9af&tms=1797480958&ua=9c1ce27f08b16479d2e17743062b28ed&ips=5904bbb8682e60e9a23798e8191e5dbb&v=1797459358&_=1797459358250",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "updated_at": "2026-12-16T22:16:12Z"
+    },
+    "movie_1187326": {
+      "key": "movie_1187326",
+      "type": "movie",
+      "tmdb": 1187326,
+      "title": "تاد والمصباح السحري 2026 مدبلج",
+      "page_url": "https://akwam.ss/watch/182931/11542/%D8%AA%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D9%85%D8%B5%D8%A8%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D8%AD%D8%B1%D9%8A-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
+      "direct_url": "https://s204d1.dl365s.com/download/1797571566/6b23726e78216/Tad.and.The.Magic.Lamp.Tadeo.Jones.y.La.Lampara.Maravillosa.2026.Arabic.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:26:46Z"
+    },
+    "movie_1084244": {
+      "key": "movie_1084244",
+      "type": "movie",
+      "tmdb": 1084244,
+      "title": "حكاية لعبة ٥",
+      "page_url": "https://akwam.ss/watch/180595/11321/%D8%AD%D9%83%D8%A7%D9%8A%D8%A9-%D9%84%D8%B9%D8%A8%D8%A9-toy-story-5-7",
+      "direct_url": "https://s203d1.dl365s.com/download/1797572268/6b23752c6c71c/Toy.Story.5.Arabic.2026.1080p.mkv",
+      "format": "mkv",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:38:28Z"
+    },
+    "movie_195053": {
+      "key": "movie_195053",
+      "type": "movie",
+      "tmdb": 195053,
+      "title": "كونان فيلم 22 | قضية زيرو",
+      "page_url": "https://carateen.tv/watch/sp/260",
+      "direct_url": "https://pegasus.5387692.xyz/api/sp/hls/9601259b-1828-480f-926a-e2d9e6ef1356/playlist.m3u8",
+      "format": "m3u8",
+      "referer": "https://carateen.tv/",
+      "updated_at": "2026-12-17T05:47:59Z"
+    },
+    "movie_21452": {
+      "key": "movie_21452",
+      "type": "movie",
+      "tmdb": 21452,
+      "title": "كونان فيلم 13 | مطاردة الغراب",
+      "page_url": "https://carateen.tv/watch/sp/1148159749/97402659",
+      "direct_url": "https://pegasus.5387692.xyz/api/sp/hls/b8631f9a-1363-43a7-ab05-b29546e4764c/playlist.m3u8",
+      "format": "m3u8",
+      "referer": "https://carateen.tv/",
+      "updated_at": "2026-12-17T05:48:14Z"
+    },
+    "movie_374856": {
+      "key": "movie_374856",
+      "type": "movie",
+      "tmdb": 374856,
+      "title": "كونان فيلم 20 | أطياف ملونة",
+      "page_url": "https://carateen.tv/watch/sp/447",
+      "direct_url": "https://pegasus.5387692.xyz/api/sp/hls/f9faaf57-2231-4e82-a738-e6213a3e2404/playlist.m3u8",
+      "format": "m3u8",
+      "referer": "https://carateen.tv/",
+      "updated_at": "2026-12-17T05:48:29Z"
+    },
+    "movie_585511": {
+      "key": "movie_585511",
+      "type": "movie",
+      "tmdb": 585511,
+      "title": "حظ",
+      "page_url": "https://akwam.ss/watch/117466/6895/%D8%AD%D8%B8",
+      "direct_url": "https://s302d2.dl365s.com/download/1797572311/6b2375575de77/Luck.2022.AR.1080p.WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:39:11Z"
+    },
+    "movie_1022796": {
+      "key": "movie_1022796",
+      "type": "movie",
+      "tmdb": 1022796,
+      "title": "أمنية مدبلج للعامية المصرية",
+      "page_url": "https://akwam.ss/watch/161165/9622/%D8%A3%D9%85%D9%86%D9%8A%D8%A9-%D9%85%D8%AF%D8%A8%D9%84%D8%AC-%D9%84%D9%84%D8%B9%D8%A7%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9",
+      "direct_url": "https://s302d4.dl365s.com/download/1797572352/6b2375806ed77/Wish.2023.EG.1080p.WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:39:52Z"
+    },
+    "movie_1075794": {
+      "key": "movie_1075794",
+      "type": "movie",
+      "tmdb": 1075794,
+      "title": "leo مدبلج",
+      "page_url": "https://akwam.ss/watch/152555/9314/leo-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
+      "direct_url": "https://s301d4.dl365s.com/download/1797572393/6b2375a96487c/Leo.2023.ar.1080p.NF.WEB-DL.akwam.us.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:40:33Z"
+    },
+    "movie_400155": {
+      "key": "movie_400155",
+      "type": "movie",
+      "tmdb": 400155,
+      "title": "فندق ترانسلفانيا 3 إجازة صيفية مدبلج",
+      "page_url": "https://akwam.ss/watch/178786/11061/%D9%81%D9%86%D8%AF%D9%82-%D8%AA%D8%B1%D8%A7%D9%86%D8%B3%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A7-3-%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%B5%D9%8A%D9%81%D9%8A%D8%A9-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
+      "direct_url": "https://s204d1.dl365s.com/download/1797572433/6b2375d19c9fc/Hotel.Transylvania.3.Summer.Vacation.2018WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:41:13Z"
+    },
+    "movie_585083": {
+      "key": "movie_585083",
+      "type": "movie",
+      "tmdb": 585083,
+      "title": "فندق ترانسلفانيا 4 ترانسفورمينيا مدبلج",
+      "page_url": "https://akwam.ss/watch/178787/11062/%D9%81%D9%86%D8%AF%D9%82-%D8%AA%D8%B1%D8%A7%D9%86%D8%B3%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A7-4-%D8%AA%D8%B1%D8%A7%D9%86%D8%B3%D9%81%D9%88%D8%B1%D9%85%D9%8A%D9%86%D9%8A%D8%A7-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
+      "direct_url": "https://s203d1.dl365s.com/download/1797572474/6b2375fa4a654/Hotel.Transylvania.4.Transformania.2022.WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:41:54Z"
+    },
+    "movie_1084242": {
+      "key": "movie_1084242",
+      "type": "movie",
+      "tmdb": 1084242,
+      "title": "زوتروبوليس مدبلج",
+      "page_url": "https://akwam.ss/watch/170717/10772/%D8%B2%D9%88%D8%AA%D8%B1%D9%88%D8%A8%D9%88%D9%84%D9%8A%D8%B3-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
+      "direct_url": "https://s303d1.dl365s.com/download/1797572516/6b23762406284/Zootopia.2.2025.Dubbed.1080.WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:42:35Z"
+    },
+    "movie_177572": {
+      "key": "movie_177572",
+      "type": "movie",
+      "tmdb": 177572,
+      "title": "الأبطال الستة مدبلج مصري",
+      "page_url": "https://akwam.ss/watch/113580/6607/%D8%A7%D9%84%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%AA%D8%A9-%D9%85%D8%AF%D8%A8%D9%84%D8%AC-%D9%85%D8%B5%D8%B1%D9%8A",
+      "direct_url": "https://s302d3.dl365s.com/download/1797573514/6b237a0a0156d/Big.Hero.6.2014.EG.1080P.WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:59:13Z"
+    },
+    "movie_269149": {
+      "key": "movie_269149",
+      "type": "movie",
+      "tmdb": 269149,
+      "title": "Zootopia",
+      "page_url": "https://akwam.ss/watch/73738/4900/zootopia-4",
+      "direct_url": "https://s302d3.dl365s.com/download/1797573555/6b237a33f0e9c/Zootopia.2016.720p.BluRay.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-17T05:59:55Z"
+    }
+  }
+}

@@ -16,15 +16,13 @@ on:
         required: false
         default: "55"
         type: string
-  schedule:
-    - cron: "5 * * * *"
 
 permissions:
   contents: write
 
 # مجموعة تزامن مستقلة عن batch-extract
 concurrency:
-  group: batch-extract-fast
+  group: azan-final-writer
   cancel-in-progress: false
 
 jobs:
@@ -74,7 +72,6 @@ jobs:
             --tmdb "$IDS" \
             --safety-minutes 100 \
             --skip-alive-check \
-            --push-every 10 \
             --max-minutes "$MAX_MINS"
 
       - name: Commit and push result

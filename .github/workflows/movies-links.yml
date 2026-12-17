@@ -1,18 +1,18 @@
-name: Refresh Movie Direct Links
+name: Refresh Movie Direct Links (manual legacy)
+
+# التشغيل التلقائي انتقل إلى tile-extract.yml، وهذه النسخة اليدوية للتوافق فقط.
 
 # يجدد روابط الأفلام المؤقتة بشكل مستقل عن المسلسلات، حتى لا تتوقف أفلام
 # القائمة الطويلة عند بلوغ حد وقت التشغيل العام.
 
 on:
-  schedule:
-    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: extract-and-sync
+  group: azan-final-writer
   cancel-in-progress: false
 
 jobs:
@@ -49,7 +49,6 @@ jobs:
             --force \
             --safety-minutes 480 \
             --skip-alive-check \
-            --push-every 10 \
             --max-minutes 220
 
       - name: Commit and push refreshed movie links

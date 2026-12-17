@@ -7,14 +7,18 @@ import time
 
 SOURCE = "final"
 LINKS = ["links.json", "links_fast.json"]
+TILE_LINKS = [
+    "links/series-arabic.json", "links/series-turkish.json", "links/series-kids.json",
+    "links/movies-arabic.json", "links/movies-foreign.json", "links/movies-kids.json",
+]
 TARGETS = {
     # main: كل بيانات VOD وseries
-    "main": LINKS + [
+    "main": LINKS + TILE_LINKS + [
         "extract_list.json", "series_list.json", "vod_meta.json",
         "series_meta.json", "vod_sections.json", "series_sections.json",
     ],
     # extractor-player: احتياط قديم بقوائم خاصة به، يُزوَّد بالروابط فقط
-    "extractor-player": LINKS,
+    "extractor-player": LINKS + TILE_LINKS,
 }
 BOT = [
     "-c", "user.name=github-actions[bot]",
