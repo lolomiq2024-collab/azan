@@ -9,6 +9,7 @@ import argparse
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,6 +44,7 @@ def main():
     p.add_argument("--wait", type=int, default=5)
     p.add_argument("--page-timeout", type=int, default=20)
     p.add_argument("--force", action="store_true")
+    p.add_argument("--keys-file", default="", help="ملف JSON يحوي مفاتيح الحلقات المطلوبة فقط")
     args = p.parse_args()
 
     kind, _section, input_file, empty_series_file = TILES[args.tile]
@@ -65,6 +67,8 @@ def main():
         "--skip-alive-check",
         "--adaptive-safety",
     ]
+    if args.keys_file:
+        cmd.extend(["--keys-file", args.keys_file])
     if args.force:
         cmd.append("--force")
     print(f"تشغيل البلاطة {args.tile}: {len(ids)} معرفًا", flush=True)
