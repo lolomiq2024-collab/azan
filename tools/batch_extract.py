@@ -7,7 +7,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from playwright.sync_api import sync_playwright
 
@@ -81,6 +81,18 @@ DIRECT_EXT_RE = re.compile(
 
 def is_direct_media_url(url: str) -> bool:
     return bool(url and DIRECT_EXT_RE.search(url.strip()))
+
+
+def normalize_media_url(url: str) -> str:
+    """استبدال روابط JWPlayer التتبعية بالرابط الإعلامي المضمّن في mu."""
+    url = clean(url)
+    if not url:
+        return ""
+    parsed = urlparse(url)
+    if parsed.path.lower().endswith(("/ping.gif", "/ping.png")):
+        embedded = parse_qs(parsed.query).get("mu", [""])[0]
+        return clean(unquote(embedded)) if embedded else ""
+    return url
 
 
 def is_link_alive(url: str, referer: str = "", timeout: int = 5) -> bool:
@@ -167,7 +179,10 @@ def link_expiry_ts(entry: dict, default_ttl: float):
     if tms and tms > EPOCH_MIN:
         return tms // 1000 if tms > 100_000_000_000 else tms
 
-    if any(k in q for k in TEMP_KEYS):
+    parsed_url = urlparse(url)
+    host = parsed_url.hostname or ""
+    is_tracking = parsed_url.path.lower().endswith(("/ping.gif", "/ping.png"))
+    if is_tracking or any(k in q for k in TEMP_KEYS) or host.endswith(("cdnz.quest", "dl365s.com")):
         base = _parse_iso(entry.get("updated_at", ""))
         return (base + default_ttl) if base else 0  # 0 = اعتبره منتهياً
 
@@ -283,7 +298,7 @@ def extract_with_shared_browser(
     found: dict[str, dict] = {}
 
     def add(url: str, referer: str, source: str, fmt: str | None = None):
-        url = clean(url)
+        url = normalize_media_url(url)
         if url and url not in found:
             found[url] = {
                 "url": url,
