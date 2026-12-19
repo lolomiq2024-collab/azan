@@ -33,7 +33,7 @@
     "genres": "دراما، غموض",
     "overview": "بعد إدانتها بقتل ثلاثين مريضا عمدا في المستشفى التي تعمل بها، يظهر لنادية بصيص أخير من الأمل في هيئة رأفت. وبالرغم من اعترافها في لحظة ضعف بارتكاب الذنب الآثم، يتعهد الغريب الذي أرسله القدر بعتقها من حبل المشنقة.",
     "poster": "https://image.tmdb.org/t/p/w500/nEBozmg8wnhMuaXf2kBmeI48SXZ.jpg",
-    "rating": "8.0",
+    "rating": "8.7",
     "runtime": 0,
     "seasons": 1,
     "title": "عنبر الموت",
@@ -53,7 +53,7 @@
     "genres": "دراما، حركة ومغامرة",
     "overview": "بعد أن يسعى رجل للانتقام لعائلته، ينتهي به المطاف في السجن وينضم إلى عصابة إجرامية خطيرة. وبعد سنوات، يكتشف أن المرأة التي يحبها قد تزوجت من شخص قريب منه. ومن هنا تبدأ معركة بين الولاء والحب والبقاء.",
     "poster": "https://image.tmdb.org/t/p/w500/3kSyr2N6Yh16HhBhZeD92yUwZRg.jpg",
-    "rating": "8.3",
+    "rating": "8.4",
     "runtime": 0,
     "seasons": 2,
     "title": "في الظل",
@@ -93,10 +93,20 @@
     "genres": "كوميديا، دراما",
     "overview": "زوج مؤقت. ومأزق يبدو مقيما. وبينما يحاول راكان ونورة إبقاء تمثيليتهما متقدمة بخطوة على الألسن والأقاويل، يكتسب الترتيب الذي بدا مثاليًا ميلًا متزايدًا للخروج عن النص.",
     "poster": "https://image.tmdb.org/t/p/w500/dPTFaja7u48uGcSDPWKQUEGQCow.jpg",
-    "rating": "8.0",
+    "rating": "9.0",
     "runtime": 0,
     "seasons": 1,
     "title": "أحلى نصيب",
+    "year": "2026"
+  },
+  "tv:340693": {
+    "genres": "دراما، جريمة",
+    "overview": "At sixteen, Fikriye Dural is forced to marry powerful landowner Kadir Maranoğlu to settle her family’s debts. After a failed escape, her father orders her death, but her brother secretly saves her. Fikriye flees to Istanbul, adopting a new identity: Ferda Ateşer. Twelve years later, an unexpected inheritance brings Ferda back to Karakuyu, where everyone believes she is dead. Her return threatens Kadir’s power, and discovering her sisters remain trapped in the oppressive world she escaped, she decides to fight for their freedom. Along the way, Ferda crosses paths with Kahraman Maranoğlu, Kadir’s nephew and the last man she should love. Their alliance against a common enemy sparks an irresistible attraction, leading to a strategic marriage that develops into a complicated romance. As secrets, betrayals, and crimes emerge, Ferda must confront her past and fight for a future where she finally controls her own destiny.",
+    "poster": "https://image.tmdb.org/t/p/w500/ddKJMghhRDqYummlhRQGzgcxECp.jpg",
+    "rating": "",
+    "runtime": 0,
+    "seasons": 1,
+    "title": "البئر المظلم",
     "year": "2026"
   },
   "tv:42573": {
@@ -145,7 +155,7 @@
     "poster": "https://image.tmdb.org/t/p/w500/eoeVYt6kW5GGxAvyXmBM2Lx8iBq.jpg",
     "rating": "9.7",
     "runtime": 0,
-    "seasons": 9,
+    "seasons": 10,
     "title": "توب شيف",
     "year": "2016"
   }
