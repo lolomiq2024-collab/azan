@@ -569,7 +569,12 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** يوحّد الرابط لفك ترميز %XX وتوحيد حالة الأحرف للمقارنة الدقيقة. */
+    /**
+     * يوحّد رابط صفحة الحلقة للمقارنة.
+     * بعض مصادر المسلسلات تعيد الصفحة نفسها بصيغ مختلفة مثل /see/ أو مع
+     * شرطة مائلة أخيرة أو معاملات تتبع؛ لا ينبغي أن يؤدي ذلك إلى تجاهل
+     * direct_url المحفوظ والانتقال إلى المستخرج عند الطلب.
+     */
     private static String normalizeForMatch(String url) {
         if (url == null) return "";
         String s = url.trim();
@@ -577,7 +582,15 @@ public class MainActivity extends Activity {
             s = URLDecoder.decode(s, "UTF-8");
         } catch (Exception ignored) {
         }
-        return s.toLowerCase(java.util.Locale.ROOT);
+        s = s.toLowerCase(java.util.Locale.ROOT);
+        int hash = s.indexOf('#');
+        if (hash >= 0) s = s.substring(0, hash);
+        int query = s.indexOf('?');
+        if (query >= 0) s = s.substring(0, query);
+        while (s.endsWith("/")) s = s.substring(0, s.length() - 1);
+        if (s.endsWith("/see")) s = s.substring(0, s.length() - 4);
+        while (s.endsWith("/")) s = s.substring(0, s.length() - 1);
+        return s;
     }
 
     /** رابط مباشر محفوظ في links.json أو links_fast.json مع ما يلزم لتشغيله. */
