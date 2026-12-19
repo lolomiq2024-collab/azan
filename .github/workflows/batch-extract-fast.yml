@@ -4,6 +4,9 @@ name: Batch Extract Fast Links
 # وتُدفع إلى channels/links_fast.json بشكل منفصل عن links.json
 
 on:
+  schedule:
+    # الروابط القصيرة تحتاج دورة أسرع من الروابط العادية.
+    - cron: "47 * * * *"
   workflow_dispatch:
     inputs:
       tmdb_ids:

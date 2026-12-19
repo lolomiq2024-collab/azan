@@ -1,6 +1,9 @@
 name: Batch Extract Direct Links
 
 on:
+  schedule:
+    # فحص وتجديد الروابط المؤقتة كل 6 ساعات، مع تشغيله تلقائياً بعد إضافة حلقات.
+    - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       input_file:

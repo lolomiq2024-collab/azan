@@ -88,6 +88,18 @@ def extract_episode_number(text: str, url: str) -> int | None:
     return None
 
 
+def normalize_episode_page_url(url: str) -> str:
+    """اجعل رابط حلقة 3shq رابط المشاهدة الفعلي لا صفحة المعلومات."""
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if not (host == "3shq.net" or host.endswith(".3shq.net")):
+        return url
+    path = parsed.path.rstrip("/")
+    if not path or path.lower().endswith("/see"):
+        return url
+    return url.rstrip("/") + "/see/"
+
+
 # صيغ الفيديو المدعومة: ملفات مباشرة (تُفضَّل) ثم قوائم البث (m3u8/mpd)
 DIRECT_EXTS = ("mp4", "mkv", "webm", "mov", "m4v", "avi", "flv", "wmv", "3gp")
 STREAM_EXTS = ("m3u8", "mpd", "ism")
@@ -261,11 +273,18 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
     is_qeseh_flat = not season_panels and (
         host == "qeseh.net" or host.endswith(".qeseh.net")
     )
+    is_3shq_flat = not season_panels and (
+        host == "3shq.net" or host.endswith(".3shq.net")
+    )
     if not season_panels:
         if is_qeseh_flat:
             path_parts = [p for p in urlparse(page_url).path.split("/") if p]
             page_slug = path_parts[-1].lower() if path_parts else ""
             allowed_slugs = QESSEH_EPISODE_SLUGS.get(str(series_id), (page_slug,))
+        elif is_3shq_flat:
+            # صفحة 3shq تعرض حلقات المسلسل في قائمة مسطحة، وروابطها
+            # تحتوي عادةً على «الحلقة-N» بالعربية أو على episode-N.
+            allowed_slugs = ()
         elif str(series_id) not in FLAT_AKWAM_SERIES or not (
             host == "akwam.ss" or host.endswith(".akwam.ss")
         ):
@@ -294,6 +313,7 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             or "episode" in parsed_path
             or "الحلقة" in normalize_digits(raw_text)
             or "الحلقة" in normalize_digits(full_url)
+            or "الحلقة" in decoded_path
         ):
             continue
         source_num = extract_episode_number(raw_text, full_url)
@@ -309,6 +329,7 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             ep_num = source_num
         if ep_num in found:
             continue
+        full_url = normalize_episode_page_url(full_url)
         found[ep_num] = {
             "episode_number": ep_num,
             "title": f"{series_title} - الموسم {season_num} - الحلقة {ep_num}",
