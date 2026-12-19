@@ -786,7 +786,7 @@ public class MainActivity extends Activity {
 
     /**
      * يحدّث الملفين ثم يجرّب الرابط المحفوظ (مع Referer) لتشغيل فوري.
-     * إن غاب أو انتهت صلاحيته يذهب للاستخراج المباشر، وإن فشل أثناء التشغيل يستخرج المشغّل من جديد.
+     * إن غاب الرابط يذهب للاستخراج المباشر، وإن فشل التشغيل فعلياً يستخرج المشغّل من جديد.
      */
     private void playWithDirectFallback(final String pageUrl, final String title, final int maxHeight) {
         if (playPreparing) return;
@@ -801,10 +801,6 @@ public class MainActivity extends Activity {
             try {
                 refreshLinksNow();
                 found = findCachedLink(pageUrl);
-                if (found != null && !isCachedVideoAlive(found)) {
-                    // الرابط قد يبدو دائماً لأنه بلا expires، لكن الخادم قد يعيد HTML.
-                    found = null;
-                }
             } catch (Throwable ignored) {
             }
             final CachedLink link = found;
