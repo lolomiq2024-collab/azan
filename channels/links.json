@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T22:04:45Z",
-  "total": 868,
+  "updated_at": "2026-12-19T22:08:51Z",
+  "total": 869,
   "items": {
     "tv_309165_s1_e1": {
       "key": "tv_309165_s1_e1",
@@ -12761,6 +12761,21 @@
       "format": "m3u8",
       "referer": "https://cdnplus.sbs/",
       "updated_at": "2026-12-19T22:04:45Z"
+    },
+    "tv_337372_s1_e1": {
+      "key": "tv_337372_s1_e1",
+      "type": "tv",
+      "tmdb": 337372,
+      "series_id": "337372",
+      "series_title": "اشرف تيك",
+      "season": 1,
+      "episode": 1,
+      "title": "اشرف تيك - الموسم 1 - الحلقة 1",
+      "page_url": "https://v2.kirmizi.cyou/episode/esref-tek-1/",
+      "direct_url": "https://cdn1-cmg.brqz.online/hls2/02/00009/0zr2xved9jrx_,l,n,h,x,.urlset/master.m3u8?t=metja-0ooPz8TowkjWEb4ttemT-O8S22nHoFBW8QA7k&s=1797718091&e=43200&v=421341944&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://cdnplus.sbs/",
+      "updated_at": "2026-12-19T22:08:51Z"
     }
   }
 }

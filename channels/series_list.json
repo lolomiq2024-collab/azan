@@ -5112,5 +5112,25 @@
         ]
       }
     ]
+  },
+  {
+    "series_id": "337372",
+    "title": "اشرف تيك",
+    "tmdb": 337372,
+    "type": "tv",
+    "series_page_url": "https://kirmizi.cam/series/esref-tek/",
+    "description": "يهرب أشرف من حادثة دموية في قبرص برفقة صديقه قدير، ويؤسس كازينو سريًا في إسطنبول بهدف شراء سيارة كلاسيكية تمثل ذكرى حبه الأول، لكنه يدخل في مواجهة مع عالم الجريمة بعد تقاطع طريقه مع جماعة اليتامى وابنة إمبراطور القمار.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "اشرف تيك - الموسم 1 - الحلقة 1",
+            "page_url": "https://v2.kirmizi.cyou/episode/esref-tek-1/"
+          }
+        ]
+      }
+    ]
   }
 ]
