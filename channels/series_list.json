@@ -5082,5 +5082,35 @@
         ]
       }
     ]
+  },
+  {
+    "series_id": "340591",
+    "title": "صيف جاف",
+    "tmdb": 340591,
+    "type": "tv",
+    "series_page_url": "https://kirmizi.cam/series/susuz-yaz/",
+    "description": "تدور الأحداث في سبعينيات القرن الماضي حول عثمان وشقيقه الأكبر حسن، اللذين يعملان في الزراعة بقرية في أضنة، بينما يؤدي حب عثمان لباهار إلى اضطراب العلاقة بين الشقيقين.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "صيف جاف - الموسم 1 - الحلقة 1",
+            "page_url": "https://v2.kirmizi.cyou/episode/susuz-yaz-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "صيف جاف - الموسم 1 - الحلقة 2",
+            "page_url": "https://v2.kirmizi.cyou/episode/susuz-yaz-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "صيف جاف - الموسم 1 - الحلقة 3",
+            "page_url": "https://v2.kirmizi.cyou/episode/susuz-yaz-3/"
+          }
+        ]
+      }
+    ]
   }
 ]
