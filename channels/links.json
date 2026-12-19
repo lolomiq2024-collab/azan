@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T21:50:44Z",
-  "total": 865,
+  "updated_at": "2026-12-19T22:04:45Z",
+  "total": 868,
   "items": {
     "tv_309165_s1_e1": {
       "key": "tv_309165_s1_e1",
@@ -12716,6 +12716,51 @@
       "format": "m3u8",
       "referer": "https://cdnplus.sbs/",
       "updated_at": "2026-12-19T21:50:44Z"
+    },
+    "tv_340591_s1_e1": {
+      "key": "tv_340591_s1_e1",
+      "type": "tv",
+      "tmdb": 340591,
+      "series_id": "340591",
+      "series_title": "صيف جاف",
+      "season": 1,
+      "episode": 1,
+      "title": "صيف جاف - الموسم 1 - الحلقة 1",
+      "page_url": "https://v2.kirmizi.cyou/episode/susuz-yaz-1/",
+      "direct_url": "https://store3-lmv.brqz.online/hls2/01/00009/6izbpcyilks4_,l,n,h,x,.urlset/master.m3u8?t=pxMtdbgZkC-WDmHOFmNVoCUFFmrRwU4nZE_K2WMedQk&s=1797717760&e=43200&v=421325067&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://cdnplus.sbs/",
+      "updated_at": "2026-12-19T22:03:20Z"
+    },
+    "tv_340591_s1_e2": {
+      "key": "tv_340591_s1_e2",
+      "type": "tv",
+      "tmdb": 340591,
+      "series_id": "340591",
+      "series_title": "صيف جاف",
+      "season": 1,
+      "episode": 2,
+      "title": "صيف جاف - الموسم 1 - الحلقة 2",
+      "page_url": "https://v2.kirmizi.cyou/episode/susuz-yaz-2/",
+      "direct_url": "https://tmp1-xlf.brqz.online/hls2/01/00009/kxgr6hxpzv94_,l,n,h,x,.urlset/master.m3u8?t=XYl2_tNTQoitqQSQnJX3X52l3Q7Bc23dIIYJAJNirM4&s=1797717806&e=43200&v=421324748&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://cdnplus.sbs/",
+      "updated_at": "2026-12-19T22:04:03Z"
+    },
+    "tv_340591_s1_e3": {
+      "key": "tv_340591_s1_e3",
+      "type": "tv",
+      "tmdb": 340591,
+      "series_id": "340591",
+      "series_title": "صيف جاف",
+      "season": 1,
+      "episode": 3,
+      "title": "صيف جاف - الموسم 1 - الحلقة 3",
+      "page_url": "https://v2.kirmizi.cyou/episode/susuz-yaz-3/",
+      "direct_url": "https://cdn1-cmg.brqz.online/hls2/02/00009/fayfbdxq73i9_,l,n,h,x,.urlset/master.m3u8?t=q_hLuNLa9pH86MrNmwDIn3axVIuHRXuPT9QCFlu4ihY&s=1797717849&e=43200&v=421324525&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://cdnplus.sbs/",
+      "updated_at": "2026-12-19T22:04:45Z"
     }
   }
 }
