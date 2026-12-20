@@ -87,6 +87,14 @@ def process(key, list_name, meta_name, default_kind, only_ids=None):
         name = "%s:%d" % (kind, ident)
         try:
             meta[name] = describe(key, kind, ident)
+            # TMDB has no Arabic localization for Omega; keep its app metadata Arabic.
+            if kind == "movie" and ident == 1796104:
+                meta[name]["title"] = "أوميغا"
+                meta[name]["overview"] = (
+                    "بعد نجاتها من تسونامي كارثي، تُنفى ريفن إلى جزيرة سجن نائية "
+                    "تسكنها مخلوقات عملاقة تُعرف باسم أوميغا. وعندما يظهر تهديد جديد، "
+                    "يتعين عليها منع تكرار ما حدث، حتى لو كلّفها ذلك حريتها."
+                )
         except Exception as e:  # عنصر واحد معطوب لا يوقف البقية
             failed += 1
             print("::warning::تعذّر جلب %s: %s" % (name, e))
