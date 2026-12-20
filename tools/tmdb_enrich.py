@@ -46,7 +46,7 @@ def describe(key, kind, ident):
     }
 
 
-def process(key, list_name, meta_name, default_kind):
+def process(key, list_name, meta_name, default_kind, only_ids=None):
     """يعالج قائمة واحدة. يعيد True عند وجود خطأ يستوجب فشل المهمة."""
     list_path = os.path.join(CHANNELS, list_name)
     meta_path = os.path.join(CHANNELS, meta_name)
@@ -71,7 +71,9 @@ def process(key, list_name, meta_name, default_kind):
             continue
         kind = "tv" if (item.get("type") or default_kind) == "tv" else "movie"
         try:
-            wanted.append((kind, int(item["tmdb"])))
+            ident = int(item["tmdb"])
+            if only_ids is None or ident in only_ids:
+                wanted.append((kind, ident))
         except (TypeError, ValueError):
             print("::warning::رقم tmdb غير صحيح: %r" % item["tmdb"])
 
@@ -79,7 +81,8 @@ def process(key, list_name, meta_name, default_kind):
         print("::warning::السر TMDB_API_KEY غير مضاف، فلم تُجلب معلومات %s." % list_name)
         return False
 
-    meta, failed = {}, 0
+    # A filtered run must preserve all unrelated metadata entries.
+    meta, failed = (dict(old) if only_ids is not None else {}), 0
     for kind, ident in wanted:
         name = "%s:%d" % (kind, ident)
         try:
@@ -102,9 +105,21 @@ def process(key, list_name, meta_name, default_kind):
 
 def main():
     key = os.environ.get("TMDB_API_KEY", "").strip()
+    raw_only = os.environ.get("TMDB_ONLY", "").strip()
+    only_ids = None
+    if raw_only:
+        try:
+            only_ids = {int(part.strip()) for part in raw_only.replace(";", ",").split(",") if part.strip()}
+        except ValueError:
+            print("::error::TMDB_ONLY يجب أن يحتوي على أرقام TMDB مفصولة بفواصل.")
+            sys.exit(2)
+        if not only_ids:
+            print("::error::لم يتضمن TMDB_ONLY أي معرّف صالح.")
+            sys.exit(2)
+        print("TMDB filter: " + ",".join(str(i) for i in sorted(only_ids)))
     bad = False
     for list_name, meta_name, default_kind in SETS:
-        if process(key, list_name, meta_name, default_kind):
+        if process(key, list_name, meta_name, default_kind, only_ids=only_ids):
             bad = True
     if bad:
         sys.exit(1)
