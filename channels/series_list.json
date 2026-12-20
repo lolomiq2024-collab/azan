@@ -5253,5 +5253,70 @@
         ]
       }
     ]
+  },
+  {
+    "series_id": "311859",
+    "title": "الفرنساوي",
+    "tmdb": 311859,
+    "type": "tv",
+    "series_page_url": "https://mycimanews.online/watch.php?vid=183f7396b",
+    "description": "محامٍ استثنائي يُتَّهم بقتل حبيبته، فيدخل لعبته الأخطر ليعيد كتابة الحقيقة.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "الفرنساوي - الموسم 1 - الحلقة 1",
+            "page_url": "https://mycimanews.online/watch.php?vid=dfa1c8aa7"
+          },
+          {
+            "episode_number": 2,
+            "title": "الفرنساوي - الموسم 1 - الحلقة 2",
+            "page_url": "https://mycimanews.online/watch.php?vid=aad2e8326"
+          },
+          {
+            "episode_number": 3,
+            "title": "الفرنساوي - الموسم 1 - الحلقة 3",
+            "page_url": "https://mycimanews.online/watch.php?vid=ebe591be2"
+          },
+          {
+            "episode_number": 4,
+            "title": "الفرنساوي - الموسم 1 - الحلقة 4",
+            "page_url": "https://mycimanews.online/watch.php?vid=7edfe3422"
+          },
+          {
+            "episode_number": 5,
+            "title": "الفرنساوي - الموسم 1 - الحلقة 5",
+            "page_url": "https://mycimanews.online/watch.php?vid=495989f77"
+          },
+          {
+            "episode_number": 6,
+            "title": "الفرنساوي - الموسم 1 - الحلقة 6",
+            "page_url": "https://mycimanews.online/watch.php?vid=a85d7f20c"
+          },
+          {
+            "episode_number": 7,
+            "title": "الفرنساوي - الموسم 1 - الحلقة 7",
+            "page_url": "https://mycimanews.online/watch.php?vid=0c6a06dba"
+          },
+          {
+            "episode_number": 8,
+            "title": "الفرنساوي - الموسم 1 - الحلقة 8",
+            "page_url": "https://mycimanews.online/watch.php?vid=48d30eac6"
+          },
+          {
+            "episode_number": 9,
+            "title": "الفرنساوي - الموسم 1 - الحلقة 9",
+            "page_url": "https://mycimanews.online/watch.php?vid=cc8726d03"
+          },
+          {
+            "episode_number": 10,
+            "title": "الفرنساوي - الموسم 1 - الحلقة 10",
+            "page_url": "https://mycimanews.online/watch.php?vid=1f4d39872"
+          }
+        ]
+      }
+    ]
   }
 ]
