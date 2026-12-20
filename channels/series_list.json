@@ -5188,5 +5188,70 @@
         ]
       }
     ]
+  },
+  {
+    "series_id": "278272",
+    "title": "المتدرب",
+    "tmdb": 278272,
+    "type": "tv",
+    "series_page_url": "https://alooy.skin/series/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8/",
+    "description": "يروي مسلسل Çırak التركي المتدرب قصة تيريكيمي، قاتل مأجور يعود إلى إسطنبول بعد مقتل صديقه كورشاد في مهمة لحراسة شركة ألماس في أنغولا. يستأنف عمله لدى شركة تنفّذ الاغتيالات باسم العدالة، لكن الاعتداء على عائلة صديقه يدفعه إلى ملاحقة المسؤولين. وبينما يتتبّع خيوط الهجوم، يكتشف الوجه الحقيقي للجهة التي يعمل لحسابها ويتحوّل ولاؤه لها إلى رغبة في الانتقام.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "المتدرب - الموسم 1 - الحلقة 1",
+            "page_url": "https://alooy.skin/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8-%d8%a7%d9%84%d9%85%d9%88%d8%b3%d9%85-1-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-1-%d9%85%d8%aa%d8%b1%d8%ac%d9%85%d8%a9/"
+          },
+          {
+            "episode_number": 2,
+            "title": "المتدرب - الموسم 1 - الحلقة 2",
+            "page_url": "https://alooy.skin/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8-%d8%a7%d9%84%d9%85%d9%88%d8%b3%d9%85-1-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-2-%d9%85%d8%aa%d8%b1%d8%ac%d9%85%d8%a9/"
+          },
+          {
+            "episode_number": 3,
+            "title": "المتدرب - الموسم 1 - الحلقة 3",
+            "page_url": "https://alooy.skin/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8-%d8%a7%d9%84%d9%85%d9%88%d8%b3%d9%85-1-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-3-%d9%85%d8%aa%d8%b1%d8%ac%d9%85%d8%a9/"
+          },
+          {
+            "episode_number": 4,
+            "title": "المتدرب - الموسم 1 - الحلقة 4",
+            "page_url": "https://alooy.skin/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8-%d8%a7%d9%84%d9%85%d9%88%d8%b3%d9%85-1-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-4-%d9%85%d8%aa%d8%b1%d8%ac%d9%85%d8%a9/"
+          },
+          {
+            "episode_number": 5,
+            "title": "المتدرب - الموسم 1 - الحلقة 5",
+            "page_url": "https://alooy.skin/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8-%d8%a7%d9%84%d9%85%d9%88%d8%b3%d9%85-1-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-5-%d9%85%d8%aa%d8%b1%d8%ac%d9%85%d8%a9/"
+          },
+          {
+            "episode_number": 6,
+            "title": "المتدرب - الموسم 1 - الحلقة 6",
+            "page_url": "https://alooy.skin/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8-%d8%a7%d9%84%d9%85%d9%88%d8%b3%d9%85-1-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-6-%d9%85%d8%aa%d8%b1%d8%ac%d9%85%d8%a9/"
+          },
+          {
+            "episode_number": 7,
+            "title": "المتدرب - الموسم 1 - الحلقة 7",
+            "page_url": "https://alooy.skin/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8-%d8%a7%d9%84%d9%85%d9%88%d8%b3%d9%85-1-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-7-%d9%85%d8%aa%d8%b1%d8%ac%d9%85%d8%a9/"
+          },
+          {
+            "episode_number": 8,
+            "title": "المتدرب - الموسم 1 - الحلقة 8",
+            "page_url": "https://alooy.skin/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8-%d8%a7%d9%84%d9%85%d9%88%d8%b3%d9%85-1-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-8-%d9%85%d8%aa%d8%b1%d8%ac%d9%85%d8%a9/"
+          },
+          {
+            "episode_number": 9,
+            "title": "المتدرب - الموسم 1 - الحلقة 9",
+            "page_url": "https://alooy.skin/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8-%d8%a7%d9%84%d9%85%d9%88%d8%b3%d9%85-1-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-9-%d9%85%d8%aa%d8%b1%d8%ac%d9%85%d8%a9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "المتدرب - الموسم 1 - الحلقة 10",
+            "page_url": "https://alooy.skin/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8-%d8%a7%d9%84%d9%85%d9%88%d8%b3%d9%85-1-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-10-%d9%85%d8%aa%d8%b1%d8%ac%d9%85%d8%a9/"
+          }
+        ]
+      }
+    ]
   }
 ]
