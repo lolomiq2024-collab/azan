@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-20T09:12:01Z",
-  "total": 898,
+  "updated_at": "2026-12-20T09:24:12Z",
+  "total": 899,
   "items": {
     "tv_309165_s1_e1": {
       "key": "tv_309165_s1_e1",
@@ -13207,6 +13207,17 @@
       "format": "mp4",
       "referer": "https://akwam.ss/",
       "updated_at": "2026-12-20T09:09:24Z"
+    },
+    "movie_1796104": {
+      "key": "movie_1796104",
+      "type": "movie",
+      "tmdb": 1796104,
+      "title": "Omega",
+      "page_url": "https://laroza1.monster/play.php?vid=9ecc601e5",
+      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00030/alwfmnc9fpbf_n/index-v1-a1.m3u8?t=9_S6A_IvXgK0XD7E5muXR4xdc0OYX-N3343Vc0VZs5E&s=1797758630&e=7200&v=628328&i=0.0&sp=350",
+      "format": "m3u8",
+      "referer": "https://mp5.okhd.site/",
+      "updated_at": "2026-12-20T09:24:12Z"
     }
   }
 }
