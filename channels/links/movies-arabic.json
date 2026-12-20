@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-20T08:21:36Z",
-  "total": 6,
+  "updated_at": "2026-12-20T09:24:12Z",
+  "total": 7,
   "items": {
     "movie_969880": {
       "key": "movie_969880",
@@ -67,6 +67,17 @@
       "format": "mp4",
       "referer": "https://akwam.ss/watch/185704/11745/%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D8%B3%D8%A8%D8%B9%D8%A9",
       "updated_at": "2026-12-19T17:49:26Z"
+    },
+    "movie_1582058": {
+      "key": "movie_1582058",
+      "type": "movie",
+      "tmdb": 1582058,
+      "title": "خلي بالك من نفسك",
+      "page_url": "https://akwam.ss/watch/184146/11634/%D8%AE%D9%84%D9%8A-%D8%A8%D8%A7%D9%84%D9%83-%D9%85%D9%86-%D9%86%D9%81%D8%B3%D9%83",
+      "direct_url": "https://s204d1.dl365s.com/download/1797844101/6b279b05e8121/Khally.Balak.Min.Nafsak.1080p.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-20T09:09:24Z"
     }
   }
 }
