@@ -24,8 +24,10 @@ import androidx.media3.common.MediaItem;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
+import androidx.media3.datasource.DataSource;
 import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.datasource.HttpDataSource;
+import androidx.media3.datasource.okhttp.OkHttpDataSource;
 import androidx.media3.exoplayer.DefaultLoadControl;
 import androidx.media3.exoplayer.DefaultRenderersFactory;
 import androidx.media3.exoplayer.ExoPlayer;
@@ -409,14 +411,26 @@ public class PlayerActivity extends Activity {
                 reqHeaders.put(normKey, h.getValue());
             }
         }
-        DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory()
-                .setAllowCrossProtocolRedirects(true)
-                .setConnectTimeoutMs(15000)
-                .setReadTimeoutMs(15000)
-                .setUserAgent(agent)
-                .setDefaultRequestProperties(reqHeaders);
+        // القنوات فقط: OkHttp مع Conscrypt ومفكّك FFmpeg. VOD والمسلسلات (nativeOnly) كما كانت.
+        DataSource.Factory http;
+        if (nativeOnly) {
+            http = new DefaultHttpDataSource.Factory()
+                    .setAllowCrossProtocolRedirects(true)
+                    .setConnectTimeoutMs(15000)
+                    .setReadTimeoutMs(15000)
+                    .setUserAgent(agent)
+                    .setDefaultRequestProperties(reqHeaders);
+        } else {
+            http = new OkHttpDataSource.Factory(NetUtil.client(lenient))
+                    .setUserAgent(agent)
+                    .setDefaultRequestProperties(reqHeaders);
+        }
         DefaultRenderersFactory renderers = new DefaultRenderersFactory(this)
                 .setEnableDecoderFallback(true);
+        if (!nativeOnly) {
+            // مفكّك FFmpeg احتياطي للصوت حين لا يدعم الجهاز الصيغة (AC3/EAC3/DTS...)
+            renderers.setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON);
+        }
         if (preferSoftware) {
             renderers.setMediaCodecSelector((mime, secure, tunneling) -> {
                 List<MediaCodecInfo> list = new ArrayList<>(

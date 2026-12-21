@@ -10,8 +10,8 @@ android {
         applicationId 'com.loai.azanhome'
         minSdk 21
         targetSdk 34
-        versionCode 31
-        versionName '3.9'
+        versionCode 32
+        versionName '3.10'
     }
 
     // توقيع ثابت اختياري: إن حُدّد DEBUG_KEYSTORE_FILE يُوقَّع الـ APK به كي يُثبَّت التحديث فوق النسخة السابقة
@@ -60,6 +60,15 @@ dependencies {
     implementation 'androidx.media3:media3-exoplayer-dash:1.3.1'
     implementation 'androidx.media3:media3-datasource:1.3.1'
     implementation 'androidx.media3:media3-datasource-okhttp:1.3.1'
+    // NetUtil يستخدم okhttp3 مباشرة، فنثبّت الإصدار صراحةً (4.x يدعم أندرويد 5)
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+    // طبقة TLS حديثة لمشغّل القنوات على أندرويد 5
+    implementation 'org.conscrypt:conscrypt-android:2.5.2'
+
+    // مفكّك FFmpeg احتياطي للصوت (AC3/EAC3/DTS...). الإصدار يطابق Media3 أعلاه.
+    // GPLv3 ويزيد حجم الـ APK.
+    implementation 'org.jellyfin.media3:media3-ffmpeg-decoder:1.3.1+1'
 
     // استخراج روابط يوتيوب (أفلام ومسلسلات) للمشغّل الأصلي
     implementation 'com.github.TeamNewPipe:NewPipeExtractor:v0.26.5'
