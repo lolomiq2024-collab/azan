@@ -144,6 +144,7 @@ public class MainActivity extends Activity {
                 final String list = loadRemote("extract_list.json", "list", false);
                 final String meta = loadRemote("vod_meta.json", "meta", true);
                 loadRemote("links.json", "links", true);
+                runOnUiThread(() -> js("window.__vodSrc=" + jsString(loadSource.get("list")) + ";"));
                 runOnUiThread(() -> js("if(window.__vod){window.__vod(" + id + ","
                         + jsString(list) + "," + jsString(meta) + ");}"));
             }).start();
@@ -156,6 +157,7 @@ public class MainActivity extends Activity {
                 final String list = loadRemote("series_list.json", "slist", false);
                 final String meta = loadRemote("series_meta.json", "smeta", true);
                 loadRemote("links.json", "links", true);
+                runOnUiThread(() -> js("window.__vodSrc=" + jsString(loadSource.get("slist")) + ";"));
                 runOnUiThread(() -> js("if(window.__vod){window.__vod(" + id + ","
                         + jsString(list) + "," + jsString(meta) + ");}"));
             }).start();
@@ -539,25 +541,52 @@ public class MainActivity extends Activity {
     private static final String[] CHANNELS_URLS = {
             "https://raw.githubusercontent.com/lolomiq2024-collab/azan/final/channels/",
             "https://raw.githubusercontent.com/lolomiq2024-collab/azan/main/channels/",
+            // احتياط إن تعذر الوصول إلى GitHub (قد يتأخر في إظهار الجديد بضع ساعات)
+            "https://cdn.jsdelivr.net/gh/lolomiq2024-collab/azan@final/channels/",
             "https://raw.githubusercontent.com/lolomiq2024-collab/azan/extractor-player/channels/"
     };
 
+    /** مصدر كل ملف في آخر تحميل، ويظهر في صفحة VOD كي لا يبقى فشل التحديث صامتاً. */
+    private final java.util.Map<String, String> loadSource =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    private int appVersion() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            return 0;
+        }
+    }
+
     private String loadRemote(String file, String key, boolean isObject) {
         SharedPreferences sp = getSharedPreferences("extract", MODE_PRIVATE);
+        String error = null;
         for (String base : CHANNELS_URLS) {
             try {
                 String txt = new HomeBridge().httpGet(base + file);
                 if (txt != null) {
                     // يتأكد أن الملف صالح قبل حفظه
                     if (isObject) new org.json.JSONObject(txt); else new JSONArray(txt);
-                    sp.edit().putString(key, txt).apply();
+                    sp.edit().putString(key, txt).putInt(key + "_v", appVersion()).apply();
+                    String from = base.contains("jsdelivr") ? "jsDelivr"
+                            : base.contains("/final/") ? "GitHub"
+                            : base.contains("/main/") ? "GitHub main" : "احتياطي قديم";
+                    loadSource.put(key, error == null ? from : from + " — " + error);
                     return txt;
                 }
-            } catch (Throwable ignored) {
+                if (error == null) error = "رد غير ناجح من الخادم";
+            } catch (Throwable t) {
+                // يُعرض خطأ المصدر الأول لأنه الأساسي
+                if (error == null) error = t.getClass().getSimpleName() + ": " + t.getMessage();
             }
         }
+        // المحفوظ من نسخة أقدم للتطبيق قد يكون أقدم من المرفق، فلا يُقدَّم عليه
         String cached = sp.getString(key, null);
-        if (cached != null) return cached;
+        if (cached != null && sp.getInt(key + "_v", 0) == appVersion()) {
+            loadSource.put(key, "نسخة محفوظة — " + error);
+            return cached;
+        }
+        loadSource.put(key, "نسخة مرفقة مع التطبيق — " + error);
         try (java.io.InputStream in = getAssets().open(file)) {
             java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
             byte[] buf = new byte[4096];

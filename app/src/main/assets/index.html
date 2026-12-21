@@ -166,6 +166,7 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 #vdL{font-size:28px;color:#e8d58a;margin-top:22px}
 #vdO{font-size:30px;line-height:1.7;margin-top:28px;height:357px;overflow:hidden}
 #vdB{display:inline-block;margin-top:34px;padding:20px 80px;border-radius:50px;border:5px solid #fff;background:#1d6fb8;font-size:36px;font-weight:700}
+#vdS{position:absolute;top:148px;left:60px;right:60px;text-align:center;font-size:22px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #vdA{position:absolute;bottom:42px;left:0;right:0;text-align:center;font-size:18px;opacity:.75;direction:ltr}
 #dm{position:absolute;top:250px;left:48px;width:1824px;display:flex;flex-wrap:wrap;justify-content:center;direction:rtl}
 .dcard{width:560px;height:210px;margin:0 20px 22px;border-radius:60px;padding:26px 52px;text-align:right;border:5px solid rgba(255,255,255,0);box-shadow:0 18px 50px rgba(0,0,0,.55);display:flex;flex-direction:column;justify-content:center;-webkit-transition:-webkit-transform .15s;transition:transform .15s}
@@ -864,6 +865,7 @@ function vodRender(){
        '<div id="vdL">'+vodEsc(line.join('  •  '))+'</div><div id="vdO">'+vodEsc(m.overview||'لا يوجد وصف.')+'</div><div id="vdB">▶ تشغيل</div></div>';
   }else{
     h+='<div id="vdH">'+vodEsc(VD.head||(VD.kind==='series'?'series':(VD.iptv?'VOD':'تشغيل من رابط')))+'</div>';
+    if(window.__vodSrc&&VD.view==='grid'){h+='<div id="vdS">القائمة: '+vodEsc(window.__vodSrc)+'</div>';}
     if(VD.view==='load'){h+='<div id="vdW">جارٍ تحميل القائمة…</div>';}
     else{
       h+='<div id="vdV"><div id="vdG">';
