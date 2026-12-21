@@ -2,6 +2,7 @@ package com.loai.azanhome;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
@@ -14,6 +15,8 @@ import android.view.SurfaceView;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.SeekBar;
 import android.widget.TextView;
 
 import androidx.media3.common.C;
@@ -136,6 +139,36 @@ public class PlayerActivity extends Activity {
     };
     private final Runnable advance = this::advance;
     private final Runnable start = () -> open(0);
+
+    /** شريط التقدم (الأفلام والمسلسلات فقط). */
+    private static final int BAR_MAX = 1000;
+    private static final long BAR_HIDE_MS = 5000;
+    /** ينتظر توقف الضغط قبل القفز، كي لا يعاد التحميل بعد كل خطوة. */
+    private static final long SCRUB_COMMIT_MS = 700;
+    private LinearLayout bar;
+    private SeekBar seek;
+    private TextView barPosition;
+    private TextView barDuration;
+    /** الموضع المختار ولم يُنفَّذ بعد، أو ‎-1. */
+    private long scrubMs = -1;
+    private long barShownAt = 0;
+    private boolean dragging = false;
+
+    private final Runnable commitScrub = this::commitScrub;
+    private final Runnable barTick = new Runnable() {
+        @Override
+        public void run() {
+            if (bar == null || bar.getVisibility() != View.VISIBLE) return;
+            boolean idle = scrubMs < 0 && !dragging && player != null && player.getPlayWhenReady()
+                    && android.os.SystemClock.uptimeMillis() - barShownAt >= BAR_HIDE_MS;
+            if (idle || !canSeek()) {
+                bar.setVisibility(View.GONE);
+                return;
+            }
+            updateBar();
+            ui.postDelayed(this, 500);
+        }
+    };
     private final Runnable hideStatus = () -> status.setVisibility(View.GONE);
 
     @Override
@@ -172,7 +205,11 @@ public class PlayerActivity extends Activity {
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
         sp.bottomMargin = 60;
         root.addView(status, sp);
-        root.setOnClickListener(v -> toggle());
+        // اللمس: الضغطة الأولى تُظهر الشريط، والتالية توقف أو تكمل
+        root.setOnClickListener(v -> {
+            if (canSeek() && bar.getVisibility() != View.VISIBLE) showBar();
+            else toggle();
+        });
         setContentView(root);
 
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
@@ -189,6 +226,10 @@ public class PlayerActivity extends Activity {
         reextractIfFails = nativeOnly && getIntent().getBooleanExtra(EXTRA_CAN_REEXTRACT, false);
         parseExtraHeaders(getIntent().getStringExtra(EXTRA_HEADERS));
         loadUrls(getIntent().getStringExtra(EXTRA_URLS));
+        if (nativeOnly) {
+            buildBar();
+            sp.bottomMargin = dp(90);
+        }
         if (urls.isEmpty()) {
             fail("لا يوجد رابط لهذه القناة");
             return;
@@ -584,10 +625,105 @@ public class PlayerActivity extends Activity {
         }
     }
 
+    private int dp(int v) {
+        return Math.round(v * getResources().getDisplayMetrics().density);
+    }
+
+    private TextView barText() {
+        TextView t = new TextView(this);
+        t.setTextColor(0xFFFFFFFF);
+        t.setTextSize(18);
+        return t;
+    }
+
+    private void buildBar() {
+        bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        // اليمين تقديم دائماً، حتى لو كانت لغة الجهاز عربية
+        bar.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        bar.setBackgroundColor(0xAA000000);
+        bar.setPadding(dp(24), dp(14), dp(24), dp(14));
+        bar.setClickable(true);
+        barPosition = barText();
+        barDuration = barText();
+        seek = new SeekBar(this);
+        seek.setMax(BAR_MAX);
+        // الريموت يعالَج في dispatchKeyEvent، والشريط للمس والعرض
+        seek.setFocusable(false);
+        seek.setProgressTintList(ColorStateList.valueOf(0xFF4CAF50));
+        seek.setThumbTintList(ColorStateList.valueOf(0xFF4CAF50));
+        seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar b, int progress, boolean fromUser) {
+                if (!fromUser || !canSeek()) return;
+                scrubMs = clampPosition(player.getDuration() * progress / BAR_MAX);
+                barPosition.setText(clock(scrubMs));
+            }
+
+            @Override public void onStartTrackingTouch(SeekBar b) {
+                dragging = true;
+                ui.removeCallbacks(commitScrub);
+            }
+
+            @Override public void onStopTrackingTouch(SeekBar b) {
+                dragging = false;
+                commitScrub();
+                showBar();
+            }
+        });
+        bar.addView(barPosition);
+        bar.addView(seek, new LinearLayout.LayoutParams(0, dp(36), 1));
+        bar.addView(barDuration);
+        bar.setVisibility(View.GONE);
+        root.addView(bar, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM));
+    }
+
+    private boolean canSeek() {
+        return bar != null && !dead && player != null && !player.isCurrentMediaItemLive()
+                && player.getPlaybackState() != Player.STATE_IDLE
+                && player.getDuration() != C.TIME_UNSET && player.getDuration() > 0;
+    }
+
+    private long clampPosition(long ms) {
+        return Math.max(0, Math.min(ms, player.getDuration() - 1000));
+    }
+
+    private void showBar() {
+        if (!canSeek()) return;
+        barShownAt = android.os.SystemClock.uptimeMillis();
+        bar.setVisibility(View.VISIBLE);
+        ui.removeCallbacks(barTick);
+        barTick.run();
+    }
+
+    private void updateBar() {
+        long duration = player.getDuration();
+        long pos = scrubMs >= 0 ? scrubMs : player.getCurrentPosition();
+        barPosition.setText(clock(pos));
+        barDuration.setText(clock(duration));
+        if (!dragging) seek.setProgress((int) (pos * BAR_MAX / duration));
+    }
+
+    private void commitScrub() {
+        ui.removeCallbacks(commitScrub);
+        long target = scrubMs;
+        scrubMs = -1;
+        if (target >= 0 && canSeek()) player.seekTo(target);
+    }
+
     /** تقديم/ترجيع الفيديو (غير الحي) في «تشغيل من رابط»: VOD وseries. */
     private void seekBy(long deltaMs) {
         if (!nativeOnly || dead || player == null || player.isCurrentMediaItemLive()) return;
         if (player.getPlaybackState() == Player.STATE_IDLE) return;
+        if (canSeek()) {
+            scrubMs = clampPosition((scrubMs >= 0 ? scrubMs : player.getCurrentPosition()) + deltaMs);
+            showBar();
+            ui.removeCallbacks(commitScrub);
+            ui.postDelayed(commitScrub, SCRUB_COMMIT_MS);
+            return;
+        }
         long duration = player.getDuration();
         long pos = player.getCurrentPosition() + deltaMs;
         if (pos < 0) pos = 0;
@@ -609,7 +745,19 @@ public class PlayerActivity extends Activity {
         if (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER
                 || k == KeyEvent.KEYCODE_NUMPAD_ENTER || k == KeyEvent.KEYCODE_SPACE
                 || k == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) {
-            if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) toggle();
+            if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) {
+                // أثناء اختيار الدقيقة: «موافق» يقفز إليها فوراً
+                if (scrubMs >= 0) {
+                    commitScrub();
+                } else {
+                    toggle();
+                    showBar();
+                }
+            }
+            return true;
+        }
+        if (nativeOnly && (k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_DPAD_DOWN)) {
+            if (e.getAction() == KeyEvent.ACTION_DOWN) showBar();
             return true;
         }
         if (nativeOnly && (k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_MEDIA_REWIND
@@ -620,7 +768,9 @@ public class PlayerActivity extends Activity {
                 if (e.getRepeatCount() == 0 || now - lastSeekAt >= SEEK_REPEAT_MS) {
                     lastSeekAt = now;
                     boolean back = k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_MEDIA_REWIND;
-                    seekBy(back ? -SEEK_STEP_MS : SEEK_STEP_MS);
+                    // كلما طال الضغط كبرت الخطوة: 10 ثوانٍ ثم 30 ثم دقيقة
+                    long step = SEEK_STEP_MS * (e.getRepeatCount() > 60 ? 6 : e.getRepeatCount() > 20 ? 3 : 1);
+                    seekBy(back ? -step : step);
                 }
             }
             return true;
@@ -686,6 +836,9 @@ public class PlayerActivity extends Activity {
 
     private void releasePlayer() {
         ui.removeCallbacks(stall);
+        ui.removeCallbacks(commitScrub);
+        scrubMs = -1;
+        if (bar != null) bar.setVisibility(View.GONE);
         rememberPosition();
         if (player != null) {
             ExoPlayer p = player;
