@@ -2,6 +2,10 @@ package com.loai.azanhome;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import java.util.Locale;
+import android.os.SystemClock;
+import android.widget.SeekBar;
+import android.content.res.ColorStateList;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -101,8 +105,30 @@ final class MoviesPanel {
     private BaseAdapter adapter;
     private LinearLayout controls;    // أزرار التحكم باللمس أثناء التشغيل
     private TextView playButton;
-    private final Runnable hideControls = () -> {
-        if (controls != null) controls.setVisibility(View.GONE);
+    private LinearLayout buttonRow;
+    private SeekBar seek;
+    private TextView barPosition;
+    private TextView barDuration;
+    private LinearLayout barRow;
+    private boolean dragging = false;
+    private long controlsShownAt = 0;
+    private long lastSeekAt = 0;
+    private static final int BAR_MAX = 1000;
+    private static final long SEEK_REPEAT_MS = 400;
+
+    /** يحدّث الشريط كل نصف ثانية، ويخفيه بعد المهلة إلا أثناء الإيقاف المؤقت أو اختيار الدقيقة. */
+    private final Runnable controlsTick = new Runnable() {
+        @Override
+        public void run() {
+            if (controls == null || controls.getVisibility() != View.VISIBLE) return;
+            if (!dragging && !qp.isScrubbing() && qp.isPlaying()
+                    && SystemClock.uptimeMillis() - controlsShownAt >= CONTROLS_MS) {
+                hideControls();
+                return;
+            }
+            updateControls();
+            rootFrame.postDelayed(this, 500);
+        }
     };
 
     MoviesPanel(Activity activity, Runnable onClose) {
@@ -386,21 +412,6 @@ final class MoviesPanel {
         playerHolder.addView(toggle, new FrameLayout.LayoutParams(
                 dp(44), dp(44), Gravity.LEFT | Gravity.CENTER_VERTICAL));
 
-        if (current >= 0 && "p".equals(lists.get(current)[2])) {
-            TextView episodes = new TextView(activity);
-            episodes.setText("الحلقات");
-            episodes.setTextColor(Color.WHITE);
-            episodes.setTextSize(18);
-            episodes.setPadding(dp(16), dp(8), dp(16), dp(8));
-            episodes.setBackgroundColor(0x99000000);
-            episodes.setOnClickListener(v -> showEpisodes());
-            FrameLayout.LayoutParams epLp = new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                    Gravity.TOP | Gravity.LEFT);
-            epLp.setMargins(dp(12), dp(12), 0, 0);
-            playerHolder.addView(episodes, epLp);
-        }
-
         addControls();
 
         LinearLayout side = new LinearLayout(activity);
@@ -476,23 +487,94 @@ final class MoviesPanel {
 
     /** شريط أسفل الفيديو: تشغيل/إيقاف وتقديم وتأخير، ومع القوائم الحلقة السابقة والتالية. يبقى مخفياً حتى يُلمس الفيديو. */
     private void addControls() {
-        rootFrame.removeCallbacks(hideControls);
+        rootFrame.removeCallbacks(controlsTick);
+        dragging = false;
         controls = new LinearLayout(activity);
+        controls.setOrientation(LinearLayout.VERTICAL);
         controls.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         controls.setVisibility(View.GONE);
+
+        barRow = new LinearLayout(activity);
+        barRow.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        barRow.setGravity(Gravity.CENTER_VERTICAL);
+        barRow.setBackgroundColor(0x99000000);
+        barRow.setPadding(dp(16), dp(8), dp(16), dp(8));
+        barRow.setClickable(true);
+        barPosition = barText();
+        barDuration = barText();
+        seek = new SeekBar(activity);
+        seek.setMax(BAR_MAX);
+        seek.setFocusable(false);   // الريموت يعالَج في handleKey
+        seek.setProgressTintList(ColorStateList.valueOf(ACCENT));
+        seek.setThumbTintList(ColorStateList.valueOf(ACCENT));
+        seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                if (!fromUser) return;
+                qp.scrubTo(qp.duration() * progress / BAR_MAX);
+                barPosition.setText(clock(qp.position()));
+            }
+
+            @Override public void onStartTrackingTouch(SeekBar bar) {
+                dragging = true;
+            }
+
+            @Override public void onStopTrackingTouch(SeekBar bar) {
+                dragging = false;
+                qp.commitScrub();
+                showControls();
+            }
+        });
+        barRow.addView(barPosition);
+        barRow.addView(seek, new LinearLayout.LayoutParams(0, dp(36), 1));
+        barRow.addView(barDuration);
+        controls.addView(barRow, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        buttonRow = new LinearLayout(activity);
+        buttonRow.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rowLp.gravity = Gravity.CENTER_HORIZONTAL;
+        rowLp.topMargin = dp(8);
+        controls.addView(buttonRow, rowLp);
 
         boolean list = current >= 0 && "p".equals(lists.get(current)[2]);
         if (list) controlButton("السابقة", () -> qp.previous());
         controlButton("« 10", () -> qp.seekBy(-1));
         playButton = controlButton("إيقاف", () -> qp.togglePlay());
+        if (list) controlButton("الحلقات", this::showEpisodes);
         controlButton("10 »", () -> qp.seekBy(1));
         if (list) controlButton("التالية", () -> qp.next());
 
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-        lp.setMargins(0, 0, 0, dp(24));
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM);
+        lp.setMargins(dp(24), 0, dp(24), dp(24));
         playerHolder.addView(controls, lp);
+    }
+
+    private TextView barText() {
+        TextView t = new TextView(activity);
+        t.setTextColor(Color.WHITE);
+        t.setTextSize(18);
+        return t;
+    }
+
+    private static String clock(long ms) {
+        long s = Math.max(0, ms) / 1000;
+        long h = s / 3600, m = (s % 3600) / 60, x = s % 60;
+        return h > 0 ? String.format(Locale.US, "%d:%02d:%02d", h, m, x)
+                : String.format(Locale.US, "%d:%02d", m, x);
+    }
+
+    private void updateControls() {
+        playButton.setText(qp.isPlaying() ? "إيقاف" : "تشغيل");
+        long duration = qp.duration();
+        barRow.setVisibility(duration > 0 ? View.VISIBLE : View.GONE);
+        if (duration <= 0) return;
+        barPosition.setText(clock(qp.position()));
+        barDuration.setText(clock(duration));
+        if (!dragging) seek.setProgress((int) (qp.position() * BAR_MAX / duration));
     }
 
     private TextView controlButton(String text, Runnable action) {
@@ -513,25 +595,30 @@ final class MoviesPanel {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.setMargins(dp(5), 0, dp(5), 0);
-        controls.addView(b, lp);
+        buttonRow.addView(b, lp);
         return b;
     }
 
     private void toggleControls() {
         if (controls == null || !playing) return;
         if (controls.getVisibility() == View.VISIBLE) {
-            rootFrame.removeCallbacks(hideControls);
-            hideControls.run();
+            hideControls();
         } else {
             showControls();
         }
     }
 
     private void showControls() {
-        playButton.setText(qp.isPlaying() ? "إيقاف" : "تشغيل");
+        if (controls == null || !playing) return;
+        controlsShownAt = SystemClock.uptimeMillis();
         controls.setVisibility(View.VISIBLE);
-        rootFrame.removeCallbacks(hideControls);
-        rootFrame.postDelayed(hideControls, CONTROLS_MS);
+        rootFrame.removeCallbacks(controlsTick);
+        controlsTick.run();
+    }
+
+    private void hideControls() {
+        rootFrame.removeCallbacks(controlsTick);
+        if (controls != null) controls.setVisibility(View.GONE);
     }
 
     /** خلفية زر بإطار أبيض عند التركيز عليه بالريموت. */
@@ -688,7 +775,11 @@ final class MoviesPanel {
             case KeyEvent.KEYCODE_NUMPAD_ENTER:
             case KeyEvent.KEYCODE_SPACE:
             case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE:
-                if (down) qp.togglePlay();
+                if (down) {
+                    // أثناء اختيار الدقيقة: «موافق» يقفز إليها فوراً
+                    if (qp.isScrubbing()) qp.commitScrub(); else qp.togglePlay();
+                    showControls();
+                }
                 return true;
             case KeyEvent.KEYCODE_MEDIA_PLAY:
                 if (down) qp.play();
@@ -698,11 +789,19 @@ final class MoviesPanel {
                 return true;
             case KeyEvent.KEYCODE_DPAD_LEFT:
             case KeyEvent.KEYCODE_MEDIA_REWIND:
-                if (e.getAction() == KeyEvent.ACTION_DOWN) qp.seekBy(-1);
-                return true;
             case KeyEvent.KEYCODE_DPAD_RIGHT:
             case KeyEvent.KEYCODE_MEDIA_FAST_FORWARD:
-                if (e.getAction() == KeyEvent.ACTION_DOWN) qp.seekBy(1);
+                if (e.getAction() == KeyEvent.ACTION_DOWN) {
+                    long now = SystemClock.uptimeMillis();
+                    if (e.getRepeatCount() == 0 || now - lastSeekAt >= SEEK_REPEAT_MS) {
+                        lastSeekAt = now;
+                        // كلما طال الضغط كبرت الخطوة: 10 ثوانٍ ثم 30 ثم دقيقة
+                        int steps = e.getRepeatCount() > 60 ? 6 : e.getRepeatCount() > 20 ? 3 : 1;
+                        boolean back = k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_MEDIA_REWIND;
+                        qp.seekBy(back ? -steps : steps);
+                        showControls();
+                    }
+                }
                 return true;
             case KeyEvent.KEYCODE_MEDIA_PREVIOUS:
                 if (down) qp.previous();
@@ -748,7 +847,7 @@ final class MoviesPanel {
     void destroy() {
         if (destroyed) return;
         destroyed = true;
-        rootFrame.removeCallbacks(hideControls);
+        rootFrame.removeCallbacks(controlsTick);
         if (dialog != null) dialog.dismiss();
         if (qp.view().getParent() != null) ((ViewGroup) qp.view().getParent()).removeView(qp.view());
         qp.destroy();

@@ -62,6 +62,11 @@ final class NativeQueuePlayer {
     private ExoPlayer player;
     private LoudnessEnhancer booster;
     private Runnable pendingPrefetch;
+    /** ينتظر توقف الضغط قبل القفز، كي لا يعاد التحميل بعد كل خطوة. */
+    private static final long SCRUB_COMMIT_MS = 700;
+    /** الموضع المختار ولم يُنفَّذ بعد، أو ‎-1. */
+    private long scrubMs = -1;
+    private final Runnable scrubCommit = this::commitScrub;
     private final Runnable hideInfo = new Runnable() {
         @Override
         public void run() {
@@ -174,6 +179,7 @@ final class NativeQueuePlayer {
     }
 
     private void load(final boolean fresh) {
+        cancelScrub();
         final int g = ++gen;
         final int i = index;
         final YoutubeSource.Episode ep = items.get(i);
@@ -392,12 +398,51 @@ final class NativeQueuePlayer {
         if (player != null && !held) player.setPlayWhenReady(false);
     }
 
-    void seekBy(int direction) {
+    /** تقديم (+) أو ترجيع (-) بعدد من خطوات الـ10 ثوانٍ. */
+    void seekBy(int steps) {
         if (player == null || held) return;
-        long pos = Math.max(0, player.getCurrentPosition() + direction * SEEK_MS);
-        long dur = player.getDuration();
-        if (dur > 0) pos = Math.min(pos, Math.max(0, dur - 1000));
-        player.seekTo(pos);
+        long pos = position() + steps * SEEK_MS;
+        if (duration() <= 0) {
+            player.seekTo(Math.max(0, pos));   // المدة غير معروفة بعد
+            return;
+        }
+        scrubTo(pos);
+        ui.postDelayed(scrubCommit, SCRUB_COMMIT_MS);
+    }
+
+    /** يختار موضعاً دون القفز إليه، حتى commitScrub. */
+    void scrubTo(long ms) {
+        if (player == null || held || duration() <= 0) return;
+        ui.removeCallbacks(scrubCommit);
+        scrubMs = Math.max(0, Math.min(ms, duration() - 1000));
+    }
+
+    boolean isScrubbing() {
+        return scrubMs >= 0;
+    }
+
+    void commitScrub() {
+        ui.removeCallbacks(scrubCommit);
+        long target = scrubMs;
+        scrubMs = -1;
+        if (target >= 0 && player != null) player.seekTo(target);
+    }
+
+    private void cancelScrub() {
+        ui.removeCallbacks(scrubCommit);
+        scrubMs = -1;
+    }
+
+    /** الموضع المعروض: المختار إن وُجد، وإلا موضع التشغيل. */
+    long position() {
+        if (scrubMs >= 0) return scrubMs;
+        return player == null ? 0 : player.getCurrentPosition();
+    }
+
+    /** مدة الفيديو، أو 0 إن كانت غير معروفة أو كان بثاً مباشراً. */
+    long duration() {
+        if (player == null || player.isCurrentMediaItemLive()) return 0;
+        return Math.max(0, player.getDuration());
     }
 
     int count() {
@@ -422,6 +467,7 @@ final class NativeQueuePlayer {
     /** بداية الأذان: يتوقف الفيديو في مكانه ويُكمل بعد انتهائه إن كان يعمل. */
     void hold() {
         if (held || destroyed) return;
+        commitScrub();   // يُكمل بعد الأذان من الدقيقة المختارة
         held = true;
         wasPlaying = player == null || player.getPlayWhenReady();
         if (player != null) player.setPlayWhenReady(false);
@@ -453,6 +499,7 @@ final class NativeQueuePlayer {
     /** يوقف التشغيل ويفرغ القائمة (عند الرجوع لقائمة القوائم). */
     void stop() {
         gen++;
+        cancelScrub();
         stopPlayback();
         items.clear();
         index = -1;
