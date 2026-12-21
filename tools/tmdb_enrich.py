@@ -18,6 +18,26 @@ SETS = [
 ]
 
 
+# أفلام لا يوفر TMDB لها وصفاً عربياً: نصوصها هنا كي لا يمحوها التحديث التالي.
+ARABIC_OVERRIDES = {
+    1796104: {  # Omega
+        "title": "أوميغا",
+        "overview": (
+            "بعد نجاتها من تسونامي كارثي، تُنفى ريفن إلى جزيرة سجن نائية "
+            "تسكنها مخلوقات عملاقة تُعرف باسم أوميغا. وعندما يظهر تهديد جديد، "
+            "يتعين عليها منع تكرار ما حدث، حتى لو كلّفها ذلك حريتها."
+        ),
+    },
+    1459276: {  # Relentless
+        "title": "بلا هوادة",
+        "overview": (
+            "يقتحم رجل بلا مأوى منزل رجل ثري من علية القوم ويستهدفه. "
+            "لكن كشف دافعه الحقيقي سيتطلب قدراً جنونياً من الوحشية."
+        ),
+    },
+}
+
+
 def fetch(key, kind, ident, language):
     query = {"language": language}
     headers = {"Accept": "application/json"}
@@ -87,14 +107,8 @@ def process(key, list_name, meta_name, default_kind, only_ids=None):
         name = "%s:%d" % (kind, ident)
         try:
             meta[name] = describe(key, kind, ident)
-            # TMDB has no Arabic localization for Omega; keep its app metadata Arabic.
-            if kind == "movie" and ident == 1796104:
-                meta[name]["title"] = "أوميغا"
-                meta[name]["overview"] = (
-                    "بعد نجاتها من تسونامي كارثي، تُنفى ريفن إلى جزيرة سجن نائية "
-                    "تسكنها مخلوقات عملاقة تُعرف باسم أوميغا. وعندما يظهر تهديد جديد، "
-                    "يتعين عليها منع تكرار ما حدث، حتى لو كلّفها ذلك حريتها."
-                )
+            if kind == "movie":
+                meta[name].update(ARABIC_OVERRIDES.get(ident, {}))
         except Exception as e:  # عنصر واحد معطوب لا يوقف البقية
             failed += 1
             print("::warning::تعذّر جلب %s: %s" % (name, e))
