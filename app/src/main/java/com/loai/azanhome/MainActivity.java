@@ -20,6 +20,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.util.Log;
 import android.provider.Settings;
 import android.view.KeyEvent;
 import android.view.View;
@@ -57,6 +58,11 @@ public class MainActivity extends Activity {
     private MoviesPanel movies;      // أفلام ومسلسلات (يوتيوب)، فوق الصفحة
     private boolean adhanActive = false;
     private static final int REQ_PLAYER = 10;
+    private static final int REQ_EXTERNAL = 12;
+    /** نية المشغّل الخارجي المفتوح الآن، أو null. */
+    private Intent externalNow;
+    /** قناة قطعها الأذان في المشغّل الخارجي، تُعاد بعده. */
+    private Intent externalPending;
     private static final int REQ_HOME_ROLE = 11;
     private boolean playerOpen = false;
     private long roleAskedAt = 0;
@@ -220,6 +226,7 @@ public class MainActivity extends Activity {
                 adhanActive = true;
                 adhanConfirmed = true;
                 adhanHandledAt = System.currentTimeMillis();
+                closeExternal();
                 if (movies != null) {
                     movies.hold();
                     pageFocus(true);
@@ -288,10 +295,26 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** يفتح القناة في MX أو VLC. يعيد false إن لم يكن مثبتاً، فتُشغَّل بالمدمج. */
+        @JavascriptInterface
+        public boolean playExternal(final String player, final String title, final String url,
+                final String headersJson) {
+            final Intent i = ExternalPlayer.intent(MainActivity.this, player, title, url,
+                    headersJson);
+            if (i == null) {
+                runOnUiThread(() -> toast(ExternalPlayer.name(player)
+                        + " غير مثبت، التشغيل بالمشغّل المدمج"));
+                return false;
+            }
+            runOnUiThread(() -> openExternal(i));
+            return true;
+        }
+
         /** يغلق المشغّل (مثلاً عند الأذان). */
         @JavascriptInterface
         public void stopVideo() {
             runOnUiThread(() -> {
+                if (adhanActive) closeExternal();
                 if (!playerOpen) return;
                 if (playingNow != null) {
                     pending = playingNow;
@@ -401,6 +424,7 @@ public class MainActivity extends Activity {
     private void fireAdhan(String key) {
         adhanActive = true;
         adhanConfirmed = false;
+        closeExternal();
         if (playerOpen) {
             if (playingNow != null) {
                 pending = playingNow;
@@ -1118,8 +1142,42 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void openExternal(Intent i) {
+        if (externalNow != null || playerOpen) return;
+        if (adhanActive) {
+            externalPending = i;
+            return;
+        }
+        try {
+            startActivityForResult(i, REQ_EXTERNAL);
+            externalNow = i;
+        } catch (Exception e) {
+            toast("تعذّر فتح المشغّل الخارجي");
+        }
+    }
+
+    /** عند الأذان: يغلق المشغّل الخارجي ويعيد التطبيق إلى الواجهة. */
+    private void closeExternal() {
+        if (externalNow == null) return;
+        externalPending = externalNow;
+        externalNow = null;
+        try {
+            finishActivity(REQ_EXTERNAL);
+            startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                    | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+        } catch (Exception e) {
+            Log.w("AzanHome", "close external player", e);
+        }
+    }
+
     /** يعيد فتح القناة أو الفيلم الذي أغلقه الأذان. */
     private void resumePending() {
+        if (externalPending != null && !adhanActive) {
+            Intent again = externalPending;
+            externalPending = null;
+            openExternal(again);
+            return;
+        }
         if (pending == null || adhanActive) return;
         // المشغّل السابق لم يُغلق بعد: تُعاد المحاولة من onResume
         if (playerOpen) return;
@@ -1247,6 +1305,8 @@ public class MainActivity extends Activity {
             web.onResume();
         }
         if (movies != null) movies.onResume();
+        // رجعنا إلى التطبيق: المشغّل الخارجي أُغلق أو تُرك
+        externalNow = null;
         // العودة من المشغّل. لا نعتمد على onActivityResult: لا يصل دائماً إن ماتت العملية
         if (playerOpen) {
             playerOpen = false;

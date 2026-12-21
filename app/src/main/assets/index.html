@@ -1090,8 +1090,12 @@ function vSavePos(){
 /* مشغّلان للبث المباشر: المدمج (ExoPlayer) و WebView. web: true يفرض WebView و false يفرض المدمج، وبدونها حسب الإعدادات */
 var nvTile=null;
 function openNative(t,web){
-  if(web===true||(web!==false&&(S.player==='web'||webChs().indexOf(t.t)>-1)))return false;
+  if(web===true||(web!==false&&(S.player==='web'||(S.player!=='mx'&&S.player!=='vlc'&&webChs().indexOf(t.t)>-1))))return false;
   if(!t.live||!window.HomeBridge||!window.HomeBridge.playLive||!/^https?:/i.test(t.file))return false;
+  /* مشغّل خارجي (MX أو VLC). web===false يعني طلب المدمج صراحةً. وإن لم يكن مثبتاً تعمل بالمدمج */
+  if(web!==false&&(S.player==='mx'||S.player==='vlc')&&window.HomeBridge.playExternal){
+    try{if(window.HomeBridge.playExternal(S.player,t.t,t.file,JSON.stringify(window.__lastChannelHeaders||{})))return true;}catch(e){}
+  }
   try{window.HomeBridge.playLive(t.t,JSON.stringify([t.file].concat(t.alt||[])));}catch(e){return false;}
   nvTile=t;vRet=0;
   return true;
@@ -1182,7 +1186,7 @@ var SROWS=[
  {l:'صوت الأذان',v:function(){return S.sound?'مفعّل':'متوقف';},ch:function(){S.sound=S.sound?0:1;paintBell();}},
  {l:'الخلفية',v:function(){return bgName(S.bg);},ch:function(d){var a=bgIds(),i=a.indexOf(S.bg);if(i<0)i=0;S.bg=a[(i+d+a.length)%a.length];showScene(S.bg==='auto'?scenes[curScene].id:S.bg);}},
  {l:'لغة التحية والتاريخ',v:function(){return S.lang==='en'?'English':'العربية';},ch:function(){S.lang=S.lang==='en'?'ar':'en';dayKey='';paintHome();}},
- {l:'مشغّل القنوات',v:function(){return S.player==='web'?'WebView':'المدمج';},ch:function(){S.player=S.player==='web'?'exo':'web';}},
+ {l:'مشغّل القنوات',v:function(){return {web:'WebView',mx:'MX Player',vlc:'VLC'}[S.player]||'المدمج';},ch:function(d){var a=['exo','web','mx','vlc'],i=a.indexOf(S.player);if(i<0)i=0;S.player=a[(i+d+a.length)%a.length];}},
  {l:'تعديل التاريخ الهجري',v:function(){return S.hj>0?'+'+S.hj+' يوم':(S.hj<0?S.hj+' يوم':'بدون تعديل');},ch:function(d){S.hj=Math.max(-2,Math.min(2,S.hj+d));dayKey='';}},
  {l:'اللانشر الرئيسي',v:function(){return hb('isDefaultLauncher')?'مفعّل ✓':'اضغط موافق للتعيين';},ch:function(){hb('setAsLauncher');},act:1},
  {l:'التشغيل عند الإقلاع',v:function(){return hb('canStartOnBoot')?'مسموح ✓':'اضغط موافق للسماح';},ch:function(){hb('allowStartOnBoot');},act:1},
