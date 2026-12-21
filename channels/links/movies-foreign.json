@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T17:49:43Z",
-  "total": 39,
+  "updated_at": "2026-12-21T20:53:46Z",
+  "total": 41,
   "items": {
     "movie_10378": {
       "key": "movie_10378",
@@ -430,6 +430,28 @@
       "format": "mp4",
       "referer": "https://mp4plus.cyou/",
       "updated_at": "2026-12-21T17:47:55Z"
+    },
+    "movie_1796104": {
+      "key": "movie_1796104",
+      "type": "movie",
+      "tmdb": 1796104,
+      "title": "Omega",
+      "page_url": "https://laroza1.monster/play.php?vid=9ecc601e5",
+      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00030/alwfmnc9fpbf_n/index-v1-a1.m3u8?t=7D_ht-l-3XNGib4FUsmQK8NndJ76sf8bdoXFjUviiTQ&s=1797886379&e=7200&v=1595821&i=0.0&sp=350",
+      "format": "m3u8",
+      "referer": "https://mp5.okhd.site/",
+      "updated_at": "2026-12-21T20:53:20Z"
+    },
+    "movie_1459276": {
+      "key": "movie_1459276",
+      "type": "movie",
+      "tmdb": 1459276,
+      "title": "Relentless",
+      "page_url": "https://laroza1.monster/play.php?vid=88db7cefb",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00030/qbgx4dqb5u4i_n/index-v1-a1.m3u8?t=XmjP95X0fe3k4i_vz70CuMXn4WYrKOHQGVxxGYNCcQc&s=1797886405&e=7200&v=1596774&i=0.0&sp=350",
+      "format": "m3u8",
+      "referer": "https://mp5.okhd.site/",
+      "updated_at": "2026-12-21T20:53:46Z"
     }
   }
 }
