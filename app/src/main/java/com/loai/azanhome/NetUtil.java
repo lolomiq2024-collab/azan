@@ -27,6 +27,8 @@ final class NetUtil {
     private static final String TAG = "AzanNet";
     private static OkHttpClient strict;
     private static OkHttpClient lenient;
+    /** طبقة TLS المستخدمة فعلاً، تظهر في رسالة فشل القناة. */
+    static volatile String tls = "-";
 
     private NetUtil() { }
 
@@ -51,9 +53,11 @@ final class NetUtil {
                         ConnectionSpec.CLEARTEXT));
         try {
             useTls(b, trustAll, Conscrypt.newProvider());
+            tls = "Conscrypt";
             Log.i(TAG, "TLS: Conscrypt");
         } catch (Throwable t) {
             // تعذّر تحميل Conscrypt: نرجع إلى طبقة TLS الخاصة بالنظام
+            tls = "النظام (" + t.getClass().getSimpleName() + ")";
             Log.w(TAG, "TLS: system (Conscrypt failed)", t);
             if (trustAll) {
                 try {

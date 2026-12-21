@@ -594,7 +594,7 @@ public class PlayerActivity extends Activity {
         } else if (nativeOnly) {
             fail("تعذّر التشغيل: " + lastError + "\nاضغط «موافق» لإعادة المحاولة");
         } else {
-            useWeb(lastError);   // فشلت كل الروابط: جرّب مشغّل WebView
+            useWeb(lastError + " | TLS: " + NetUtil.tls);   // فشلت كل الروابط: جرّب مشغّل WebView
         }
     }
 
