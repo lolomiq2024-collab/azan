@@ -32,8 +32,16 @@ def read_json(path: Path):
 def ids_for_tile(tile: str) -> list[str]:
     kind, section, source, _ = TILES[tile]
     section_file = CHANNELS / ("series_sections.json" if kind == "series" else "vod_sections.json")
-    mapping = read_json(section_file).get("items", {})
-    return [str(tmdb) for tmdb, value in mapping.items() if str(value) == section]
+    data = read_json(section_file)
+    mapping = {str(k): str(v) for k, v in data.get("items", {}).items()}
+    # الفيلم غير المسجَّل في الأقسام يظهر في التطبيق ضمن القسم الافتراضي،
+    # فيجب أن يُستخرج رابطه مع تلك البلاطة.
+    if kind == "movies":
+        default = str(data.get("default") or "foreign")
+        for item in read_json(CHANNELS / source) or []:
+            mapping.setdefault(str(item.get("tmdb") or ""), default)
+        mapping.pop("", None)
+    return [tmdb for tmdb, value in mapping.items() if value == section]
 
 
 def main():
