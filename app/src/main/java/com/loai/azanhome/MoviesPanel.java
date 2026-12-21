@@ -2,6 +2,7 @@ package com.loai.azanhome;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import java.util.List;
 import java.util.Locale;
 import android.os.SystemClock;
 import android.widget.SeekBar;
@@ -111,6 +112,13 @@ final class MoviesPanel {
     private TextView barDuration;
     private LinearLayout barRow;
     private boolean dragging = false;
+    /** أزرار الشريط بترتيبها من اليسار. */
+    private final List<TextView> buttons = new ArrayList<>();
+    /** العنصر المحدد بالريموت: رقم الزر، أو BAR لشريط التقدم. */
+    private static final int BAR = -1;
+    private int selected = BAR;
+    /** ضُغط «موافق» على زر وننتظر رفعه، كي لا يصل الرفع إلى النافذة المنبثقة. */
+    private boolean okPending = false;
     private long controlsShownAt = 0;
     private long lastSeekAt = 0;
     private static final int BAR_MAX = 1000;
@@ -489,6 +497,9 @@ final class MoviesPanel {
     private void addControls() {
         rootFrame.removeCallbacks(controlsTick);
         dragging = false;
+        okPending = false;
+        selected = BAR;
+        buttons.clear();
         controls = new LinearLayout(activity);
         controls.setOrientation(LinearLayout.VERTICAL);
         controls.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
@@ -596,6 +607,7 @@ final class MoviesPanel {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.setMargins(dp(5), 0, dp(5), 0);
         buttonRow.addView(b, lp);
+        buttons.add(b);
         return b;
     }
 
@@ -605,6 +617,7 @@ final class MoviesPanel {
             hideControls();
         } else {
             showControls();
+            select(BAR);
         }
     }
 
@@ -618,7 +631,31 @@ final class MoviesPanel {
 
     private void hideControls() {
         rootFrame.removeCallbacks(controlsTick);
+        okPending = false;
         if (controls != null) controls.setVisibility(View.GONE);
+    }
+
+    private boolean controlsVisible() {
+        return controls != null && controls.getVisibility() == View.VISIBLE;
+    }
+
+    /** يحدد زراً (أو شريط التقدم) بإطار ظاهر. */
+    private void select(int index) {
+        selected = index;
+        if (index == BAR && qp.duration() <= 0) selected = playIndex();
+        barRow.setBackground(frame(selected == BAR));
+        for (int i = 0; i < buttons.size(); i++) buttons.get(i).setBackground(frame(i == selected));
+    }
+
+    private int playIndex() {
+        return Math.max(0, buttons.indexOf(playButton));
+    }
+
+    private GradientDrawable frame(boolean on) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(on ? 0xDD333333 : 0x99000000);
+        if (on) d.setStroke(dp(3), Color.WHITE);
+        return d;
     }
 
     /** خلفية زر بإطار أبيض عند التركيز عليه بالريموت. */
@@ -752,33 +789,62 @@ final class MoviesPanel {
     // ---------- الريموت ----------
 
     void back() {
-        if (playing) {
+        if (playing && controlsVisible()) {
+            hideControls();   // الرجوع يخفي الأزرار أولاً
+        } else if (playing) {
             goHome();
         } else {
             close();
         }
     }
 
-    /** أثناء التشغيل: موافق = تشغيل/إيقاف، ◄► = تقديم وتأخير، ▲ أو القائمة = الحلقات، ▼ = التالية. */
+    /**
+     * أثناء التشغيل، كالتلفزيونات:
+     * ▲▼ تنقل بين شريط التقدم والأزرار، و◄► تنقل بين الأزرار أو تقدّم وتأخّر على الشريط،
+     * و«موافق» يضغط الزر المحدد. والأزرار مخفية: ◄► تقديم وتأخير، وموافق = تشغيل/إيقاف.
+     */
     boolean handleKey(KeyEvent e) {
         int k = e.getKeyCode();
         if (!playing) return moveInRow(e, k);
-        if (k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_MENU) {
-            // عند رفع الزر، كي لا يصل الحدث إلى النافذة المنبثقة
-            if (e.getAction() == KeyEvent.ACTION_UP) showEpisodes();
-            return true;
-        }
-        boolean down = e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0;
+        boolean press = e.getAction() == KeyEvent.ACTION_DOWN;
+        boolean down = press && e.getRepeatCount() == 0;
         switch (k) {
+            case KeyEvent.KEYCODE_MENU:
+                // عند رفع الزر، كي لا يصل الحدث إلى النافذة المنبثقة
+                if (e.getAction() == KeyEvent.ACTION_UP) showEpisodes();
+                return true;
+            case KeyEvent.KEYCODE_DPAD_UP:
+            case KeyEvent.KEYCODE_DPAD_DOWN:
+                if (down) {
+                    boolean visible = controlsVisible();
+                    showControls();
+                    if (!visible) select(playIndex());
+                    else if (k == KeyEvent.KEYCODE_DPAD_UP) select(BAR);
+                    else if (selected == BAR) select(playIndex());
+                }
+                return true;
             case KeyEvent.KEYCODE_DPAD_CENTER:
             case KeyEvent.KEYCODE_ENTER:
             case KeyEvent.KEYCODE_NUMPAD_ENTER:
+                if (controlsVisible() && selected != BAR) {
+                    if (down) {
+                        okPending = true;
+                        showControls();
+                    } else if (!press && okPending) {
+                        okPending = false;
+                        buttons.get(selected).performClick();
+                    }
+                    return true;
+                }
+                // fall through
             case KeyEvent.KEYCODE_SPACE:
             case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE:
                 if (down) {
+                    boolean visible = controlsVisible();
                     // أثناء اختيار الدقيقة: «موافق» يقفز إليها فوراً
                     if (qp.isScrubbing()) qp.commitScrub(); else qp.togglePlay();
                     showControls();
+                    if (!visible) select(playIndex());
                 }
                 return true;
             case KeyEvent.KEYCODE_MEDIA_PLAY:
@@ -788,10 +854,19 @@ final class MoviesPanel {
                 if (down) qp.pause();
                 return true;
             case KeyEvent.KEYCODE_DPAD_LEFT:
-            case KeyEvent.KEYCODE_MEDIA_REWIND:
             case KeyEvent.KEYCODE_DPAD_RIGHT:
+                if (controlsVisible() && selected != BAR) {
+                    if (press) {
+                        int next = selected + (k == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1);
+                        showControls();
+                        select(Math.max(0, Math.min(buttons.size() - 1, next)));
+                    }
+                    return true;
+                }
+                // fall through
+            case KeyEvent.KEYCODE_MEDIA_REWIND:
             case KeyEvent.KEYCODE_MEDIA_FAST_FORWARD:
-                if (e.getAction() == KeyEvent.ACTION_DOWN) {
+                if (press) {
                     long now = SystemClock.uptimeMillis();
                     if (e.getRepeatCount() == 0 || now - lastSeekAt >= SEEK_REPEAT_MS) {
                         lastSeekAt = now;
@@ -800,13 +875,13 @@ final class MoviesPanel {
                         boolean back = k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_MEDIA_REWIND;
                         qp.seekBy(back ? -steps : steps);
                         showControls();
+                        select(BAR);
                     }
                 }
                 return true;
             case KeyEvent.KEYCODE_MEDIA_PREVIOUS:
                 if (down) qp.previous();
                 return true;
-            case KeyEvent.KEYCODE_DPAD_DOWN:
             case KeyEvent.KEYCODE_MEDIA_NEXT:
                 if (down) qp.next();
                 return true;
