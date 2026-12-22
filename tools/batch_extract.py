@@ -36,6 +36,14 @@ except ImportError:
         try_play,
     )
 
+try:
+    from tools.http_extractor import extract_http
+except ImportError:
+    try:
+        from http_extractor import extract_http
+    except ImportError:
+        extract_http = None
+
 STEALTH_JS = "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});"
 
 
@@ -220,6 +228,8 @@ def adaptive_safety_seconds(entry: dict, fallback: float) -> float:
 def pick_best_stream(videos: list[dict]) -> dict | None:
     if not videos:
         return None
+    if len(videos) == 1:
+        return videos[0]
     # قد يسبق إعلان VAST الحلقة الكاملة في طلبات الشبكة. مدة قائمة HLS
     # أكثر موثوقية من ترتيب الطلب أو كلمات مثل master و 1080.
     measured = []
@@ -576,6 +586,8 @@ def main():
         help="مدة صلاحية افتراضية للروابط المؤقتة التي لا تحمل وقت انتهاء صريحاً",
     )
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--no-http", action="store_true", help="تعطيل الاستخراج الأولي بـ HTTP فقط واستخدام المتصفح مباشرة")
+    parser.add_argument("--http-timeout", type=int, default=15, help="مهلة طلبات HTTP بالثواني")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--adaptive-safety", action="store_true", help="اختيار هامش التجديد من مدة كل رابط")
     parser.add_argument("--tmdb", default="", help="رقم TMDB واحد أو عدة أرقام مفصولة بفواصل")
@@ -688,11 +700,59 @@ def main():
         f"دائم ميت={stats['permanent_dead']}",
         flush=True,
     )
-    print(f"عدد الصفحات التي تحتاج المتصفح: {len(pending_browser_tasks)}", flush=True)
+    print(f"عدد الصفحات المطلوب تحديثها: {len(pending_browser_tasks)}", flush=True)
     if args.limit and args.limit > 0:
         pending_browser_tasks = pending_browser_tasks[: args.limit]
         print(f"سيتم تنفيذ هذه الدفعة حتى {len(pending_browser_tasks)} صفحة كحد أقصى.", flush=True)
 
+    # المرحلة الأولى: استخراج سريع بـ HTTP فقط بدون تشغيل Chromium
+    if pending_browser_tasks and not args.no_http and extract_http is not None:
+        http_ok = 0
+        fallback_tasks: list[dict] = []
+        total_http = len(pending_browser_tasks)
+        print(f"بدء الاستخراج السريع عبر HTTP فقط ({total_http} صفحة)...", flush=True)
+        for idx, task in enumerate(pending_browser_tasks, start=1):
+            if max_seconds and (time.monotonic() - start_monotonic) >= max_seconds:
+                print(
+                    f"\n[!] تم بلوغ الحد الزمني الآمن ({args.max_minutes} دقيقة)؛ سيتم حفظ التقدم الحالي والخروج بأمان.",
+                    flush=True,
+                )
+                fallback_tasks = []
+                break
+            key = task["key"]
+            try:
+                videos = extract_http(task["page_url"], timeout=max(args.http_timeout, 5))
+            except Exception as exc:
+                print(f"    [!] خطأ HTTP لـ {key}: {str(exc)[:100]}", flush=True)
+                videos = []
+            best = pick_best_stream(videos)
+            if best:
+                http_ok += 1
+                print(f"[HTTP {idx}/{total_http}] [+] {key} ({best['format']}): {best['url'][:80]}...", flush=True)
+                results[key] = {
+                    **task,
+                    "direct_url": best["url"],
+                    "format": best["format"],
+                    "referer": best.get("referer", task["page_url"]),
+                    "extractor": "http",
+                    "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                }
+                if http_ok % 10 == 0:
+                    save_output_file(args.output, results)
+                if args.push_every and http_ok % args.push_every == 0:
+                    save_output_file(args.output, results)
+                    git_publish(args.output, f"Update {os.path.basename(args.output)} HTTP ({http_ok}/{total_http})")
+            else:
+                print(f"[HTTP {idx}/{total_http}] [-] {key} -> سيتحول إلى المتصفح الاحتياطي", flush=True)
+                fallback_tasks.append(task)
+        save_output_file(args.output, results)
+        print(
+            f"نتيجة HTTP فقط: نجح={http_ok} | يحتاج متصفح احتياطي={len(fallback_tasks)}",
+            flush=True,
+        )
+        pending_browser_tasks = fallback_tasks
+
+    # المرحلة الثانية (اختيارية/احتياطية): تشغيل Chromium فقط للعناصر التي فشل HTTP فيها
     if pending_browser_tasks and not args.no_browser:
         nav_ms = max(args.page_timeout, 5) * 1000
         with sync_playwright() as p:
@@ -709,7 +769,7 @@ def main():
                     break
 
                 key = task["key"]
-                print(f"[{idx}/{len(pending_browser_tasks)}] استخراج: {key} -> {task['title']}", flush=True)
+                print(f"[{idx}/{len(pending_browser_tasks)}] استخراج (متصفح): {key} -> {task['title']}", flush=True)
                 videos = extract_with_shared_browser(
                     context,
                     task["page_url"],
@@ -724,6 +784,7 @@ def main():
                         "direct_url": best["url"],
                         "format": best["format"],
                         "referer": best.get("referer", task["page_url"]),
+                        "extractor": "browser",
                         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                     }
                 else:
