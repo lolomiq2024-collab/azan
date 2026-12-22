@@ -34,6 +34,10 @@ SOURCE_SRC_RE = re.compile(
     r"""<source[^>]+src=["']([^"']+)["']""",
     re.IGNORECASE,
 )
+MEDIA_HREF_RE = re.compile(
+    rf"""<a[^>]+href=["']([^"']+\.(?:{EXT_PART})(?:\?[^"']*)?)["']""",
+    re.IGNORECASE,
+)
 IFRAME_SRC_RE = re.compile(
     r"""<iframe[^>]+src=["']([^"']+)["']""",
     re.IGNORECASE,
@@ -257,6 +261,17 @@ def _collect_videos(html: str, referer: str, source: str, out: dict[str, dict]) 
                 }
         for src in SOURCE_SRC_RE.findall(text):
             full = normalize_url(urllib.parse.urljoin(referer, clean_text(src)))
+            if not full or not full.startswith(("http://", "https://")) or is_ad_or_junk_url(full):
+                continue
+            if VIDEO_RE.search(full) and full not in out:
+                out[full] = {
+                    "url": full,
+                    "format": detect_format(full),
+                    "referer": referer,
+                    "source": source,
+                }
+        for href in MEDIA_HREF_RE.findall(text):
+            full = normalize_url(urllib.parse.urljoin(referer, clean_text(href)))
             if not full or not full.startswith(("http://", "https://")) or is_ad_or_junk_url(full):
                 continue
             if VIDEO_RE.search(full) and full not in out:

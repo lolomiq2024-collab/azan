@@ -17,6 +17,10 @@ const VIDEO_RE = new RegExp(
   "gi"
 );
 const SOURCE_SRC_RE = /<source[^>]+src=["']([^"']+)["']/gi;
+const MEDIA_HREF_RE = new RegExp(
+  `<a[^>]+href=["']([^"']+\\.(?:${EXT_PART})(?:\\?[^"']*)?)["']`,
+  "gi"
+);
 const IFRAME_SRC_RE = /<iframe[^>]+src=["']([^"']+)["']/gi;
 const META_REFRESH_RE =
   /<meta[^>]+http-equiv=["']?refresh["']?[^>]+content=["']?\d+\s*;\s*url=([^"'>\s]+)/i;
@@ -170,32 +174,44 @@ function unpackDeanEdwards(html) {
   return results;
 }
 
-async function fetchHtml(url, referer = "", timeoutMs = 12000) {
-  const norm = normalizeUrl(url);
-  if (!norm) return { status: 0, url: "", html: "" };
-  const headers = {
+async function fetchHtml(url, referer = "", timeoutMs = 12000, maxRedirects = 5) {
+  let curUrl = normalizeUrl(url);
+  if (!curUrl) return { status: 0, url: "", html: "" };
+  const baseHeaders = {
     "User-Agent": USER_AGENT,
     Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
   };
-  if (referer) {
-    const refNorm = normalizeUrl(referer);
-    if (refNorm) headers.Referer = refNorm;
-  }
+  let curRef = referer ? normalizeUrl(referer) : "";
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const resp = await fetch(norm, {
-      headers,
-      redirect: "follow",
-      signal: controller.signal,
-    });
-    const finalUrl = normalizeUrl(resp.url || norm);
-    if (!finalUrl) return { status: 0, url: "", html: "" };
-    const html = await resp.text();
-    return { status: resp.status, url: finalUrl, html: html.slice(0, 1_500_000) };
+    for (let hop = 0; hop <= maxRedirects; hop++) {
+      const headers = curRef ? { ...baseHeaders, Referer: curRef } : baseHeaders;
+      const resp = await fetch(curUrl, {
+        headers,
+        redirect: "manual",
+        signal: controller.signal,
+      });
+      if (resp.status >= 300 && resp.status < 400) {
+        const loc = resp.headers.get("Location");
+        if (!loc) return { status: resp.status, url: curUrl, html: "" };
+        let nextUrl = "";
+        try {
+          nextUrl = normalizeUrl(new URL(loc, curUrl).toString());
+        } catch {
+          return { status: 0, url: "", html: "" };
+        }
+        if (!nextUrl) return { status: 0, url: "", html: "" };
+        curUrl = nextUrl;
+        continue;
+      }
+      const html = await resp.text();
+      return { status: resp.status, url: curUrl, html: html.slice(0, 1_500_000) };
+    }
+    return { status: 0, url: curUrl, html: "" };
   } catch {
-    return { status: 0, url: norm, html: "" };
+    return { status: 0, url: curUrl, html: "" };
   } finally {
     clearTimeout(timer);
   }
@@ -251,6 +267,20 @@ function collectVideos(html, referer, source, map) {
         }
       } catch {
         // ignore invalid src
+      }
+    }
+    MEDIA_HREF_RE.lastIndex = 0;
+    let hm;
+    while ((hm = MEDIA_HREF_RE.exec(text)) !== null) {
+      try {
+        const full = normalizeUrl(new URL(cleanText(hm[1]), referer).toString());
+        if (!full || isAdOrJunk(full) || map.has(full)) continue;
+        VIDEO_RE.lastIndex = 0;
+        if (VIDEO_RE.test(full)) {
+          map.set(full, { url: full, format: detectFormat(full), referer, source });
+        }
+      } catch {
+        // ignore invalid href
       }
     }
   }
@@ -406,7 +436,8 @@ async function extractQeseh(pageUrl, map) {
 
   try {
     const padded = postB64.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (postB64.length % 4)) % 4);
-    const data = JSON.parse(atob(padded));
+    const bytes = Uint8Array.from(atob(padded), (ch) => ch.charCodeAt(0));
+    const data = JSON.parse(new TextDecoder().decode(bytes));
     for (const sv of data.servers || []) {
       const name = String(sv.name || "").toLowerCase();
       const id = String(sv.id || "").trim();
