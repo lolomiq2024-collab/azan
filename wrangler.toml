@@ -1,0 +1,8 @@
+name = "azan-http-extractor"
+main = "cloudflare-worker/worker.js"
+compatibility_date = "2025-12-01"
+workers_dev = true
+
+# اختياري: لتقييد الوصول، أضف سراً عبر:
+#   npx wrangler secret put WORKER_TOKEN
+# ولا يعتمد هذا العامل على أي رموز GitHub أو مستودعات.
