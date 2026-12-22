@@ -1,0 +1,620 @@
+/**
+ * Azan On-Demand HTTP-Only Link Extractor — Cloudflare Worker (Free Tier)
+ *
+ * غير متعارض تماماً مع GitHub Actions:
+ * - لا يكتب إلى GitHub ولا يلمس ملفات channels/links*.json إطلاقاً.
+ * - يُستدعى فقط عند الحاجة (عند انتهاء الرابط المحفوظ أو غيابه أو فشل تشغيله).
+ * - بدون أي مكتبات خارجية (Zero Dependencies)؛ جاهز للصق في لوحة Cloudflare أو Wrangler.
+ */
+
+const USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
+const EXT_LIST = ["m3u8", "mp4", "mpd", "webm", "mkv", "mov", "m3u"];
+const EXT_PART = EXT_LIST.join("|");
+const VIDEO_RE = new RegExp(
+  `https?://[^\\s"'<>\\\\]+?\\.(?:${EXT_PART})(?![A-Za-z0-9])(?:\\?[^\\s"'<>\\\\]*)?`,
+  "gi"
+);
+const SOURCE_SRC_RE = /<source[^>]+src=["']([^"']+)["']/gi;
+const IFRAME_SRC_RE = /<iframe[^>]+src=["']([^"']+)["']/gi;
+const META_REFRESH_RE =
+  /<meta[^>]+http-equiv=["']?refresh["']?[^>]+content=["']?\d+\s*;\s*url=([^"'>\s]+)/i;
+const PACKER_RE =
+  /eval\(function\(p,a,c,k,e,[dr]\)\{[\s\S]*?\}\('((?:\\'|[^'])*)',\s*(\d+),\s*(\d+),\s*'((?:\\'|[^'])*)'\.split\('\|'\)/g;
+
+const BASE62 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+const AD_HOST_FRAGMENTS = [
+  "doubleclick",
+  "googlesyndication",
+  "googletagmanager",
+  "google-analytics",
+  "cloudflareinsights",
+  "facebook.com",
+  "twitter.com",
+  "x.com",
+  "adskeeper",
+  "popads",
+  "propellerads",
+  "histats",
+  "yandex",
+];
+
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+};
+
+function jsonResponse(body, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(body, null, 2), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      ...CORS_HEADERS,
+      ...extraHeaders,
+    },
+  });
+}
+
+function cleanText(text) {
+  return String(text || "")
+    .replace(/\\\//g, "/")
+    .replace(/\\u002F/gi, "/")
+    .replace(/\\u0026/gi, "&")
+    .replace(/&amp;/g, "&");
+}
+
+function isDisallowedHost(hostname) {
+  const host = String(hostname || "").toLowerCase().replace(/^\[|\]$/g, "");
+  if (!host) return true;
+  if (host === "localhost" || host.endsWith(".local") || host.endsWith(".internal")) return true;
+  if (host === "::1" || host === "0.0.0.0" || host.startsWith("fc") || host.startsWith("fd") || host.startsWith("fe80:")) {
+    return true;
+  }
+  const ipv4 = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (ipv4) {
+    const a = Number(ipv4[1]);
+    const b = Number(ipv4[2]);
+    if (a === 10 || a === 127 || a === 0) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+  }
+  return false;
+}
+
+function normalizeUrl(raw) {
+  const cleaned = cleanText(raw).trim().split("#")[0];
+  if (!cleaned) return "";
+  try {
+    const u = new URL(cleaned);
+    if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+    if (isDisallowedHost(u.hostname)) return "";
+    u.pathname = u.pathname
+      .split("/")
+      .map((seg) => encodeURIComponent(safeDecode(seg)).replace(/%2C/gi, ",").replace(/%3A/gi, ":").replace(/%40/gi, "@").replace(/%24/gi, "$").replace(/%26/gi, "&").replace(/%2B/gi, "+").replace(/%3B/gi, ";").replace(/%3D/gi, "="))
+      .join("/");
+    return u.toString();
+  } catch {
+    return "";
+  }
+}
+
+function safeDecode(seg) {
+  try {
+    return decodeURIComponent(seg);
+  } catch {
+    return seg;
+  }
+}
+
+function originReferer(rawUrl) {
+  try {
+    const u = new URL(rawUrl);
+    return `${u.protocol}//${u.host}/`;
+  } catch {
+    return rawUrl;
+  }
+}
+
+function detectFormat(url) {
+  const low = url.toLowerCase();
+  for (const ext of EXT_LIST) {
+    if (new RegExp(`\\.${ext}(?:[?#&]|$)`).test(low)) return ext;
+  }
+  return "mp4";
+}
+
+function isAdOrJunk(url) {
+  const low = url.toLowerCase();
+  if (AD_HOST_FRAGMENTS.some((f) => low.includes(f))) return true;
+  try {
+    const p = new URL(url).pathname.toLowerCase();
+    if (/\.(gif|png|jpg|jpeg|webp|svg|css|js|ico)$/.test(p)) return true;
+  } catch {
+    return true;
+  }
+  return false;
+}
+
+function baseN(num, base) {
+  if (num === 0) return "0";
+  let out = "";
+  let n = num;
+  while (n > 0) {
+    out = BASE62[n % base] + out;
+    n = Math.floor(n / base);
+  }
+  return out;
+}
+
+function unpackDeanEdwards(html) {
+  const results = [];
+  PACKER_RE.lastIndex = 0;
+  let m;
+  while ((m = PACKER_RE.exec(html)) !== null) {
+    const payload = m[1].replace(/\\'/g, "'").replace(/\\\\/g, "\\");
+    const radix = Number(m[2]);
+    const count = Number(m[3]);
+    const symtab = m[4].split("|");
+    if (radix < 2 || radix > BASE62.length || count <= 0 || count > 50000) continue;
+    const dict = new Map();
+    for (let i = count - 1; i >= 0; i--) {
+      const key = baseN(i, radix);
+      dict.set(key, i < symtab.length && symtab[i] ? symtab[i] : key);
+    }
+    results.push(payload.replace(/\b\w+\b/g, (tok) => (dict.has(tok) ? dict.get(tok) : tok)));
+  }
+  return results;
+}
+
+async function fetchHtml(url, referer = "", timeoutMs = 12000) {
+  const norm = normalizeUrl(url);
+  if (!norm) return { status: 0, url: "", html: "" };
+  const headers = {
+    "User-Agent": USER_AGENT,
+    Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
+  };
+  if (referer) {
+    const refNorm = normalizeUrl(referer);
+    if (refNorm) headers.Referer = refNorm;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const resp = await fetch(norm, {
+      headers,
+      redirect: "follow",
+      signal: controller.signal,
+    });
+    const finalUrl = normalizeUrl(resp.url || norm);
+    if (!finalUrl) return { status: 0, url: "", html: "" };
+    const html = await resp.text();
+    return { status: resp.status, url: finalUrl, html: html.slice(0, 1_500_000) };
+  } catch {
+    return { status: 0, url: norm, html: "" };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function followMetaRefresh(url, referer = "", maxHops = 3) {
+  let curUrl = url;
+  let curRef = referer;
+  let res = { status: 0, url: curUrl, html: "" };
+  for (let i = 0; i <= maxHops; i++) {
+    res = await fetchHtml(curUrl, curRef);
+    if (!res.html) break;
+    if (res.html.length < 4096) {
+      const m = res.html.match(META_REFRESH_RE);
+      if (m && m[1]) {
+        try {
+          const target = normalizeUrl(new URL(cleanText(m[1]), res.url).toString());
+          if (target && target !== res.url) {
+            curRef = res.url;
+            curUrl = target;
+            continue;
+          }
+        } catch {
+          // ignore invalid meta refresh url
+        }
+      }
+    }
+    break;
+  }
+  return res;
+}
+
+function collectVideos(html, referer, source, map) {
+  if (!html) return;
+  const texts = [cleanText(html), ...unpackDeanEdwards(html).map(cleanText)];
+  for (const text of texts) {
+    VIDEO_RE.lastIndex = 0;
+    let vm;
+    while ((vm = VIDEO_RE.exec(text)) !== null) {
+      const u = normalizeUrl(vm[0]);
+      if (!u || isAdOrJunk(u) || map.has(u)) continue;
+      map.set(u, { url: u, format: detectFormat(u), referer, source });
+    }
+    SOURCE_SRC_RE.lastIndex = 0;
+    let sm;
+    while ((sm = SOURCE_SRC_RE.exec(text)) !== null) {
+      try {
+        const full = normalizeUrl(new URL(cleanText(sm[1]), referer).toString());
+        if (!full || isAdOrJunk(full) || map.has(full)) continue;
+        VIDEO_RE.lastIndex = 0;
+        if (VIDEO_RE.test(full)) {
+          map.set(full, { url: full, format: detectFormat(full), referer, source });
+        }
+      } catch {
+        // ignore invalid src
+      }
+    }
+  }
+}
+
+function extractIframes(html, baseUrl) {
+  const seen = new Set();
+  const out = [];
+  IFRAME_SRC_RE.lastIndex = 0;
+  let m;
+  while ((m = IFRAME_SRC_RE.exec(html)) !== null) {
+    try {
+      const full = normalizeUrl(new URL(cleanText(m[1]), baseUrl).toString());
+      if (!full || isAdOrJunk(full) || full === normalizeUrl(baseUrl) || seen.has(full)) continue;
+      seen.add(full);
+      out.push(full);
+    } catch {
+      // ignore invalid iframe src
+    }
+  }
+  return out;
+}
+
+function sortEmbeds(list) {
+  const score = (u) => {
+    const low = u.toLowerCase();
+    if (low.includes("okhd.")) return 0;
+    if (low.includes("arabhd.")) return 1;
+    if (low.includes("cdnplus.")) return 2;
+    if (low.includes("mp4plus.")) return 3;
+    if (low.includes("albaplayer")) return 4;
+    if (low.includes("film77.") || low.includes("vidoba.") || low.includes("vidmoly.")) return 6;
+    return 5;
+  };
+  return [...new Set(list)].sort((a, b) => score(a) - score(b));
+}
+
+function rankVideos(videos) {
+  const score = (v) => {
+    const isMaster = v.url.toLowerCase().includes("master") ? 0 : 1;
+    const fmt = v.format === "m3u8" ? 0 : v.format === "mp4" ? 1 : 2;
+    return isMaster * 10 + fmt;
+  };
+  return [...videos].sort((a, b) => score(a) - score(b));
+}
+
+function parseExpiry(url) {
+  try {
+    const q = new URL(url).searchParams;
+    const getNum = (k) => {
+      for (const [pk, pv] of q.entries()) {
+        if (pk.toLowerCase() === k) {
+          const n = Number(pv);
+          return Number.isFinite(n) && n > 0 ? n : 0;
+        }
+      }
+      return 0;
+    };
+    const s = getNum("s");
+    const e = getNum("e");
+    if (s >= 1_000_000_000 && e > 0) {
+      return e >= 1_000_000_000 ? Math.floor(e) : Math.floor(s + e);
+    }
+    for (const key of ["expires", "expire", "exp", "expiry", "e", "tms"]) {
+      const v = getNum(key);
+      if (v >= 1_000_000_000) {
+        return v >= 100_000_000_000 ? Math.floor(v / 1000) : Math.floor(v);
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return 0;
+}
+
+async function extractEmbedUrl(embedUrl, referer, map, depth = 0) {
+  if (depth > 2) return;
+  const res = await fetchHtml(embedUrl, referer);
+  if (res.status !== 200 || !res.html) return;
+  const originRef = originReferer(res.url);
+  collectVideos(res.html, originRef, res.url, map);
+  if (map.size > 0) return;
+
+  const subs = sortEmbeds(extractIframes(res.html, res.url)).slice(0, 4);
+  for (const sub of subs) {
+    if (sub.toLowerCase().includes("albaplayer") && sub.toLowerCase().includes("serv=0")) continue;
+    await extractEmbedUrl(sub, originRef, map, depth + 1);
+    if (map.size > 0) return;
+  }
+}
+
+async function extractLarozaOrMycima(pageUrl, map) {
+  const res = await followMetaRefresh(pageUrl);
+  if (res.status !== 200 || !res.html) return;
+  const u = new URL(res.url);
+  const vid = (u.searchParams.get("vid") || "").trim();
+  if (vid) {
+    const base = `${u.protocol}//${u.host}`;
+    const emb = await fetchHtml(`${base}/embed.php?vid=${encodeURIComponent(vid)}`, res.url);
+    if (emb.status === 200 && emb.html) {
+      collectVideos(emb.html, originReferer(emb.url), emb.url, map);
+      if (map.size > 0) return;
+      for (const ifr of sortEmbeds(extractIframes(emb.html, emb.url)).slice(0, 3)) {
+        await extractEmbedUrl(ifr, originReferer(emb.url), map);
+        if (map.size > 0) return;
+      }
+    }
+    const play = await fetchHtml(`${base}/play.php?vid=${encodeURIComponent(vid)}`, res.url);
+    if (play.status === 200 && play.html) {
+      collectVideos(play.html, originReferer(play.url), play.url, map);
+      if (map.size > 0) return;
+      const matches = cleanText(play.html).match(/https?:\/\/[^\s"'<>]+\/embed-[A-Za-z0-9_-]+\.html/gi) || [];
+      const cands = sortEmbeds([...matches, ...extractIframes(play.html, play.url)]).slice(0, 4);
+      for (const ifr of cands) {
+        await extractEmbedUrl(ifr, originReferer(play.url), map);
+        if (map.size > 0) return;
+      }
+    }
+  }
+  collectVideos(res.html, originReferer(res.url), res.url, map);
+  if (map.size === 0) {
+    for (const ifr of sortEmbeds(extractIframes(res.html, res.url)).slice(0, 3)) {
+      await extractEmbedUrl(ifr, originReferer(res.url), map);
+      if (map.size > 0) return;
+    }
+  }
+}
+
+async function extractQeseh(pageUrl, map) {
+  const res = await fetchHtml(pageUrl);
+  if (res.status !== 200 || !res.html) return;
+  collectVideos(res.html, originReferer(res.url), res.url, map);
+  if (map.size > 0) return;
+
+  const m = cleanText(res.html).match(/https?:\/\/qesen\.net\/watch\?post=([A-Za-z0-9+/=_-]+)/);
+  if (!m) {
+    for (const ifr of sortEmbeds(extractIframes(res.html, res.url)).slice(0, 3)) {
+      await extractEmbedUrl(ifr, originReferer(res.url), map);
+      if (map.size > 0) return;
+    }
+    return;
+  }
+
+  const postB64 = m[1];
+  const qesenUrl = `https://qesen.net/watch?post=${postB64}`;
+  const qres = await fetchHtml(qesenUrl, res.url);
+  if (qres.status === 200 && qres.html) {
+    for (const ifr of sortEmbeds(extractIframes(qres.html, qres.url)).slice(0, 3)) {
+      await extractEmbedUrl(ifr, originReferer(qres.url), map);
+      if (map.size > 0) return;
+    }
+  }
+
+  try {
+    const padded = postB64.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (postB64.length % 4)) % 4);
+    const data = JSON.parse(atob(padded));
+    for (const sv of data.servers || []) {
+      const name = String(sv.name || "").toLowerCase();
+      const id = String(sv.id || "").trim();
+      if (name.includes("arab") && id && !id.startsWith("http")) {
+        await extractEmbedUrl(`https://arabhd.onl/embed-${id}.html`, "https://qesen.net/", map);
+        if (map.size > 0) return;
+      }
+    }
+  } catch {
+    // ignore malformed base64
+  }
+}
+
+async function extractAkwamSs(pageUrl, map) {
+  const res = await fetchHtml(pageUrl);
+  if (res.status !== 200 || !res.html) return;
+  collectVideos(res.html, res.url, res.url, map);
+  if (map.size > 0) return;
+  const watchLinks = [...new Set(cleanText(res.html).match(/https?:\/\/[^\s"'<>]+\/watch\/[^\s"'<>]+/g) || [])];
+  for (const wl of watchLinks.slice(0, 2)) {
+    const wres = await fetchHtml(wl, res.url);
+    if (wres.status === 200 && wres.html) {
+      collectVideos(wres.html, wres.url, wres.url, map);
+      if (map.size > 0) return;
+    }
+  }
+}
+
+async function extractAlooy(pageUrl, map) {
+  const res = await fetchHtml(pageUrl);
+  if (res.status !== 200 || !res.html) return;
+  collectVideos(res.html, res.url, res.url, map);
+  if (map.size > 0) return;
+  const alba = cleanText(res.html).match(/https?:\/\/[^\s"'<>]+\/albaplayer\/[^\s"'<>]+/gi) || [];
+  const cands = sortEmbeds([...extractIframes(res.html, res.url), ...alba]).slice(0, 3);
+  for (const cand of cands) {
+    await extractEmbedUrl(cand, originReferer(res.url), map);
+    if (map.size > 0) return;
+  }
+}
+
+async function extractGeneric(pageUrl, map) {
+  const res = await followMetaRefresh(pageUrl);
+  if (res.status !== 200 || !res.html) return;
+  const originRef = originReferer(res.url);
+  collectVideos(res.html, originRef, res.url, map);
+  if (map.size > 0) return;
+  for (const ifr of sortEmbeds(extractIframes(res.html, res.url)).slice(0, 4)) {
+    await extractEmbedUrl(ifr, originRef, map);
+    if (map.size > 0) return;
+  }
+}
+
+async function extractPage(rawUrl) {
+  const norm = normalizeUrl(rawUrl);
+  if (!norm) {
+    return { ok: false, error: "Invalid or disallowed URL" };
+  }
+  const u = new URL(norm);
+  const host = u.hostname.toLowerCase();
+  const path = u.pathname.toLowerCase();
+
+  if (new RegExp(`\\.(?:${EXT_PART})$`).test(path)) {
+    return {
+      ok: true,
+      page_url: norm,
+      url: norm,
+      direct_url: norm,
+      format: detectFormat(norm),
+      referer: norm,
+      expires_at: parseExpiry(norm),
+      extractor: "http-worker",
+      videos: [{ url: norm, format: detectFormat(norm), referer: norm, source: "direct" }],
+    };
+  }
+
+  const map = new Map();
+  if (host.includes("laroza") || host.includes("mycima") || ((path.endsWith("/video.php") || path.endsWith("/watch.php")) && u.search.toLowerCase().includes("vid="))) {
+    await extractLarozaOrMycima(norm, map);
+  } else if (host.endsWith("qeseh.net") || host.endsWith("qesen.net")) {
+    await extractQeseh(norm, map);
+  } else if (host.endsWith("akwam.ss")) {
+    await extractAkwamSs(norm, map);
+  } else if (host.endsWith("alooy.skin")) {
+    await extractAlooy(norm, map);
+  } else {
+    await extractGeneric(norm, map);
+  }
+
+  const videos = rankVideos([...map.values()]);
+  if (videos.length === 0) {
+    return { ok: false, page_url: norm, error: "No direct stream found via HTTP" };
+  }
+  const best = videos[0];
+  const expiresAt = parseExpiry(best.url);
+  const nowSec = Math.floor(Date.now() / 1000);
+  return {
+    ok: true,
+    page_url: norm,
+    url: best.url,
+    direct_url: best.url,
+    format: best.format,
+    referer: best.referer,
+    expires_at: expiresAt,
+    ttl_seconds: expiresAt > nowSec ? expiresAt - nowSec : 0,
+    extractor: "http-worker",
+    videos,
+  };
+}
+
+function checkAuth(request, env, urlObj) {
+  const required = env && env.WORKER_TOKEN ? String(env.WORKER_TOKEN).trim() : "";
+  if (!required) return true;
+  const auth = request.headers.get("Authorization") || "";
+  if (auth === `Bearer ${required}`) return true;
+  if (urlObj.searchParams.get("token") === required) return true;
+  return false;
+}
+
+function computeCacheSeconds(payload) {
+  if (!payload || !payload.ok) return 0;
+  const ttl = Number(payload.ttl_seconds || 0);
+  if (ttl > 0) {
+    // لا نُبقي الرابط في الكاش إذا بقي على انتهائه أقل من 5 دقائق
+    const safe = Math.max(0, Math.min(ttl - 300, ttl >= 21600 ? 3600 : 600));
+    return safe;
+  }
+  return 1800; // 30 دقيقة للروابط الدائمة
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+
+    const urlObj = new URL(request.url);
+    if (urlObj.pathname === "/health") {
+      return jsonResponse({
+        ok: true,
+        service: "azan-http-extractor",
+        mode: "http-only-stateless",
+        conflicts_with_github_actions: false,
+      });
+    }
+
+    if (urlObj.pathname !== "/extract" && urlObj.pathname !== "/") {
+      return jsonResponse({ ok: false, error: "Not found" }, 404);
+    }
+
+    if (!checkAuth(request, env, urlObj)) {
+      return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+    }
+
+    let targetUrl = urlObj.searchParams.get("url") || "";
+    let bypassCache = urlObj.searchParams.get("refresh") === "1";
+    if (!targetUrl && request.method === "POST") {
+      try {
+        const body = await request.json();
+        targetUrl = String(body.url || "");
+        bypassCache = bypassCache || Boolean(body.refresh);
+      } catch {
+        return jsonResponse({ ok: false, error: "Invalid JSON body" }, 400);
+      }
+    }
+
+    if (!targetUrl) {
+      return jsonResponse(
+        { ok: false, error: "Missing url parameter. Example: /extract?url=https://..." },
+        400
+      );
+    }
+
+    const normTarget = normalizeUrl(targetUrl);
+    if (!normTarget) {
+      return jsonResponse({ ok: false, error: "Invalid or disallowed url" }, 400);
+    }
+
+    // كاش اختياري على شبكة Cloudflare (قراءة فقط، منفصل عن GitHub)
+    const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+    const cacheKey = new Request(`${urlObj.origin}/__cache__?url=${encodeURIComponent(normTarget)}`);
+    if (cache && !bypassCache) {
+      const hit = await cache.match(cacheKey);
+      if (hit) {
+        const data = await hit.json();
+        return jsonResponse({ ...data, cached: true }, 200, { "X-Cache": "HIT" });
+      }
+    }
+
+    const result = await extractPage(normTarget);
+    if (!result.ok) {
+      return jsonResponse(result, 422, { "X-Cache": "MISS" });
+    }
+
+    const maxAge = computeCacheSeconds(result);
+    if (cache && maxAge > 60) {
+      const toStore = new Response(JSON.stringify(result), {
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": `public, max-age=${maxAge}`,
+        },
+      });
+      ctx.waitUntil(cache.put(cacheKey, toStore));
+    }
+
+    return jsonResponse({ ...result, cached: false }, 200, {
+      "X-Cache": "MISS",
+      "Cache-Control": maxAge > 0 ? `public, max-age=${maxAge}` : "no-store",
+    });
+  },
+};
