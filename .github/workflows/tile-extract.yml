@@ -11,6 +11,11 @@ on:
         required: false
         default: false
         type: boolean
+      episode_keys:
+        description: "مفاتيح حلقات مفصولة بفواصل، مثل tv_76456_s10_e1,tv_76456_s10_e2"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -40,10 +45,21 @@ jobs:
       - name: Extract each tile into its own file
         env:
           PYTHONPATH: .
+          EPISODE_KEYS: ${{ inputs.episode_keys }}
         run: |
           set -e
           FORCE=""
           if [ "${{ inputs.force }}" = "true" ]; then FORCE="--force"; fi
+          export KEYS_FILE="$RUNNER_TEMP/episode_keys.json"
+          python - <<'PYKEYS'
+          import json, os
+          raw = os.environ.get("EPISODE_KEYS", "").replace(";", ",")
+          keys = [x.strip() for x in raw.split(",") if x.strip()]
+          open(os.environ["KEYS_FILE"], "w", encoding="utf-8").write(json.dumps(keys) + "\n")
+          print(f"Requested keys: {len(keys)}")
+          PYKEYS
+          KEY_ARG=""
+          if [ -s "$KEYS_FILE" ] && [ "$(python -c "import json; print(len(json.load(open(\"$KEYS_FILE\"))))")" -gt 0 ]; then KEY_ARG="--keys-file $KEYS_FILE"; fi
           # 12-hour links: refreshed about five hours before expiry.
           # 2-hour links: refreshed about thirty minutes before expiry.
           # The extractor chooses the margin from each URL; the 300-minute value
@@ -55,7 +71,8 @@ jobs:
               --max-minutes 35 \
               --wait 5 \
               --page-timeout 20 \
-              $FORCE
+              $FORCE \
+              $KEY_ARG
           done
 
       - name: Rebuild legacy aggregate files for the current APK

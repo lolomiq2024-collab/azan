@@ -10,6 +10,12 @@ on:
       - 'tools/tmdb_enrich.py'
       - '.github/workflows/tmdb.yml'
   workflow_dispatch:
+    inputs:
+      tmdb_only:
+        description: "اختياري: معرّف TMDB واحد أو أكثر مفصولة بفواصل؛ فارغ = تحديث كل القوائم"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -28,6 +34,7 @@ jobs:
       - name: Fetch posters and details
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TMDB_ONLY: ${{ github.event.inputs.tmdb_only || '' }}
         run: python3 tools/tmdb_enrich.py
       - name: Save changes
         run: |
