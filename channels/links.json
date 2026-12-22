@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T01:36:51Z",
-  "total": 904,
+  "updated_at": "2026-12-22T07:09:47Z",
+  "total": 905,
   "items": {
     "tv_309165_s1_e1": {
       "key": "tv_309165_s1_e1",
@@ -13289,6 +13289,21 @@
       "format": "mp4",
       "referer": "https://akwam.ss/",
       "updated_at": "2026-12-22T01:24:34Z"
+    },
+    "tv_93489_s1_e1": {
+      "key": "tv_93489_s1_e1",
+      "type": "tv",
+      "tmdb": 93489,
+      "series_id": "93489",
+      "series_title": "الخربة",
+      "season": 1,
+      "episode": 1,
+      "title": "الخربة - الموسم 1 - الحلقة 1",
+      "page_url": "https://shahid.mbc.net/ar/player/episodes/%D8%A7%D9%84%D8%AE%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-1-%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9-1/id-49923894020531",
+      "direct_url": "https://mbcvod-enc.edgenextcdn.net/vod/aws/3010055821-STXML/37ddead3e571470a82bf4380476e5a21/226eaf4a243f4bfb9ebb0bec3ac58d43/f93a7f08a52a4bab90cd98ed665b3f52/index.mpd?audio_language=ar&video_codec=H264&video_framerate=25-25&video_height=144-720",
+      "format": "mpd",
+      "referer": "https://shahid.mbc.net/",
+      "updated_at": "2026-12-22T07:09:47Z"
     }
   }
 }
