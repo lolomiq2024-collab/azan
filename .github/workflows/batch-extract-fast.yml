@@ -12,7 +12,7 @@ on:
       tmdb_ids:
         description: "أرقام TMDB مفصولة بفواصل"
         required: false
-        default: "336153,309165,307825,76456,330784,93489"
+        default: "336153,309165,307825,76456,330784"
         type: string
       max_minutes:
         description: "الحد الزمني للدفعة بالدقائق"
