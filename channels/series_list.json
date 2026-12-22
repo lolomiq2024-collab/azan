@@ -5543,5 +5543,12 @@
         ]
       }
     ]
+  },
+  {
+    "series_id": "202897",
+    "title": "عمر بن الخطاب",
+    "tmdb": 202897,
+    "type": "tv",
+    "series_page_url": "https://archive.org/details/MBC-Omar-Series"
   }
 ]
