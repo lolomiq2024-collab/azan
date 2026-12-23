@@ -4,6 +4,9 @@ name: Refresh Top Chef VIP Links
 # يعمل من الفرع الافتراضي، لكنه يقرأ ويكتب بيانات الفرع final الذي يقرأ منه التطبيق.
 
 on:
+  schedule:
+    # روابط Top Chef المؤقتة تحتاج تجديداً دورياً، حتى لو لم يُفتح التطبيق.
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -61,7 +64,9 @@ jobs:
           fi
           git commit -m "Refresh Top Chef VIP direct links"
           for i in 1 2 3; do
-            if git pull --rebase origin final && git push origin HEAD:final; then
+            # عند وصول تحديث متزامن لنفس ملف الروابط، نُبقي ناتج هذا
+            # التشغيل (المُستخرج للتو) ثم ندفعه إلى آخر نسخة من final.
+            if git pull --rebase -X theirs origin final && git push origin HEAD:final; then
               exit 0
             fi
             git rebase --abort 2>/dev/null || true
