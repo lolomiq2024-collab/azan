@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-23T17:38:13Z",
-  "total": 937,
+  "total": 936,
   "items": {
     "tv_309165_s1_e1": {
       "key": "tv_309165_s1_e1",
@@ -1595,12 +1595,12 @@
       "season": 10,
       "episode": 1,
       "title": "برنامج توب شيف Top Chef Vip الحلقة 1 الاولي",
-      "page_url": "https://laroza1.hair/video.php?vid=5ff133034",
-      "direct_url": "https://oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ugh.okprimeone.site/hls2/01/00030/b7jubx426o04_n/master.m3u8?t=0GN17qlUBU27mdKQiKllrsSpQB32GojgSAXZgiTann8&s=1798046771&e=7200&v=1193726&i=0.0&sp=350",
+      "page_url": "https://laroza-tv.quest/video.php?vid=5ff133034",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00030/b7jubx426o04_n/master.m3u8?t=DqXq6U6yKDjBlPye1o6ENB0mbRJmu-KLsVyzFUFQIdM&s=1798055815&e=7200&v=514522&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/embed-b7jubx426o04.html",
       "extractor": "http",
-      "updated_at": "2026-12-23T17:26:14Z"
+      "updated_at": "2026-12-23T19:56:54Z"
     },
     "tv_76456_s10_e2": {
       "key": "tv_76456_s10_e2",
@@ -1611,12 +1611,12 @@
       "season": 10,
       "episode": 2,
       "title": "برنامج توب شيف Top Chef Vip الحلقة 2 الثانية",
-      "page_url": "https://laroza1.hair/video.php?vid=769ddd2e2",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/xhtzry32gp4c_n/master.m3u8?t=pSushP6hQoV1S0JSAgpgQ4RIMWjyHMTe_7S-1b9Rekk&s=1798046776&e=7200&v=1193843&i=0.0&sp=350",
+      "page_url": "https://laroza-tv.quest/video.php?vid=769ddd2e2",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/xhtzry32gp4c_n/master.m3u8?t=-ZRM5OQy19F3hJRDr_yGgOB5-g_LyBS3T02lytfj89U&s=1798055819&e=7200&v=514529&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/embed-xhtzry32gp4c.html",
       "extractor": "http",
-      "updated_at": "2026-12-23T17:26:19Z"
+      "updated_at": "2026-12-23T19:56:54Z"
     },
     "tv_309165_s2_e10": {
       "key": "tv_309165_s2_e10",
@@ -1810,22 +1810,6 @@
       "extractor": "http",
       "updated_at": "2026-12-23T17:20:48Z"
     },
-    "tv_76456_s10_e4": {
-      "key": "tv_76456_s10_e4",
-      "type": "tv",
-      "tmdb": 76456,
-      "series_id": "161AB4A05",
-      "series_title": "برنامج توب شيف",
-      "season": 10,
-      "episode": 4,
-      "title": "برنامج توب شيف - الموسم 10 - الحلقة 4",
-      "page_url": "https://laroza1.asia/video.php?vid=b8387b52d",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/wl8kj901xqvv_n/master.m3u8?t=lJczB-8arRfeX6BN_JVz-tPqxZmBck8hU9M4IJ9TfQs&s=1798046785&e=7200&v=1193956&i=0.0&sp=350",
-      "format": "m3u8",
-      "referer": "https://mp5.okhd.site/embed-wl8kj901xqvv.html",
-      "extractor": "http",
-      "updated_at": "2026-12-23T17:26:28Z"
-    },
     "tv_309165_s2_e7": {
       "key": "tv_309165_s2_e7",
       "type": "tv",
@@ -1963,12 +1947,12 @@
       "season": 10,
       "episode": 3,
       "title": "برنامج توب شيف Top Chef Vip الحلقة 3 الثالثة",
-      "page_url": "https://laroza1.hair/video.php?vid=4f75e9184",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/wl8kj901xqvv_n/master.m3u8?t=b5B3JDXBXYNPuma3J8iKyGzgaXlmOEGRx3KkPXwc0nM&s=1798046781&e=7200&v=1193956&i=0.0&sp=350",
+      "page_url": "https://laroza-tv.quest/video.php?vid=4f75e9184",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/wl8kj901xqvv_n/master.m3u8?t=5Mu2ODisCMDfrucbxkhLdEWbzuBF7E7WR8W-gMmApCs&s=1798055822&e=7200&v=514540&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/embed-wl8kj901xqvv.html",
       "extractor": "http",
-      "updated_at": "2026-12-23T17:26:24Z"
+      "updated_at": "2026-12-23T19:56:54Z"
     },
     "tv_76456_s10_e5": {
       "key": "tv_76456_s10_e5",
