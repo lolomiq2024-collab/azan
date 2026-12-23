@@ -39,7 +39,6 @@ import android.widget.Toast;
 import java.io.File;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.net.URLDecoder;
 import java.util.Iterator;
 import java.util.List;
 
@@ -624,26 +623,48 @@ public class MainActivity extends Activity {
 
     /**
      * يوحّد رابط صفحة الحلقة للمقارنة.
-     * بعض مصادر المسلسلات تعيد الصفحة نفسها بصيغ مختلفة مثل /see/ أو مع
-     * شرطة مائلة أخيرة أو معاملات تتبع؛ لا ينبغي أن يؤدي ذلك إلى تجاهل
-     * direct_url المحفوظ والانتقال إلى المستخرج عند الطلب.
+     * نوحّد المضيف والشرطة المائلة و/see/، لكن نحافظ على query parameters
+     * لأنها قد تحمل معرّف الحلقة (مثل vid في روابط Laroza). حذفها يجعل
+     * جميع صفحات video.php تبدو صفحة واحدة ويؤدي إلى تشغيل حلقة/مسلسل آخر.
      */
     private static String normalizeForMatch(String url) {
         if (url == null) return "";
         String s = url.trim();
-        try {
-            s = URLDecoder.decode(s, "UTF-8");
-        } catch (Exception ignored) {
-        }
-        s = s.toLowerCase(java.util.Locale.ROOT);
         int hash = s.indexOf('#');
         if (hash >= 0) s = s.substring(0, hash);
-        int query = s.indexOf('?');
-        if (query >= 0) s = s.substring(0, query);
-        while (s.endsWith("/")) s = s.substring(0, s.length() - 1);
-        if (s.endsWith("/see")) s = s.substring(0, s.length() - 4);
-        while (s.endsWith("/")) s = s.substring(0, s.length() - 1);
-        return s;
+        try {
+            Uri parsed = Uri.parse(s);
+            String scheme = parsed.getScheme();
+            String authority = parsed.getEncodedAuthority();
+            String path = parsed.getEncodedPath();
+            if (scheme == null || authority == null) return s;
+
+            scheme = scheme.toLowerCase(java.util.Locale.ROOT);
+            authority = authority.toLowerCase(java.util.Locale.ROOT);
+            if (path == null) path = "";
+            while (path.endsWith("/")) path = path.substring(0, path.length() - 1);
+            if (path.toLowerCase(java.util.Locale.ROOT).endsWith("/see")) {
+                path = path.substring(0, path.length() - 4);
+            }
+            while (path.endsWith("/")) path = path.substring(0, path.length() - 1);
+
+            String query = parsed.getEncodedQuery();
+            if (query != null && !query.isEmpty()) {
+                StringBuilder kept = new StringBuilder();
+                for (String part : query.split("&")) {
+                    String rawKey = part.contains("=") ? part.substring(0, part.indexOf('=')) : part;
+                    String key = Uri.decode(rawKey).toLowerCase(java.util.Locale.ROOT);
+                    // تجاهل معاملات التتبع الشائعة فقط، لا معاملات تعريف المحتوى.
+                    if (key.startsWith("utm_") || key.equals("gclid") || key.equals("fbclid")) continue;
+                    if (kept.length() > 0) kept.append('&');
+                    kept.append(part);
+                }
+                query = kept.length() == 0 ? null : kept.toString();
+            }
+            return scheme + "://" + authority + path + (query == null ? "" : "?" + query);
+        } catch (Throwable ignored) {
+            return s;
+        }
     }
 
     /** رابط مباشر محفوظ في links.json أو links_fast.json مع ما يلزم لتشغيله. */
@@ -779,23 +800,30 @@ public class MainActivity extends Activity {
             if (items == null) return null;
             String targetExact = pageUrl.trim();
             String targetNorm = normalizeForMatch(pageUrl);
-            Iterator<String> keys = items.keys();
-            while (keys.hasNext()) {
-                String k = keys.next();
-                JSONObject entry = items.optJSONObject(k);
-                if (entry == null) continue;
-                String epUrl = entry.optString("page_url", "").trim();
-                if (epUrl.isEmpty()) continue;
-                if (!epUrl.equals(targetExact) && !normalizeForMatch(epUrl).equals(targetNorm)) continue;
-                String directUrl = entry.optString("direct_url", "").trim();
-                if (!directUrl.startsWith("http://") && !directUrl.startsWith("https://")) continue;
-                CachedLink c = new CachedLink();
-                c.url = directUrl;
-                c.referer = entry.optString("referer", "").trim();
-                c.userAgent = entry.optString("user_agent", "").trim();
-                c.expiryMs = linkExpiryMs(directUrl);
-                c.stamp = entry.optString("updated_at", rootObj.optString("updated_at", ""));
-                return c;
+            // لا تسمح لمطابقة مطبّعة سابقة بأن تحجب رابطًا مطابقًا حرفيًا
+            // يأتي لاحقًا في JSON (مهم خصوصًا لصفحات video.php?vid=...).
+            for (int pass = 0; pass < 2; pass++) {
+                Iterator<String> keys = items.keys();
+                while (keys.hasNext()) {
+                    String k = keys.next();
+                    JSONObject entry = items.optJSONObject(k);
+                    if (entry == null) continue;
+                    String epUrl = entry.optString("page_url", "").trim();
+                    if (epUrl.isEmpty()) continue;
+                    boolean matches = pass == 0
+                            ? epUrl.equals(targetExact)
+                            : !targetNorm.isEmpty() && normalizeForMatch(epUrl).equals(targetNorm);
+                    if (!matches) continue;
+                    String directUrl = entry.optString("direct_url", "").trim();
+                    if (!directUrl.startsWith("http://") && !directUrl.startsWith("https://")) continue;
+                    CachedLink c = new CachedLink();
+                    c.url = directUrl;
+                    c.referer = entry.optString("referer", "").trim();
+                    c.userAgent = entry.optString("user_agent", "").trim();
+                    c.expiryMs = linkExpiryMs(directUrl);
+                    c.stamp = entry.optString("updated_at", rootObj.optString("updated_at", ""));
+                    return c;
+                }
             }
         } catch (Throwable ignored) {
         }
