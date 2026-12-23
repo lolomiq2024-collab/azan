@@ -103,6 +103,67 @@ def normalize_media_url(url: str) -> str:
     return url
 
 
+def stream_identity(url: str) -> str:
+    """هوية مستقرة لمسار البث، مع تجاهل رموز الاستضافة المؤقتة في query."""
+    parsed = urlparse(normalize_media_url(url))
+    if parsed.scheme not in ("http", "https"):
+        return ""
+    return unquote(parsed.path).rstrip("/").lower()
+
+
+def episode_source_scope(task: dict):
+    """نطاق المقارنة: المسلسل والموسم ومضيف صفحات الحلقات."""
+    if task.get("type") != "tv" or not task.get("series_id"):
+        return None
+    source_host = (urlparse(task.get("page_url", "")).hostname or "").lower()
+    if not source_host:
+        return None
+    return str(task["series_id"]), str(task.get("season", "")), source_host
+
+
+def duplicate_stream_keys(tasks: list[dict], entries: dict[str, dict]) -> set[str]:
+    """يعيد مفاتيح الحلقات التي تشترك مع حلقة أخرى في مسار بث ثابت."""
+    task_by_key = {task.get("key"): task for task in tasks}
+    groups: dict[tuple, list[str]] = {}
+    for key, entry in entries.items():
+        task = task_by_key.get(key, entry)
+        scope = episode_source_scope(task)
+        identity = stream_identity(entry.get("direct_url", ""))
+        if not scope or not identity:
+            continue
+        groups.setdefault((*scope, identity), []).append(key)
+    return {key for keys in groups.values() if len(keys) > 1 for key in keys}
+
+
+def duplicate_stream_owner(
+    task: dict,
+    media_url: str,
+    entries: dict[str, dict],
+    task_by_key: dict[str, dict] | None = None,
+    active_keys: set[str] | None = None,
+    updated_keys: set[str] | None = None,
+) -> str | None:
+    """يكشف إن كان الرابط مستخدماً لحلقة أخرى ضمن المصدر والموسم نفسيهما."""
+    identity = stream_identity(media_url)
+    scope = episode_source_scope(task)
+    if not identity or not scope:
+        return None
+    task_by_key = task_by_key or {}
+    active_keys = active_keys or set()
+    updated_keys = updated_keys or set()
+    for other_key, entry in entries.items():
+        if other_key == task.get("key"):
+            continue
+        if other_key in active_keys and other_key not in updated_keys:
+            continue  # لا تقارن بنتيجة قديمة لحلقة ستعاد معالجتها في هذه الدفعة
+        other_task = task_by_key.get(other_key, entry)
+        if episode_source_scope(other_task) != scope:
+            continue
+        if stream_identity(entry.get("direct_url", "")) == identity:
+            return other_key
+    return None
+
+
 def is_link_alive(url: str, referer: str = "", timeout: int = 5) -> bool:
     if not url or not url.startswith("http"):
         return False
@@ -642,7 +703,9 @@ def main():
     #   (1, expiry) : رابط مؤقت منتهٍ أو قارب على الانتهاء (الأقدم انتهاءً أولاً)
     #   (2, 0)      : رابط دائم فشل فحصه الشبكي
     pending: list[tuple[tuple[int, float], dict]] = []
-    stats = {"fresh": 0, "expired": 0, "missing": 0, "permanent_ok": 0, "permanent_dead": 0}
+    existing_duplicate_keys = duplicate_stream_keys(tasks, existing_items)
+    task_by_key = {task["key"]: task for task in tasks}
+    stats = {"fresh": 0, "expired": 0, "missing": 0, "permanent_ok": 0, "permanent_dead": 0, "duplicates": 0}
 
     for task in tasks:
         key = task["key"]
@@ -659,6 +722,12 @@ def main():
             continue
 
         old_entry = existing_items.get(key)
+
+        if key in existing_duplicate_keys:
+            stats["duplicates"] += 1
+            print(f"[!] رابط محفوظ مكرر للحلقة {key}؛ ستتم إعادة استخراجه والتحقق منه.", flush=True)
+            pending.append(((0, 0.0), task))
+            continue
 
         if args.force:
             pending.append(((0, 0.0), task))
@@ -697,13 +766,15 @@ def main():
         "الحالة: "
         f"سليم={stats['fresh']} | منتهٍ/يقارب الانتهاء={stats['expired']} | "
         f"بلا رابط={stats['missing']} | دائم سليم={stats['permanent_ok']} | "
-        f"دائم ميت={stats['permanent_dead']}",
+        f"دائم ميت={stats['permanent_dead']} | مكرر={stats['duplicates']}",
         flush=True,
     )
     print(f"عدد الصفحات المطلوب تحديثها: {len(pending_browser_tasks)}", flush=True)
     if args.limit and args.limit > 0:
         pending_browser_tasks = pending_browser_tasks[: args.limit]
         print(f"سيتم تنفيذ هذه الدفعة حتى {len(pending_browser_tasks)} صفحة كحد أقصى.", flush=True)
+    active_keys = {task["key"] for task in pending_browser_tasks}
+    updated_keys: set[str] = set()
 
     # المرحلة الأولى: استخراج سريع بـ HTTP فقط بدون تشغيل Chromium
     if pending_browser_tasks and not args.no_http and extract_http is not None:
@@ -727,6 +798,17 @@ def main():
                 videos = []
             best = pick_best_stream(videos)
             if best:
+                duplicate_of = duplicate_stream_owner(
+                    task, best["url"], results, task_by_key, active_keys, updated_keys
+                )
+                if duplicate_of:
+                    print(
+                        f"[!] HTTP أعاد مسار الحلقة {duplicate_of} للحلقة {key}؛ "
+                        "سيُجرّب المتصفح قبل اعتماد الرابط.",
+                        flush=True,
+                    )
+                    fallback_tasks.append(task)
+                    continue
                 http_ok += 1
                 print(f"[HTTP {idx}/{total_http}] [+] {key} ({best['format']}): {best['url'][:80]}...", flush=True)
                 results[key] = {
@@ -737,6 +819,7 @@ def main():
                     "extractor": "http",
                     "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 }
+                updated_keys.add(key)
                 if http_ok % 10 == 0:
                     save_output_file(args.output, results)
                 if args.push_every and http_ok % args.push_every == 0:
@@ -778,15 +861,36 @@ def main():
                 )
                 best = pick_best_stream(videos)
                 if best:
-                    print(f"    [+] تم التقاط ({best['format']}): {best['url'][:80]}...", flush=True)
-                    results[key] = {
-                        **task,
-                        "direct_url": best["url"],
-                        "format": best["format"],
-                        "referer": best.get("referer", task["page_url"]),
-                        "extractor": "browser",
-                        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    }
+                    duplicate_of = duplicate_stream_owner(
+                        task, best["url"], results, task_by_key, active_keys, updated_keys
+                    )
+                    if duplicate_of:
+                        print(
+                            f"    [!] المصدر أعاد مسار الحلقة {duplicate_of} أيضًا؛ "
+                            f"لن يُسجّل كحلقة مستقلة: {key}.",
+                            flush=True,
+                        )
+                        old_entry = existing_items.get(key)
+                        if old_entry and stream_identity(old_entry.get("direct_url", "")) != stream_identity(best["url"]):
+                            results[key] = old_entry
+                        else:
+                            results[key] = {
+                                **task,
+                                "duplicate_of": duplicate_of,
+                                "extractor": "duplicate_guard",
+                                "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                            }
+                    else:
+                        print(f"    [+] تم التقاط ({best['format']}): {best['url'][:80]}...", flush=True)
+                        results[key] = {
+                            **task,
+                            "direct_url": best["url"],
+                            "format": best["format"],
+                            "referer": best.get("referer", task["page_url"]),
+                            "extractor": "browser",
+                            "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        }
+                        updated_keys.add(key)
                 else:
                     print(f"    [-] لم يتم العثور على رابط لـ: {key}", flush=True)
                     if key in existing_items:

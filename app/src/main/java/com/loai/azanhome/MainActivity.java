@@ -791,6 +791,89 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** هوية ثابتة لمسار البث؛ نتجاهل query لأن رموز التوقيع تتغير مع كل استخراج. */
+    private static String mediaPathIdentity(String url) {
+        try {
+            String path = Uri.parse(url).getPath();
+            if (path == null || path.isEmpty()) return "";
+            while (path.endsWith("/") && path.length() > 1) {
+                path = path.substring(0, path.length() - 1);
+            }
+            return path.toLowerCase(java.util.Locale.ROOT);
+        } catch (Throwable ignored) {
+            return "";
+        }
+    }
+
+    /** يتحقق من عدم إعادة استخدام مسار بث محفوظ لصفحة حلقة أخرى من المسلسل/المصدر نفسه. */
+    private boolean isDuplicateCachedStream(String pageUrl, String streamUrl) {
+        String targetHost = Uri.parse(pageUrl).getHost();
+        String identity = mediaPathIdentity(streamUrl);
+        if (targetHost == null || identity.isEmpty()) return false;
+        String[] files = {
+                readCachedLinks("links_fast", "links_fast.json"),
+                readCachedLinks("links", "links.json")
+        };
+        for (String raw : files) {
+            if (raw == null || raw.isEmpty()) continue;
+            try {
+                JSONObject rootObj = new JSONObject(raw);
+                JSONObject items = rootObj.optJSONObject("items");
+                if (items == null) continue;
+                String targetSeries = "";
+                String targetSeason = "";
+                Iterator<String> targetKeys = items.keys();
+                while (targetKeys.hasNext()) {
+                    JSONObject candidate = items.optJSONObject(targetKeys.next());
+                    if (candidate != null && pageUrl.trim().equals(candidate.optString("page_url", "").trim())) {
+                        targetSeries = candidate.optString("series_id", "").trim();
+                        targetSeason = candidate.optString("season", "").trim();
+                        if (!targetSeries.isEmpty() && !targetSeason.isEmpty()) break;
+                    }
+                }
+                Iterator<String> keys = items.keys();
+                while (keys.hasNext()) {
+                    JSONObject entry = items.optJSONObject(keys.next());
+                    if (entry == null) continue;
+                    String otherPage = entry.optString("page_url", "").trim();
+                    if (otherPage.isEmpty() || otherPage.equals(pageUrl.trim())) continue;
+                    if (!targetSeries.isEmpty() && !targetSeason.isEmpty()) {
+                        if (!targetSeries.equals(entry.optString("series_id", "").trim())
+                                || !targetSeason.equals(entry.optString("season", "").trim())) continue;
+                    } else {
+                        String otherHost = Uri.parse(otherPage).getHost();
+                        if (otherHost == null || !targetHost.equalsIgnoreCase(otherHost)) continue;
+                    }
+                    if (identity.equals(mediaPathIdentity(entry.optString("direct_url", "")))) {
+                        return true;
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return false;
+    }
+
+    /** يستبعد الروابط الحية التي تكرّر حلقة أخرى، مع إبقاء أي خادم بديل مختلف. */
+    private List<String> filterDuplicateExtractedStreams(String pageUrl, List<String> entries) {
+        List<String> safe = new java.util.ArrayList<>();
+        boolean droppedDuplicate = false;
+        for (String entry : entries) {
+            String url = entry == null ? "" : entry;
+            int headers = url.indexOf("|hdr:");
+            if (headers >= 0) url = url.substring(0, headers);
+            if (isDuplicateCachedStream(pageUrl, url)) {
+                droppedDuplicate = true;
+            } else {
+                safe.add(entry);
+            }
+        }
+        if (droppedDuplicate && safe.isEmpty()) {
+            toast("مصدر البث أعاد رابط حلقة أخرى؛ لم نشغّله لتجنّب تكرار الحلقة.");
+        }
+        return safe;
+    }
+
     /** يبحث في نص ملف links عن حلقة صفحتها pageUrl. يعيد null إن لم يجد رابطاً مباشراً صالح الشكل. */
     private CachedLink findInLinksJson(String raw, String pageUrl) {
         if (raw == null || raw.isEmpty()) return null;
@@ -882,6 +965,7 @@ public class MainActivity extends Activity {
             try {
                 refreshLinksNow();
                 found = findCachedLink(pageUrl);
+                if (found != null && isDuplicateCachedStream(pageUrl, found.url)) found = null;
             } catch (Throwable ignored) {
             }
             final CachedLink link = found;
@@ -1084,9 +1168,11 @@ public class MainActivity extends Activity {
                 toast("تعذّر العثور على رابط فيديو: " + status);
                 return;
             }
+            List<String> safeEntries = filterDuplicateExtractedStreams(pageUrl, entries);
+            if (safeEntries.isEmpty()) return;
             String host = Uri.parse(pageUrl).getHost();
             Playback p = new Playback(title != null ? title : (host == null ? "فيديو" : host),
-                    new JSONArray(entries).toString(), true, maxHeight, pageUrl);
+                    new JSONArray(safeEntries).toString(), true, maxHeight, pageUrl);
             p.resume = resume;
             p.fresh = true;
             openPlayer(p);
