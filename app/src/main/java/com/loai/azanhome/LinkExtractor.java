@@ -74,7 +74,11 @@ final class LinkExtractor {
             + "for(var j=0;j<sel.length;j++){var e=document.querySelector(sel[j]);"
             + "if(e){try{e.click();}catch(x){}}}"
             + "var f=document.querySelectorAll('iframe[src]'),r=[];"
-            + "for(var k=0;k<f.length;k++){r.push(f[k].src);}"
+            + "for(var k=0;k<f.length;k++){var a=f[k].getAttribute('src');if(a){try{r.push(new URL(a,document.baseURI).href);}catch(x){}}}"
+            + "var d=document.querySelectorAll('[data-embed]');"
+            + "for(var q=0;q<d.length;q++){try{var z=d[q].getAttribute('data-embed');"
+            + "var p=new DOMParser().parseFromString(z,'text/html'),x=p.querySelectorAll('iframe[src]');"
+            + "for(var w=0;w<x.length;w++){var a=x[w].getAttribute('src');if(a){try{var h=new URL(a,document.baseURI).href;if(r.indexOf(h)<0)r.push(h);}catch(y){}}}}catch(y){}}"
             + "return JSON.stringify(r);}catch(e){return '[]';}})();";
 
     private static final String TAG = "AzanExtract";
@@ -100,10 +104,12 @@ final class LinkExtractor {
     private String userAgent = "";
     private boolean finished = false;
     private boolean cancelled = false;
+    private boolean continueAllEmbedsAfterWorker = false;
 
     /** url -> referer (بالترتيب) */
     private final Map<String, String> found = new LinkedHashMap<>();
     private final List<String> queue = new ArrayList<>();
+    private final Map<String, String> queuedReferers = new HashMap<>();
     private final List<String> visited = new ArrayList<>();
     private String currentPage;
     private long foundAt = 0;
@@ -132,6 +138,7 @@ final class LinkExtractor {
     }
 
     void start() {
+        continueAllEmbedsAfterWorker = isMyCimaEpisodePage(pageUrl);
         if (pageUrl != null && (pageUrl.startsWith("http://") || pageUrl.startsWith("https://"))) {
             tryWorkerFirst();
         } else {
@@ -181,12 +188,26 @@ final class LinkExtractor {
                     Log.i(TAG, "Worker extracted " + workerFound.size() + " stream(s)");
                     userAgent = WORKER_USER_AGENT;
                     found.putAll(workerFound);
-                    finish(null);
+                    if (isMyCimaEpisodePage(pageUrl)) {
+                        // Worker منشور/مخزّن قد يعيد أول سيرفر فقط؛ اجمع بدائل صفحة المشاهدة أيضًا.
+                        continueAllEmbedsAfterWorker = true;
+                        startWebExtraction();
+                    } else {
+                        finish(null);
+                    }
                 } else {
                     startWebExtraction();
                 }
             });
         }, "worker-extract").start();
+    }
+
+    private static boolean isMyCimaEpisodePage(String url) {
+        if (url == null) return false;
+        String lower = url.toLowerCase(Locale.ROOT);
+        return (lower.contains("mycima") || lower.contains("laroza"))
+                && lower.contains("vid=")
+                && (lower.contains("watch.php") || lower.contains("video.php"));
     }
 
     private void parseWorkerResponse(String raw, Map<String, String> out) throws Exception {
@@ -231,7 +252,7 @@ final class LinkExtractor {
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         s.setJavaScriptCanOpenWindowsAutomatically(false);
         s.setSupportMultipleWindows(false);
-        userAgent = s.getUserAgentString();
+        if (!continueAllEmbedsAfterWorker) userAgent = s.getUserAgentString();
 
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -277,8 +298,17 @@ final class LinkExtractor {
         host.addView(web, 0, lp);
 
         ui.postDelayed(timeout, TOTAL_TIMEOUT_MS);
-        visited.add(pageUrl);
-        load(pageUrl, null);
+        String initialPage = pageUrl;
+        if (isMyCimaEpisodePage(pageUrl)) {
+            Uri original = Uri.parse(pageUrl);
+            String path = original.getPath();
+            if (path != null && path.toLowerCase(Locale.ROOT).endsWith("watch.php")) {
+                initialPage = original.buildUpon().path(path.substring(0, path.length() - "watch.php".length())
+                        + "play.php").build().toString();
+            }
+        }
+        visited.add(initialPage);
+        load(initialPage, null);
     }
 
     void cancel() {
@@ -326,7 +356,9 @@ final class LinkExtractor {
             if (foundAt == 0) {
                 foundAt = SystemClock.uptimeMillis();
                 // مهلة قصيرة لالتقاط رابط master بعد أول رابط
-                ui.postDelayed(() -> finish(null), GRACE_AFTER_FOUND_MS);
+                if (!continueAllEmbedsAfterWorker) {
+                    ui.postDelayed(() -> finish(null), GRACE_AFTER_FOUND_MS);
+                }
             }
         });
     }
@@ -349,7 +381,7 @@ final class LinkExtractor {
             final int round = i;
             ui.postDelayed(() -> {
                 if (finished || web == null || !page.equals(currentPage)) return;
-                web.evaluateJavascript(PLAY_JS, value -> collectIframes(value));
+                web.evaluateJavascript(PLAY_JS, value -> collectIframes(value, page));
                 tapCenter();
             }, 1200L * round + (round == 1 ? 600 : 0));
         }
@@ -371,7 +403,7 @@ final class LinkExtractor {
         }
     }
 
-    private void collectIframes(String jsValue) {
+    private void collectIframes(String jsValue, String parentPage) {
         if (jsValue == null || finished) return;
         try {
             // evaluateJavascript يعيد نصاً JSON مُغلَّفاً بعلامات اقتباس
@@ -382,6 +414,7 @@ final class LinkExtractor {
                 if (src == null || !src.startsWith("http")) continue;
                 if (visited.contains(src) || queue.contains(src)) continue;
                 queue.add(src);
+                queuedReferers.put(src, parentPage);
             }
         } catch (Exception ignored) {
         }
@@ -389,16 +422,17 @@ final class LinkExtractor {
 
     private void nextEmbed(String fromPage) {
         if (finished || !fromPage.equals(currentPage)) return;
-        if (foundAt != 0) return;   // وُجد رابط، ننتظر النهاية
+        if (foundAt != 0 && !continueAllEmbedsAfterWorker) return;   // وُجد رابط، ننتظر النهاية
         // أول مرة نتجاوز الصفحة الأصلية نضمن جمع روابط iframe منها
         if (queue.isEmpty() || embedsOpened >= MAX_EMBEDS) {
-            finish("لم يتم العثور على رابط فيديو");
+            finish(found.isEmpty() ? "لم يتم العثور على رابط فيديو" : null);
             return;
         }
         String next = queue.remove(0);
         visited.add(next);
         embedsOpened++;
-        load(next, pageUrl);   // المشغّل يتطلب Referer الصفحة الأصلية
+        String referer = queuedReferers.remove(next);
+        load(next, referer == null ? fromPage : referer);
     }
 
     // ---------- الإنهاء ----------

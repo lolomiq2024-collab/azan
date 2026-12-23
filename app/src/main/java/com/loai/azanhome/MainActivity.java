@@ -791,15 +791,37 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** هوية ثابتة لمسار البث؛ نتجاهل query لأن رموز التوقيع تتغير مع كل استخراج. */
+    /** هوية للبث تحفظ معاملات تعريف الملف وتتجاهل معاملات التوقيع المؤقتة المعروفة فقط. */
     private static String mediaPathIdentity(String url) {
         try {
-            String path = Uri.parse(url).getPath();
+            Uri uri = Uri.parse(url);
+            String path = uri.getPath();
             if (path == null || path.isEmpty()) return "";
             while (path.endsWith("/") && path.length() > 1) {
                 path = path.substring(0, path.length() - 1);
             }
-            return path.toLowerCase(java.util.Locale.ROOT);
+            String host = uri.getHost();
+            if (host == null || host.isEmpty()) return "";
+            host = host.toLowerCase(java.util.Locale.ROOT);
+            int port = uri.getPort();
+            String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(java.util.Locale.ROOT);
+            if (port > 0 && !(("https".equals(scheme) && port == 443) || ("http".equals(scheme) && port == 80))) {
+                host += ":" + port;
+            }
+            java.util.Set<String> transientParams = new java.util.HashSet<>(java.util.Arrays.asList(
+                    "signature", "sig", "expires", "expire", "policy", "key-pair-id", "auth_key",
+                    "hdnts", "hdnea", "t", "s", "e"));
+            java.util.List<String> stableParams = new java.util.ArrayList<>();
+            for (String name : uri.getQueryParameterNames()) {
+                String lowerName = name.toLowerCase(java.util.Locale.ROOT);
+                if (transientParams.contains(lowerName) || lowerName.startsWith("x-amz-")
+                        || lowerName.startsWith("x-goog-") || lowerName.startsWith("x-ms-")) continue;
+                for (String value : uri.getQueryParameters(name)) {
+                    stableParams.add(lowerName + "=" + value);
+                }
+            }
+            java.util.Collections.sort(stableParams);
+            return host + path + "?" + android.text.TextUtils.join("&", stableParams);
         } catch (Throwable ignored) {
             return "";
         }

@@ -7,7 +7,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, parse_qsl, unquote, urlparse
 
 from playwright.sync_api import sync_playwright
 
@@ -104,11 +104,28 @@ def normalize_media_url(url: str) -> str:
 
 
 def stream_identity(url: str) -> str:
-    """هوية مستقرة لمسار البث، مع تجاهل رموز الاستضافة المؤقتة في query."""
+    """هوية للبث تحتفظ بمعرّفات الفيديو وتتجاهل معاملات التوقيع المؤقتة المعروفة."""
     parsed = urlparse(normalize_media_url(url))
     if parsed.scheme not in ("http", "https"):
         return ""
-    return unquote(parsed.path).rstrip("/").lower()
+    if not parsed.hostname:
+        return ""
+    transient = {
+        "signature", "sig", "expires", "expire", "policy", "key-pair-id", "auth_key",
+        "hdnts", "hdnea", "t", "s", "e",
+    }
+    stable_query = sorted(
+        (key.lower(), value)
+        for key, value in parse_qsl(parsed.query, keep_blank_values=True)
+        if key.lower() not in transient
+        and not key.lower().startswith(("x-amz-", "x-goog-", "x-ms-"))
+    )
+    query_part = "&".join(f"{key}={value}" for key, value in stable_query)
+    host = parsed.hostname.lower()
+    if parsed.port and not (parsed.scheme.lower() == "https" and parsed.port == 443) and not (parsed.scheme.lower() == "http" and parsed.port == 80):
+        host = f"{host}:{parsed.port}"
+    path = unquote(parsed.path).rstrip("/")
+    return f"{host}{path}?{query_part}"
 
 
 def episode_source_scope(task: dict):
@@ -315,6 +332,24 @@ def pick_best_stream(videos: list[dict]) -> dict | None:
     return videos[0]
 
 
+def pick_best_nonduplicate_stream(
+    videos: list[dict],
+    task: dict,
+    entries: dict[str, dict],
+    task_by_key: dict[str, dict],
+    active_keys: set[str],
+    updated_keys: set[str],
+) -> dict | None:
+    """يفضّل أفضل سيرفر غير مستخدم لحلقة أخرى؛ لا يسقط إلى التكرار إلا إذا لم يوجد بديل."""
+    distinct = [
+        video for video in videos
+        if not duplicate_stream_owner(
+            task, video.get("url", ""), entries, task_by_key, active_keys, updated_keys
+        )
+    ]
+    return pick_best_stream(distinct or videos)
+
+
 def hls_duration_seconds(url: str, referer: str = "", depth: int = 0) -> float | None:
     """يقرأ مدة m3u8، ويتبع أول variant عند كونها قائمة master."""
     if not url or ".m3u8" not in url.lower() or depth > 1:
@@ -363,7 +398,7 @@ def extract_with_shared_browser(
     context,
     page_url: str,
     wait_seconds: int = 5,
-    max_embeds: int = 3,
+    max_embeds: int = 8,
     nav_timeout_ms: int = 12000,
 ) -> list[dict]:
     found: dict[str, dict] = {}
@@ -460,8 +495,6 @@ def extract_with_shared_browser(
 
     embeds = list(dict.fromkeys(embeds))[:max_embeds]
     for embed_url in embeds:
-        if found:
-            break
         current["referer"] = embed_url
         current["source"] = embed_url
         context.on("response", handle_response)
@@ -796,7 +829,9 @@ def main():
             except Exception as exc:
                 print(f"    [!] خطأ HTTP لـ {key}: {str(exc)[:100]}", flush=True)
                 videos = []
-            best = pick_best_stream(videos)
+            best = pick_best_nonduplicate_stream(
+                videos, task, results, task_by_key, active_keys, updated_keys
+            )
             if best:
                 duplicate_of = duplicate_stream_owner(
                     task, best["url"], results, task_by_key, active_keys, updated_keys
@@ -859,7 +894,9 @@ def main():
                     wait_seconds=args.wait,
                     nav_timeout_ms=nav_ms,
                 )
-                best = pick_best_stream(videos)
+                best = pick_best_nonduplicate_stream(
+                    videos, task, results, task_by_key, active_keys, updated_keys
+                )
                 if best:
                     duplicate_of = duplicate_stream_owner(
                         task, best["url"], results, task_by_key, active_keys, updated_keys

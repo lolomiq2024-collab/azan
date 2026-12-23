@@ -128,6 +128,8 @@ def fetch_html(url: str, referer: str = "", timeout: int = 15, max_bytes: int = 
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
         "Accept-Encoding": "gzip",
+        "Cache-Control": "no-cache, no-store, max-age=0",
+        "Pragma": "no-cache",
     }
     if referer:
         headers["Referer"] = normalize_url(referer)
@@ -336,19 +338,14 @@ def _extract_embed_url(embed_url: str, referer: str, out: dict[str, dict], timeo
     status, final_url, html = fetch_html(embed_url, referer=referer, timeout=timeout)
     if status != 200 or not html:
         return
-    origin_ref = _origin_referer(final_url)
-    _collect_videos(html, origin_ref, final_url, out)
-    if out:
-        return
+    _collect_videos(html, final_url, final_url, out)
     # متابعة iframes داخل صفحات مثل albaplayer
     sub_iframes = _sort_embeds(_extract_iframes(html, final_url))
     for sub in sub_iframes[:4]:
         # تجاهل الروابط التي تعيد نفس albaplayer?serv=0
         if "albaplayer" in sub.lower() and "serv=0" in sub.lower():
             continue
-        _extract_embed_url(sub, origin_ref, out, timeout, depth + 1)
-        if out:
-            return
+        _extract_embed_url(sub, final_url, out, timeout, depth + 1)
 
 
 def _extract_laroza_or_mycima(page_url: str, out: dict[str, dict], timeout: int) -> None:
@@ -360,25 +357,17 @@ def _extract_laroza_or_mycima(page_url: str, out: dict[str, dict], timeout: int)
     vid = (qs.get("vid") or [""])[0].strip()
     if vid:
         base_origin = f"{parsed.scheme}://{parsed.netloc}"
-        # embed.php صغير جداً (~3KB) ويعطي iframe المباشر (مثل okhd.site)
+        # embed.php قد يعطي مشغلًا افتراضيًا لا يطابق الصفحة؛ احتفظ به كاحتياط فقط.
         embed_endpoint = f"{base_origin}/embed.php?vid={urllib.parse.quote(vid)}"
         es, ef, ehtml = fetch_html(embed_endpoint, referer=final_url, timeout=timeout)
-        if es == 200 and ehtml:
-            _collect_videos(ehtml, _origin_referer(ef), ef, out)
-            if out:
-                return
-            for ifr in _sort_embeds(_extract_iframes(ehtml, ef))[:3]:
-                _extract_embed_url(ifr, _origin_referer(ef), out, timeout)
-                if out:
-                    return
+        embed_fallback = (ef, ehtml) if es == 200 and ehtml else None
 
-        # احتياطي: play.php يحوي قائمة كل السيرفرات
+        # play.php هو صفحة المشغل الفعلية ويحمل قائمة كل السيرفرات.
+        before_play = len(out)
         play_endpoint = f"{base_origin}/play.php?vid={urllib.parse.quote(vid)}"
         ps, pf, phtml = fetch_html(play_endpoint, referer=final_url, timeout=timeout)
         if ps == 200 and phtml:
-            _collect_videos(phtml, _origin_referer(pf), pf, out)
-            if out:
-                return
+            _collect_videos(phtml, pf, pf, out)
             candidates = re.findall(
                 r"""https?://[^\s"'<>]+/embed-[A-Za-z0-9_-]+\.html""",
                 clean_text(phtml),
@@ -386,17 +375,17 @@ def _extract_laroza_or_mycima(page_url: str, out: dict[str, dict], timeout: int)
             )
             candidates += _extract_iframes(phtml, pf)
             for ifr in _sort_embeds(candidates)[:4]:
-                _extract_embed_url(ifr, _origin_referer(pf), out, timeout)
-                if out:
-                    return
+                _extract_embed_url(ifr, pf, out, timeout)
+        if len(out) == before_play and embed_fallback:
+            ef, ehtml = embed_fallback
+            _collect_videos(ehtml, ef, ef, out)
+            for ifr in _sort_embeds(_extract_iframes(ehtml, ef))[:3]:
+                _extract_embed_url(ifr, ef, out, timeout)
 
     # فحص مباشر إن لم يوجد vid
-    _collect_videos(html, _origin_referer(final_url), final_url, out)
-    if not out:
-        for ifr in _sort_embeds(_extract_iframes(html, final_url))[:3]:
-            _extract_embed_url(ifr, _origin_referer(final_url), out, timeout)
-            if out:
-                return
+    _collect_videos(html, final_url, final_url, out)
+    for ifr in _sort_embeds(_extract_iframes(html, final_url))[:3]:
+        _extract_embed_url(ifr, final_url, out, timeout)
 
 
 def _extract_qeseh(page_url: str, out: dict[str, dict], timeout: int) -> None:

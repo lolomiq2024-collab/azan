@@ -181,6 +181,8 @@ async function fetchHtml(url, referer = "", timeoutMs = 12000, maxRedirects = 5)
     "User-Agent": USER_AGENT,
     Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
+    "Cache-Control": "no-cache, no-store, max-age=0",
+    Pragma: "no-cache",
   };
   let curRef = referer ? normalizeUrl(referer) : "";
   const controller = new AbortController();
@@ -360,15 +362,12 @@ async function extractEmbedUrl(embedUrl, referer, map, depth = 0) {
   if (depth > 2) return;
   const res = await fetchHtml(embedUrl, referer);
   if (res.status !== 200 || !res.html) return;
-  const originRef = originReferer(res.url);
-  collectVideos(res.html, originRef, res.url, map);
-  if (map.size > 0) return;
+  collectVideos(res.html, res.url, res.url, map);
 
   const subs = sortEmbeds(extractIframes(res.html, res.url)).slice(0, 4);
   for (const sub of subs) {
     if (sub.toLowerCase().includes("albaplayer") && sub.toLowerCase().includes("serv=0")) continue;
-    await extractEmbedUrl(sub, originRef, map, depth + 1);
-    if (map.size > 0) return;
+    await extractEmbedUrl(sub, res.url, map, depth + 1);
   }
 }
 
@@ -379,33 +378,31 @@ async function extractLarozaOrMycima(pageUrl, map) {
   const vid = (u.searchParams.get("vid") || "").trim();
   if (vid) {
     const base = `${u.protocol}//${u.host}`;
+    let embedFallback = null;
     const emb = await fetchHtml(`${base}/embed.php?vid=${encodeURIComponent(vid)}`, res.url);
     if (emb.status === 200 && emb.html) {
-      collectVideos(emb.html, originReferer(emb.url), emb.url, map);
-      if (map.size > 0) return;
-      for (const ifr of sortEmbeds(extractIframes(emb.html, emb.url)).slice(0, 3)) {
-        await extractEmbedUrl(ifr, originReferer(emb.url), map);
-        if (map.size > 0) return;
-      }
+      embedFallback = emb;
     }
+    const beforePlay = map.size;
     const play = await fetchHtml(`${base}/play.php?vid=${encodeURIComponent(vid)}`, res.url);
     if (play.status === 200 && play.html) {
-      collectVideos(play.html, originReferer(play.url), play.url, map);
-      if (map.size > 0) return;
+      collectVideos(play.html, play.url, play.url, map);
       const matches = cleanText(play.html).match(/https?:\/\/[^\s"'<>]+\/embed-[A-Za-z0-9_-]+\.html/gi) || [];
       const cands = sortEmbeds([...matches, ...extractIframes(play.html, play.url)]).slice(0, 4);
       for (const ifr of cands) {
-        await extractEmbedUrl(ifr, originReferer(play.url), map);
-        if (map.size > 0) return;
+        await extractEmbedUrl(ifr, play.url, map);
+      }
+    }
+    if (map.size === beforePlay && embedFallback) {
+      collectVideos(embedFallback.html, embedFallback.url, embedFallback.url, map);
+      for (const ifr of sortEmbeds(extractIframes(embedFallback.html, embedFallback.url)).slice(0, 3)) {
+        await extractEmbedUrl(ifr, embedFallback.url, map);
       }
     }
   }
-  collectVideos(res.html, originReferer(res.url), res.url, map);
-  if (map.size === 0) {
-    for (const ifr of sortEmbeds(extractIframes(res.html, res.url)).slice(0, 3)) {
-      await extractEmbedUrl(ifr, originReferer(res.url), map);
-      if (map.size > 0) return;
-    }
+  collectVideos(res.html, res.url, res.url, map);
+  for (const ifr of sortEmbeds(extractIframes(res.html, res.url)).slice(0, 3)) {
+    await extractEmbedUrl(ifr, res.url, map);
   }
 }
 
