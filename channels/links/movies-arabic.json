@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T19:15:29Z",
+  "updated_at": "2026-12-23T03:17:13Z",
   "total": 7,
   "items": {
     "movie_969880": {
@@ -8,10 +8,11 @@
       "tmdb": 969880,
       "title": "بحبك",
       "page_url": "https://akwam.ss/watch/130776/6735/%D8%A8%D8%AD%D8%A8%D9%83",
-      "direct_url": "https://s302d5.dl365s.com/download/1798053227/6b2acbeba32c2/Bahebek.2022.1080P.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d5.dl365s.com/download/1798082212/6b2b3d24830ad/Bahebek.2022.1080P.WEB-DL.AKWAM.mp4",
       "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-22T19:14:06Z"
+      "referer": "https://akwam.ss/watch/130776/6735/%D8%A8%D8%AD%D8%A8%D9%83",
+      "extractor": "http",
+      "updated_at": "2026-12-23T03:16:52Z"
     },
     "movie_1084660": {
       "key": "movie_1084660",
@@ -19,10 +20,11 @@
       "tmdb": 1084660,
       "title": "بيت الروبي",
       "page_url": "https://akwam.ss/watch/148032/9031/%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D8%B1%D9%88%D8%A8%D9%8A-5",
-      "direct_url": "https://s302d2.dl365s.com/download/1798053250/6b2acc0276aa6/Ruby.2023.1080P.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d2.dl365s.com/download/1798082215/6b2b3d27013aa/Ruby.2023.1080P.WEB-DL.AKWAM.mp4",
       "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-22T19:14:21Z"
+      "referer": "https://akwam.ss/watch/148032/9031/%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D8%B1%D9%88%D8%A8%D9%8A-5",
+      "extractor": "http",
+      "updated_at": "2026-12-23T03:16:55Z"
     },
     "movie_362739": {
       "key": "movie_362739",
@@ -30,10 +32,11 @@
       "tmdb": 362739,
       "title": "ولاد رزق ",
       "page_url": "https://akwam.ss/watch/48895/3082/%D9%88%D9%84%D8%A7%D8%AF-%D8%B1%D8%B2%D9%82-11",
-      "direct_url": "https://s301d3.dl365s.com/download/1798053264/6b2acc1015262/Welad.Rizq.2015.1080P.HDTV.AKWAM.mp4",
+      "direct_url": "https://s301d3.dl365s.com/download/1798082217/6b2b3d29e1ad9/Welad.Rizq.2015.1080P.HDTV.AKWAM.mp4",
       "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-22T19:14:35Z"
+      "referer": "https://akwam.ss/watch/48895/3082/%D9%88%D9%84%D8%A7%D8%AF-%D8%B1%D8%B2%D9%82-11",
+      "extractor": "http",
+      "updated_at": "2026-12-23T03:16:58Z"
     },
     "movie_1282417": {
       "key": "movie_1282417",
@@ -41,10 +44,11 @@
       "tmdb": 1282417,
       "title": "الهوى سلطان",
       "page_url": "https://akwam.ss/watch/162136/9713/%D8%A7%D9%84%D9%87%D9%88%D9%8A-%D8%B3%D9%84%D8%B7%D8%A7%D9%86",
-      "direct_url": "https://s302d1.dl365s.com/download/1798053278/6b2acc1e8f40f/El.Hawa.Sotan.1080p.AKWAM.mp4",
+      "direct_url": "https://s302d1.dl365s.com/download/1798082222/6b2b3d2e35d05/El.Hawa.Sotan.1080p.AKWAM.mp4",
       "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-22T19:14:49Z"
+      "referer": "https://akwam.ss/watch/162136/9713/%D8%A7%D9%84%D9%87%D9%88%D9%8A-%D8%B3%D9%84%D8%B7%D8%A7%D9%86",
+      "extractor": "http",
+      "updated_at": "2026-12-23T03:17:02Z"
     },
     "movie_1651563": {
       "key": "movie_1651563",
@@ -52,10 +56,11 @@
       "tmdb": 1651563,
       "title": "مطلوب عائليا",
       "page_url": "https://akwam.ss/watch/183830/11613/%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%B9%D8%A7%D8%A6%D9%84%D9%8A%D8%A7",
-      "direct_url": "https://s203d1.dl365s.com/download/1798053291/6b2acc2bee39c/Matloub.Aaeleyan.2026.720.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1798082224/6b2b3d305d0f3/Matloub.Aaeleyan.2026.720.mp4",
       "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-22T19:15:02Z"
+      "referer": "https://akwam.ss/watch/183830/11613/%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%B9%D8%A7%D8%A6%D9%84%D9%8A%D8%A7",
+      "extractor": "http",
+      "updated_at": "2026-12-23T03:17:04Z"
     },
     "movie_1316427": {
       "key": "movie_1316427",
@@ -63,10 +68,11 @@
       "tmdb": 1316427,
       "title": "الكلاب السبعة",
       "page_url": "https://akwam.ss/watch/185704/11745/%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D8%B3%D8%A8%D8%B9%D8%A9",
-      "direct_url": "https://s204d1.dl365s.com/download/1798053305/6b2acc391858a/7.Dogs.2026.720.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1798082227/6b2b3d334aae9/7.Dogs.2026.720.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/185704/11745/%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D8%B3%D8%A8%D8%B9%D8%A9",
-      "updated_at": "2026-12-22T19:15:16Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T03:17:10Z"
     },
     "movie_1582058": {
       "key": "movie_1582058",
@@ -74,10 +80,11 @@
       "tmdb": 1582058,
       "title": "خلي بالك من نفسك",
       "page_url": "https://akwam.ss/watch/184146/11634/%D8%AE%D9%84%D9%8A-%D8%A8%D8%A7%D9%84%D9%83-%D9%85%D9%86-%D9%86%D9%81%D8%B3%D9%83",
-      "direct_url": "https://s204d1.dl365s.com/download/1798053318/6b2acc466c3e3/Khally.Balak.Min.Nafsak.1080p.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1798082232/6b2b3d38d3fcf/Khally.Balak.Min.Nafsak.1080p.mp4",
       "format": "mp4",
-      "referer": "https://akwam.ss/",
-      "updated_at": "2026-12-22T19:15:29Z"
+      "referer": "https://akwam.ss/watch/184146/11634/%D8%AE%D9%84%D9%8A-%D8%A8%D8%A7%D9%84%D9%83-%D9%85%D9%86-%D9%86%D9%81%D8%B3%D9%83",
+      "extractor": "http",
+      "updated_at": "2026-12-23T03:17:13Z"
     }
   }
 }
