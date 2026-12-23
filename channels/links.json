@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T22:36:55Z",
+  "updated_at": "2026-12-23T23:23:40.611Z",
   "total": 939,
   "items": {
     "tv_309165_s1_e1": {
@@ -14154,24 +14154,24 @@
       "type": "movie",
       "tmdb": 153518,
       "title": "الطيور الغاضبة",
-      "page_url": "https://akwam.ss/watch/71294/4653/الطيور-الغاضبة",
-      "direct_url": "https://s302d6.dl365s.com/download/1798151812/6b2c4d049c500/The.Angry.Birds.Movie.2016.1080p.BluRay.AKWAM.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/watch/71294/4653/%D8%A7%D9%84%D8%B7%D9%8A%D9%88%D8%B1-%D8%A7%D9%84%D8%BA%D8%A7%D8%B6%D8%A8%D8%A9",
-      "extractor": "http",
-      "updated_at": "2026-12-23T22:36:52Z"
+      "page_url": "https://movizland.show/%d9%85%d8%b4%d8%a7%d9%87%d8%af%d8%a9-%d9%81%d9%8a%d9%84%d9%85-angry-birds-2016-%d9%85%d8%af%d8%a8%d9%84%d8%ac-%d9%83%d8%a7%d9%85%d9%84-hd/watch/",
+      "direct_url": "https://movizland.show/%d9%85%d8%b4%d8%a7%d9%87%d8%af%d8%a9-%d9%81%d9%8a%d9%84%d9%85-angry-birds-2016-%d9%85%d8%af%d8%a8%d9%84%d8%ac-%d9%83%d8%a7%d9%85%d9%84-hd/watch/",
+      "format": "html",
+      "referer": "https://movizland.show/",
+      "extractor": "manual",
+      "updated_at": "2026-12-23T23:12:19.861Z"
     },
     "movie_454640": {
       "key": "movie_454640",
       "type": "movie",
       "tmdb": 454640,
       "title": "الطيور الغاضبة 2",
-      "page_url": "https://akwam.ss/watch/71297/4654/الطيور-الغاضبة-2",
-      "direct_url": "https://s301d4.dl365s.com/download/1798151814/6b2c4d06d6313/The.Angry.Birds.Movie.2.2019.1080p.BluRay.AKWAM.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/watch/71297/4654/%D8%A7%D9%84%D8%B7%D9%8A%D9%88%D8%B1-%D8%A7%D9%84%D8%BA%D8%A7%D8%B6%D8%A8%D8%A9-2",
-      "extractor": "http",
-      "updated_at": "2026-12-23T22:36:55Z"
+      "page_url": "https://www.filmktube.com/watch.php?vid=9d97b5f7a",
+      "direct_url": "https://www.filmktube.com/watch.php?vid=9d97b5f7a",
+      "format": "html",
+      "referer": "https://www.filmktube.com/",
+      "extractor": "manual",
+      "updated_at": "2026-12-23T23:23:40.611Z"
     }
   }
 }
