@@ -14154,12 +14154,12 @@
       "type": "movie",
       "tmdb": 153518,
       "title": "الطيور الغاضبة",
-      "page_url": "https://akwam.ss/watch/71294/4653/الطيور-الغاضبة",
-      "direct_url": "https://s302d6.dl365s.com/download/1798151812/6b2c4d049c500/The.Angry.Birds.Movie.2016.1080p.BluRay.AKWAM.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/watch/71294/4653/%D8%A7%D9%84%D8%B7%D9%8A%D9%88%D8%B1-%D8%A7%D9%84%D8%BA%D8%A7%D8%B6%D8%A8%D8%A9",
-      "extractor": "http",
-      "updated_at": "2026-12-23T22:36:52Z"
+      "page_url": "https://www.dublajat.com/watch/the-angry-birds-movie-1",
+      "direct_url": "https://www.dublajat.com/watch/the-angry-birds-movie-1",
+      "format": "html",
+      "referer": "https://www.dublajat.com/",
+      "extractor": "manual",
+      "updated_at": "2026-12-23T23:08:30.301Z"
     },
     "movie_454640": {
       "key": "movie_454640",
