@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T23:09:30Z",
-  "total": 936,
+  "updated_at": "2026-12-23T03:00:11Z",
+  "total": 937,
   "items": {
     "tv_309165_s1_e1": {
       "key": "tv_309165_s1_e1",
@@ -12,10 +12,11 @@
       "episode": 1,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 1",
       "page_url": "https://laroza-tv.bond/video.php?vid=8bbb82190",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00026/rgatqtjk0ceu_n/index-v1-a1.m3u8?t=NvIA0v3RbVm7OX8vU9Wn4b_foIEDf6bXD0Cihof15Dw&s=1797978786&e=7200&v=107416&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00026/rgatqtjk0ceu_n/master.m3u8?t=QPNMVpcaXjiMZzKZRG6LYkUoOqjyccAYltaOlr3J8Ro&s=1797994645&e=7200&v=423003&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:33:09Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:26Z"
     },
     "tv_309165_s1_e2": {
       "key": "tv_309165_s1_e2",
@@ -27,10 +28,11 @@
       "episode": 2,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 2",
       "page_url": "https://laroza-tv.bond/video.php?vid=0ed3931ba",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/yt9yfvr1p4ku_n/index-v1-a1.m3u8?t=VSzIykUceg__cMQJ-74z8qfFmU0YIlh2Qs_ddr_eSuM&s=1797978806&e=7200&v=108056&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/yt9yfvr1p4ku_n/master.m3u8?t=oeHHXM85gauQQ41np7cOkHd2zxlJ4xlM7cPZac1A2yQ&s=1797994647&e=7200&v=423013&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:33:30Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:27Z"
     },
     "tv_309165_s1_e3": {
       "key": "tv_309165_s1_e3",
@@ -42,10 +44,11 @@
       "episode": 3,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 3",
       "page_url": "https://laroza-tv.bond/video.php?vid=5f8c50a20",
-      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00026/vxmrk4mv93d6_n/index-v1-a1.m3u8?t=IbL3_DwoSyWUnB0SCro-mrQPvXJcJQ6j6-N5mhEpEAo&s=1797978827&e=7200&v=108642&i=0.0&sp=350",
+      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00026/vxmrk4mv93d6_n/master.m3u8?t=d6-RZKKkWnGzPTdmJABuK-MeLP7rQu7m_ccPNz_h4_0&s=1797994648&e=7200&v=423025&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:33:50Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:28Z"
     },
     "tv_309165_s1_e4": {
       "key": "tv_309165_s1_e4",
@@ -57,10 +60,11 @@
       "episode": 4,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 4",
       "page_url": "https://laroza-tv.bond/video.php?vid=7930343df",
-      "direct_url": "https://kozdmcy9sbvhbj9lhvkozdmcy9sbvhbj9lhvkozdmcy9sbvhbj9lhv.okprimeone.site/hls2/01/00029/rt3miperk7dq_n/index-v1-a1.m3u8?t=Z5YBfAqCU2CRM79MQvmSwPJALuv4jiVvTK1xOZMFjWg&s=1797978848&e=7200&v=109402&i=0.0&sp=350",
+      "direct_url": "https://kozdmcy9sbvhbj9lhvkozdmcy9sbvhbj9lhvkozdmcy9sbvhbj9lhv.okprimeone.site/hls2/01/00029/rt3miperk7dq_n/master.m3u8?t=uhTa6grs5a7iVEBf76JuSjMn6n0mMB5IO7piJf5SCh4&s=1797994650&e=7200&v=423042&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:34:11Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:30Z"
     },
     "tv_309165_s1_e5": {
       "key": "tv_309165_s1_e5",
@@ -72,10 +76,11 @@
       "episode": 5,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 5",
       "page_url": "https://laroza-tv.bond/video.php?vid=16d8692ec",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00026/c16wngw8t3gv_n/index-v1-a1.m3u8?t=RzqhGvdmwUK4RMiHb0wIDo2IQcyUAK6esammhdBUYac&s=1797978869&e=7200&v=110064&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00026/c16wngw8t3gv_n/master.m3u8?t=v_a7pdq8s2zDBNxtvARy5AUUokxGdU5mnTHMMiAq39A&s=1797994652&e=7200&v=423065&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:34:32Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:32Z"
     },
     "tv_309165_s1_e6": {
       "key": "tv_309165_s1_e6",
@@ -87,10 +92,11 @@
       "episode": 6,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 6",
       "page_url": "https://laroza-tv.bond/video.php?vid=5c493aa22",
-      "direct_url": "https://kozdmcy9sbvhbj9lhvkozdmcy9sbvhbj9lhvkozdmcy9sbvhbj9lhv.okprimeone.site/hls2/01/00026/0omjl7jr56a7_n/index-v1-a1.m3u8?t=MHWgbEJvy2ru3oeU0nBzwhH03X2NR4UQ8oM_Gw6Q7KM&s=1797978889&e=7200&v=110665&i=0.0&sp=350",
+      "direct_url": "https://kozdmcy9sbvhbj9lhvkozdmcy9sbvhbj9lhvkozdmcy9sbvhbj9lhv.okprimeone.site/hls2/01/00026/0omjl7jr56a7_n/master.m3u8?t=-UCe1rE6jpz8LJ-u_yi4H90fBdP8lUPygf1YurbYPfE&s=1797994654&e=7200&v=423089&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:34:53Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:34Z"
     },
     "tv_309165_s1_e7": {
       "key": "tv_309165_s1_e7",
@@ -102,10 +108,11 @@
       "episode": 7,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 7",
       "page_url": "https://laroza-tv.bond/video.php?vid=0edeee725",
-      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/4ahrop2hfv6m_n/index-v1-a1.m3u8?t=4lBd1MU9_ZQLMl_E1ZZHw1SEJCZY7g7iPwdl61rDAV0&s=1797978931&e=7200&v=111989&i=0.0&sp=350",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/4ahrop2hfv6m_n/master.m3u8?t=y_Iy2SMjBdag_Z1nl_jYQxOPsc2Z1mWtMadou1a6VuQ&s=1797994657&e=7200&v=423127&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:35:34Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:37Z"
     },
     "tv_309165_s1_e8": {
       "key": "tv_309165_s1_e8",
@@ -117,10 +124,11 @@
       "episode": 8,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 8",
       "page_url": "https://laroza-tv.bond/video.php?vid=1765b99a6",
-      "direct_url": "https://upload.okprimeone.site/hls2/01/00026/w8kcsa5s46lq_n/index-v1-a1.m3u8?t=8zlulfi9PNxGkdwxEvIoS3UYe8ITwBqo0sOnyrXI7-k&s=1797978952&e=7200&v=112663&i=0.0&sp=350",
+      "direct_url": "https://upload.okprimeone.site/hls2/01/00026/w8kcsa5s46lq_n/master.m3u8?t=PUUw3Z4NXP9_CElsJ41EBCDZCmmMGZKItI3e-vIBDe8&s=1797994659&e=7200&v=423144&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:35:55Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:39Z"
     },
     "tv_309165_s1_e9": {
       "key": "tv_309165_s1_e9",
@@ -132,10 +140,11 @@
       "episode": 9,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 9",
       "page_url": "https://laroza-tv.bond/video.php?vid=705a4289a",
-      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/5etb99gh6fcr_n/index-v1-a1.m3u8?t=t5CLSMqEjwnFVhhgObWZUP_Rb4ViVQdqp7cLkRKDOlA&s=1797978994&e=7200&v=113988&i=0.0&sp=350",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/5etb99gh6fcr_n/master.m3u8?t=Gp5hZQ56q5RqXAmdwm5p9zfcvuU6zNsrCsVvIWS4kUc&s=1797994661&e=7200&v=423171&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:36:37Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:41Z"
     },
     "tv_309165_s1_e10": {
       "key": "tv_309165_s1_e10",
@@ -147,10 +156,11 @@
       "episode": 10,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 10",
       "page_url": "https://laroza-tv.bond/video.php?vid=c0c99223f",
-      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/3dhdxud0ozw8_n/index-v1-a1.m3u8?t=GssEEK5WrEmfwA2o7Ra_prxrBfdXVtJeUuEeOmUBH2I&s=1797979015&e=7200&v=114638&i=0.0&sp=350",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/3dhdxud0ozw8_n/master.m3u8?t=iqBncQtueKEDFstM-BrAoSO_053D1AAMZJjmsu_fOd8&s=1797994663&e=7200&v=423182&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:36:58Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:43Z"
     },
     "tv_309165_s1_e11": {
       "key": "tv_309165_s1_e11",
@@ -162,10 +172,11 @@
       "episode": 11,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 11",
       "page_url": "https://laroza-tv.bond/video.php?vid=cf962e4ae",
-      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/il56lfya3gwe_n/index-v1-a1.m3u8?t=9Gdqt-SmRtDu5yvyC_3_znr2ubMsmuUKFWr9_ZIzmCI&s=1797979035&e=7200&v=115297&i=0.0&sp=350",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/il56lfya3gwe_n/master.m3u8?t=vSOKqKP0TNOtKbyDKYljNb0fq3XRjrFrwIxd8NNlbCc&s=1797994664&e=7200&v=423199&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:37:19Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:45Z"
     },
     "tv_309165_s1_e12": {
       "key": "tv_309165_s1_e12",
@@ -177,10 +188,11 @@
       "episode": 12,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 12",
       "page_url": "https://laroza-tv.bond/video.php?vid=ce275f4af",
-      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/b7273xcueqr8_n/index-v1-a1.m3u8?t=ii_YcoKQNA2vA_Qc7YDscPQyTR8Ef0LaCqp4ZWqW42Y&s=1797979056&e=7200&v=115961&i=0.0&sp=350",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/b7273xcueqr8_n/master.m3u8?t=j49iXOAQg7rgtLgUDxKWQvUSoMWh8duFTwyQLRpLgvo&s=1797994666&e=7200&v=423212&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:37:40Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:46Z"
     },
     "tv_309165_s1_e13": {
       "key": "tv_309165_s1_e13",
@@ -192,10 +204,11 @@
       "episode": 13,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 13",
       "page_url": "https://laroza-tv.bond/video.php?vid=YxUEHbcpZ",
-      "direct_url": "https://bvhjhmgg2nj8rf1nkgbvhjhmgg2nj8rf1nkgbvhjhmgg2nj8rf1nkg.okprimeone.site/hls2/01/00026/gl6wufveuaae_n/index-v1-a1.m3u8?t=c1CyP8W8G6Ks94e7ug4K4TT304WxLEG42CQO-jho7hE&s=1797979077&e=7200&v=116564&i=0.0&sp=350",
+      "direct_url": "https://bvhjhmgg2nj8rf1nkgbvhjhmgg2nj8rf1nkgbvhjhmgg2nj8rf1nkg.okprimeone.site/hls2/01/00026/gl6wufveuaae_n/master.m3u8?t=wXzY37a68pKSpil_ku1AItOzVcr4A557sNleQgkb9Fs&s=1797994668&e=7200&v=423230&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:38:00Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:48Z"
     },
     "tv_309165_s1_e14": {
       "key": "tv_309165_s1_e14",
@@ -207,10 +220,11 @@
       "episode": 14,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 14",
       "page_url": "https://laroza-tv.bond/video.php?vid=YSRHFEWu7",
-      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/ifo3pll0bqt5_n/index-v1-a1.m3u8?t=U6ruGm1TBORwslx0rPifc6vtWi4y05zJfP6lvPHCxuc&s=1797979098&e=7200&v=117199&i=0.0&sp=350",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/ifo3pll0bqt5_n/master.m3u8?t=ipK-8DlQCv9EHGMxJFxyXLClSDKPM5qrKVd3zcjV0mM&s=1797994669&e=7200&v=423244&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:38:21Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:49Z"
     },
     "tv_309165_s1_e15": {
       "key": "tv_309165_s1_e15",
@@ -222,10 +236,11 @@
       "episode": 15,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 15",
       "page_url": "https://laroza-tv.bond/video.php?vid=0d9c3c503",
-      "direct_url": "https://upload.okprimeone.site/hls2/01/00026/clzuqx4skoba_n/index-v1-a1.m3u8?t=3ZPQi5MJ962R5sikeiLsqkHOm5LsXvwRZiJPFSlK8ps&s=1797979119&e=7200&v=117842&i=0.0&sp=350",
+      "direct_url": "https://upload.okprimeone.site/hls2/01/00026/clzuqx4skoba_n/master.m3u8?t=7pejoLcTIfw40X_i9UYWDmkmWgSpRordManO1OijUZE&s=1797994671&e=7200&v=423261&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:38:42Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:51Z"
     },
     "tv_309165_s1_e16": {
       "key": "tv_309165_s1_e16",
@@ -237,10 +252,11 @@
       "episode": 16,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 16",
       "page_url": "https://laroza-tv.bond/video.php?vid=25e4be9a1",
-      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/vqndsqzo83wd_n/index-v1-a1.m3u8?t=PmoQUJRdNspKD6Pev7wKjrILZMS-xiTZCKLZggpA2MM&s=1797979140&e=7200&v=118519&i=0.0&sp=350",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/vqndsqzo83wd_n/master.m3u8?t=V-COh2FoD62rzNvsEjaddRu1slz61mzhPvAoWx1mFFg&s=1797994672&e=7200&v=423284&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:39:03Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:53Z"
     },
     "tv_309165_s1_e17": {
       "key": "tv_309165_s1_e17",
@@ -252,10 +268,11 @@
       "episode": 17,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 17",
       "page_url": "https://laroza-tv.bond/video.php?vid=621e5b17b",
-      "direct_url": "https://upload.okprimeone.site/hls2/01/00026/q8pr5jwdd133_n/index-v1-a1.m3u8?t=4EPI_o9RRHQ3vKLEKiE3qa4rsdovqwr2Wc_IlpTXIeQ&s=1797979161&e=7200&v=119147&i=0.0&sp=350",
+      "direct_url": "https://upload.okprimeone.site/hls2/01/00026/q8pr5jwdd133_n/master.m3u8?t=graedzMGpQ_S2E4U4Eh7wlNetf-HLiKyny6C6y2XC6s&s=1797994674&e=7200&v=423301&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:39:24Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:54Z"
     },
     "tv_309165_s1_e18": {
       "key": "tv_309165_s1_e18",
@@ -267,10 +284,11 @@
       "episode": 18,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 18",
       "page_url": "https://laroza-tv.bond/video.php?vid=adc9be0e6",
-      "direct_url": "https://upload.okprimeone.site/hls2/01/00026/e5prp78aqgar_n/index-v1-a1.m3u8?t=t5IRvS1xQtbECGKOaFkI4qPcFyo_hEt8LCq3E8pXDL4&s=1797979182&e=7200&v=119814&i=0.0&sp=350",
+      "direct_url": "https://upload.okprimeone.site/hls2/01/00026/e5prp78aqgar_n/master.m3u8?t=8sQx6cJeGPA0r4ZFCdCF00dnZVjMjEgHjJ4-xIFsy2Q&s=1797994675&e=7200&v=423310&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:39:45Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:55Z"
     },
     "tv_309165_s1_e19": {
       "key": "tv_309165_s1_e19",
@@ -282,10 +300,11 @@
       "episode": 19,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 19",
       "page_url": "https://laroza-tv.bond/video.php?vid=Yz4aoYAuO",
-      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/5h2ebdku2e3w_n/index-v1-a1.m3u8?t=vV8oVMX-TwnnlYV6BRWxpbYyXqurA2J_7yl5vMKwUpM&s=1797979203&e=7200&v=120444&i=0.0&sp=350",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/5h2ebdku2e3w_n/master.m3u8?t=BM-Nulgp1SMEDFwLC-046UHVnaVDBgNYN-Hq0wF2U9Y&s=1797994677&e=7200&v=423332&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:40:06Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:57Z"
     },
     "tv_309165_s1_e20": {
       "key": "tv_309165_s1_e20",
@@ -297,10 +316,11 @@
       "episode": 20,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 20",
       "page_url": "https://laroza-tv.bond/video.php?vid=YgNvvNRWW",
-      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/np6avh7v4ott_n/index-v1-a1.m3u8?t=QHYz-SI8lvcT8DffXy-EGGWV9bIeRCxeC8e89tJv0PE&s=1797979224&e=7200&v=121159&i=0.0&sp=350",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/np6avh7v4ott_n/master.m3u8?t=uyy0cRyA6P6WJLaFkZdM0a7Xg91IaTMkcj2ab3zx_Do&s=1797994678&e=7200&v=423350&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:40:27Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:58Z"
     },
     "tv_309165_s1_e21": {
       "key": "tv_309165_s1_e21",
@@ -312,10 +332,11 @@
       "episode": 21,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 21",
       "page_url": "https://laroza-tv.bond/video.php?vid=f3965caab",
-      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/43q29hpohjkx_n/index-v1-a1.m3u8?t=IuWbHbPLQp5ol50K2AVvKRNzLScPw9LrI_oLl7NQgXw&s=1797979266&e=7200&v=122473&i=0.0&sp=350",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/43q29hpohjkx_n/master.m3u8?t=OHmKyzpw5fhSCTv0LWz4_PGJR_GrsJ-LpBvV1t2vx0I&s=1797994681&e=7200&v=423380&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:41:09Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:02Z"
     },
     "tv_309165_s1_e22": {
       "key": "tv_309165_s1_e22",
@@ -327,10 +348,11 @@
       "episode": 22,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 22",
       "page_url": "https://laroza-tv.bond/video.php?vid=3e2df9f58",
-      "direct_url": "https://bvhjhmgg2nj8rf1nkgbvhjhmgg2nj8rf1nkgbvhjhmgg2nj8rf1nkg.okprimeone.site/hls2/01/00026/ap1h7a7tylar_n/index-v1-a1.m3u8?t=tjZjJo-QWpImhbcJ4QPByVA28re_Pp0TLPoXW_X0ZYQ&s=1797979286&e=7200&v=123100&i=0.0&sp=350",
+      "direct_url": "https://bvhjhmgg2nj8rf1nkgbvhjhmgg2nj8rf1nkgbvhjhmgg2nj8rf1nkg.okprimeone.site/hls2/01/00026/ap1h7a7tylar_n/master.m3u8?t=NhZQCeTeKddtzidq4SEikaFuaDSuaZ7dujOq58K15_c&s=1797994683&e=7200&v=423392&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:41:30Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:03Z"
     },
     "tv_309165_s1_e23": {
       "key": "tv_309165_s1_e23",
@@ -342,10 +364,11 @@
       "episode": 23,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 23",
       "page_url": "https://laroza-tv.bond/video.php?vid=624fbc61f",
-      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/pi4zay0qpnez_n/index-v1-a1.m3u8?t=HBONs_m9xiTJ0lb_3Jph4POxpd2WKWaBP7NC6JmNI6o&s=1797979307&e=7200&v=123728&i=0.0&sp=350",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00026/pi4zay0qpnez_n/master.m3u8?t=r4eQKAAy6U9orUcSKXn2XefSbQMHY-q-J0SA6efRbq8&s=1797994685&e=7200&v=423411&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:41:51Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:05Z"
     },
     "tv_309165_s1_e24": {
       "key": "tv_309165_s1_e24",
@@ -357,10 +380,11 @@
       "episode": 24,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 24",
       "page_url": "https://laroza-tv.bond/video.php?vid=d681c2180",
-      "direct_url": "https://oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ugh.okprimeone.site/hls2/01/00026/8974mn694rxs_n/index-v1-a1.m3u8?t=44TbcoxW63iPhM1Kv9-EYVAPG0iFsZkTQFiZoT3-Rqk&s=1797979349&e=7200&v=125005&i=0.0&sp=350",
+      "direct_url": "https://oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ugh.okprimeone.site/hls2/01/00026/8974mn694rxs_n/master.m3u8?t=VC9M51xD6FQotgimrjB4-EOdk-DIRUX6Xx90zRrAzIE&s=1797994688&e=7200&v=423449&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:42:33Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:08Z"
     },
     "tv_309165_s1_e25": {
       "key": "tv_309165_s1_e25",
@@ -372,10 +396,11 @@
       "episode": 25,
       "title": "مسلسل بيت بابا - الموسم 1 - الحلقة 25",
       "page_url": "https://laroza-tv.bond/video.php?vid=946d63baf",
-      "direct_url": "https://upload.okprimeone.site/hls2/01/00026/eomdn4jeo9qa_n/index-v1-a1.m3u8?t=UjYmdwT4luHdajuAoHBlaPUhwsCqc-VLljOQZMJRLAI&s=1797979371&e=7200&v=125633&i=0.0&sp=350",
+      "direct_url": "https://upload.okprimeone.site/hls2/01/00026/eomdn4jeo9qa_n/master.m3u8?t=IvBV-jIvxNqk8HTwYZHD_8VKYf96kleoQpu3_RIXTPY&s=1797994690&e=7200&v=423463&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:42:54Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:10Z"
     },
     "tv_309165_s2_e1": {
       "key": "tv_309165_s2_e1",
@@ -387,10 +412,11 @@
       "episode": 1,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 1",
       "page_url": "https://laroza-tv.bond/video.php?vid=45ced3dde",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/dtamtkkirog2_n/index-v1-a1.m3u8?t=RiHYrdK_s1bto3cXPenH0D413KlNQ9hdhIc73q6kjZw&s=1797979391&e=7200&v=126255&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/dtamtkkirog2_n/master.m3u8?t=EgormccyCErQ-jXtBTIvsk5W-NDbvWo561Vj_580DCQ&s=1797994691&e=7200&v=423477&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:43:14Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:11Z"
     },
     "tv_309165_s2_e2": {
       "key": "tv_309165_s2_e2",
@@ -402,10 +428,11 @@
       "episode": 2,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 2",
       "page_url": "https://laroza-tv.bond/video.php?vid=906e37360",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/jcb2u5iya9hd_n/index-v1-a1.m3u8?t=TepwJIlqDuT-h0yT173M-F8ku3GgCy_hOCmtbjzCQnc&s=1797979412&e=7200&v=126860&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/jcb2u5iya9hd_n/master.m3u8?t=NeHclChC1snZJvWHd0-vP79qBh5_yF8G_WN5CZkfNUg&s=1797994693&e=7200&v=423495&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:43:35Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:13Z"
     },
     "tv_309165_s2_e3": {
       "key": "tv_309165_s2_e3",
@@ -417,10 +444,11 @@
       "episode": 3,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 3",
       "page_url": "https://laroza-tv.bond/video.php?vid=9feebf583",
-      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00030/qkxijwx932fg_n/index-v1-a1.m3u8?t=Tk_FXVEsM1DFU4cP4YpgAnnzFFmiAOM1P8fSpkkS_nk&s=1797979453&e=7200&v=128051&i=0.0&sp=350",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00030/qkxijwx932fg_n/master.m3u8?t=vnCDTbX4gKJzCn5_wjMPoRGmWBi76tRsedx7b1bENr0&s=1797994696&e=7200&v=423513&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:44:17Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:16Z"
     },
     "tv_309165_s2_e4": {
       "key": "tv_309165_s2_e4",
@@ -432,10 +460,11 @@
       "episode": 4,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 4",
       "page_url": "https://laroza-tv.bond/video.php?vid=ebfacda71",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/xri7df1hdvmh_n/index-v1-a1.m3u8?t=4UFoO7BV8UZlwspi1b-yhAI7gwzBXYwFLHDgl5p4ias&s=1797979474&e=7200&v=128675&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/xri7df1hdvmh_n/master.m3u8?t=b-0fL_hqT4Q6mjArefROuVZiEU1M3rxOOAds8l9qybo&s=1797994698&e=7200&v=423532&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:44:37Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:18Z"
     },
     "tv_309165_s2_e5": {
       "key": "tv_309165_s2_e5",
@@ -447,10 +476,11 @@
       "episode": 5,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 5",
       "page_url": "https://laroza-tv.bond/video.php?vid=3e1d989ee",
-      "direct_url": "https://kozdmcy9sbvhbj9lhvkozdmcy9sbvhbj9lhvkozdmcy9sbvhbj9lhv.okprimeone.site/hls2/01/00030/f4g4uyzrjyxd_n/index-v1-a1.m3u8?t=PSeM2aSxJHZz02LIlgmdsCkPA2o5SYhSU4FI4dvIAc8&s=1797979494&e=7200&v=129338&i=0.0&sp=350",
+      "direct_url": "https://kozdmcy9sbvhbj9lhvkozdmcy9sbvhbj9lhvkozdmcy9sbvhbj9lhv.okprimeone.site/hls2/01/00030/f4g4uyzrjyxd_n/master.m3u8?t=mjM6OLi6xgCP-jvYG8NmgKi8YEHpPRsSiIJWZs7KDhA&s=1797994699&e=7200&v=423547&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:44:58Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:19Z"
     },
     "tv_309165_s2_e6": {
       "key": "tv_309165_s2_e6",
@@ -462,10 +492,11 @@
       "episode": 6,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 6",
       "page_url": "https://laroza-tv.bond/video.php?vid=1500b0206",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/uyqgjug9zszo_n/index-v1-a1.m3u8?t=lIMUNANJJ8ucBQnHdFJdmqPPT1OzKmT2CjIl81szrKM&s=1797979515&e=7200&v=130009&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/uyqgjug9zszo_n/master.m3u8?t=UkHxbN2XJmCQmwogNxRHtpqLTFQB4j515GiKOUQLLho&s=1797994701&e=7200&v=423560&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:45:18Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:21Z"
     },
     "tv_307825_s1_e1": {
       "key": "tv_307825_s1_e1",
@@ -477,10 +508,11 @@
       "episode": 1,
       "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 1",
       "page_url": "https://laroza-tv.bond/video.php?vid=a47af022a",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/cc82zgq4tz5u_n/index-v1-a1.m3u8?t=qg3-_35zbELCFI6g8Yj0iZBi8JfvkKtRJiZrY3jR4RU&s=1797979536&e=7200&v=130636&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/cc82zgq4tz5u_n/master.m3u8?t=eMCNlYsaxQR89haeGm3uhVn_evgLTBuQEQHbsRmOAI8&s=1797994702&e=7200&v=423575&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:45:39Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:22Z"
     },
     "tv_307825_s1_e2": {
       "key": "tv_307825_s1_e2",
@@ -492,10 +524,11 @@
       "episode": 2,
       "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 2",
       "page_url": "https://laroza-tv.bond/video.php?vid=db9e19763",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/etmjy4706ulo_n/index-v1-a1.m3u8?t=PzcKr9lr2I0Gr0YA7p2Zxa0C76vrtyBsfU2oVfGwMPE&s=1797979557&e=7200&v=131199&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/etmjy4706ulo_n/master.m3u8?t=xJx71AbJqkgwap_MS2bzg5C1-Okl0uyitw7n8zQqdGI&s=1797994703&e=7200&v=423586&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:46:00Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:24Z"
     },
     "tv_307825_s1_e3": {
       "key": "tv_307825_s1_e3",
@@ -507,10 +540,11 @@
       "episode": 3,
       "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 3",
       "page_url": "https://laroza-tv.bond/video.php?vid=b36f2658a",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/8uvqbmdh6q39_n/index-v1-a1.m3u8?t=83dk0VtnWG-TSC38Py0uhgt74ljcu3RelBEt8iyMMgw&s=1797979598&e=7200&v=132488&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/8uvqbmdh6q39_n/master.m3u8?t=8HaEkMWxst8Km1x057rqaXVXwcg_RPY-_fwRltjxAEM&s=1797994706&e=7200&v=423605&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:46:41Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:26Z"
     },
     "tv_307825_s1_e4": {
       "key": "tv_307825_s1_e4",
@@ -522,10 +556,11 @@
       "episode": 4,
       "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 4",
       "page_url": "https://laroza-tv.bond/video.php?vid=006bfe0ab",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/jsfdvt2wfmr3_n/index-v1-a1.m3u8?t=EpA8FDeE4L4EHVIX9BQK9fDa0mDf_Fz_F5jBRQ5fCZg&s=1797979619&e=7200&v=133092&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/jsfdvt2wfmr3_n/master.m3u8?t=1Qf0_kIqmfKqfTjj5TEO8lUwWrSgtCz4U0GEqyrpL50&s=1797994707&e=7200&v=423620&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:47:02Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:28Z"
     },
     "tv_307825_s1_e5": {
       "key": "tv_307825_s1_e5",
@@ -537,10 +572,11 @@
       "episode": 5,
       "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 5",
       "page_url": "https://laroza-tv.bond/video.php?vid=cc3908921",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/gykbza8ay57o_n/index-v1-a1.m3u8?t=9Mibv2kr8vNgyWwns5KLrirQN-oyi5BEQMDPEjHrYp8&s=1797979639&e=7200&v=133862&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/gykbza8ay57o_n/master.m3u8?t=-7nNrq_59FF4pr13un5vd8m9u0fj9sswXwN-xeW_4Z4&s=1797994709&e=7200&v=423638&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:47:23Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:30Z"
     },
     "tv_307825_s1_e6": {
       "key": "tv_307825_s1_e6",
@@ -552,10 +588,11 @@
       "episode": 6,
       "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 6",
       "page_url": "https://laroza-tv.bond/video.php?vid=YHrAlzpKW",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/b0qtx5atjq0g_n/index-v1-a1.m3u8?t=gX0n-JQ927T3aAZ2uohNu1Fa7dzQFuxsLRQEgqFBAb0&s=1797979660&e=7200&v=134578&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/b0qtx5atjq0g_n/master.m3u8?t=aPr7SBTRxhaBU7TJl1DLmZ75UerihsV2__6bxKv6-04&s=1797994711&e=7200&v=423660&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:47:43Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:31Z"
     },
     "tv_307825_s1_e7": {
       "key": "tv_307825_s1_e7",
@@ -567,10 +604,11 @@
       "episode": 7,
       "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 7",
       "page_url": "https://laroza-tv.bond/video.php?vid=b8a2af732",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/8vpp0dtwv6cy_n/index-v1-a1.m3u8?t=upITlvlmsc_BcHwjWv09GQlJxbfoOmP9_MLZsIlUBkU&s=1797979701&e=7200&v=135795&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/8vpp0dtwv6cy_n/master.m3u8?t=gmkIT4F4oqyYe58RK3BvXWXWqSInm5rjDlHYFsN5Geo&s=1797994714&e=7200&v=423701&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:48:24Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:34Z"
     },
     "tv_307825_s1_e8": {
       "key": "tv_307825_s1_e8",
@@ -582,10 +620,11 @@
       "episode": 8,
       "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 8",
       "page_url": "https://laroza-tv.bond/video.php?vid=0a54bc1f4",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/ba3p2ffb949q_n/index-v1-a1.m3u8?t=0c1Z1pxgkGpCOi6EXLO_R_76IS5_YB_wU21qkE3cB9s&s=1797979722&e=7200&v=136428&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/ba3p2ffb949q_n/master.m3u8?t=gdBBLLlfkUrHKFqbcSJtzmQFY4b__56yTMEUZ9lHOk0&s=1797994715&e=7200&v=423709&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:48:45Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:35Z"
     },
     "tv_336153_s1_e1": {
       "key": "tv_336153_s1_e1",
@@ -597,10 +636,11 @@
       "episode": 1,
       "title": "مسلسل احلى نصيب الحلقة 1 الاولي",
       "page_url": "https://laroza-tv.bond/video.php?vid=a56534df3",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00029/qsoyf9a15jv3_n/index-v1-a1.m3u8?t=yzsHT7Xbu3dI6ecu_A4fbQqLKKRDCK4QYxy4bir748E&s=1797979742&e=7200&v=137061&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00029/qsoyf9a15jv3_n/master.m3u8?t=UiWe9KdY48G3HZHUz1LcVseL08x1QvaNdB9XnMiDxAE&s=1797994717&e=7200&v=423729&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:49:05Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:37Z"
     },
     "tv_336153_s1_e2": {
       "key": "tv_336153_s1_e2",
@@ -612,10 +652,11 @@
       "episode": 2,
       "title": "مسلسل احلى نصيب الحلقة 2 الثانية",
       "page_url": "https://laroza-tv.bond/video.php?vid=1fd4f731a",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00029/we3myll4zemx_n/index-v1-a1.m3u8?t=xPTEinhhoOOqqQDcAdKtB9Xju9B9xCGizpJKbnikbrQ&s=1797979763&e=7200&v=137675&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00029/we3myll4zemx_n/master.m3u8?t=ZTrMlGHux-7yv58HoInNWiLPw4qdwpQYao8r4gOe4B0&s=1797994719&e=7200&v=423746&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:49:26Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:39Z"
     },
     "tv_336153_s1_e3": {
       "key": "tv_336153_s1_e3",
@@ -627,10 +668,11 @@
       "episode": 3,
       "title": "مسلسل احلى نصيب الحلقة 3 الثالثة",
       "page_url": "https://laroza-tv.bond/video.php?vid=0ba048a5d",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00029/2cbc3q9mujp9_n/index-v1-a1.m3u8?t=NT5SIl_RIMEboX63IVUdF2whaX7ek6wywhIazHsfcEw&s=1797979784&e=7200&v=138285&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00029/2cbc3q9mujp9_n/master.m3u8?t=vsY2Zoaav-yO81Du3S9NYI12UQay8VaCbg5AQGKae5o&s=1797994720&e=7200&v=423767&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:49:47Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:40Z"
     },
     "tv_336153_s1_e4": {
       "key": "tv_336153_s1_e4",
@@ -642,10 +684,11 @@
       "episode": 4,
       "title": "مسلسل احلى نصيب الحلقة 4 الرابعة",
       "page_url": "https://laroza-tv.bond/video.php?vid=368dce443",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00029/l9iojfig5nge_n/index-v1-a1.m3u8?t=ye8EjAvAn4JdUULv6CP4Ju3uYAfke_8fT6Vo-Ryk4Ck&s=1797979804&e=7200&v=138906&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00029/l9iojfig5nge_n/master.m3u8?t=6w5r9-wWte9Xo5OOOLmCffJX7Dx-MjhjMdEdK1ww6is&s=1797994722&e=7200&v=423777&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:50:07Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:42Z"
     },
     "tv_336153_s1_e5": {
       "key": "tv_336153_s1_e5",
@@ -657,10 +700,11 @@
       "episode": 5,
       "title": "مسلسل احلى نصيب الحلقة 5 الخامسة",
       "page_url": "https://laroza-tv.bond/video.php?vid=6d8394b99",
-      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00029/fqucyeigqda8_n/index-v1-a1.m3u8?t=i3n9oEccqbzoJdND0FkVruQqV-TnHhhyDCGTpYsx-7A&s=1797979825&e=7200&v=139526&i=0.0&sp=350",
+      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00029/fqucyeigqda8_n/master.m3u8?t=8VlR47UBmctHMjOMVNKwImWBANheGn_XrGeFk4y3pBk&s=1797994723&e=7200&v=423787&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:50:28Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:43Z"
     },
     "tv_336153_s1_e6": {
       "key": "tv_336153_s1_e6",
@@ -672,10 +716,11 @@
       "episode": 6,
       "title": "مسلسل احلى نصيب الحلقة 6 السادسة",
       "page_url": "https://laroza-tv.bond/video.php?vid=4d8a0f6cd",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/2b68wyqgksfb_n/index-v1-a1.m3u8?t=pwg0IpEj2X0acMAy3pIAGsiuBDteQjDMlADp_MIdpU8&s=1797979846&e=7200&v=140146&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/2b68wyqgksfb_n/master.m3u8?t=f-Y-FWD-7aCM6--mA5tcPSVwz8VAZUXt9t_dKJhfb3s&s=1797994725&e=7200&v=423806&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:50:49Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:45Z"
     },
     "tv_336153_s1_e7": {
       "key": "tv_336153_s1_e7",
@@ -687,10 +732,11 @@
       "episode": 7,
       "title": "مسلسل احلى نصيب الحلقة 7 السابعة",
       "page_url": "https://laroza-tv.bond/video.php?vid=022e891cd",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/u3qicl5rkx1l_n/index-v1-a1.m3u8?t=dhLHFrJGLmGuG538U68z3BsicsPSck4RtM5425nyhGo&s=1797979866&e=7200&v=140737&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/u3qicl5rkx1l_n/master.m3u8?t=wRUalHlw1-zA2bqEULcYsvHqtH53TMCyLTbsA-KSmwc&s=1797994727&e=7200&v=423832&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:51:09Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:47Z"
     },
     "tv_336153_s1_e8": {
       "key": "tv_336153_s1_e8",
@@ -702,10 +748,11 @@
       "episode": 8,
       "title": "مسلسل احلى نصيب الحلقة 8 الثامنة",
       "page_url": "https://laroza-tv.bond/video.php?vid=b32aa476f",
-      "direct_url": "https://upload.okprimeone.site/hls2/01/00029/alalvo2sk7lb_n/index-v1-a1.m3u8?t=wHXyo5JNLW7_Ql2-k0aGeLN4OX_gG3Kh4yJy-Cf7CHc&s=1797979887&e=7200&v=141345&i=0.0&sp=350",
+      "direct_url": "https://upload.okprimeone.site/hls2/01/00029/alalvo2sk7lb_n/master.m3u8?t=FW-ZIKmrmdSjQHY5abKq_E45jOO0Ym41iSN4_vFuSWg&s=1797994728&e=7200&v=423839&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:51:30Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:48Z"
     },
     "tv_336153_s1_e9": {
       "key": "tv_336153_s1_e9",
@@ -717,10 +764,11 @@
       "episode": 9,
       "title": "مسلسل احلى نصيب الحلقة 9 التاسعة",
       "page_url": "https://laroza-tv.bond/video.php?vid=0a6aacd0b",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/96xjvynapllh_n/index-v1-a1.m3u8?t=W6v6KbB-pQq_xv-j1u7AxryYFdC7dyYZDGZkPm9zpaY&s=1797979908&e=7200&v=142027&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/96xjvynapllh_n/master.m3u8?t=XRJhifCN8fCZgLtsNaVMFLu0Dx8pa8SD_MS-roPs858&s=1797994729&e=7200&v=423849&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:51:51Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:50Z"
     },
     "tv_336153_s1_e10": {
       "key": "tv_336153_s1_e10",
@@ -732,10 +780,11 @@
       "episode": 10,
       "title": "مسلسل احلى نصيب الحلقة 10 العاشرة",
       "page_url": "https://laroza-tv.bond/video.php?vid=159075dee",
-      "direct_url": "https://upload.okprimeone.site/hls2/01/00029/qj43kgeimqhp_n/index-v1-a1.m3u8?t=X7_HWtjWMet5ZbwdiEZ8qJIL4QKgntInDF-mZxZ5H-E&s=1797979928&e=7200&v=142576&i=0.0&sp=350",
+      "direct_url": "https://upload.okprimeone.site/hls2/01/00029/qj43kgeimqhp_n/master.m3u8?t=fLEJK4LYerSoLSny6NsxCHoyQr3Z_y5nbsQckZwuT-8&s=1797994731&e=7200&v=423861&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:52:11Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:51Z"
     },
     "tv_336153_s1_e11": {
       "key": "tv_336153_s1_e11",
@@ -747,10 +796,11 @@
       "episode": 11,
       "title": "مسلسل احلى نصيب الحلقة 11 الحادية عشر",
       "page_url": "https://laroza-tv.bond/video.php?vid=8234d2eab",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00029/010s1f29rdbk_n/index-v1-a1.m3u8?t=oO-60hEOpJANna-j2vKtewvmz3NRJBHR6rq-3-wUlHQ&s=1797979949&e=7200&v=143189&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00029/010s1f29rdbk_n/master.m3u8?t=ZeseJA6CfGmAd2osx_eJlX2Hxf8JkPqlebKX2inxORw&s=1797994733&e=7200&v=423879&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:52:32Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:53Z"
     },
     "tv_336153_s1_e12": {
       "key": "tv_336153_s1_e12",
@@ -762,10 +812,11 @@
       "episode": 12,
       "title": "مسلسل احلى نصيب الحلقة 12 الثانية عشر",
       "page_url": "https://laroza-tv.bond/video.php?vid=80fb42bfd",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00029/hqgq35jleer6_n/index-v1-a1.m3u8?t=nIok-WFmCIy3YfmbItslr2JYeF2uIbKf1atVtd1M4nA&s=1797979969&e=7200&v=143833&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00029/hqgq35jleer6_n/master.m3u8?t=fP1PsaexcaUGa_WW6_1GIK2yI4611gfKSqwW8x9Mixc&s=1797994735&e=7200&v=423892&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:52:53Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:55Z"
     },
     "tv_336153_s1_e13": {
       "key": "tv_336153_s1_e13",
@@ -777,10 +828,11 @@
       "episode": 13,
       "title": "مسلسل احلى نصيب الحلقة 13 الثالثة عشر",
       "page_url": "https://laroza-tv.bond/video.php?vid=80aea8dd2",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00029/au10hfj51yxh_n/index-v1-a1.m3u8?t=N_OWeNrJdbq1H8Um8XfOPl7vcU0W3WgP2LZqjts2yjU&s=1797980031&e=7200&v=145781&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00029/au10hfj51yxh_n/master.m3u8?t=nHA_jPs6bNU1NOefmZ2Fgkw51RSP77lzWAzrhN6wCPQ&s=1797994738&e=7200&v=423940&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:53:54Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:59Z"
     },
     "tv_336153_s1_e14": {
       "key": "tv_336153_s1_e14",
@@ -792,10 +844,11 @@
       "episode": 14,
       "title": "مسلسل احلى نصيب الحلقة 14 الرابعة عشر",
       "page_url": "https://laroza-tv.bond/video.php?vid=01f4c39e8",
-      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00029/q0vwm55gegl5_n/index-v1-a1.m3u8?t=4J4oNjik_8nPK2laCX4NkTvJCDOxJhxNm3xU7HpGJnA&s=1797980593&e=7200&v=162570&i=0.0&sp=350",
+      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00029/q0vwm55gegl5_n/master.m3u8?t=SIfKfdwVuxlPuld0p5zWd9J6SgG4_CXzRSbitBfqxTQ&s=1797994778&e=7200&v=424319&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:03:17Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:39Z"
     },
     "tv_336153_s1_e15": {
       "key": "tv_336153_s1_e15",
@@ -807,10 +860,11 @@
       "episode": 15,
       "title": "مسلسل احلى نصيب الحلقة 15 الخامسة عشر",
       "page_url": "https://laroza-tv.bond/video.php?vid=f4a95b243",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/3c41kswtbozu_n/index-v1-a1.m3u8?t=i_dvf08xXTWLh2L7AQbbyO0UXUUk-ijmscr7TWdxGtE&s=1797980052&e=7200&v=146438&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/3c41kswtbozu_n/master.m3u8?t=9YYWwe5pfiKDrGhqgfQW6kacx4xLC80cA3unIzFS38U&s=1797994740&e=7200&v=423954&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:54:15Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:00Z"
     },
     "tv_336153_s1_e16": {
       "key": "tv_336153_s1_e16",
@@ -822,10 +876,11 @@
       "episode": 16,
       "title": "مسلسل احلى نصيب الحلقة 16 السادسة عشر",
       "page_url": "https://laroza-tv.bond/video.php?vid=aa10d518b",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00029/cjwy6ex516kr_n/index-v1-a1.m3u8?t=P-Q8IBTIenfaVTfZdIbyUqQ--hmoSxP4k5CWRpeUGLY&s=1797978538&e=7200&v=99297&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00029/cjwy6ex516kr_n/master.m3u8?t=EFIxFz1LZw8K2_QnjCCb4ZO1J-ZCJVfIzkBYxxYbdHM&s=1797994626&e=7200&v=422842&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:29:01Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:06Z"
     },
     "tv_336153_s1_e17": {
       "key": "tv_336153_s1_e17",
@@ -837,10 +892,11 @@
       "episode": 17,
       "title": "مسلسل احلى نصيب الحلقة 17 السابعة عشر",
       "page_url": "https://laroza-tv.bond/video.php?vid=502d029ad",
-      "direct_url": "https://kyoq7gtzrzys14bckyoq7gtzrzys14bckyoq7gtzrzys14bc.okprimeone.site/hls2/01/00029/n73p9adxjpib_n/index-v1-a1.m3u8?t=p76iNvuvP-Weui3zRQQeTvJwPYhFCWiL77m6mF9jT_g&s=1797980073&e=7200&v=147099&i=0.0&sp=350",
+      "direct_url": "https://kyoq7gtzrzys14bckyoq7gtzrzys14bckyoq7gtzrzys14bc.okprimeone.site/hls2/01/00029/n73p9adxjpib_n/master.m3u8?t=3pSyuQe_VdLX83xldTH3W5Z_9AOMN9EiHFmUs_aJkJU&s=1797994741&e=7200&v=423966&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:54:36Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:01Z"
     },
     "tv_336153_s1_e18": {
       "key": "tv_336153_s1_e18",
@@ -852,10 +908,11 @@
       "episode": 18,
       "title": "مسلسل احلى نصيب الحلقة 18 الثامنة عشر",
       "page_url": "https://laroza-tv.bond/video.php?vid=a628f09fa",
-      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00029/59v04mh8o73n_n/index-v1-a1.m3u8?t=o0zLnAF_0cVRToG75yyey2Xp4xLDIs_VXPLchd8HGro&s=1797980179&e=7200&v=150272&i=0.0&sp=350",
+      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00029/59v04mh8o73n_n/master.m3u8?t=0q2WfRkn6ltvXMkuX7ffuuFGJZ63FXLp33ry1y8mcy0&s=1797994750&e=7200&v=424046&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:56:22Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:10Z"
     },
     "tv_336153_s1_e19": {
       "key": "tv_336153_s1_e19",
@@ -867,10 +924,11 @@
       "episode": 19,
       "title": "مسلسل احلى نصيب الحلقة 19 التاسعة عشر",
       "page_url": "https://laroza-tv.bond/video.php?vid=034a6aa2a",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/lloiwvea1kiv_n/index-v1-a1.m3u8?t=fBjLEzJ4ORl92Q_5sGr8Koxwch1JtTbdXAd8BT3ikZg&s=1797980200&e=7200&v=150958&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/lloiwvea1kiv_n/master.m3u8?t=ZA82KDP0pPf5QYxnvFLuP7WIV7kbfFN53Qlz9t_0u7U&s=1797994751&e=7200&v=424055&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:56:43Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:11Z"
     },
     "tv_336153_s1_e20": {
       "key": "tv_336153_s1_e20",
@@ -882,10 +940,11 @@
       "episode": 20,
       "title": "مسلسل احلى نصيب الحلقة 20 العشرون",
       "page_url": "https://laroza-tv.bond/video.php?vid=04d811926",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/9ssrx68hn8mt_n/index-v1-a1.m3u8?t=e4g28UZj5nWJNdptCUGDNot3NGiR7SaqGiw70N4D36Q&s=1797980241&e=7200&v=152199&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/9ssrx68hn8mt_n/master.m3u8?t=Z0sKMPYCwPB2AVviFOvTGIbUNylIGTY1UeOEV-22g0w&s=1797994754&e=7200&v=424081&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:57:24Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:14Z"
     },
     "tv_336153_s1_e21": {
       "key": "tv_336153_s1_e21",
@@ -897,10 +956,11 @@
       "episode": 21,
       "title": "مسلسل احلى نصيب الحلقة 21 الحادية والعشرون",
       "page_url": "https://laroza-tv.bond/video.php?vid=d1596c819",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00029/1qlkzs0nwixv_n/index-v1-a1.m3u8?t=9XlDoJyqkKcv2_3HXRbrdi1qCRKKWZXt4KtkNMtTwKw&s=1797980262&e=7200&v=152824&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00029/1qlkzs0nwixv_n/master.m3u8?t=EEcw2d5w6s4NXwCvAUecxCDhSmxvzuUEi9wyh3y4G9c&s=1797994755&e=7200&v=424104&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:57:45Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:16Z"
     },
     "tv_336153_s1_e22": {
       "key": "tv_336153_s1_e22",
@@ -912,10 +972,11 @@
       "episode": 22,
       "title": "مسلسل احلى نصيب الحلقة 22 الثانية والعشرون",
       "page_url": "https://laroza-tv.bond/video.php?vid=16184b46e",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/0quajqrcukwc_n/index-v1-a1.m3u8?t=LRjQpLutnXo1Aw8707T_DJCSLWGXVS5MmK6_8ZhFHSs&s=1797980282&e=7200&v=153444&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/0quajqrcukwc_n/master.m3u8?t=NkgAO5I51eod1TkaKJ440VuRGuPhI52S6C3h0CRW2LU&s=1797994757&e=7200&v=424121&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:58:05Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:17Z"
     },
     "tv_336153_s1_e23": {
       "key": "tv_336153_s1_e23",
@@ -927,10 +988,11 @@
       "episode": 23,
       "title": "مسلسل احلى نصيب الحلقة 23 الثالثة والعشرون",
       "page_url": "https://laroza-tv.bond/video.php?vid=2560bd7f1",
-      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00029/b0mxelv1x6s8_n/index-v1-a1.m3u8?t=8xtaVpivnGwEmEnq3vVsN-LdJYhEpiGcJbkCqSq4oFo&s=1797980303&e=7200&v=154064&i=0.0&sp=350",
+      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00029/b0mxelv1x6s8_n/master.m3u8?t=FGxV1j7NW1C3UIcgbOIIrwDk0OfHt31PZWFQQTwAm0k&s=1797994758&e=7200&v=424130&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:58:26Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:18Z"
     },
     "tv_336153_s1_e24": {
       "key": "tv_336153_s1_e24",
@@ -942,10 +1004,11 @@
       "episode": 24,
       "title": "مسلسل احلى نصيب الحلقة 24 الرابعة والعشرون",
       "page_url": "https://laroza-tv.bond/video.php?vid=2f096b305",
-      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00029/o2stmcdf1yc9_n/index-v1-a1.m3u8?t=mn2lHmRO_sCx8-tWMmo4K6CUHPvMZbppDdcFi8OvscE&s=1797980324&e=7200&v=154691&i=0.0&sp=350",
+      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00029/o2stmcdf1yc9_n/master.m3u8?t=Jwn20ZZtUURlfUimx0vYImXyIgmYjY_CxehRwabXGu0&s=1797994759&e=7200&v=424134&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:58:48Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:20Z"
     },
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -957,10 +1020,11 @@
       "episode": 25,
       "title": "مسلسل احلى نصيب الحلقة 25 الخامسة والعشرون",
       "page_url": "https://laroza-tv.bond/video.php?vid=5aca83b8c",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/0ac5ror8i00f_n/index-v1-a1.m3u8?t=rl9sTc6eA47ZvuIbJhpx2NtwOmLMQe9PTUybUIga8VU&s=1797980345&e=7200&v=155313&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/0ac5ror8i00f_n/master.m3u8?t=fdJQi3fZvQt1iUQMwr_3Xrpr5FhTYhi1pXyHGFeyRU0&s=1797994761&e=7200&v=424148&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:59:08Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:21Z"
     },
     "tv_336153_s1_e26": {
       "key": "tv_336153_s1_e26",
@@ -972,10 +1036,11 @@
       "episode": 26,
       "title": "مسلسل احلى نصيب الحلقة 26 السادسة والعشرون",
       "page_url": "https://laroza-tv.bond/video.php?vid=41154d344",
-      "direct_url": "https://oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ugh.okprimeone.site/hls2/01/00029/0bexxwyjsr2y_n/index-v1-a1.m3u8?t=1E-C3qvfB6EacdjaWtcyF0XlH431V8_eubi2i5y1NcE&s=1797980551&e=7200&v=161375&i=0.0&sp=350",
+      "direct_url": "https://oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ugh.okprimeone.site/hls2/01/00029/0bexxwyjsr2y_n/master.m3u8?t=EY6VzJ3rRjfehe0hSu4hgkUpdS9j-GPpEraGeKi4A4o&s=1797994776&e=7200&v=424297&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:02:35Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:36Z"
     },
     "tv_336153_s1_e27": {
       "key": "tv_336153_s1_e27",
@@ -987,10 +1052,11 @@
       "episode": 27,
       "title": "مسلسل احلى نصيب الحلقة 27 السابعة والعشرون",
       "page_url": "https://laroza-tv.bond/video.php?vid=7e0c813ca",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/7tik51cxwfa2_n/index-v1-a1.m3u8?t=FjxqyYcDFQFlH5g5YbeW3bMoz_NN6QcIy4s2rVe4MbM&s=1797980572&e=7200&v=161980&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/7tik51cxwfa2_n/master.m3u8?t=1KFFfn1A883jlaiG5hi5fRad_0KOIjvTq4cpYLUM6dk&s=1797994777&e=7200&v=424306&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:02:55Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:37Z"
     },
     "tv_336153_s1_e28": {
       "key": "tv_336153_s1_e28",
@@ -1002,10 +1068,11 @@
       "episode": 28,
       "title": "مسلسل احلى نصيب الحلقة 28 الثامنة والعشرون",
       "page_url": "https://laroza-tv.bond/video.php?vid=6adde896c",
-      "direct_url": "https://upload.okprimeone.site/hls2/01/00029/h644b7s8kdq1_n/index-v1-a1.m3u8?t=Eq00nzvdKCrRJwkQRUxCXXMcteRm0Kcsfq5PY-YGY_8&s=1797980677&e=7200&v=164990&i=0.0&sp=350",
+      "direct_url": "https://upload.okprimeone.site/hls2/01/00029/h644b7s8kdq1_n/master.m3u8?t=t3FXwIhaom1Vho47iu6ocdNTPnCPHfBaMeYyOcYmQQs&s=1797994784&e=7200&v=424370&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:04:40Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:45Z"
     },
     "tv_336153_s1_e29": {
       "key": "tv_336153_s1_e29",
@@ -1017,10 +1084,11 @@
       "episode": 29,
       "title": "مسلسل احلى نصيب الحلقة 29 التاسعة والعشرون",
       "page_url": "https://laroza-tv.bond/video.php?vid=969927934",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00029/rmwlqh0796n0_n/index-v1-a1.m3u8?t=d2jujwisr89fyQH_X_w3dO79GgueovlVzLCOe07d5wg&s=1797980698&e=7200&v=165600&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00029/rmwlqh0796n0_n/master.m3u8?t=Ft88F6BQDzVEPs7HfFOSvbCHvlrbnXzKTqAcd0rCqLc&s=1797994786&e=7200&v=424396&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:05:01Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:46Z"
     },
     "tv_336153_s1_e30": {
       "key": "tv_336153_s1_e30",
@@ -1032,10 +1100,11 @@
       "episode": 30,
       "title": "مسلسل احلى نصيب الحلقة 30 الثلاثون",
       "page_url": "https://laroza-tv.bond/video.php?vid=3705ee6ce",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00029/urj3dzsb72ht_n/index-v1-a1.m3u8?t=MmIYsfOrqD8_Omoy2NBVqV90ebFluLlYiFErU-KV8uo&s=1797980718&e=7200&v=166172&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00029/urj3dzsb72ht_n/master.m3u8?t=NLYjzM4hFzEzP8teZilb_kHG_h1n5jdHsTVZquHXPGQ&s=1797994787&e=7200&v=424414&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:05:21Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:48Z"
     },
     "tv_336153_s1_e31": {
       "key": "tv_336153_s1_e31",
@@ -1047,10 +1116,11 @@
       "episode": 31,
       "title": "مسلسل احلى نصيب الحلقة 31 الحادية والثلاثون",
       "page_url": "https://laroza-tv.bond/video.php?vid=68fa0f734",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00029/v1a349b1lt4w_n/index-v1-a1.m3u8?t=oRLuEYATDUabHB6uK7jcRK22UKOYRMMyn-lkvvdKOGE&s=1797980739&e=7200&v=166770&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00029/v1a349b1lt4w_n/master.m3u8?t=1AQpHSQMUrXDOMTbsB6qRFGm3ZcqWQQQJx2i4F-o4Yg&s=1797994789&e=7200&v=424434&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:05:42Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:49Z"
     },
     "tv_336153_s1_e32": {
       "key": "tv_336153_s1_e32",
@@ -1062,10 +1132,11 @@
       "episode": 32,
       "title": "مسلسل احلى نصيب الحلقة 32 الثانية والثلاثون",
       "page_url": "https://laroza-tv.bond/video.php?vid=2b2193f99",
-      "direct_url": "https://oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ugh.okprimeone.site/hls2/01/00029/xnr5v8s64oub_n/index-v1-a1.m3u8?t=yOmOqDOrn6heBqkIbgpu4zwfx-0h44o8XS7ZL3IlTxQ&s=1797980760&e=7200&v=167325&i=0.0&sp=350",
+      "direct_url": "https://oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ugh.okprimeone.site/hls2/01/00029/xnr5v8s64oub_n/master.m3u8?t=8Hnt_gk2Rk6_anKjpcNq-ejZMUeSWx4hwS60Jnl4ilE&s=1797994790&e=7200&v=424453&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:06:03Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:51Z"
     },
     "tv_336153_s1_e33": {
       "key": "tv_336153_s1_e33",
@@ -1077,10 +1148,11 @@
       "episode": 33,
       "title": "مسلسل احلى نصيب الحلقة 33 الثالثة والثلاثون",
       "page_url": "https://laroza-tv.bond/video.php?vid=e2206825a",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00029/wq17fwep4jdd_n/index-v1-a1.m3u8?t=GsIPt_eYv5auDseWGnWh278daxobC8wwY33KFtiWxYQ&s=1797980781&e=7200&v=167946&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00029/wq17fwep4jdd_n/master.m3u8?t=Ki_O0e4d1GNkIhu2TAhUSYQky1o7I5M9vglUZo0ltpk&s=1797994792&e=7200&v=424468&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:06:24Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:52Z"
     },
     "tv_336153_s1_e34": {
       "key": "tv_336153_s1_e34",
@@ -1092,10 +1164,11 @@
       "episode": 34,
       "title": "مسلسل احلى نصيب الحلقة 34 الرابعة والثلاثون",
       "page_url": "https://laroza-tv.bond/video.php?vid=1c8ddd675",
-      "direct_url": "https://oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ugh.okprimeone.site/hls2/01/00029/jkasj5cvsgm0_n/index-v1-a1.m3u8?t=wKmBGsq_AaAie3-nrUmxmnpgYhdEMn6WUvN7Yqrh9kA&s=1797980802&e=7200&v=168590&i=0.0&sp=350",
+      "direct_url": "https://oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ughzqxmb4oq3ukl4ugh.okprimeone.site/hls2/01/00029/jkasj5cvsgm0_n/master.m3u8?t=yaUCHuiER2CAaq0MLViUHs-sJCSblycMAXXVsmIwDT4&s=1797994793&e=7200&v=424481&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:06:46Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:53Z"
     },
     "tv_336153_s1_e35": {
       "key": "tv_336153_s1_e35",
@@ -1107,10 +1180,11 @@
       "episode": 35,
       "title": "مسلسل احلى نصيب الحلقة 35 الخامسة والثلاثون",
       "page_url": "https://laroza-tv.bond/video.php?vid=09d4df4fc",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/xozsxqptyh9k_n/index-v1-a1.m3u8?t=WmS0UpxYDJwdN8A_4Hvs012LYZkQh_JkbRzCJtyooNk&s=1797980823&e=7200&v=169196&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/xozsxqptyh9k_n/master.m3u8?t=7sizUenb-7OreHss90M-CwDy_hhVQFam44ieW9FmGR0&s=1797994795&e=7200&v=424501&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:07:06Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:55Z"
     },
     "tv_336153_s1_e36": {
       "key": "tv_336153_s1_e36",
@@ -1122,10 +1196,11 @@
       "episode": 36,
       "title": "مسلسل احلى نصيب الحلقة 36 السادسة والثلاثون",
       "page_url": "https://laroza-tv.bond/video.php?vid=12c3ba73b",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00029/qp2f7ts0wdbr_n/index-v1-a1.m3u8?t=0bB5C3fhBwfTJqJsiJVPNUweiFq3NId8HTccdenmIq8&s=1797980844&e=7200&v=169791&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00029/qp2f7ts0wdbr_n/master.m3u8?t=w37pQIhGd_1yCVFvIlvpwMN_5j006EVhECECbG9KBQA&s=1797994797&e=7200&v=424523&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:07:27Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:57Z"
     },
     "tv_336153_s1_e37": {
       "key": "tv_336153_s1_e37",
@@ -1137,10 +1212,11 @@
       "episode": 37,
       "title": "مسلسل احلى نصيب الحلقة 37 السابعة والثلاثون",
       "page_url": "https://laroza-tv.bond/video.php?vid=143efabbd",
-      "direct_url": "https://upload.okprimeone.site/hls2/01/00029/n4w0qy5zmxtl_n/index-v1-a1.m3u8?t=T5thxocwWHZ_v5b5BpNpaVPTutEv_Jg1GcsLcE41j9Q&s=1797980864&e=7200&v=170353&i=0.0&sp=350",
+      "direct_url": "https://upload.okprimeone.site/hls2/01/00029/n4w0qy5zmxtl_n/master.m3u8?t=bWOHu1jnV4kwUxDC-giRS7MVW1n2LoQXPOuqEtp6I1s&s=1797994799&e=7200&v=424542&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:07:48Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:59Z"
     },
     "tv_336153_s1_e38": {
       "key": "tv_336153_s1_e38",
@@ -1152,10 +1228,11 @@
       "episode": 38,
       "title": "مسلسل احلى نصيب الحلقة 38 الثامنة والثلاثون",
       "page_url": "https://laroza-tv.bond/video.php?vid=5734097cf",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00029/v4h2dyceq42a_n/index-v1-a1.m3u8?t=IyzT-ZnEg6VyYOrQHlQ31JDajrLz3mn3MCcI3YaCmf0&s=1797980885&e=7200&v=170941&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00029/v4h2dyceq42a_n/master.m3u8?t=28HQcag45aPt8_41xKD0gUfPVki3kLIGFUwtUTI81FA&s=1797994801&e=7200&v=424557&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:08:08Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T03:00:01Z"
     },
     "tv_336153_s1_e39": {
       "key": "tv_336153_s1_e39",
@@ -1167,10 +1244,11 @@
       "episode": 39,
       "title": "مسلسل احلى نصيب الحلقة 39 التاسعة والثلاثون",
       "page_url": "https://laroza-tv.bond/video.php?vid=4a15deea7",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/142xfffz4b03_n/index-v1-a1.m3u8?t=LSKwzI0L4Rm3gwoIQyFs2DqfMYVNlk3eJ3b8TdIVv_o&s=1797980906&e=7200&v=171530&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00029/142xfffz4b03_n/master.m3u8?t=yywkk6lwdZmvfD9O47G-QmYRhZ7p3JQK-P1ZAqZfLc4&s=1797994803&e=7200&v=424582&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:08:29Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T03:00:04Z"
     },
     "tv_336153_s1_e40": {
       "key": "tv_336153_s1_e40",
@@ -1182,10 +1260,11 @@
       "episode": 40,
       "title": "مسلسل احلى نصيب الحلقة 40 الاربعون",
       "page_url": "https://laroza-tv.bond/video.php?vid=91322bc67",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/sdyxjr883g3l_n/index-v1-a1.m3u8?t=wiLYGBvVp_6E9uHHteXNvIbAkPvxcBnEbd8daAPMYf0&s=1797980926&e=7200&v=172119&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/sdyxjr883g3l_n/master.m3u8?t=NWi_HFRW9OmJQURNk-CI8fxPsP9PrE6oEzba8sRNjpU&s=1797994805&e=7200&v=424598&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:08:49Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T03:00:05Z"
     },
     "tv_336153_s1_e41": {
       "key": "tv_336153_s1_e41",
@@ -1197,10 +1276,11 @@
       "episode": 41,
       "title": "مسلسل احلى نصيب الحلقة 41 الحادية والاربعون",
       "page_url": "https://laroza-tv.bond/video.php?vid=e9703135f",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/iki9cte79046_n/index-v1-a1.m3u8?t=OTToiK7a9kZ6LW-39-Jv1UBgbsEyCdjkwDXD6SQhFIU&s=1797980947&e=7200&v=172687&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/iki9cte79046_n/master.m3u8?t=CKb63u0vhnQiwFSy9eMvwv0P3grHp2pm_TPut4uCuGo&s=1797994809&e=7200&v=424618&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:09:10Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T03:00:10Z"
     },
     "tv_336153_s1_e42": {
       "key": "tv_336153_s1_e42",
@@ -1212,10 +1292,11 @@
       "episode": 42,
       "title": "مسلسل احلى نصيب الحلقة 42 الثانية والاربعون",
       "page_url": "https://laroza-tv.bond/video.php?vid=2ef238c1a",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/bdz2cqbjxrzu_n/index-v1-a1.m3u8?t=kvIMtmm26rXQlrVQkOv-PpP8yxEAFOq1RTSpVKyzVQM&s=1797980967&e=7200&v=173243&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/bdz2cqbjxrzu_n/master.m3u8?t=kLMUuOB9xLmDJA06XKAwp-kaDcJvlBvlp4fjHrD0GHI&s=1797994811&e=7200&v=424657&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:09:30Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T03:00:11Z"
     },
     "tv_336153_s1_e43": {
       "key": "tv_336153_s1_e43",
@@ -1227,10 +1308,11 @@
       "episode": 43,
       "title": "مسلسل احلى نصيب الحلقة 43 الثالثة والاربعون",
       "page_url": "https://laroza-tv.bond/video.php?vid=32f6c83a7",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/d5pxpq0vsc85_n/index-v1-a1.m3u8?t=UuFOnE2f-ZB8yr29k_VBag4at6Wb6aB0z-UKG1eLxBg&s=1797978559&e=7200&v=99978&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/d5pxpq0vsc85_n/master.m3u8?t=-jtUG1o0tkkQGgLLZfzm-4GvgIE2BsKpG5l9TCvnBp0&s=1797994627&e=7200&v=422852&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:29:22Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:07Z"
     },
     "tv_336153_s1_e44": {
       "key": "tv_336153_s1_e44",
@@ -1242,10 +1324,11 @@
       "episode": 44,
       "title": "مسلسل احلى نصيب الحلقة 44 الرابعة والاربعون",
       "page_url": "https://laroza-tv.bond/video.php?vid=149f38bd0",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/aea7a8ldyghm_n/index-v1-a1.m3u8?t=81MSGWF-ER99T26Z8StqxsErlmEBA75IV6gADH1HiH8&s=1797978580&e=7200&v=100722&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/aea7a8ldyghm_n/master.m3u8?t=mAPQRKDxhnZN9MzB2Zy5jVpNpkJzxvFgmkh3A8rQBoo&s=1797994629&e=7200&v=422866&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:29:43Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:09Z"
     },
     "tv_336153_s1_e45": {
       "key": "tv_336153_s1_e45",
@@ -1257,10 +1340,11 @@
       "episode": 45,
       "title": "مسلسل احلى نصيب الحلقة 45 الخامسة والاربعون",
       "page_url": "https://laroza-tv.bond/video.php?vid=30ef2d65d",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/w3nr2hwki95x_n/index-v1-a1.m3u8?t=Ui8AHKMx9Q8zjmcTt-zeu4-N1Dj1g_g1GZFc21aoKZ0&s=1797978600&e=7200&v=101415&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/w3nr2hwki95x_n/master.m3u8?t=X0LidRbP-VWVjDlqtgwXRP_WaW3w2jmTvhL0QzOjFvM&s=1797994631&e=7200&v=422881&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:30:03Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:11Z"
     },
     "tv_336153_s1_e46": {
       "key": "tv_336153_s1_e46",
@@ -1272,10 +1356,11 @@
       "episode": 46,
       "title": "مسلسل احلى نصيب الحلقة 46 السادسة والاربعون",
       "page_url": "https://laroza-tv.bond/video.php?vid=0bf992d79",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/n77bhrvww0ug_n/index-v1-a1.m3u8?t=jvfYAhF3PPPtvJQN4KsAnXo5neTEuSfbQa5P5fNziM0&s=1797978621&e=7200&v=102045&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/n77bhrvww0ug_n/master.m3u8?t=F-wIBm1BhRBu-o10T7anqCNJTXRPAVAZE24qNEhd-yg&s=1797994632&e=7200&v=422896&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:30:24Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:12Z"
     },
     "tv_336153_s1_e47": {
       "key": "tv_336153_s1_e47",
@@ -1287,10 +1372,11 @@
       "episode": 47,
       "title": "مسلسل احلى نصيب الحلقة 47 السابعة والاربعون",
       "page_url": "https://laroza-tv.bond/video.php?vid=a45d9cc0f",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/i274ooh1x473_n/index-v1-a1.m3u8?t=ENEFiTieMTnx8PxkzDkKqHDwEiMIUmvPGi4HIw8HjCs&s=1797978641&e=7200&v=102762&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/i274ooh1x473_n/master.m3u8?t=299tUTVzM-ox1Z8LnZv9-kWHnL_9XLjYCltwBHo786I&s=1797994634&e=7200&v=422907&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:30:44Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:14Z"
     },
     "tv_336153_s1_e48": {
       "key": "tv_336153_s1_e48",
@@ -1302,10 +1388,11 @@
       "episode": 48,
       "title": "مسلسل احلى نصيب الحلقة 48 الثامنة والاربعون",
       "page_url": "https://laroza-tv.bond/video.php?vid=078694ede",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/c70cn0a2ohgc_n/index-v1-a1.m3u8?t=WJPDRR-duLLldNDVtp0HQxHfyNZm5WsZJddQ_aV5MF0&s=1797978662&e=7200&v=103445&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/c70cn0a2ohgc_n/master.m3u8?t=POC7lx4O_knzR97XU_5KPXJebdUz9Q37q7-l9LUiVuM&s=1797994635&e=7200&v=422921&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:31:05Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:15Z"
     },
     "tv_336153_s1_e49": {
       "key": "tv_336153_s1_e49",
@@ -1317,10 +1404,11 @@
       "episode": 49,
       "title": "مسلسل احلى نصيب الحلقة 49 التاسعة والاربعون",
       "page_url": "https://laroza-tv.bond/video.php?vid=120db9b8b",
-      "direct_url": "https://upload.okprimeone.site/hls2/01/00030/fwhmhysjdgj8_n/index-v1-a1.m3u8?t=OIW5vm9QeWdWgbgdPooesVRzF1-LoERnv6Q9uPG6740&s=1797978745&e=7200&v=106083&i=0.0&sp=350",
+      "direct_url": "https://upload.okprimeone.site/hls2/01/00030/fwhmhysjdgj8_n/master.m3u8?t=46BAUKDQ9XhhfOtwjW-r1xRG8lqf74ZINlkZAReVUTc&s=1797994643&e=7200&v=422989&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:32:28Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:23Z"
     },
     "tv_336153_s1_e50": {
       "key": "tv_336153_s1_e50",
@@ -1332,10 +1420,11 @@
       "episode": 50,
       "title": "مسلسل احلى نصيب الحلقة 50 الخمسون",
       "page_url": "https://laroza-tv.bond/video.php?vid=99a4d725b",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/zi0luqb5rk7b_n/index-v1-a1.m3u8?t=IvVCkIgTGVTUCMhYaVMo3HrtIWJ4DBN9suPY_vVDNek&s=1797978765&e=7200&v=106782&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/zi0luqb5rk7b_n/master.m3u8?t=tygnaSuXUeNknwq3IQ3lr-knqrBlpWLjBu6DlFZzQJ8&s=1797994644&e=7200&v=422997&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:32:48Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:24Z"
     },
     "tv_299984_s1_e1": {
       "key": "tv_299984_s1_e1",
@@ -1497,10 +1586,11 @@
       "episode": 1,
       "title": "برنامج توب شيف Top Chef Vip الحلقة 1 الاولي",
       "page_url": "https://laroza1.hair/video.php?vid=5ff133034",
-      "direct_url": "https://upload.okprimeone.site/hls2/01/00030/b7jubx426o04_n/index-v1-a1.m3u8?t=acnNtyEw37scBuNDwqOoib_kYJY8ZqmExvFrrwWZqag&s=1797980094&e=7200&v=147734&i=0.0&sp=350",
+      "direct_url": "https://upload.okprimeone.site/hls2/01/00030/b7jubx426o04_n/master.m3u8?t=NThXF7cDjwKbVS77nGfa3SCrjoSKDQNirI3Z4KmP3js&s=1797994743&e=7200&v=423987&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:54:57Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:03Z"
     },
     "tv_76456_s10_e2": {
       "key": "tv_76456_s10_e2",
@@ -1512,10 +1602,11 @@
       "episode": 2,
       "title": "برنامج توب شيف Top Chef Vip الحلقة 2 الثانية",
       "page_url": "https://laroza1.hair/video.php?vid=769ddd2e2",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/xhtzry32gp4c_n/index-v1-a1.m3u8?t=NQjT2pML7FgUD9Mql6hW07oBTBA0owzwmviASCIAe-0&s=1797980116&e=7200&v=148386&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/xhtzry32gp4c_n/master.m3u8?t=vzXcfNyUydjnW_SKbUYCZEJ14m_xooBg4WSgBs1UTII&s=1797994744&e=7200&v=423997&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:55:19Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:05Z"
     },
     "tv_309165_s2_e10": {
       "key": "tv_309165_s2_e10",
@@ -1527,10 +1618,11 @@
       "episode": 10,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 10",
       "page_url": "https://laroza1.hair/video.php?vid=5ade31ccb",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/bvuh8utgtsl6_n/index-v1-a1.m3u8?t=WElNdoFVnhvrWSXyja37F0bW2EtIlACE53abak7T5ZQ&s=1797980635&e=7200&v=163769&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/bvuh8utgtsl6_n/master.m3u8?t=Um6IxYQa79plIka3dtmG3OadQ8jVmoDjoCbMCotidNg&s=1797994781&e=7200&v=424341&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:03:58Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:42Z"
     },
     "tv_309165_s2_e11": {
       "key": "tv_309165_s2_e11",
@@ -1542,10 +1634,11 @@
       "episode": 11,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 11",
       "page_url": "https://laroza1.hair/video.php?vid=cdc3f0228",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/x9hf5l91jhdw_n/index-v1-a1.m3u8?t=EZ9Tna204VFthQuANHbWfPyaYYORQfanoZMA_-Y6mf0&s=1797980656&e=7200&v=164311&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/x9hf5l91jhdw_n/master.m3u8?t=97OsQfjO6l1tm4zJTQbLt-Uac_ooNoyX6SzRu4QzEe4&s=1797994783&e=7200&v=424354&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:04:19Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:43Z"
     },
     "tv_307825_s1_e11": {
       "key": "tv_307825_s1_e11",
@@ -1557,10 +1650,11 @@
       "episode": 11,
       "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 11",
       "page_url": "https://laroza1.hair/video.php?vid=d32bc647b",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/774cayvz7jna_n/index-v1-a1.m3u8?t=Qgi5FQgYxjub8ltGZvNb6F5foQYgPWzNkWDpJUuzs98&s=1797980614&e=7200&v=163187&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/774cayvz7jna_n/master.m3u8?t=6zkm22socmORagFObxgAg7Z3Vt6xEtxKP8eL49JmqU4&s=1797994780&e=7200&v=424328&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:03:37Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:40Z"
     },
     "tv_336153_s1_e56": {
       "key": "tv_336153_s1_e56",
@@ -1572,10 +1666,11 @@
       "episode": 56,
       "title": "مسلسل أحلى نصيب - الموسم 1 - الحلقة 56",
       "page_url": "https://laroza1.space/video.php?vid=26c6f1977",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/ks9h1k0xpwzg_n/index-v1-a1.m3u8?t=M9IzrWDpPPZrxiZ6ddAdWNnvQca9DBA-PTL31gQKsDk&s=1797979681&e=7200&v=135172&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/ks9h1k0xpwzg_n/master.m3u8?t=7QwcvWTCKaKtjxuGk4iCFrxCBUW96ta3TQYKJIA4Y3E&s=1797994712&e=7200&v=423678&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:48:04Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:32Z"
     },
     "tv_309165_s2_e12": {
       "key": "tv_309165_s2_e12",
@@ -1587,10 +1682,11 @@
       "episode": 12,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 12",
       "page_url": "https://laroza1.space/video.php?vid=ab5c340b0",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/4m6gs0sqyxl9_n/index-v1-a1.m3u8?t=hihxegyyIQDaxyxUMxRAxGVqFM-RG4bxbQ5MOe8Tjf0&s=1797978910&e=7200&v=111308&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/4m6gs0sqyxl9_n/master.m3u8?t=KCLwMLSX8RGPjqb21P_5Kn39kXiS5DDrxgz-yKM14tI&s=1797994656&e=7200&v=423110&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:35:13Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:36Z"
     },
     "tv_336153_s1_e57": {
       "key": "tv_336153_s1_e57",
@@ -1602,10 +1698,11 @@
       "episode": 57,
       "title": "مسلسل أحلى نصيب - الموسم 1 - الحلقة 57",
       "page_url": "https://laroza1.space/video.php?vid=41130e0fe",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/0mhmi75nq6xm_n/index-v1-a1.m3u8?t=Z4noBQYWVzqAmsT3FCzF9QVmpJk9pfywSlQrau5pVIM&s=1797978724&e=7200&v=105423&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/0mhmi75nq6xm_n/master.m3u8?t=ltpzfVpQRqUlHxnE_VRtyJajJdhEz2tj6KRd01rfRDE&s=1797994641&e=7200&v=422976&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:32:07Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:21Z"
     },
     "tv_336153_s1_e58": {
       "key": "tv_336153_s1_e58",
@@ -1617,10 +1714,11 @@
       "episode": 58,
       "title": "مسلسل أحلى نصيب - الموسم 1 - الحلقة 58",
       "page_url": "https://laroza-tv.rest/video.php?vid=8c416d1d3",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/oa6df4ib0l4p_n/index-v1-a1.m3u8?t=KjrlA1bq7Ybmu7D-POjum6bCZJVHw-lVApW_gapDPz8&s=1797978683&e=7200&v=104133&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/oa6df4ib0l4p_n/master.m3u8?t=dHYHFjp0oClkCmUf7bl-QBVkLdmBnxLxFLOehw_xixg&s=1797994637&e=7200&v=422944&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:31:26Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:17Z"
     },
     "tv_309165_s2_e13": {
       "key": "tv_309165_s2_e13",
@@ -1632,10 +1730,11 @@
       "episode": 13,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 13",
       "page_url": "https://laroza1.asia/video.php?vid=cf71d30ea",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/nqg51v1q8gg0_n/index-v1-a1.m3u8?t=OpEVC0UE9fCDsZYdYxX7e_1rRqUXGw866kjkmnvm_ys&s=1797980386&e=7200&v=156558&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/nqg51v1q8gg0_n/master.m3u8?t=HzCIXolR_Xi3KJY82Ykuhfr04Inwn6orIrime_UFhSA&s=1797994764&e=7200&v=424181&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:59:49Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:24Z"
     },
     "tv_309165_s2_e14": {
       "key": "tv_309165_s2_e14",
@@ -1647,10 +1746,11 @@
       "episode": 14,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 14",
       "page_url": "https://laroza1.asia/video.php?vid=b2c47ab4b",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/qp80s0aaeq5m_n/index-v1-a1.m3u8?t=B2pfVBbbva891mrFFfEg6vRHUz1q7CJG7HZ1EQLmCWE&s=1797980408&e=7200&v=157149&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/qp80s0aaeq5m_n/master.m3u8?t=bSfZ-LoobKQ1naPRFombctj29EqLV4d_4fe022uwpbc&s=1797994765&e=7200&v=424199&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:00:11Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:26Z"
     },
     "tv_336153_s1_e59": {
       "key": "tv_336153_s1_e59",
@@ -1662,10 +1762,11 @@
       "episode": 59,
       "title": "مسلسل أحلى نصيب - الموسم 1 - الحلقة 59",
       "page_url": "https://laroza1.asia/video.php?vid=dacc260e8",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/1bsq36o3uct4_n/index-v1-a1.m3u8?t=LEO0uDsvcN5PYoty_ZV0I6EsK3tosgMrhQftCMIpkeI&s=1797980428&e=7200&v=157740&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/1bsq36o3uct4_n/master.m3u8?t=XJbLX8O2TtRhMcpsDG9yUxDP_j9iCGMOlkqkz2UN5_g&s=1797994767&e=7200&v=424220&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:00:31Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:27Z"
     },
     "tv_309165_s2_e15": {
       "key": "tv_309165_s2_e15",
@@ -1677,10 +1778,11 @@
       "episode": 15,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 15",
       "page_url": "https://laroza1.asia/video.php?vid=3559c58b7",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/c0t1cwrzzg2q_n/index-v1-a1.m3u8?t=u_0NMnrnldF5KCcIud8UYZDte5p3EIghSTyRqqo1Md4&s=1797980366&e=7200&v=155929&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/c0t1cwrzzg2q_n/master.m3u8?t=dGbc6tYSDBJPTfIWB3jV4EG4554NONmH7ru3xHmSX_4&s=1797994763&e=7200&v=424165&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:59:29Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:23Z"
     },
     "tv_307825_s1_e12": {
       "key": "tv_307825_s1_e12",
@@ -1692,10 +1794,11 @@
       "episode": 12,
       "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 12",
       "page_url": "https://laroza1.asia/video.php?vid=d342e8548",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/kh81waa2odnz_n/index-v1-a1.m3u8?t=xDxXpgy5LET-Ml8YcFavjwnimQrO4X_r_Kod6jABvwc&s=1797978703&e=7200&v=104771&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/kh81waa2odnz_n/master.m3u8?t=-qWYgb1sr5weMwgZuPZ1szQuJi5txSw_ypv_42wpnzQ&s=1797994639&e=7200&v=422960&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:31:46Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:19Z"
     },
     "tv_76456_s10_e4": {
       "key": "tv_76456_s10_e4",
@@ -1707,10 +1810,11 @@
       "episode": 4,
       "title": "برنامج توب شيف - الموسم 10 - الحلقة 4",
       "page_url": "https://laroza1.asia/video.php?vid=b8387b52d",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/wl8kj901xqvv_n/index-v1-a1.m3u8?t=S4kooTo6E8wgd8h4EMy1NkMOB2a0UBN5F4n0KMG1wwY&s=1797980158&e=7200&v=149066&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/wl8kj901xqvv_n/master.m3u8?t=bCxnUx7U8t0_ULGT3j7CKVzpny99dUlBEycxwIEYLmU&s=1797994748&e=7200&v=424007&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:56:01Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:08Z"
     },
     "tv_309165_s2_e7": {
       "key": "tv_309165_s2_e7",
@@ -1767,10 +1871,11 @@
       "episode": 9,
       "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 9",
       "page_url": "https://laroza-tv.bond/video.php?vid=1e2cb9c3d",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/wqlm7yqo63mv_n/index-v1-a1.m3u8?t=SwQj03g7A7FqqfL3HlFAU8tkiicngwwapfXgfoQIGQo&s=1797980449&e=7200&v=158376&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/wqlm7yqo63mv_n/master.m3u8?t=i6_Hqe3Ov-FlwHyQnD8pu0nNcpYm1pZPQcMZMvvK9Fc&s=1797994769&e=7200&v=424235&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:00:52Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:29Z"
     },
     "tv_336153_s1_e51": {
       "key": "tv_336153_s1_e51",
@@ -1782,10 +1887,11 @@
       "episode": 51,
       "title": "مسلسل أحلى نصيب - الموسم 1 - الحلقة 51",
       "page_url": "https://laroza-tv.bond/video.php?vid=0a5bb23c4",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/hwx4v6hyffur_n/index-v1-a1.m3u8?t=sgzuOhebG18OpPITOGM8aqiwfAfYQHS4BVJEr1efAKE&s=1797980469&e=7200&v=158944&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/hwx4v6hyffur_n/master.m3u8?t=afrUn5IRwZgtEJhpURSsSXC8ceY39lO2mXjJn56d054&s=1797994770&e=7200&v=424251&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:01:12Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:31Z"
     },
     "tv_336153_s1_e52": {
       "key": "tv_336153_s1_e52",
@@ -1797,10 +1903,11 @@
       "episode": 52,
       "title": "مسلسل أحلى نصيب - الموسم 1 - الحلقة 52",
       "page_url": "https://laroza-tv.bond/video.php?vid=9343a36e4",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/u4eklcoa70kz_n/index-v1-a1.m3u8?t=OJsxeSPDBTxYTrkr68JzT9PbJ43NzwMu1OUVxQ-lzqc&s=1797980490&e=7200&v=159536&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/u4eklcoa70kz_n/master.m3u8?t=kj-GSkPXElNe1ATQcUvkA4XTAVhWwYZnMynhU89Bkag&s=1797994772&e=7200&v=424260&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:01:33Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:32Z"
     },
     "tv_336153_s1_e53": {
       "key": "tv_336153_s1_e53",
@@ -1812,10 +1919,11 @@
       "episode": 53,
       "title": "مسلسل أحلى نصيب - الموسم 1 - الحلقة 53",
       "page_url": "https://laroza-tv.bond/video.php?vid=9ab261b01",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/bj3wj0cieuza_n/index-v1-a1.m3u8?t=_RNukZY0sqs2j_Q05YdAZ6B9StfSyg4nbMwsCeMX_IY&s=1797980510&e=7200&v=160135&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/bj3wj0cieuza_n/master.m3u8?t=OY5TZ1kS_LJAbZGdTjH0rEmHVHAeBb7hV3vFO7FxQB0&s=1797994773&e=7200&v=424272&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:01:53Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:33Z"
     },
     "tv_336153_s1_e54": {
       "key": "tv_336153_s1_e54",
@@ -1827,10 +1935,11 @@
       "episode": 54,
       "title": "مسلسل أحلى نصيب - الموسم 1 - الحلقة 54",
       "page_url": "https://laroza-tv.bond/video.php?vid=509f7db1c",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/nnouxt60le1q_n/index-v1-a1.m3u8?t=bm0jsfZtNccFJOYRCiuqOswxebu7-btuVxshtd3EKFU&s=1797980531&e=7200&v=160749&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/nnouxt60le1q_n/master.m3u8?t=GwNR2bf60HGKZNR0Hsvzv3d0e_mhY5qPKOnq8PIgSd4&s=1797994775&e=7200&v=424282&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T23:02:14Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:35Z"
     },
     "tv_76456_s10_e3": {
       "key": "tv_76456_s10_e3",
@@ -1842,10 +1951,11 @@
       "episode": 3,
       "title": "برنامج توب شيف Top Chef Vip الحلقة 3 الثالثة",
       "page_url": "https://laroza1.hair/video.php?vid=4f75e9184",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/wl8kj901xqvv_n/index-v1-a1.m3u8?t=7FZJ14SbEhR3pzdnbfj2JaDL1usPBGQlGewOfsADcT0&s=1797980137&e=7200&v=149066&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/wl8kj901xqvv_n/master.m3u8?t=6UBHLGMqjiyRdD4UKdSI-MaKc1BPS9imSRjsjXZMzP4&s=1797994746&e=7200&v=424007&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:55:40Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:06Z"
     },
     "tv_76456_s10_e5": {
       "key": "tv_76456_s10_e5",
@@ -1992,10 +2102,11 @@
       "episode": 55,
       "title": "مسلسل أحلى نصيب - الموسم 1 - الحلقة 55",
       "page_url": "https://laroza-tv.bond/video.php?vid=0bdaee036",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/7szqlkvpys0m_n/index-v1-a1.m3u8?t=QNuAdUIehhjtegJNzETv8JHp8l1z8ohDDrL-yzskwXk&s=1797980221&e=7200&v=151545&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/7szqlkvpys0m_n/master.m3u8?t=rXHMXeNUxJqToaVOm-5oO9h_x75Mvh-FT0TCUc4ieDA&s=1797994752&e=7200&v=424067&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:57:04Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:59:12Z"
     },
     "tv_307825_s1_e10": {
       "key": "tv_307825_s1_e10",
@@ -2007,10 +2118,11 @@
       "episode": 10,
       "title": "مسلسل عنبر الموت - الموسم 1 - الحلقة 10",
       "page_url": "https://laroza-tv.bond/video.php?vid=869bbe8f0",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/hisk2llcdkbu_n/index-v1-a1.m3u8?t=Qn0TTjaGTbvmIzCVEKUv_Ah6Exc3N7J0zdA4kZ-zlwA&s=1797979433&e=7200&v=127477&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/hisk2llcdkbu_n/master.m3u8?t=x6aBIWzxC8lMr5C3GfTketwToTat6BpQ2FDvkSVOHpU&s=1797994695&e=7200&v=423503&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:43:56Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:15Z"
     },
     "tv_336153_s1_e60": {
       "key": "tv_336153_s1_e60",
@@ -2022,10 +2134,11 @@
       "episode": 60,
       "title": "مسلسل أحلى نصيب - الموسم 1 - الحلقة 60",
       "page_url": "https://laroza-tv.cyou/video.php?vid=f162e34fb",
-      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/1cdl0c3sz3b3_n/index-v1-a1.m3u8?t=u608n-IK1DmWItn_3JaZNR9YTg-BhFaVqvrEx0gKlsE&s=1797979244&e=7200&v=121793&i=0.0&sp=350",
+      "direct_url": "https://cdn1.okprimeone.site/hls2/01/00030/1cdl0c3sz3b3_n/master.m3u8?t=fo6Q56XFGVSxzS5KE1R5_WOK4z2zmRObJvHsoO7ditk&s=1797994680&e=7200&v=423367&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:40:47Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:00Z"
     },
     "tv_309165_s2_e16": {
       "key": "tv_309165_s2_e16",
@@ -2037,10 +2150,11 @@
       "episode": 16,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 16",
       "page_url": "https://laroza-tv.cyou/video.php?vid=68c246eac",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/7lcnegvsypar_n/index-v1-a1.m3u8?t=lrvCNTX5LtrLOxzFlbnOnyAap_1X7WSWwbCKhvy0w3E&s=1797978972&e=7200&v=113326&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/7lcnegvsypar_n/master.m3u8?t=SfkDQo-vz6yaV6EVsxVYRieRsvviDcLsCJZYCU_VTBI&s=1797994660&e=7200&v=423154&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:36:15Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:40Z"
     },
     "tv_344149_s1_e1": {
       "key": "tv_344149_s1_e1",
@@ -2307,10 +2421,11 @@
       "episode": 17,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 17",
       "page_url": "https://laroza1.monster/video.php?vid=5b56ab4d3",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/pqituqo24fv4_n/index-v1-a1.m3u8?t=M5c6eOw-XzK6r_PV5zZYZfnynTlg_MxsbEoVGYaOMTc&s=1797979578&e=7200&v=131840&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/pqituqo24fv4_n/master.m3u8?t=gX8LVveLyc0RYySiqsueareT6Ph6Xll-_S8fIibjjmM&s=1797994704&e=7200&v=423596&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:46:21Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:25Z"
     },
     "tv_336153_s1_e61": {
       "key": "tv_336153_s1_e61",
@@ -2322,10 +2437,11 @@
       "episode": 61,
       "title": "مسلسل أحلى نصيب - الموسم 1 - الحلقة 61",
       "page_url": "https://laroza1.monster/video.php?vid=94bdf930a",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/c0928oqrwabn_n/index-v1-a1.m3u8?t=5kOAsrc7ptKcvU48JsHphUO4Aja5W8DAnrlon2yWU3U&s=1797980010&e=7200&v=145149&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/c0928oqrwabn_n/master.m3u8?t=mI_gpZUJjcKG6KD6HJtjzWFHfnHhxe91EiITYZUPIeo&s=1797994737&e=7200&v=423925&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:53:33Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:57Z"
     },
     "tv_336153_s1_e62": {
       "key": "tv_336153_s1_e62",
@@ -2337,10 +2453,11 @@
       "episode": 62,
       "title": "مسلسل أحلى نصيب - الموسم 1 - الحلقة 62",
       "page_url": "https://laroza1.forum/video.php?vid=639090027",
-      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/4gz46b7ngmwf_n/index-v1-a1.m3u8?t=4P6JjaSOqAIBUxyvZkmtAKiBJ9AHVyyGk8bpTB8AOGY&s=1797979990&e=7200&v=144495&i=0.0&sp=350",
+      "direct_url": "https://kl4ughzqxmb4oq3u.okprimeone.site/hls2/01/00030/4gz46b7ngmwf_n/master.m3u8?t=uQFoUaLvZI__VtyK-zFiR3D7GgRVLM8wBsTaPO7TaqI&s=1797994736&e=7200&v=423908&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:53:13Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:56Z"
     },
     "tv_202897_s1_e1": {
       "key": "tv_202897_s1_e1",
@@ -2802,10 +2919,11 @@
       "episode": 18,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 18",
       "page_url": "https://laroza1.forum/video.php?vid=31c8cf0fc",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/b5ajkf9gvkbi_n/index-v1-a1.m3u8?t=soaZ9e5gU30JkcSJVjZQOUuwCjwSPXlaWFezIkSGeWs&s=1797979329&e=7200&v=98495&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/b5ajkf9gvkbi_n/master.m3u8?t=u4yopnsxDG7pM6jRpyurotsl2XQT0BVPjCfTzj7-QJY&s=1797994686&e=7200&v=422827&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:42:12Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:58:06Z"
     },
     "tv_302063_s1_e1": {
       "key": "tv_302063_s1_e1",
@@ -13765,10 +13883,27 @@
       "episode": 19,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 19",
       "page_url": "https://laroza1.forum/video.php?vid=fd1778f7a",
-      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/b5ajkf9gvkbi_n/index-v1-a1.m3u8?t=fowuKvpdH65vbJ7xCOWzii_QApPzXYWqTqJZwJBBlwI&s=1797978516&e=7200&v=98495&i=0.0&sp=350",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00030/b5ajkf9gvkbi_n/master.m3u8?t=ZW1cDPoxiL9iuXeyNhUPlEBZ_o5VgnIHfEhCk6yjmNw&s=1797994624&e=7200&v=422827&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/",
-      "updated_at": "2026-12-22T22:28:39Z"
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:05Z"
+    },
+    "tv_330784_s1_e16": {
+      "key": "tv_330784_s1_e16",
+      "type": "tv",
+      "tmdb": 330784,
+      "series_id": "78548",
+      "series_title": "مسلسل القهوة المالحة",
+      "season": 1,
+      "episode": 16,
+      "title": "مسلسل القهوة المالحة - الموسم 1 - الحلقة 16",
+      "page_url": "https://qeseh.net/clarus/tuzlu-kahve-episode-16/",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/0e0azrvge9g7_,l,n,h,o,.urlset/master.m3u8?t=84FWesVMiiSqbZVFJUOQMNd6ZcdJGu6YSJ0DzAJI7XA&s=1797994622&e=43200&v=61741272&srv=trkarb-enc1&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://arabhd.onl/",
+      "extractor": "http",
+      "updated_at": "2026-12-23T02:57:02Z"
     }
   }
 }
