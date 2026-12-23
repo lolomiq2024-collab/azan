@@ -75,9 +75,11 @@ final class LinkExtractor {
             + "if(e){try{e.click();}catch(x){}}}"
             + "var f=document.querySelectorAll('iframe[src]'),r=[];"
             + "for(var k=0;k<f.length;k++){var a=f[k].getAttribute('src');if(a){try{r.push(new URL(a,document.baseURI).href);}catch(x){}}}"
-            + "var d=document.querySelectorAll('[data-embed]');"
+            + "var d=document.querySelectorAll('[data-embed],[data-embed-url]');"
             + "for(var q=0;q<d.length;q++){try{var z=d[q].getAttribute('data-embed');"
+            + "if(!z)z=d[q].getAttribute('data-embed-url');"
             + "var p=new DOMParser().parseFromString(z,'text/html'),x=p.querySelectorAll('iframe[src]');"
+            + "if(!x.length&&z&&/^https?:\\/\\//i.test(z)){if(r.indexOf(z)<0)r.push(z);}"
             + "for(var w=0;w<x.length;w++){var a=x[w].getAttribute('src');if(a){try{var h=new URL(a,document.baseURI).href;if(r.indexOf(h)<0)r.push(h);}catch(y){}}}}catch(y){}}"
             + "return JSON.stringify(r);}catch(e){return '[]';}})();";
 

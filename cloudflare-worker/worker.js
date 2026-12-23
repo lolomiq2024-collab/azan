@@ -388,7 +388,9 @@ async function extractLarozaOrMycima(pageUrl, map) {
     if (play.status === 200 && play.html) {
       collectVideos(play.html, play.url, play.url, map);
       const matches = cleanText(play.html).match(/https?:\/\/[^\s"'<>]+\/embed-[A-Za-z0-9_-]+\.html/gi) || [];
-      const cands = sortEmbeds([...matches, ...extractIframes(play.html, play.url)]).slice(0, 4);
+      // بعض صفحات Laroza تضع الخادم السليم بعد خوادم محجوبة أو بطيئة؛
+      // افحص قائمة أوسع حتى نصل إلى mp4plus/الخوادم البديلة.
+      const cands = sortEmbeds([...matches, ...extractIframes(play.html, play.url)]).slice(0, 12);
       for (const ifr of cands) {
         await extractEmbedUrl(ifr, play.url, map);
       }
