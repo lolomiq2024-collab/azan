@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-23T22:14:42Z",
-  "total": 937,
+  "updated_at": "2026-12-23T22:57:48Z",
+  "total": 939,
   "items": {
     "tv_309165_s1_e1": {
       "key": "tv_309165_s1_e1",
@@ -14148,6 +14148,28 @@
       "referer": "https://akwam.ss/watch/73738/4900/zootopia-4",
       "extractor": "http",
       "updated_at": "2026-12-23T17:35:39Z"
+    },
+    "movie_153518": {
+      "key": "movie_153518",
+      "type": "movie",
+      "tmdb": 153518,
+      "title": "الطيور الغاضبة",
+      "page_url": "https://akwam.ss/watch/71294/4653/الطيور-الغاضبة",
+      "direct_url": "https://s302d6.dl365s.com/download/1798152978/6b2c51927b5cd/The.Angry.Birds.Movie.2016.1080p.BluRay.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-23T22:57:06Z"
+    },
+    "movie_454640": {
+      "key": "movie_454640",
+      "type": "movie",
+      "tmdb": 454640,
+      "title": "الطيور الغاضبة 2",
+      "page_url": "https://akwam.ss/watch/71297/4654/الطيور-الغاضبة-2",
+      "direct_url": "https://s301d4.dl365s.com/download/1798153028/6b2c51c4c5e50/The.Angry.Birds.Movie.2.2019.1080p.BluRay.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/",
+      "updated_at": "2026-12-23T22:57:48Z"
     }
   }
 }
