@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T00:00:00Z",
+  "updated_at": "2026-12-23T23:23:40.611Z",
   "total": 939,
   "items": {
     "tv_309165_s1_e1": {
@@ -14166,12 +14166,12 @@
       "type": "movie",
       "tmdb": 454640,
       "title": "الطيور الغاضبة 2",
-      "page_url": "https://www.arabic-toons.com/fylm-altywr-alghadb-aljz-2-36763-movies-streaming.html",
-      "direct_url": "https://www.arabic-toons.com/fylm-altywr-alghadb-aljz-2-36763-movies-streaming.html",
+      "page_url": "https://www.filmktube.com/watch.php?vid=9d97b5f7a",
+      "direct_url": "https://www.filmktube.com/watch.php?vid=9d97b5f7a",
       "format": "html",
-      "referer": "https://www.arabic-toons.com/",
+      "referer": "https://www.filmktube.com/",
       "extractor": "manual",
-      "updated_at": "2026-12-24T00:00:00Z"
+      "updated_at": "2026-12-23T23:23:40.611Z"
     }
   }
 }
