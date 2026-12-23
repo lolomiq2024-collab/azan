@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T17:35:09Z",
+  "updated_at": "2026-12-23T22:12:51Z",
   "total": 41,
   "items": {
     "movie_10378": {
@@ -150,7 +150,7 @@
       "direct_url": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
       "format": "mp4",
       "referer": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
-      "updated_at": "2026-12-23T17:34:06Z"
+      "updated_at": "2026-12-23T22:12:38Z"
     },
     "movie_1228834": {
       "key": "movie_1228834",
@@ -161,7 +161,7 @@
       "direct_url": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
       "format": "mp4",
       "referer": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
-      "updated_at": "2026-12-23T17:34:06Z"
+      "updated_at": "2026-12-23T22:12:38Z"
     },
     "movie_1695360": {
       "key": "movie_1695360",
@@ -467,11 +467,11 @@
       "tmdb": 1796104,
       "title": "Omega",
       "page_url": "https://laroza1.monster/play.php?vid=9ecc601e5",
-      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00030/alwfmnc9fpbf_n/master.m3u8?t=jP1JN56_-NJijTaruxpkAE96EZYkJCZpR_0Sdhab1V4&s=1798047248&e=7200&v=1207990&i=0.0&sp=350",
+      "direct_url": "https://msbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfeankulenmsbxfea.okprimeone.site/hls2/01/00030/alwfmnc9fpbf_n/master.m3u8?t=n_btvw0rluEPpiTzmTym-fvlXPMC6Sd-ln3WcuFFJoU&s=1798063960&e=7200&v=73444&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/embed-alwfmnc9fpbf.html",
       "extractor": "http",
-      "updated_at": "2026-12-23T17:34:13Z"
+      "updated_at": "2026-12-23T22:12:45Z"
     },
     "movie_1459276": {
       "key": "movie_1459276",
@@ -479,11 +479,11 @@
       "tmdb": 1459276,
       "title": "Relentless",
       "page_url": "https://laroza1.monster/play.php?vid=88db7cefb",
-      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00030/qbgx4dqb5u4i_n/master.m3u8?t=hpcATt81ZjlZDN9GfSLfqkfbRUg4Ld560orqxsg-ROg&s=1798047254&e=7200&v=1208203&i=0.0&sp=350",
+      "direct_url": "https://wy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8quoyny3xa0gwy4rm8qu.okprimeone.site/hls2/01/00030/qbgx4dqb5u4i_n/master.m3u8?t=4HNNleCm74u-la4JXzrgxD5mcah2tMtbLuyEHdytIc4&s=1798063966&e=7200&v=73662&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/embed-qbgx4dqb5u4i.html",
       "extractor": "http",
-      "updated_at": "2026-12-23T17:34:19Z"
+      "updated_at": "2026-12-23T22:12:51Z"
     }
   }
 }
