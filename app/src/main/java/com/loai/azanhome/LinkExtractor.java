@@ -8,6 +8,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import android.os.SystemClock;
+import android.util.Log;
 import android.view.MotionEvent;
 import android.view.ViewGroup;
 import android.webkit.RenderProcessGoneDetail;
@@ -20,6 +21,7 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -27,8 +29,15 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import okhttp3.Call;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+import okhttp3.ResponseBody;
 
 /**
  * مستخرج روابط الفيديو (نسخة أندرويد من أداة extractor.py).
@@ -68,14 +77,26 @@ final class LinkExtractor {
             + "for(var k=0;k<f.length;k++){r.push(f[k].src);}"
             + "return JSON.stringify(r);}catch(e){return '[]';}})();";
 
+    private static final String TAG = "AzanExtract";
+    /** مسار الاستخراج السريع عبر Cloudflare Worker قبل تشغيل WebView الداخلي. */
+    private static final String WORKER_EXTRACT_URL =
+            "https://azan-http-extractor.salati-little.workers.dev/extract";
+    private static final String WORKER_USER_AGENT =
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+    private static final long WORKER_CONNECT_TIMEOUT_S = 6;
+    private static final long WORKER_READ_TIMEOUT_S = 12;
+    private static final long WORKER_CALL_TIMEOUT_S = 15;
+
     private final Activity activity;
     private final ViewGroup host;
     private final String pageUrl;
     private final Callback callback;
     private final int maxHeight;
+    private final boolean bypassWorkerCache;
     private final Handler ui = new Handler(Looper.getMainLooper());
 
     private WebView web;
+    private volatile Call workerCall;
     private String userAgent = "";
     private boolean finished = false;
     private boolean cancelled = false;
@@ -91,20 +112,113 @@ final class LinkExtractor {
     private final Runnable timeout = () -> finish("انتهت المهلة دون العثور على رابط");
 
     LinkExtractor(Activity activity, ViewGroup host, String pageUrl, Callback callback) {
-        this(activity, host, pageUrl, 0, callback);
+        this(activity, host, pageUrl, 0, false, callback);
     }
 
     /** maxHeight > 0: عند وجود عدة روابط بجودات مختلفة يُقدَّم الأعلى جودة دون هذا الارتفاع. */
     LinkExtractor(Activity activity, ViewGroup host, String pageUrl, int maxHeight, Callback callback) {
+        this(activity, host, pageUrl, maxHeight, false, callback);
+    }
+
+    /** bypassWorkerCache = true لتجاوز كاش Worker عند إعادة الاستخراج بعد فشل رابط محفوظ. */
+    LinkExtractor(Activity activity, ViewGroup host, String pageUrl, int maxHeight,
+            boolean bypassWorkerCache, Callback callback) {
         this.activity = activity;
         this.host = host;
         this.pageUrl = pageUrl;
         this.maxHeight = maxHeight;
+        this.bypassWorkerCache = bypassWorkerCache;
         this.callback = callback;
     }
 
-    @SuppressLint("SetJavaScriptEnabled")
     void start() {
+        if (pageUrl != null && (pageUrl.startsWith("http://") || pageUrl.startsWith("https://"))) {
+            tryWorkerFirst();
+        } else {
+            startWebExtraction();
+        }
+    }
+
+    private void tryWorkerFirst() {
+        final String endpoint = WORKER_EXTRACT_URL
+                + "?url=" + Uri.encode(pageUrl)
+                + (bypassWorkerCache ? "&refresh=1" : "");
+        new Thread(() -> {
+            Map<String, String> workerFound = new LinkedHashMap<>();
+            try {
+                OkHttpClient client = NetUtil.client(false).newBuilder()
+                        .connectTimeout(WORKER_CONNECT_TIMEOUT_S, TimeUnit.SECONDS)
+                        .readTimeout(WORKER_READ_TIMEOUT_S, TimeUnit.SECONDS)
+                        .callTimeout(WORKER_CALL_TIMEOUT_S, TimeUnit.SECONDS)
+                        .build();
+                Request req = new Request.Builder()
+                        .url(endpoint)
+                        .header("Accept", "application/json")
+                        .header("User-Agent", WORKER_USER_AGENT)
+                        .build();
+                Call call = client.newCall(req);
+                workerCall = call;
+                if (cancelled || finished) return;
+                try (Response resp = call.execute()) {
+                    if (!resp.isSuccessful()) {
+                        Log.w(TAG, "Worker HTTP " + resp.code() + " -> fallback WebView");
+                    } else {
+                        ResponseBody body = resp.body();
+                        String raw = body == null ? "" : body.string();
+                        parseWorkerResponse(raw, workerFound);
+                    }
+                }
+            } catch (Throwable t) {
+                if (!cancelled) {
+                    Log.w(TAG, "Worker failed -> fallback WebView: " + t.getMessage());
+                }
+            } finally {
+                workerCall = null;
+            }
+            ui.post(() -> {
+                if (finished || cancelled) return;
+                if (!workerFound.isEmpty()) {
+                    Log.i(TAG, "Worker extracted " + workerFound.size() + " stream(s)");
+                    userAgent = WORKER_USER_AGENT;
+                    found.putAll(workerFound);
+                    finish(null);
+                } else {
+                    startWebExtraction();
+                }
+            });
+        }, "worker-extract").start();
+    }
+
+    private void parseWorkerResponse(String raw, Map<String, String> out) throws Exception {
+        if (raw == null || raw.isEmpty()) return;
+        JSONObject json = new JSONObject(raw);
+        if (!json.optBoolean("ok", false)) return;
+        String defaultRef = json.optString("referer", pageUrl);
+        JSONArray videos = json.optJSONArray("videos");
+        if (videos != null) {
+            for (int i = 0; i < videos.length(); i++) {
+                JSONObject v = videos.optJSONObject(i);
+                if (v == null) continue;
+                addWorkerCandidate(v.optString("url", ""), v.optString("referer", defaultRef), out);
+            }
+        }
+        if (out.isEmpty()) {
+            String top = json.optString("direct_url", json.optString("url", ""));
+            addWorkerCandidate(top, defaultRef, out);
+        }
+    }
+
+    private void addWorkerCandidate(String url, String ref, Map<String, String> out) {
+        if (url == null) return;
+        String trimmed = url.trim();
+        if (!trimmed.startsWith("http://") && !trimmed.startsWith("https://")) return;
+        if (isLikelyAdUrl(trimmed) || out.containsKey(trimmed)) return;
+        out.put(trimmed, (ref != null && !ref.isEmpty()) ? ref : pageUrl);
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private void startWebExtraction() {
+        if (finished || cancelled) return;
         web = new WebView(activity);
         web.setBackgroundColor(Color.BLACK);
         web.setFocusable(false);
@@ -169,6 +283,13 @@ final class LinkExtractor {
 
     void cancel() {
         cancelled = true;
+        Call call = workerCall;
+        if (call != null) {
+            try {
+                call.cancel();
+            } catch (Throwable ignored) {
+            }
+        }
         finish("أُلغي");
     }
 
@@ -286,6 +407,14 @@ final class LinkExtractor {
         if (finished) return;
         finished = true;
         ui.removeCallbacksAndMessages(null);
+        Call call = workerCall;
+        workerCall = null;
+        if (call != null) {
+            try {
+                call.cancel();
+            } catch (Throwable ignored) {
+            }
+        }
         final List<String> out = buildEntries();
         if (web != null) {
             try {

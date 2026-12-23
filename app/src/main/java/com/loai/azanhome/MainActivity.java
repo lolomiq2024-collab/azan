@@ -1027,13 +1027,18 @@ public class MainActivity extends Activity {
         startExtract(pageUrl, title, maxHeight, false);
     }
 
-    /** maxHeight > 0: يُفضَّل الرابط الأعلى جودة دون هذا الارتفاع، ويُحدَّد به سقف المشغّل. */
     private void startExtract(final String pageUrl, final String title, final int maxHeight,
             final boolean resume) {
+        startExtract(pageUrl, title, maxHeight, resume, false);
+    }
+
+    /** maxHeight > 0: يُفضَّل الرابط الأعلى جودة دون هذا الارتفاع، ويُحدَّد به سقف المشغّل. */
+    private void startExtract(final String pageUrl, final String title, final int maxHeight,
+            final boolean resume, final boolean bypassCache) {
         if (web == null) return;
         extractDialog = new AlertDialog.Builder(this)
                 .setTitle("جارٍ استخراج رابط الفيديو")
-                .setMessage("قد يستغرق حتى دقيقة…")
+                .setMessage("جارٍ تجهيز رابط البث السريع…")
                 .setNegativeButton("إلغاء", (dlg, w) -> {
                     if (extractor != null) extractor.cancel();
                     extractor = null;
@@ -1041,7 +1046,7 @@ public class MainActivity extends Activity {
                 .setCancelable(false)
                 .create();
         extractDialog.show();
-        extractor = new LinkExtractor(this, root, pageUrl, maxHeight, (entries, status) -> {
+        extractor = new LinkExtractor(this, root, pageUrl, maxHeight, bypassCache, (entries, status) -> {
             extractor = null;
             if (extractDialog != null) {
                 extractDialog.dismiss();
@@ -1193,7 +1198,7 @@ public class MainActivity extends Activity {
             if (resultCode == PlayerActivity.RESULT_USE_WEB) {
                 if (usedCachedDirectUrl && lastFallbackUrl != null) {
                     usedCachedDirectUrl = false;
-                    startExtract(lastFallbackUrl, lastFallbackTitle, lastFallbackMaxHeight);
+                    startExtract(lastFallbackUrl, lastFallbackTitle, lastFallbackMaxHeight, false, true);
                     return;
                 }
                 String error = data == null ? null : data.getStringExtra(PlayerActivity.EXTRA_ERROR);
@@ -1204,7 +1209,7 @@ public class MainActivity extends Activity {
             } else if (resultCode == PlayerActivity.RESULT_REEXTRACT
                     && playingNow != null && playingNow.pageUrl != null) {
                 // انتهت صلاحية الرابط أثناء الأذان: يُستخرج من جديد ويُتابَع الفيلم
-                startExtract(playingNow.pageUrl, playingNow.title, playingNow.maxHeight, playingNow.resume);
+                startExtract(playingNow.pageUrl, playingNow.title, playingNow.maxHeight, playingNow.resume, true);
             }
         } else if (requestCode == REQ_HOME_ROLE) {
             // بعض الأجهزة ترفض الطلب فوراً دون عرض أي نافذة: نفتح الإعدادات
@@ -1314,7 +1319,7 @@ public class MainActivity extends Activity {
             if (new File(getFilesDir(), PlayerActivity.CRASH_MARKER).exists()) {
                 if (usedCachedDirectUrl && lastFallbackUrl != null) {
                     usedCachedDirectUrl = false;
-                    startExtract(lastFallbackUrl, lastFallbackTitle, lastFallbackMaxHeight);
+                    startExtract(lastFallbackUrl, lastFallbackTitle, lastFallbackMaxHeight, false, true);
                     return;
                 }
                 toast("توقف المشغّل المدمج، جارٍ تجربة WebView");
