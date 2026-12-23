@@ -135,6 +135,8 @@ def episode_source_scope(task: dict):
     source_host = (urlparse(task.get("page_url", "")).hostname or "").lower()
     if not source_host:
         return None
+    if "laroza" in source_host:
+        source_host = "laroza"
     return str(task["series_id"]), str(task.get("season", "")), source_host
 
 
