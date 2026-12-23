@@ -174,7 +174,7 @@ function unpackDeanEdwards(html) {
   return results;
 }
 
-async function fetchHtml(url, referer = "", timeoutMs = 12000, maxRedirects = 5) {
+async function fetchHtml(url, referer = "", timeoutMs = 12000, maxRedirects = 15) {
   let curUrl = normalizeUrl(url);
   if (!curUrl) return { status: 0, url: "", html: "" };
   const baseHeaders = {
@@ -185,10 +185,13 @@ async function fetchHtml(url, referer = "", timeoutMs = 12000, maxRedirects = 5)
     Pragma: "no-cache",
   };
   let curRef = referer ? normalizeUrl(referer) : "";
+  const seen = new Set();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     for (let hop = 0; hop <= maxRedirects; hop++) {
+      if (seen.has(curUrl)) return { status: 0, url: curUrl, html: "" };
+      seen.add(curUrl);
       const headers = curRef ? { ...baseHeaders, Referer: curRef } : baseHeaders;
       const resp = await fetch(curUrl, {
         headers,

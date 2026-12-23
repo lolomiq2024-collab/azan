@@ -304,9 +304,14 @@ final class LinkExtractor {
         if (isMyCimaEpisodePage(pageUrl)) {
             Uri original = Uri.parse(pageUrl);
             String path = original.getPath();
-            if (path != null && path.toLowerCase(Locale.ROOT).endsWith("watch.php")) {
-                initialPage = original.buildUpon().path(path.substring(0, path.length() - "watch.php".length())
-                        + "play.php").build().toString();
+            if (path != null) {
+                String lowPath = path.toLowerCase(Locale.ROOT);
+                String tail = lowPath.endsWith("watch.php") ? "watch.php"
+                        : lowPath.endsWith("video.php") ? "video.php" : null;
+                if (tail != null) {
+                    initialPage = original.buildUpon().path(path.substring(0, path.length() - tail.length())
+                            + "play.php").build().toString();
+                }
             }
         }
         visited.add(initialPage);
