@@ -782,17 +782,29 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
         if (href && !/^https?:\/\//i.test(href)) continue;
         const index = out.length;
         el.setAttribute("data-azan-server-candidate", String(index));
-        out.push({ index, text: text || attrs.slice(0, 80), href, element: el.outerHTML.slice(0, 700) });
+        const form = el.closest("form");
+        out.push({
+          index, text: text || attrs.slice(0, 80), href,
+          element: el.outerHTML.slice(0, 700),
+          form: form ? {
+            action: form.action || "",
+            method: (form.method || "get").toUpperCase(),
+            enctype: form.enctype || "",
+            id: form.id || "",
+            className: String(form.className || "").slice(0, 160),
+            html: form.outerHTML.slice(0, 1400)
+          } : null
+        });
       }
       return out;
     });
     report.server_candidates = candidates.length;
-    report.candidate_details = candidates.map((candidate) => ({ index: candidate.index, label: String(candidate.text || "").slice(0, 100), has_href: Boolean(candidate.href), href_host: (() => { try { return new URL(candidate.href).host; } catch { return ""; } })(), element: candidate.element }));
+    report.candidate_details = candidates.map((candidate) => ({ index: candidate.index, label: String(candidate.text || "").slice(0, 100), has_href: Boolean(candidate.href), href_host: (() => { try { return new URL(candidate.href).host; } catch { return ""; } })(), element: candidate.element, form: candidate.form }));
 
     for (const candidate of candidates) {
       if (map.size > 0 || report.servers_tried >= 6) break;
       report.servers_tried += 1;
-      const attempt = { index: candidate.index, label: String(candidate.text || "").slice(0, 100), start_url: page.url(), popup_count_before: report.popups_observed.length, frame_urls: [], media_count_before: map.size, outcome: "started" };
+      const attempt = { index: candidate.index, label: String(candidate.text || "").slice(0, 100), start_url: page.url(), popup_count_before: report.popups_observed.length, frame_urls: [], media_count_before: map.size, form: candidate.form || null, outcome: "started" };
       try {
         if (page.url() !== rawUrl) {
           await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 12000 });
@@ -823,11 +835,27 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
           report.server_attempts.push(attempt);
           continue;
         }
+        await page.evaluate(() => {
+          if (window.__azanSubmitEvents) return;
+          window.__azanSubmitEvents = [];
+          document.addEventListener("submit", (event) => {
+            const form = event.target;
+            const submitter = event.submitter || null;
+            window.__azanSubmitEvents.push({
+              action: form && form.action || "",
+              method: form && form.method || "get",
+              submitter_name: submitter && submitter.name || "",
+              submitter_value: submitter && submitter.value || "",
+              default_prevented_at_capture: event.defaultPrevented
+            });
+          }, true);
+        });
         await page.evaluate((sel) => {
           const el = document.querySelector(sel);
           if (el && el.isConnected) el.click();
         }, selector);
         await waitBriefly();
+        attempt.submit_events = await page.evaluate(() => (window.__azanSubmitEvents || []).slice(-5));
         snapshot = await takeSnapshot(page);
         if (!report.title && snapshot.title) report.title = String(snapshot.title).slice(0, 180);
         if (!report.excerpt && snapshot.excerpt) report.excerpt = String(snapshot.excerpt).slice(0, 500);
