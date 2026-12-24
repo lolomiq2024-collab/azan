@@ -33,6 +33,10 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Install Worker dependencies
+        working-directory: cloudflare-worker
+        run: npm install --no-audit --no-fund
+
       - name: Check JavaScript syntax
         working-directory: cloudflare-worker
         run: node --check worker.js
