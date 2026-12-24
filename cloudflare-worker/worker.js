@@ -134,12 +134,19 @@ function detectFormat(url) {
 }
 
 function isAdOrJunk(url) {
-  const low = url.toLowerCase();
-  if (AD_HOST_FRAGMENTS.some((f) => low.includes(f))) return true;
   try {
     const parsed = new URL(url);
     const host = parsed.hostname.toLowerCase();
     const p = parsed.pathname.toLowerCase();
+    // Match ad domains against the hostname, not the full URL. Substring
+    // matching "x.com" against the full URL incorrectly rejects hosts such
+    // as "stream.foupix.com".
+    if (AD_HOST_FRAGMENTS.some((fragment) => {
+      if (fragment.includes(".")) {
+        return host === fragment || host.endsWith("." + fragment);
+      }
+      return host.includes(fragment);
+    })) return true;
     // Plyr's built-in blank asset is a placeholder, not playable content.
     if (host === "cdn.plyr.io" && p === "/static/blank.mp4") return true;
     if (/\.(gif|png|jpg|jpeg|webp|svg|css|js|ico)$/.test(p)) return true;
