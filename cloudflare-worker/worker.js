@@ -867,10 +867,12 @@ export default {
 
     const urlObj = new URL(request.url);
     if (urlObj.pathname === "/health") {
+      const browserBindingAvailable = Boolean(env && env.BROWSER);
       return jsonResponse({
         ok: true,
         service: "azan-http-extractor",
-        mode: "http-only-stateless",
+        mode: browserBindingAvailable ? "http+cloud-browser" : "http-only-stateless",
+        browser_binding_available: browserBindingAvailable,
         conflicts_with_github_actions: false,
       });
     }
