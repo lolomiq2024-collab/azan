@@ -777,12 +777,25 @@ function openExtract(kind){
 }
 window.__vod=function(id,listTxt,metaTxt){
   if(scr!=='vod'||id!==VD.id)return;
-  var list=[],meta={},i,o,u,t,m,ty,out=[{manual:1,t:'إدخال رابط يدوي'}];
+  var list=[],meta={},i,j,o,u,t,m,ty,c,ct,cu,cy,cm,children,out=[{manual:1,t:'إدخال رابط يدوي'}];
   try{list=JSON.parse(listTxt)||[];}catch(e){}
   try{meta=JSON.parse(metaTxt)||{};}catch(e){}
   for(i=0;i<list.length;i++){
     o=list[i]||{};t=String(o.title||'').replace(/^\s+|\s+$/g,'');u=String(o.url||'').replace(/^\s+|\s+$/g,'');
     if(!t)continue;
+    /* فئة داخل series تحتوي أفلاماً مستقلة */
+    if(o.category==='movies'&&o.items&&o.items.length){
+      children=[];
+      for(j=0;j<o.items.length;j++){
+        c=o.items[j]||{};ct=String(c.title||'').replace(/^\s+|\s+$/g,'');cu=String(c.url||'').replace(/^\s+|\s+$/g,'');
+        if(!ct||cu.indexOf('http')!==0)continue;
+        cy=(c.type||'movie')==='tv'?'tv':'movie';
+        cm=c.tmdb?meta[cy+':'+c.tmdb]:null;
+        children.push({t:ct,u:cu,m:cm||null});
+      }
+      if(children.length)out.push({t:t,category:1,items:children});
+      continue;
+    }
     ty=(o.type||(VD.kind==='series'?'tv':'movie'))==='tv'?'tv':'movie';
     m=o.tmdb?meta[ty+':'+o.tmdb]:null;
     /* مسلسل بمواسم وحلقات: seasons[].episodes[] وفي كل حلقة page_url */
@@ -832,7 +845,7 @@ function vodRender(){
       h+='<div id="vdV"><div id="vdG">';
       for(i=0;i<VD.items.length;i++){
         it=VD.items[i];
-        h+='<div class="vdc'+((it.ep&&!it.u)?' vdn':'')+'" id="vd'+i+'"><div class="vdx">'+(it.manual?'✏':((it.seasons||it.eps)?'☰':'▶'))+'</div>'+vodImg(it.m||it.pm)+'<div class="vdt">'+vodEsc(it.t)+'</div></div>';
+        h+='<div class="vdc'+((it.ep&&!it.u)?' vdn':'')+'" id="vd'+i+'"><div class="vdx">'+(it.manual?'✏':(it.category?'▦':((it.seasons||it.eps)?'☰':'▶')))+'</div>'+vodImg(it.m||it.pm)+'<div class="vdt">'+vodEsc(it.t)+'</div></div>';
       }
       h+='</div></div>';
     }
@@ -865,7 +878,10 @@ function vodPlay(){
 function vodDown(it){
   var i,a,e,pu,items=[];
   VD.stack.push({items:VD.items,sel:VD.sel,top:VD.top,head:VD.head});
-  if(it.seasons){
+  if(it.category){
+    items=it.items||[];
+    VD.head=it.t;
+  }else if(it.seasons){
     for(i=0;i<it.seasons.length;i++){a=it.seasons[i]||{};items.push({t:'الموسم '+(a.season_number||(i+1)),eps:a.episodes||[],ser:it.t,pm:it.m||null});}
     VD.head=it.t;
   }else{
@@ -887,6 +903,7 @@ function vodOk(){
   var it=VD.items[VD.sel];
   if(!it)return;
   if(it.manual){window.HomeBridge.askExtractUrl();}
+  else if(it.category){vodDown(it);}
   else if(it.m){VD.view='info';vodRender();}
   else{vodPlay();}
 }
