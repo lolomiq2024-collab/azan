@@ -697,62 +697,131 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
   if (!env || !env.BROWSER) return { attempted: false };
 
   let browser;
-  let report = { attempted: true, status: 0, title: "", excerpt: "", error: "" };
+  let report = { attempted: true, status: 0, title: "", excerpt: "", error: "", server_candidates: 0, servers_tried: 0 };
   try {
     browser = await puppeteer.launch(env.BROWSER);
     const page = await browser.newPage();
     await page.setUserAgent(USER_AGENT);
     await page.setDefaultNavigationTimeout(18000);
 
-    const response = await page.goto(rawUrl, {
-      waitUntil: "domcontentloaded",
-      timeout: 18000,
+    // Close unexpected pop-up tabs; never follow advertising destinations.
+    page.on("popup", async (popup) => {
+      try { await popup.close(); } catch { /* ignore popup close errors */ }
     });
+
+    // Observe media requests produced by normal page/player JavaScript.
+    page.on("response", (response) => {
+      try {
+        addVideoCandidate(response.url(), page.url(), "cloud-browser-media-response", map);
+      } catch {
+        // Ignore responses that disappear during navigation.
+      }
+    });
+
+    const response = await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 18000 });
     report.status = response ? response.status() : 0;
 
-    // Give ordinary client-side player bootstraps time to populate the DOM.
-    // This does not attempt to solve CAPTCHAs or defeat access controls.
-    await new Promise((resolve) => setTimeout(resolve, 4500));
+    const waitBriefly = async () => new Promise((resolve) => setTimeout(resolve, 2200));
+    const takeSnapshot = async (source) => {
+      const snapshot = await source.evaluate(() => ({
+        html: document.documentElement ? document.documentElement.outerHTML : "",
+        title: document.title || "",
+        excerpt: (document.body ? document.body.innerText : "").slice(0, 500),
+        media: Array.from(document.querySelectorAll("video, source")).map((el) => ({
+          src: el.currentSrc || el.src || el.getAttribute("src") || "",
+        })).filter((x) => x.src),
+        resources: performance.getEntriesByType("resource")
+          .map((entry) => entry.name)
+          .filter((name) => /\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name))
+          .slice(0, 100),
+      }));
+      if (snapshot.html) collectVideos(snapshot.html, source.url(), source.url(), map);
+      for (const item of snapshot.media || []) {
+        addVideoCandidate(item.src, source.url(), "cloud-browser-media-element", map);
+      }
+      for (const resourceUrl of snapshot.resources || []) {
+        addVideoCandidate(resourceUrl, source.url(), "cloud-browser-network-resource", map);
+      }
+      return snapshot;
+    };
 
-    const snapshot = await page.evaluate(() => ({
-      html: document.documentElement ? document.documentElement.outerHTML : "",
-      title: document.title || "",
-      excerpt: (document.body ? document.body.innerText : "").slice(0, 500),
-      media: Array.from(document.querySelectorAll("video, source")).map((el) => ({
-        src: el.currentSrc || el.src || el.getAttribute("src") || "",
-      })).filter((x) => x.src),
-      resources: performance.getEntriesByType("resource")
-        .map((entry) => entry.name)
-        .filter((name) => /\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name))
-        .slice(0, 100),
-    }));
-
+    await waitBriefly();
+    let snapshot = await takeSnapshot(page);
     report.title = String(snapshot.title || "").slice(0, 180);
     report.excerpt = String(snapshot.excerpt || "").slice(0, 500);
-    if (snapshot.html) collectVideos(snapshot.html, page.url(), page.url(), map);
-    for (const item of snapshot.media || []) {
-      addVideoCandidate(item.src, page.url(), "cloud-browser-media-element", map);
-    }
-    for (const resourceUrl of snapshot.resources || []) {
-      addVideoCandidate(resourceUrl, page.url(), "cloud-browser-network-resource", map);
-    }
 
-    // Inspect same-page player frames after the browser has executed their scripts.
-    for (const frame of page.frames().slice(1, 9)) {
+    // Select only controls whose labels/attributes indicate a viewing server.
+    const candidates = await page.evaluate(() => {
+      const serverWords = /server|source|player|watch|play|stream|مشاهدة|شاهد|سيرفر|سيرفرات|مشغل|تشغيل|الجودة|جودة|السيرفر/i;
+      const adWords = /advert|ads?|popup|sponsor|اعلان|إعلان|اشترك|تحميل برنامج/i;
+      const nodes = Array.from(document.querySelectorAll(
+        "button, [role='button'], a, [data-server], [data-embed], [data-url]"
+      ));
+      const out = [];
+      for (const el of nodes) {
+        if (out.length >= 8) break;
+        const text = (el.innerText || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 120);
+        const attrs = [
+          el.getAttribute("title"), el.getAttribute("aria-label"),
+          el.getAttribute("data-server"), el.getAttribute("data-embed"),
+          el.getAttribute("data-url"), el.getAttribute("class")
+        ].filter(Boolean).join(" ");
+        const combined = (text + " " + attrs).trim();
+        if (!combined || adWords.test(combined) || !serverWords.test(combined)) continue;
+        const href = el.tagName.toLowerCase() === "a" ? (el.href || "") : "";
+        if (href && !/^https?:\/\//i.test(href)) continue;
+        const index = out.length;
+        el.setAttribute("data-azan-server-candidate", String(index));
+        out.push({ index, text: text || attrs.slice(0, 80), href });
+      }
+      return out;
+    });
+    report.server_candidates = candidates.length;
+
+    for (const candidate of candidates) {
+      if (map.size > 0 || report.servers_tried >= 6) break;
+      report.servers_tried += 1;
       try {
-        const frameHtml = await frame.content();
-        if (frameHtml) collectVideos(frameHtml, frame.url(), frame.url(), map);
-        const frameResources = await frame.evaluate(() =>
-          performance.getEntriesByType("resource").map((entry) => entry.name)
-            .filter((name) => /\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name))
-            .slice(0, 50)
-        );
-        for (const resourceUrl of frameResources || []) {
-          addVideoCandidate(resourceUrl, frame.url(), "cloud-browser-frame-resource", map);
+        if (page.url() !== rawUrl) {
+          await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 12000 });
+          await waitBriefly();
+        }
+        const selector = '[data-azan-server-candidate="' + candidate.index + '"]';
+        const present = await page.$(selector);
+        if (!present) continue;
+        await page.evaluate((sel) => {
+          const el = document.querySelector(sel);
+          if (el && el.isConnected) el.click();
+        }, selector);
+        await waitBriefly();
+        snapshot = await takeSnapshot(page);
+        if (!report.title && snapshot.title) report.title = String(snapshot.title).slice(0, 180);
+        if (!report.excerpt && snapshot.excerpt) report.excerpt = String(snapshot.excerpt).slice(0, 500);
+
+        for (const frame of page.frames().slice(1, 9)) {
+          try {
+            const frameHtml = await frame.content();
+            if (frameHtml) collectVideos(frameHtml, frame.url(), frame.url(), map);
+            const frameResources = await frame.evaluate(() =>
+              performance.getEntriesByType("resource").map((entry) => entry.name)
+                .filter((name) => /\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name))
+                .slice(0, 50)
+            );
+            for (const resourceUrl of frameResources || []) {
+              addVideoCandidate(resourceUrl, frame.url(), "cloud-browser-frame-resource", map);
+            }
+          } catch {
+            // Cross-origin or detached frames may not be inspectable.
+          }
         }
       } catch {
-        // Cross-origin or detached frames may not be inspectable.
+        // Ignore detached controls and individual player failures.
       }
+    }
+
+    if (map.size === 0) {
+      await waitBriefly();
+      await takeSnapshot(page);
     }
     return report;
   } catch (error) {
@@ -764,7 +833,6 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
     }
   }
 }
-
 async function extractPage(rawUrl, env) {
   const norm = normalizeUrl(rawUrl);
   if (!norm) {
