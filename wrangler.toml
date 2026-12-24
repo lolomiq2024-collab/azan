@@ -1,4 +1,4 @@
-name = "azan-http-extractor"
+name = "azan-extractor-preview"
 main = "cloudflare-worker/worker.js"
 compatibility_date = "2026-08-04"
 compatibility_flags = ["nodejs_compat"]
