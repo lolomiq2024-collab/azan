@@ -66,7 +66,17 @@ def process(key, list_name, meta_name, default_kind):
         old = {}
 
     wanted = []
+    # يدعم العناصر المباشرة والفئات المتداخلة (مثل فئة أفلام أطفال داخل series).
+    entries = []
     for item in items:
+        if not isinstance(item, dict):
+            continue
+        entries.append(item)
+        nested = item.get("items")
+        if isinstance(nested, list):
+            entries.extend(child for child in nested if isinstance(child, dict))
+
+    for item in entries:
         if not item.get("tmdb"):
             continue
         kind = "tv" if (item.get("type") or default_kind) == "tv" else "movie"
