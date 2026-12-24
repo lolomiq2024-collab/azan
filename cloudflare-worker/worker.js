@@ -697,16 +697,22 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
   if (!env || !env.BROWSER) return { attempted: false };
 
   let browser;
-  let report = { attempted: true, status: 0, title: "", excerpt: "", error: "", server_candidates: 0, servers_tried: 0 };
+  let report = { attempted: true, status: 0, title: "", excerpt: "", error: "", server_candidates: 0, servers_tried: 0, candidate_details: [], server_attempts: [], popups_observed: [] };
   try {
     browser = await puppeteer.launch(env.BROWSER);
     const page = await browser.newPage();
     await page.setUserAgent(USER_AGENT);
     await page.setDefaultNavigationTimeout(18000);
 
-    // Close unexpected pop-up tabs; never follow advertising destinations.
+    // Record popup metadata without navigating to popup destinations; close them to avoid following ads.
     page.on("popup", async (popup) => {
-      try { await popup.close(); } catch { /* ignore popup close errors */ }
+      try {
+        const popupUrl = popup.url();
+        let safe = "";
+        try { const u = new URL(popupUrl); safe = `${u.origin}${u.pathname}`; } catch { safe = popupUrl.slice(0, 160); }
+        report.popups_observed.push(safe);
+        await popup.close();
+      } catch { /* ignore popup inspection/close errors */ }
     });
 
     // Observe media requests produced by normal page/player JavaScript.
@@ -721,7 +727,7 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
     const response = await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 18000 });
     report.status = response ? response.status() : 0;
 
-    const waitBriefly = async () => new Promise((resolve) => setTimeout(resolve, 2200));
+    const waitBriefly = async () => new Promise((resolve) => setTimeout(resolve, 5000));
     const takeSnapshot = async (source) => {
       const snapshot = await source.evaluate(() => ({
         html: document.documentElement ? document.documentElement.outerHTML : "",
@@ -777,10 +783,12 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
       return out;
     });
     report.server_candidates = candidates.length;
+    report.candidate_details = candidates.map((candidate) => ({ index: candidate.index, label: String(candidate.text || "").slice(0, 100), has_href: Boolean(candidate.href), href_host: (() => { try { return new URL(candidate.href).host; } catch { return ""; } })() }));
 
     for (const candidate of candidates) {
       if (map.size > 0 || report.servers_tried >= 6) break;
       report.servers_tried += 1;
+      const attempt = { index: candidate.index, label: String(candidate.text || "").slice(0, 100), start_url: page.url(), popup_count_before: report.popups_observed.length, frame_urls: [], media_count_before: map.size, outcome: "started" };
       try {
         if (page.url() !== rawUrl) {
           await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 12000 });
@@ -814,7 +822,10 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
         if (!report.title && snapshot.title) report.title = String(snapshot.title).slice(0, 180);
         if (!report.excerpt && snapshot.excerpt) report.excerpt = String(snapshot.excerpt).slice(0, 500);
 
+        attempt.page_url_after_click = page.url();
+        attempt.title_after_click = String(snapshot.title || "").slice(0, 140);
         for (const frame of page.frames().slice(1, 9)) {
+          try { const fu = new URL(frame.url()); attempt.frame_urls.push(`${fu.origin}${fu.pathname}`); } catch { /* ignore invalid frame URL */ }
           try {
             const frameHtml = await frame.content();
             if (frameHtml) collectVideos(frameHtml, frame.url(), frame.url(), map);
@@ -830,9 +841,14 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
             // Cross-origin or detached frames may not be inspectable.
           }
         }
-      } catch {
-        // Ignore detached controls and individual player failures.
+        attempt.media_count_after = map.size;
+        attempt.popups_observed = report.popups_observed.length - attempt.popup_count_before;
+        attempt.outcome = map.size > attempt.media_count_before ? "media_found" : "no_media_detected";
+      } catch (attemptError) {
+        attempt.outcome = "attempt_error";
+        attempt.error = String(attemptError && attemptError.message ? attemptError.message : attemptError).slice(0, 180);
       }
+      report.server_attempts.push(attempt);
     }
 
     if (map.size === 0) {
