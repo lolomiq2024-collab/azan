@@ -701,7 +701,7 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
   if (!env || !env.BROWSER) return { attempted: false };
 
   let browser;
-  let report = { attempted: true, status: 0, title: "", excerpt: "", error: "", server_candidates: 0, servers_tried: 0, candidate_details: [], server_attempts: [], popups_observed: [] };
+  let report = { attempted: true, status: 0, title: "", excerpt: "", error: "", server_candidates: 0, servers_tried: 0, candidate_details: [], server_attempts: [], popups_observed: [], post_requests: [], post_responses: [] };
   try {
     browser = await puppeteer.launch(env.BROWSER);
     const page = await browser.newPage();
@@ -720,8 +720,33 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
     });
 
     // Observe media requests produced by normal page/player JavaScript.
+    page.on("request", (request) => {
+      try {
+        if (request.method() !== "POST") return;
+        const requestUrl = new URL(request.url());
+        const body = request.postData() || "";
+        const keys = [...new Set([...body.matchAll(/(?:^|&)name(?:=|%3D)/gi)].map((m) => m[0]))];
+        report.post_requests.push({
+          method: request.method(),
+          url: requestUrl.origin + requestUrl.pathname,
+          resource_type: request.resourceType(),
+          body_length: body.length,
+          has_player_choice: /(?:^|&)player_choice(?:=|%3D)/i.test(body),
+        });
+      } catch { /* ignore request inspection errors */ }
+    });
+
     page.on("response", (response) => {
       try {
+        const request = response.request();
+        if (request.method() === "POST") {
+          const responseUrl = new URL(response.url());
+          report.post_responses.push({
+            url: responseUrl.origin + responseUrl.pathname,
+            status: response.status(),
+            resource_type: request.resourceType(),
+          });
+        }
         addVideoCandidate(response.url(), page.url(), "cloud-browser-media-response", map);
       } catch {
         // Ignore responses that disappear during navigation.
@@ -804,7 +829,7 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
     for (const candidate of candidates) {
       if (map.size > 0 || report.servers_tried >= 6) break;
       report.servers_tried += 1;
-      const attempt = { index: candidate.index, label: String(candidate.text || "").slice(0, 100), start_url: page.url(), popup_count_before: report.popups_observed.length, frame_urls: [], media_count_before: map.size, form: candidate.form || null, outcome: "started" };
+      const attempt = { index: candidate.index, label: String(candidate.text || "").slice(0, 100), start_url: page.url(), popup_count_before: report.popups_observed.length, post_request_count_before: report.post_requests.length, post_response_count_before: report.post_responses.length, frame_urls: [], media_count_before: map.size, form: candidate.form || null, outcome: "started" };
       try {
         if (page.url() !== rawUrl) {
           await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 12000 });
@@ -856,6 +881,8 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
         }, selector);
         await waitBriefly();
         attempt.submit_events = await page.evaluate(() => (window.__azanSubmitEvents || []).slice(-5));
+        attempt.post_requests = report.post_requests.slice(attempt.post_request_count_before);
+        attempt.post_responses = report.post_responses.slice(attempt.post_response_count_before);
         snapshot = await takeSnapshot(page);
         if (!report.title && snapshot.title) report.title = String(snapshot.title).slice(0, 180);
         if (!report.excerpt && snapshot.excerpt) report.excerpt = String(snapshot.excerpt).slice(0, 500);
