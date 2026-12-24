@@ -785,6 +785,22 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
         if (page.url() !== rawUrl) {
           await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 12000 });
           await waitBriefly();
+          // Re-mark the same ordered set after a full navigation clears DOM attributes.
+          await page.evaluate(() => {
+            const serverWords = /server|source|player|watch|play|stream|مشاهدة|شاهد|سيرفر|سيرفرات|مشغل|تشغيل|الجودة|جودة|السيرفر/i;
+            const adWords = /advert|ads?|popup|sponsor|اعلان|إعلان|اشترك|تحميل برنامج/i;
+            const nodes = Array.from(document.querySelectorAll("button, [role='button'], a, [data-server], [data-embed], [data-url]"));
+            let index = 0;
+            for (const el of nodes) {
+              const text = (el.innerText || el.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 120);
+              const attrs = [el.getAttribute("title"), el.getAttribute("aria-label"), el.getAttribute("data-server"), el.getAttribute("data-embed"), el.getAttribute("data-url"), el.getAttribute("class")].filter(Boolean).join(" ");
+              const combined = (text + " " + attrs).trim();
+              if (!combined || adWords.test(combined) || !serverWords.test(combined)) continue;
+              if (el.tagName.toLowerCase() === "a" && el.href && !/^https?:\\/\\//i.test(el.href)) continue;
+              if (index < 8) el.setAttribute("data-azan-server-candidate", String(index));
+              index += 1;
+            }
+          });
         }
         const selector = '[data-azan-server-candidate="' + candidate.index + '"]';
         const present = await page.$(selector);
