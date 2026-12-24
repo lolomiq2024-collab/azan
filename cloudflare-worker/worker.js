@@ -350,19 +350,42 @@ function extractIframes(html, baseUrl) {
   const tagRe = /<iframe\b[^>]*>/gi;
   let tagMatch;
   while ((tagMatch = tagRe.exec(html || "")) !== null) {
-    const srcMatch = tagMatch[0].match(/\bsrc\s*=\s*["']([^"']+)["']/i);
-    if (!srcMatch) continue;
-    try {
-      const full = normalizeUrl(new URL(cleanText(srcMatch[1]), baseUrl).toString());
-      if (!full || isAdOrJunk(full) || full === normalizeUrl(baseUrl) || seen.has(full)) continue;
-      seen.add(full);
-      out.push(full);
-    } catch {
-      // ignore invalid iframe src
+    // Players often lazy-load iframe URLs into data-* attributes.
+    const attrs = tagMatch[0].matchAll(/\b(?:src|data-src|data-url|data-lazy-src|data-iframe)\s*=\s*["']([^"']+)["']/gi);
+    for (const attr of attrs) {
+      const raw = decodeEmbeddedText(attr[1]).trim();
+      if (!raw || raw === "about:blank" || raw.startsWith("javascript:")) continue;
+      try {
+        const full = normalizeUrl(new URL(raw, baseUrl).toString());
+        if (!full || isAdOrJunk(full) || full === normalizeUrl(baseUrl) || seen.has(full)) continue;
+        seen.add(full);
+        out.push(full);
+      } catch {
+        // ignore invalid iframe URL
+      }
     }
   }
   return out;
 }
+
+function extractScriptSources(html, baseUrl) {
+  const seen = new Set();
+  const out = [];
+  const re = /<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi;
+  let m;
+  while ((m = re.exec(html || "")) !== null) {
+    try {
+      const full = normalizeUrl(new URL(decodeEmbeddedText(m[1]), baseUrl).toString());
+      if (!full || isAdOrJunk(full) || seen.has(full)) continue;
+      seen.add(full);
+      out.push(full);
+    } catch {
+      // ignore invalid script URL
+    }
+  }
+  return out.slice(0, 8);
+}
+
 function sortEmbeds(list) {
   const score = (u) => {
     const low = u.toLowerCase();
@@ -421,7 +444,15 @@ async function extractEmbedUrl(embedUrl, referer, map, depth = 0) {
   if (res.status !== 200 || !res.html) return;
   collectVideos(res.html, res.url, res.url, map);
 
-  const subs = sortEmbeds(extractIframes(res.html, res.url)).slice(0, 4);
+  // Inspect external player scripts as text; do not execute untrusted JavaScript.
+  for (const scriptUrl of extractScriptSources(res.html, res.url)) {
+    const script = await fetchHtml(scriptUrl, res.url, 8000, 5);
+    if (script.status === 200 && script.html) {
+      collectVideos(script.html, res.url, script.url, map);
+    }
+  }
+
+  const subs = sortEmbeds(extractIframes(res.html, res.url)).slice(0, 8);
   for (const sub of subs) {
     if (sub.toLowerCase().includes("albaplayer") && sub.toLowerCase().includes("serv=0")) continue;
     await extractEmbedUrl(sub, res.url, map, depth + 1);
