@@ -1,0 +1,42 @@
+name: Validate Cloudflare Worker
+
+on:
+  pull_request:
+    paths:
+      - 'cloudflare-worker/**'
+      - '.github/workflows/worker-validation.yml'
+  push:
+    branches:
+      - feature/root-player-script-inspection
+    paths:
+      - 'cloudflare-worker/**'
+      - '.github/workflows/worker-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Syntax and Wrangler dry-run
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check JavaScript syntax
+        working-directory: cloudflare-worker
+        run: node --check worker.js
+
+      - name: Validate Worker bundle without deploying
+        working-directory: cloudflare-worker
+        run: npx --yes wrangler@4.177.0 deploy --dry-run --config wrangler.toml
