@@ -9,6 +9,9 @@ binding = "BROWSER"
 
 [previews]
 
+[previews.browser]
+binding = "BROWSER"
+
 # اختياري: لتقييد الوصول، أضف سراً عبر:
 #   npx wrangler secret put WORKER_TOKEN
 # ولا يعتمد هذا العامل على أي رموز GitHub أو مستودعات.
