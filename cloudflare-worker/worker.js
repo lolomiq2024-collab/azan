@@ -212,7 +212,12 @@ async function fetchHtml(url, referer = "", timeoutMs = 12000, maxRedirects = 15
         continue;
       }
       const html = await resp.text();
-      return { status: resp.status, url: curUrl, html: html.slice(0, 1_500_000) };
+      const safeHeaders = {};
+      for (const name of ["content-type", "server", "cf-ray", "cf-mitigated", "retry-after", "x-cache", "via"]) {
+        const value = resp.headers.get(name);
+        if (value) safeHeaders[name] = value.slice(0, 160);
+      }
+      return { status: resp.status, url: curUrl, html: html.slice(0, 1_500_000), headers: safeHeaders };
     }
     return { status: 0, url: curUrl, html: "" };
   } catch {
@@ -438,19 +443,24 @@ function parseExpiry(url) {
   return 0;
 }
 
+async function inspectExternalPlayerScripts(html, pageUrl, map, limit = 5) {
+  // Inspect a small, bounded set of external scripts from both page and player frames.
+  // Static inspection only: never execute remote JavaScript in the Worker.
+  const scripts = extractScriptSources(html, pageUrl).slice(0, limit);
+  for (const scriptUrl of scripts) {
+    const script = await fetchHtml(scriptUrl, pageUrl, 5000, 5);
+    if (script.status === 200 && script.html) {
+      collectVideos(script.html, pageUrl, script.url, map);
+    }
+  }
+}
+
 async function extractEmbedUrl(embedUrl, referer, map, depth = 0) {
   if (depth > 2) return;
   const res = await fetchHtml(embedUrl, referer);
   if (res.status !== 200 || !res.html) return;
   collectVideos(res.html, res.url, res.url, map);
-
-  // Inspect external player scripts as text; do not execute untrusted JavaScript.
-  for (const scriptUrl of extractScriptSources(res.html, res.url)) {
-    const script = await fetchHtml(scriptUrl, res.url, 8000, 5);
-    if (script.status === 200 && script.html) {
-      collectVideos(script.html, res.url, script.url, map);
-    }
-  }
+  await inspectExternalPlayerScripts(res.html, res.url, map, 5);
 
   const subs = sortEmbeds(extractIframes(res.html, res.url)).slice(0, 8);
   for (const sub of subs) {
@@ -571,6 +581,8 @@ async function extractGeneric(pageUrl, map) {
   if (res.status !== 200 || !res.html) return;
   const originRef = originReferer(res.url);
   collectVideos(res.html, originRef, res.url, map);
+  // Generic sites may load their player configuration from external JS on the top-level page.
+  await inspectExternalPlayerScripts(res.html, res.url, map, 8);
   if (map.size > 0) return;
 
   // Some providers expose player configuration on an intermediate page or nested iframe.
@@ -580,6 +592,105 @@ async function extractGeneric(pageUrl, map) {
     if (map.size > 0) return;
   }
 }
+function classifyPageResponse(status, html, headers = {}) {
+  const source = String(html || "").slice(0, 20000).toLowerCase();
+  const titleMatch = String(html || "").match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+  const title = titleMatch
+    ? decodeEmbeddedText(titleMatch[1]).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180)
+    : "";
+  let category = "unknown";
+  let reason = "لم تظهر علامة واضحة على سبب الرفض.";
+  if (status === 401) {
+    category = "authentication_required";
+    reason = "الخادم يطلب مصادقة أو جلسة دخول.";
+  } else if (status === 403 && /cf-mitigated|cloudflare|just a moment|checking your browser|attention required|challenge-platform|captcha|verify you are human|bot detection|automated requests/i.test(source + " " + JSON.stringify(headers))) {
+    category = "automated_traffic_protection";
+    reason = "الاستجابة تتضمن مؤشرات حماية آلية أو تحدّي تحقق.";
+  } else if (status === 403 && /access denied|request blocked|forbidden|not allowed|you have been blocked|permission denied/i.test(source)) {
+    category = "access_policy_denial";
+    reason = "الصفحة تشير إلى رفض وصول أو سياسة صلاحيات.";
+  } else if (status === 403) {
+    category = "forbidden_unspecified";
+    reason = "الخادم رفض الطلب، لكن الاستجابة لا تكشف السبب بدقة.";
+  } else if (status === 429) {
+    category = "rate_limited";
+    reason = "الخادم يشير إلى كثرة الطلبات أو تحديد المعدل.";
+  } else if (status >= 500) {
+    category = "origin_server_error";
+    reason = "الخادم أو وسيط أمامه أعاد خطأً داخلياً.";
+  } else if (status >= 200 && status < 300) {
+    category = "success";
+    reason = "تم الوصول إلى الصفحة بنجاح.";
+  }
+
+  const visibleText = String(html || "")
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 500);
+
+  return { category, reason, title, response_excerpt: visibleText };
+}
+
+async function diagnosePage(rawUrl) {
+  const norm = normalizeUrl(rawUrl);
+  if (!norm) return { ok: false, error: "Invalid or disallowed URL" };
+  const top = await followMetaRefresh(norm);
+  const report = {
+    ok: top.status === 200 && Boolean(top.html),
+    page_url: norm,
+    final_url: top.url,
+    page_status: top.status,
+    page_bytes: top.html.length,
+    response_headers: top.headers || {},
+    diagnosis: classifyPageResponse(top.status, top.html, top.headers || {}),
+    direct_candidates: 0,
+    scripts: [],
+    iframes: [],
+  };
+  if (!top.html) return report;
+
+  const topMap = new Map();
+  collectVideos(top.html, top.url, top.url, topMap);
+  report.direct_candidates = topMap.size;
+
+  for (const scriptUrl of extractScriptSources(top.html, top.url).slice(0, 8)) {
+    const s = await fetchHtml(scriptUrl, top.url, 5000, 5);
+    const found = new Map();
+    if (s.status === 200 && s.html) collectVideos(s.html, top.url, s.url, found);
+    report.scripts.push({
+      url: scriptUrl,
+      status: s.status,
+      final_url: s.url,
+      bytes: s.html.length,
+      media_candidates: found.size,
+    });
+  }
+
+  for (const iframeUrl of extractIframes(top.html, top.url).slice(0, 8)) {
+    const frame = await fetchHtml(iframeUrl, top.url, 7000, 8);
+    const found = new Map();
+    if (frame.status === 200 && frame.html) collectVideos(frame.html, frame.url, frame.url, found);
+    report.iframes.push({
+      url: iframeUrl,
+      status: frame.status,
+      final_url: frame.url,
+      bytes: frame.html.length,
+      media_candidates: found.size,
+      nested_iframes: frame.html ? extractIframes(frame.html, frame.url).slice(0, 5) : [],
+      scripts: frame.html ? extractScriptSources(frame.html, frame.url).slice(0, 5) : [],
+    });
+  }
+  return report;
+}
+
 async function extractPage(rawUrl) {
   const norm = normalizeUrl(rawUrl);
   if (!norm) {
@@ -671,6 +782,16 @@ export default {
         mode: "http-only-stateless",
         conflicts_with_github_actions: false,
       });
+    }
+
+    if (urlObj.pathname === "/diagnose") {
+      if (!checkAuth(request, env, urlObj)) {
+        return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+      }
+      const diagnosticUrl = urlObj.searchParams.get("url") || "";
+      if (!diagnosticUrl) return jsonResponse({ ok: false, error: "Missing url parameter" }, 400);
+      const report = await diagnosePage(diagnosticUrl);
+      return jsonResponse(report, report.ok ? 200 : 422, { "Cache-Control": "no-store" });
     }
 
     if (urlObj.pathname !== "/extract" && urlObj.pathname !== "/") {
