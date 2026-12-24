@@ -249,56 +249,111 @@ async function followMetaRefresh(url, referer = "", maxHops = 3) {
   return res;
 }
 
+function decodeEmbeddedText(value) {
+  return String(value || "")
+    .replace(/\\u([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/\\x([0-9a-f]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/\\\//g, "/")
+    .replace(/&amp;/gi, "&")
+    .replace(/&#x2f;/gi, "/")
+    .replace(/&#47;/g, "/")
+    .replace(/&colon;/gi, ":")
+    .replace(/&sol;/gi, "/");
+}
+
+function addVideoCandidate(raw, referer, source, map) {
+  const candidate = decodeEmbeddedText(raw)
+    .replace(/^["'\s]+|["'\s]+$/g, "")
+    .replace(/\\+["']/g, "");
+  if (!candidate) return;
+  let full = "";
+  try {
+    full = normalizeUrl(new URL(candidate, referer).toString());
+  } catch {
+    return;
+  }
+  if (!full || isAdOrJunk(full) || map.has(full)) return;
+  const path = new URL(full).pathname.toLowerCase();
+  if (!new RegExp("\\.(?:" + EXT_PART + ")$").test(path)) return;
+  map.set(full, { url: full, format: detectFormat(full), referer, source });
+}
+
 function collectVideos(html, referer, source, map) {
   if (!html) return;
-  const texts = [cleanText(html), ...unpackDeanEdwards(html).map(cleanText)];
+  const decoded = decodeEmbeddedText(cleanText(html));
+  const texts = [decoded, ...unpackDeanEdwards(decoded).map((x) => decodeEmbeddedText(cleanText(x)))];
+
   for (const text of texts) {
+    // Direct absolute URLs, including URLs embedded in JavaScript strings.
     VIDEO_RE.lastIndex = 0;
     let vm;
     while ((vm = VIDEO_RE.exec(text)) !== null) {
-      const u = normalizeUrl(vm[0]);
-      if (!u || isAdOrJunk(u) || map.has(u)) continue;
-      map.set(u, { url: u, format: detectFormat(u), referer, source });
+      addVideoCandidate(vm[0], referer, source, map);
     }
-    SOURCE_SRC_RE.lastIndex = 0;
+
+    // Relative/protocol-relative media URLs in common player configuration keys.
+    const keyRe = /(?:file|src|source|hls|dash|manifest|contentUrl|videoUrl|media|stream|url)\s*["']?\s*[:=]\s*["']((?:https?:)?\/\/[^"'\\\s<>]+|\/[^"'\\\s<>]+\.(?:m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:\?[^"'\\\s<>]*)?)/gi;
+    let km;
+    while ((km = keyRe.exec(text)) !== null) {
+      addVideoCandidate(km[1], referer, source, map);
+    }
+
+    // HTML media elements and lazy-loaded data attributes.
+    const tagRe = /<(?:source|video|a|meta)\b[^>]*>/gi;
+    let tm;
+    while ((tm = tagRe.exec(text)) !== null) {
+      const tag = tm[0];
+      const attrs = /\b(?:src|href|content|data-src|data-url|data-file|data-video|data-hls|data-dash)\s*=\s*["']([^"']+)["']/gi;
+      let am;
+      while ((am = attrs.exec(tag)) !== null) {
+        addVideoCandidate(am[1], referer, source, map);
+      }
+    }
+
+    // JSON player payloads commonly stored in script blocks.
+    const scriptRe = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
     let sm;
-    while ((sm = SOURCE_SRC_RE.exec(text)) !== null) {
+    while ((sm = scriptRe.exec(text)) !== null) {
+      const body = sm[1];
+      const jsonCandidates = [];
       try {
-        const full = normalizeUrl(new URL(cleanText(sm[1]), referer).toString());
-        if (!full || isAdOrJunk(full) || map.has(full)) continue;
-        VIDEO_RE.lastIndex = 0;
-        if (VIDEO_RE.test(full)) {
-          map.set(full, { url: full, format: detectFormat(full), referer, source });
-        }
+        jsonCandidates.push(JSON.parse(body.trim()));
       } catch {
-        // ignore invalid src
+        // Most script blocks are JavaScript, not standalone JSON.
       }
-    }
-    MEDIA_HREF_RE.lastIndex = 0;
-    let hm;
-    while ((hm = MEDIA_HREF_RE.exec(text)) !== null) {
-      try {
-        const full = normalizeUrl(new URL(cleanText(hm[1]), referer).toString());
-        if (!full || isAdOrJunk(full) || map.has(full)) continue;
-        VIDEO_RE.lastIndex = 0;
-        if (VIDEO_RE.test(full)) {
-          map.set(full, { url: full, format: detectFormat(full), referer, source });
+      const quotedUrlRe = /["']((?:https?:)?\/\/[^"']+|\/[^"']+)["']/gi;
+      let qm;
+      while ((qm = quotedUrlRe.exec(body)) !== null) {
+        if (/\.(?:m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(qm[1])) {
+          addVideoCandidate(qm[1], referer, source, map);
         }
-      } catch {
-        // ignore invalid href
       }
+      const walk = (value, depth = 0) => {
+        if (depth > 8 || value == null) return;
+        if (typeof value === "string") {
+          if (/\.(?:m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(value)) {
+            addVideoCandidate(value, referer, source, map);
+          }
+        } else if (Array.isArray(value)) {
+          for (const item of value.slice(0, 100)) walk(item, depth + 1);
+        } else if (typeof value === "object") {
+          for (const item of Object.values(value).slice(0, 100)) walk(item, depth + 1);
+        }
+      };
+      for (const item of jsonCandidates) walk(item);
     }
   }
 }
-
 function extractIframes(html, baseUrl) {
   const seen = new Set();
   const out = [];
-  IFRAME_SRC_RE.lastIndex = 0;
-  let m;
-  while ((m = IFRAME_SRC_RE.exec(html)) !== null) {
+  const tagRe = /<iframe\b[^>]*>/gi;
+  let tagMatch;
+  while ((tagMatch = tagRe.exec(html || "")) !== null) {
+    const srcMatch = tagMatch[0].match(/\bsrc\s*=\s*["']([^"']+)["']/i);
+    if (!srcMatch) continue;
     try {
-      const full = normalizeUrl(new URL(cleanText(m[1]), baseUrl).toString());
+      const full = normalizeUrl(new URL(cleanText(srcMatch[1]), baseUrl).toString());
       if (!full || isAdOrJunk(full) || full === normalizeUrl(baseUrl) || seen.has(full)) continue;
       seen.add(full);
       out.push(full);
@@ -308,7 +363,6 @@ function extractIframes(html, baseUrl) {
   }
   return out;
 }
-
 function sortEmbeds(list) {
   const score = (u) => {
     const low = u.toLowerCase();
@@ -487,12 +541,14 @@ async function extractGeneric(pageUrl, map) {
   const originRef = originReferer(res.url);
   collectVideos(res.html, originRef, res.url, map);
   if (map.size > 0) return;
-  for (const ifr of sortEmbeds(extractIframes(res.html, res.url)).slice(0, 4)) {
-    await extractEmbedUrl(ifr, originRef, map);
+
+  // Some providers expose player configuration on an intermediate page or nested iframe.
+  const embeds = sortEmbeds(extractIframes(res.html, res.url)).slice(0, 8);
+  for (const ifr of embeds) {
+    await extractEmbedUrl(ifr, originRef, map, 0);
     if (map.size > 0) return;
   }
 }
-
 async function extractPage(rawUrl) {
   const norm = normalizeUrl(rawUrl);
   if (!norm) {
@@ -517,7 +573,7 @@ async function extractPage(rawUrl) {
   }
 
   const map = new Map();
-  if (host.includes("laroza") || host.includes("mycima") || ((path.endsWith("/video.php") || path.endsWith("/watch.php")) && u.search.toLowerCase().includes("vid="))) {
+  if (host.includes("laroza") || host.includes("mycima")) {
     await extractLarozaOrMycima(norm, map);
   } else if (host.endsWith("qeseh.net") || host.endsWith("qesen.net")) {
     await extractQeseh(norm, map);
