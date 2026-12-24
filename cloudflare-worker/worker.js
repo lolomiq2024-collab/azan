@@ -1,3 +1,5 @@
+import puppeteer from "@cloudflare/puppeteer";
+
 /**
  * Azan On-Demand HTTP-Only Link Extractor — Cloudflare Worker (Free Tier)
  *
@@ -691,7 +693,79 @@ async function diagnosePage(rawUrl) {
   return report;
 }
 
-async function extractPage(rawUrl) {
+async function extractWithCloudBrowser(rawUrl, env, map) {
+  if (!env || !env.BROWSER) return { attempted: false };
+
+  let browser;
+  let report = { attempted: true, status: 0, title: "", excerpt: "", error: "" };
+  try {
+    browser = await puppeteer.launch(env.BROWSER);
+    const page = await browser.newPage();
+    await page.setUserAgent(USER_AGENT);
+    await page.setDefaultNavigationTimeout(18000);
+
+    const response = await page.goto(rawUrl, {
+      waitUntil: "domcontentloaded",
+      timeout: 18000,
+    });
+    report.status = response ? response.status() : 0;
+
+    // Give ordinary client-side player bootstraps time to populate the DOM.
+    // This does not attempt to solve CAPTCHAs or defeat access controls.
+    await new Promise((resolve) => setTimeout(resolve, 4500));
+
+    const snapshot = await page.evaluate(() => ({
+      html: document.documentElement ? document.documentElement.outerHTML : "",
+      title: document.title || "",
+      excerpt: (document.body ? document.body.innerText : "").slice(0, 500),
+      media: Array.from(document.querySelectorAll("video, source")).map((el) => ({
+        src: el.currentSrc || el.src || el.getAttribute("src") || "",
+      })).filter((x) => x.src),
+      resources: performance.getEntriesByType("resource")
+        .map((entry) => entry.name)
+        .filter((name) => /\\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name))
+        .slice(0, 100),
+    }));
+
+    report.title = String(snapshot.title || "").slice(0, 180);
+    report.excerpt = String(snapshot.excerpt || "").slice(0, 500);
+    if (snapshot.html) collectVideos(snapshot.html, page.url(), page.url(), map);
+    for (const item of snapshot.media || []) {
+      addVideoCandidate(item.src, page.url(), "cloud-browser-media-element", map);
+    }
+    for (const resourceUrl of snapshot.resources || []) {
+      addVideoCandidate(resourceUrl, page.url(), "cloud-browser-network-resource", map);
+    }
+
+    // Inspect same-page player frames after the browser has executed their scripts.
+    for (const frame of page.frames().slice(1, 9)) {
+      try {
+        const frameHtml = await frame.content();
+        if (frameHtml) collectVideos(frameHtml, frame.url(), frame.url(), map);
+        const frameResources = await frame.evaluate(() =>
+          performance.getEntriesByType("resource").map((entry) => entry.name)
+            .filter((name) => /\\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name))
+            .slice(0, 50)
+        );
+        for (const resourceUrl of frameResources || []) {
+          addVideoCandidate(resourceUrl, frame.url(), "cloud-browser-frame-resource", map);
+        }
+      } catch {
+        // Cross-origin or detached frames may not be inspectable.
+      }
+    }
+    return report;
+  } catch (error) {
+    report.error = String(error && error.message ? error.message : error).slice(0, 300);
+    return report;
+  } finally {
+    if (browser) {
+      try { await browser.close(); } catch { /* ignore close errors */ }
+    }
+  }
+}
+
+async function extractPage(rawUrl, env) {
   const norm = normalizeUrl(rawUrl);
   if (!norm) {
     return { ok: false, error: "Invalid or disallowed URL" };
@@ -727,9 +801,26 @@ async function extractPage(rawUrl) {
     await extractGeneric(norm, map);
   }
 
+  if (map.size === 0 && env && env.BROWSER) {
+    const browserReport = await extractWithCloudBrowser(norm, env, map);
+    if (map.size === 0) {
+      const challengeText = /captcha|verify you are human|just a moment|checking your browser|access denied/i.test(
+        (browserReport.title || "") + " " + (browserReport.excerpt || "")
+      );
+      if (challengeText) browserReport.error = browserReport.error || "The rendered page still requires a site verification step.";
+    }
+    // Keep a concise report for diagnostics without exposing cookies or session data.
+    var browserDiagnostic = browserReport;
+  }
+
   const videos = rankVideos([...map.values()]);
   if (videos.length === 0) {
-    return { ok: false, page_url: norm, error: "No direct stream found via HTTP" };
+    return {
+      ok: false,
+      page_url: norm,
+      error: "No direct stream found via HTTP or cloud browser",
+      browser: typeof browserDiagnostic === "undefined" ? { attempted: false } : browserDiagnostic,
+    };
   }
   const best = videos[0];
   const expiresAt = parseExpiry(best.url);
@@ -837,7 +928,7 @@ export default {
       }
     }
 
-    const result = await extractPage(normTarget);
+    const result = await extractPage(normTarget, env);
     if (!result.ok) {
       return jsonResponse(result, 422, { "X-Cache": "MISS" });
     }
