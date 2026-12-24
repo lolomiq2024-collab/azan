@@ -897,6 +897,22 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
 
         attempt.page_url_after_click = page.url();
         attempt.title_after_click = String(snapshot.title || "").slice(0, 140);
+        attempt.excerpt_after_click = String(snapshot.excerpt || "").slice(0, 700);
+        attempt.html_length_after_click = String(snapshot.html || "").length;
+        attempt.dom_iframes_after_click = await page.evaluate(() =>
+          Array.from(document.querySelectorAll("iframe")).slice(0, 12).map((el) => {
+            let src = "";
+            try { const u = new URL(el.src || el.getAttribute("src") || "", location.href); src = u.origin + u.pathname; } catch {}
+            return { src, title: String(el.title || "").slice(0, 100), name: String(el.name || "").slice(0, 80) };
+          })
+        );
+        attempt.dom_media_after_click = await page.evaluate(() =>
+          Array.from(document.querySelectorAll("video, source")).slice(0, 12).map((el) => ({
+            tag: el.tagName.toLowerCase(),
+            src: (() => { try { const u = new URL(el.currentSrc || el.src || el.getAttribute("src") || "", location.href); return u.origin + u.pathname; } catch { return ""; } })(),
+            type: String(el.type || el.getAttribute("type") || "").slice(0, 80)
+          }))
+        );
         for (const frame of page.frames().slice(1, 9)) {
           try { const fu = new URL(frame.url()); attempt.frame_urls.push(`${fu.origin}${fu.pathname}`); } catch { /* ignore invalid frame URL */ }
           try {
