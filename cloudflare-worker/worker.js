@@ -778,12 +778,12 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
         if (href && !/^https?:\/\//i.test(href)) continue;
         const index = out.length;
         el.setAttribute("data-azan-server-candidate", String(index));
-        out.push({ index, text: text || attrs.slice(0, 80), href });
+        out.push({ index, text: text || attrs.slice(0, 80), href, element: el.outerHTML.slice(0, 700) });
       }
       return out;
     });
     report.server_candidates = candidates.length;
-    report.candidate_details = candidates.map((candidate) => ({ index: candidate.index, label: String(candidate.text || "").slice(0, 100), has_href: Boolean(candidate.href), href_host: (() => { try { return new URL(candidate.href).host; } catch { return ""; } })() }));
+    report.candidate_details = candidates.map((candidate) => ({ index: candidate.index, label: String(candidate.text || "").slice(0, 100), has_href: Boolean(candidate.href), href_host: (() => { try { return new URL(candidate.href).host; } catch { return ""; } })(), element: candidate.element }));
 
     for (const candidate of candidates) {
       if (map.size > 0 || report.servers_tried >= 6) break;
@@ -793,26 +793,32 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
         if (page.url() !== rawUrl) {
           await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 12000 });
           await waitBriefly();
-          // Re-mark the same ordered set after a full navigation clears DOM attributes.
-          await page.evaluate(() => {
-            const serverWords = /server|source|player|watch|play|stream|مشاهدة|شاهد|سيرفر|سيرفرات|مشغل|تشغيل|الجودة|جودة|السيرفر/i;
-            const adWords = /advert|ads?|popup|sponsor|اعلان|إعلان|اشترك|تحميل برنامج/i;
-            const nodes = Array.from(document.querySelectorAll("button, [role='button'], a, [data-server], [data-embed], [data-url]"));
-            let index = 0;
-            for (const el of nodes) {
-              const text = (el.innerText || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 120);
-              const attrs = [el.getAttribute("title"), el.getAttribute("aria-label"), el.getAttribute("data-server"), el.getAttribute("data-embed"), el.getAttribute("data-url"), el.getAttribute("class")].filter(Boolean).join(" ");
-              const combined = (text + " " + attrs).trim();
-              if (!combined || adWords.test(combined) || !serverWords.test(combined)) continue;
-              if (el.tagName.toLowerCase() === "a" && el.href && !/^https?:\/\//i.test(el.href)) continue;
-              if (index < 8) el.setAttribute("data-azan-server-candidate", String(index));
-              index += 1;
-            }
-          });
         }
-        const selector = '[data-azan-server-candidate="' + candidate.index + '"]';
-        const present = await page.$(selector);
-        if (!present) continue;
+        // Re-identify candidates before every click because player tabs may rebuild the DOM.
+        const selector = await page.evaluate((wantedIndex) => {
+          const serverWords = /server|source|player|watch|play|stream|مشاهدة|شاهد|سيرفر|سيرفرات|مشغل|تشغيل|الجودة|جودة|السيرفر/i;
+          const adWords = /advert|ads?|popup|sponsor|اعلان|إعلان|اشترك|تحميل برنامج/i;
+          const nodes = Array.from(document.querySelectorAll("button, [role='button'], a, [data-server], [data-embed], [data-url]"));
+          const matches = [];
+          for (const el of nodes) {
+            const text = (el.innerText || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 120);
+            const attrs = [el.getAttribute("title"), el.getAttribute("aria-label"), el.getAttribute("data-server"), el.getAttribute("data-embed"), el.getAttribute("data-url"), el.getAttribute("class")].filter(Boolean).join(" ");
+            const combined = (text + " " + attrs).trim();
+            if (!combined || adWords.test(combined) || !serverWords.test(combined)) continue;
+            if (el.tagName.toLowerCase() === "a" && el.href && !/^https?:\/\//i.test(el.href)) continue;
+            matches.push(el);
+            if (matches.length >= 8) break;
+          }
+          const el = matches[wantedIndex];
+          if (!el) return "";
+          el.setAttribute("data-azan-server-candidate", String(wantedIndex));
+          return '[data-azan-server-candidate="' + wantedIndex + '"]';
+        }, candidate.index);
+        if (!selector) {
+          attempt.outcome = "candidate_missing_after_dom_update";
+          report.server_attempts.push(attempt);
+          continue;
+        }
         await page.evaluate((sel) => {
           const el = document.querySelector(sel);
           if (el && el.isConnected) el.click();
