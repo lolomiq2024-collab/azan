@@ -40,8 +40,8 @@ final class LinkExtractor {
     private static final String WORKER_USER_AGENT =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
     private static final long WORKER_CONNECT_TIMEOUT_S = 6;
-    private static final long WORKER_READ_TIMEOUT_S = 12;
-    private static final long WORKER_CALL_TIMEOUT_S = 15;
+    private static final long WORKER_READ_TIMEOUT_S = 45;
+    private static final long WORKER_CALL_TIMEOUT_S = 45;
     private static final Pattern QUALITY = Pattern.compile(
             "(?<![0-9])(2160|1440|1080|720|576|480|360|240)(?![0-9])");
 
