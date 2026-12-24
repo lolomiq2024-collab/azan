@@ -149,7 +149,11 @@ final class LinkExtractor {
         JSONObject json = new JSONObject(raw);
         if (!json.optBoolean("ok", false)) {
             String error = json.optString("error", "لم يتم العثور على رابط بث مباشر");
-            return error.isEmpty() ? "لم يتم العثور على رابط بث مباشر" : error;
+            if (error.isEmpty()) return "لم يتم العثور على رابط بث مباشر";
+            if ("No direct stream found via HTTP".equalsIgnoreCase(error.trim())) {
+                return "لم يعثر المستخرج عبر HTTP على رابط بث مباشر. قد تتطلب الصفحة تنفيذ JavaScript أو تحققاً من الموقع.";
+            }
+            return error;
         }
         String defaultRef = json.optString("referer", pageUrl);
         JSONArray videos = json.optJSONArray("videos");
