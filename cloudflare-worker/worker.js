@@ -594,9 +594,9 @@ async function extractGeneric(pageUrl, map) {
 }
 function classifyPageResponse(status, html, headers = {}) {
   const source = String(html || "").slice(0, 20000).toLowerCase();
-  const titleMatch = String(html || "").match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i);
+  const titleMatch = String(html || "").match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
   const title = titleMatch
-    ? decodeEmbeddedText(titleMatch[1]).replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 180)
+    ? decodeEmbeddedText(titleMatch[1]).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180)
     : "";
   let category = "unknown";
   let reason = "لم تظهر علامة واضحة على سبب الرفض.";
@@ -624,15 +624,15 @@ function classifyPageResponse(status, html, headers = {}) {
   }
 
   const visibleText = String(html || "")
-    .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, " ")
-    .replace(/<!--[\\s\\S]*?-->/g, " ")
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim()
     .slice(0, 500);
 
