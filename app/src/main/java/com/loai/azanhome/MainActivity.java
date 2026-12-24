@@ -1331,15 +1331,17 @@ public class MainActivity extends Activity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQ_PLAYER) {
-            if (resultCode == PlayerActivity.RESULT_PLAYBACK_FAILED) {
+            if (resultCode == PlayerActivity.RESULT_USE_WEB) {
                 if (usedCachedDirectUrl && lastFallbackUrl != null) {
                     usedCachedDirectUrl = false;
                     startExtract(lastFallbackUrl, lastFallbackTitle, lastFallbackMaxHeight, false, true);
                     return;
                 }
                 String error = data == null ? null : data.getStringExtra(PlayerActivity.EXTRA_ERROR);
-                toast("تعذّر تشغيل الفيديو بالمشغّل المدمج"
-                        + (error == null || error.isEmpty() ? "" : ": " + error));
+                if (error != null && !error.isEmpty()) {
+                    toast("المشغّل المدمج: " + error + "\nجارٍ تجربة WebView");
+                }
+                js("if(window.nativeVideoFallback){nativeVideoFallback();}");
             } else if (resultCode == PlayerActivity.RESULT_REEXTRACT
                     && playingNow != null && playingNow.pageUrl != null) {
                 // انتهت صلاحية الرابط أثناء الأذان: يُستخرج من جديد ويُتابَع الفيلم
@@ -1456,7 +1458,8 @@ public class MainActivity extends Activity {
                     startExtract(lastFallbackUrl, lastFallbackTitle, lastFallbackMaxHeight, false, true);
                     return;
                 }
-                toast("توقف المشغّل المدمج. أعد فتح الفيديو للمحاولة مجدداً.");
+                toast("توقف المشغّل المدمج، جارٍ تجربة WebView");
+                js("if(window.nativeVideoCrashed){nativeVideoCrashed();}");
             }
         }
         // انتهى الأذان قبل أن يُغلق المشغّل
