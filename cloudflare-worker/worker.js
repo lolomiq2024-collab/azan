@@ -412,12 +412,14 @@ function sortEmbeds(list) {
 }
 
 function rankVideos(videos) {
+  // Final safety filter: never return known placeholder/ad assets as playable streams.
+  const playable = videos.filter((v) => v && typeof v.url === "string" && !isAdOrJunk(v.url));
   const score = (v) => {
     const isMaster = v.url.toLowerCase().includes("master") ? 0 : 1;
     const fmt = v.format === "m3u8" ? 0 : v.format === "mp4" ? 1 : 2;
     return isMaster * 10 + fmt;
   };
-  return [...videos].sort((a, b) => score(a) - score(b));
+  return playable.sort((a, b) => score(a) - score(b));
 }
 
 function parseExpiry(url) {
