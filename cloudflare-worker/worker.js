@@ -587,6 +587,56 @@ async function extractGeneric(pageUrl, map) {
     if (map.size > 0) return;
   }
 }
+async function diagnosePage(rawUrl) {
+  const norm = normalizeUrl(rawUrl);
+  if (!norm) return { ok: false, error: "Invalid or disallowed URL" };
+  const top = await followMetaRefresh(norm);
+  const report = {
+    ok: top.status === 200 && Boolean(top.html),
+    page_url: norm,
+    final_url: top.url,
+    page_status: top.status,
+    page_bytes: top.html.length,
+    direct_candidates: 0,
+    scripts: [],
+    iframes: [],
+  };
+  if (!top.html) return report;
+
+  const topMap = new Map();
+  collectVideos(top.html, top.url, top.url, topMap);
+  report.direct_candidates = topMap.size;
+
+  for (const scriptUrl of extractScriptSources(top.html, top.url).slice(0, 8)) {
+    const s = await fetchHtml(scriptUrl, top.url, 5000, 5);
+    const found = new Map();
+    if (s.status === 200 && s.html) collectVideos(s.html, top.url, s.url, found);
+    report.scripts.push({
+      url: scriptUrl,
+      status: s.status,
+      final_url: s.url,
+      bytes: s.html.length,
+      media_candidates: found.size,
+    });
+  }
+
+  for (const iframeUrl of extractIframes(top.html, top.url).slice(0, 8)) {
+    const frame = await fetchHtml(iframeUrl, top.url, 7000, 8);
+    const found = new Map();
+    if (frame.status === 200 && frame.html) collectVideos(frame.html, frame.url, frame.url, found);
+    report.iframes.push({
+      url: iframeUrl,
+      status: frame.status,
+      final_url: frame.url,
+      bytes: frame.html.length,
+      media_candidates: found.size,
+      nested_iframes: frame.html ? extractIframes(frame.html, frame.url).slice(0, 5) : [],
+      scripts: frame.html ? extractScriptSources(frame.html, frame.url).slice(0, 5) : [],
+    });
+  }
+  return report;
+}
+
 async function extractPage(rawUrl) {
   const norm = normalizeUrl(rawUrl);
   if (!norm) {
@@ -678,6 +728,16 @@ export default {
         mode: "http-only-stateless",
         conflicts_with_github_actions: false,
       });
+    }
+
+    if (urlObj.pathname === "/diagnose") {
+      if (!checkAuth(request, env, urlObj)) {
+        return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+      }
+      const diagnosticUrl = urlObj.searchParams.get("url") || "";
+      if (!diagnosticUrl) return jsonResponse({ ok: false, error: "Missing url parameter" }, 400);
+      const report = await diagnosePage(diagnosticUrl);
+      return jsonResponse(report, report.ok ? 200 : 422, { "Cache-Control": "no-store" });
     }
 
     if (urlObj.pathname !== "/extract" && urlObj.pathname !== "/") {
