@@ -1,0 +1,13 @@
+name = "azan-extractor-preview"
+main = "worker.js"
+compatibility_date = "2026-08-04"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[browser]
+binding = "BROWSER"
+
+[previews]
+
+[previews.browser]
+binding = "BROWSER"
