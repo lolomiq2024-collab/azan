@@ -755,7 +755,13 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
       }
     });
 
-    const response = await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 18000 });
+    let response = null;
+    try {
+      response = await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 18000 });
+    } catch (navigationError) {
+      // A slow page may still have a usable partial DOM; keep inspecting it after the navigation timeout.
+      report.error = String(navigationError && navigationError.message ? navigationError.message : navigationError).slice(0, 300);
+    }
     report.status = response ? response.status() : 0;
 
     const waitBriefly = async () => new Promise((resolve) => setTimeout(resolve, 5000));
