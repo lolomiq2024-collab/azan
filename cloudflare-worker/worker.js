@@ -1,3 +1,5 @@
+import puppeteer from "@cloudflare/puppeteer";
+
 /**
  * Azan On-Demand HTTP-Only Link Extractor — Cloudflare Worker (Free Tier)
  *
@@ -691,7 +693,163 @@ async function diagnosePage(rawUrl) {
   return report;
 }
 
-async function extractPage(rawUrl) {
+async function extractWithCloudBrowser(rawUrl, env, map) {
+  if (!env || !env.BROWSER) return { attempted: false };
+
+  let browser;
+  let report = { attempted: true, status: 0, title: "", excerpt: "", error: "", server_candidates: 0, servers_tried: 0 };
+  try {
+    browser = await puppeteer.launch(env.BROWSER);
+    const page = await browser.newPage();
+    await page.setUserAgent(USER_AGENT);
+    await page.setDefaultNavigationTimeout(18000);
+
+    // Close unexpected pop-up tabs; never follow advertising destinations.
+    page.on("popup", async (popup) => {
+      try { await popup.close(); } catch { /* ignore popup close errors */ }
+    });
+
+    // Observe media requests produced by normal page/player JavaScript.
+    page.on("response", (response) => {
+      try {
+        addVideoCandidate(response.url(), page.url(), "cloud-browser-media-response", map);
+      } catch {
+        // Ignore responses that disappear during navigation.
+      }
+    });
+
+    const response = await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 18000 });
+    report.status = response ? response.status() : 0;
+
+    const waitBriefly = async () => new Promise((resolve) => setTimeout(resolve, 2200));
+    const takeSnapshot = async (source) => {
+      const snapshot = await source.evaluate(() => ({
+        html: document.documentElement ? document.documentElement.outerHTML : "",
+        title: document.title || "",
+        excerpt: (document.body ? document.body.innerText : "").slice(0, 500),
+        media: Array.from(document.querySelectorAll("video, source")).map((el) => ({
+          src: el.currentSrc || el.src || el.getAttribute("src") || "",
+        })).filter((x) => x.src),
+        resources: performance.getEntriesByType("resource")
+          .map((entry) => entry.name)
+          .filter((name) => /\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name))
+          .slice(0, 100),
+      }));
+      if (snapshot.html) collectVideos(snapshot.html, source.url(), source.url(), map);
+      for (const item of snapshot.media || []) {
+        addVideoCandidate(item.src, source.url(), "cloud-browser-media-element", map);
+      }
+      for (const resourceUrl of snapshot.resources || []) {
+        addVideoCandidate(resourceUrl, source.url(), "cloud-browser-network-resource", map);
+      }
+      return snapshot;
+    };
+
+    await waitBriefly();
+    let snapshot = await takeSnapshot(page);
+    report.title = String(snapshot.title || "").slice(0, 180);
+    report.excerpt = String(snapshot.excerpt || "").slice(0, 500);
+
+    // Select only controls whose labels/attributes indicate a viewing server.
+    const candidates = await page.evaluate(() => {
+      const serverWords = /server|source|player|watch|play|stream|مشاهدة|شاهد|سيرفر|سيرفرات|مشغل|تشغيل|الجودة|جودة|السيرفر/i;
+      const adWords = /advert|ads?|popup|sponsor|اعلان|إعلان|اشترك|تحميل برنامج/i;
+      const nodes = Array.from(document.querySelectorAll(
+        "button, [role='button'], a, [data-server], [data-embed], [data-url]"
+      ));
+      const out = [];
+      for (const el of nodes) {
+        if (out.length >= 8) break;
+        const text = (el.innerText || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 120);
+        const attrs = [
+          el.getAttribute("title"), el.getAttribute("aria-label"),
+          el.getAttribute("data-server"), el.getAttribute("data-embed"),
+          el.getAttribute("data-url"), el.getAttribute("class")
+        ].filter(Boolean).join(" ");
+        const combined = (text + " " + attrs).trim();
+        if (!combined || adWords.test(combined) || !serverWords.test(combined)) continue;
+        const href = el.tagName.toLowerCase() === "a" ? (el.href || "") : "";
+        if (href && !/^https?:\/\//i.test(href)) continue;
+        const index = out.length;
+        el.setAttribute("data-azan-server-candidate", String(index));
+        out.push({ index, text: text || attrs.slice(0, 80), href });
+      }
+      return out;
+    });
+    report.server_candidates = candidates.length;
+
+    for (const candidate of candidates) {
+      if (map.size > 0 || report.servers_tried >= 6) break;
+      report.servers_tried += 1;
+      try {
+        if (page.url() !== rawUrl) {
+          await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 12000 });
+          await waitBriefly();
+          // Re-mark the same ordered set after a full navigation clears DOM attributes.
+          await page.evaluate(() => {
+            const serverWords = /server|source|player|watch|play|stream|مشاهدة|شاهد|سيرفر|سيرفرات|مشغل|تشغيل|الجودة|جودة|السيرفر/i;
+            const adWords = /advert|ads?|popup|sponsor|اعلان|إعلان|اشترك|تحميل برنامج/i;
+            const nodes = Array.from(document.querySelectorAll("button, [role='button'], a, [data-server], [data-embed], [data-url]"));
+            let index = 0;
+            for (const el of nodes) {
+              const text = (el.innerText || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 120);
+              const attrs = [el.getAttribute("title"), el.getAttribute("aria-label"), el.getAttribute("data-server"), el.getAttribute("data-embed"), el.getAttribute("data-url"), el.getAttribute("class")].filter(Boolean).join(" ");
+              const combined = (text + " " + attrs).trim();
+              if (!combined || adWords.test(combined) || !serverWords.test(combined)) continue;
+              if (el.tagName.toLowerCase() === "a" && el.href && !/^https?:\/\//i.test(el.href)) continue;
+              if (index < 8) el.setAttribute("data-azan-server-candidate", String(index));
+              index += 1;
+            }
+          });
+        }
+        const selector = '[data-azan-server-candidate="' + candidate.index + '"]';
+        const present = await page.$(selector);
+        if (!present) continue;
+        await page.evaluate((sel) => {
+          const el = document.querySelector(sel);
+          if (el && el.isConnected) el.click();
+        }, selector);
+        await waitBriefly();
+        snapshot = await takeSnapshot(page);
+        if (!report.title && snapshot.title) report.title = String(snapshot.title).slice(0, 180);
+        if (!report.excerpt && snapshot.excerpt) report.excerpt = String(snapshot.excerpt).slice(0, 500);
+
+        for (const frame of page.frames().slice(1, 9)) {
+          try {
+            const frameHtml = await frame.content();
+            if (frameHtml) collectVideos(frameHtml, frame.url(), frame.url(), map);
+            const frameResources = await frame.evaluate(() =>
+              performance.getEntriesByType("resource").map((entry) => entry.name)
+                .filter((name) => /\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name))
+                .slice(0, 50)
+            );
+            for (const resourceUrl of frameResources || []) {
+              addVideoCandidate(resourceUrl, frame.url(), "cloud-browser-frame-resource", map);
+            }
+          } catch {
+            // Cross-origin or detached frames may not be inspectable.
+          }
+        }
+      } catch {
+        // Ignore detached controls and individual player failures.
+      }
+    }
+
+    if (map.size === 0) {
+      await waitBriefly();
+      await takeSnapshot(page);
+    }
+    return report;
+  } catch (error) {
+    report.error = String(error && error.message ? error.message : error).slice(0, 300);
+    return report;
+  } finally {
+    if (browser) {
+      try { await browser.close(); } catch { /* ignore close errors */ }
+    }
+  }
+}
+async function extractPage(rawUrl, env) {
   const norm = normalizeUrl(rawUrl);
   if (!norm) {
     return { ok: false, error: "Invalid or disallowed URL" };
@@ -727,9 +885,26 @@ async function extractPage(rawUrl) {
     await extractGeneric(norm, map);
   }
 
+  if (map.size === 0 && env && env.BROWSER) {
+    const browserReport = await extractWithCloudBrowser(norm, env, map);
+    if (map.size === 0) {
+      const challengeText = /captcha|verify you are human|just a moment|checking your browser|access denied/i.test(
+        (browserReport.title || "") + " " + (browserReport.excerpt || "")
+      );
+      if (challengeText) browserReport.error = browserReport.error || "The rendered page still requires a site verification step.";
+    }
+    // Keep a concise report for diagnostics without exposing cookies or session data.
+    var browserDiagnostic = browserReport;
+  }
+
   const videos = rankVideos([...map.values()]);
   if (videos.length === 0) {
-    return { ok: false, page_url: norm, error: "No direct stream found via HTTP" };
+    return {
+      ok: false,
+      page_url: norm,
+      error: "No direct stream found via HTTP or cloud browser",
+      browser: typeof browserDiagnostic === "undefined" ? { attempted: false } : browserDiagnostic,
+    };
   }
   const best = videos[0];
   const expiresAt = parseExpiry(best.url);
@@ -776,10 +951,12 @@ export default {
 
     const urlObj = new URL(request.url);
     if (urlObj.pathname === "/health") {
+      const browserBindingAvailable = Boolean(env && env.BROWSER);
       return jsonResponse({
         ok: true,
         service: "azan-http-extractor",
-        mode: "http-only-stateless",
+        mode: browserBindingAvailable ? "http+cloud-browser" : "http-only-stateless",
+        browser_binding_available: browserBindingAvailable,
         conflicts_with_github_actions: false,
       });
     }
@@ -837,7 +1014,7 @@ export default {
       }
     }
 
-    const result = await extractPage(normTarget);
+    const result = await extractPage(normTarget, env);
     if (!result.ok) {
       return jsonResponse(result, 422, { "X-Cache": "MISS" });
     }

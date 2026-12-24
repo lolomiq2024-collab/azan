@@ -1,0 +1,10 @@
+{
+  "name": "azan-http-extractor",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "devDependencies": {
+    "@cloudflare/puppeteer": "2.0.0",
+    "wrangler": "4.177.0"
+  }
+}
