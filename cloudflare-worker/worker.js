@@ -792,11 +792,11 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
             const nodes = Array.from(document.querySelectorAll("button, [role='button'], a, [data-server], [data-embed], [data-url]"));
             let index = 0;
             for (const el of nodes) {
-              const text = (el.innerText || el.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 120);
+              const text = (el.innerText || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 120);
               const attrs = [el.getAttribute("title"), el.getAttribute("aria-label"), el.getAttribute("data-server"), el.getAttribute("data-embed"), el.getAttribute("data-url"), el.getAttribute("class")].filter(Boolean).join(" ");
               const combined = (text + " " + attrs).trim();
               if (!combined || adWords.test(combined) || !serverWords.test(combined)) continue;
-              if (el.tagName.toLowerCase() === "a" && el.href && !/^https?:\\/\\//i.test(el.href)) continue;
+              if (el.tagName.toLowerCase() === "a" && el.href && !/^https?:\/\//i.test(el.href)) continue;
               if (index < 8) el.setAttribute("data-azan-server-candidate", String(index));
               index += 1;
             }
