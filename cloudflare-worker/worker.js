@@ -137,7 +137,11 @@ function isAdOrJunk(url) {
   const low = url.toLowerCase();
   if (AD_HOST_FRAGMENTS.some((f) => low.includes(f))) return true;
   try {
-    const p = new URL(url).pathname.toLowerCase();
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase();
+    const p = parsed.pathname.toLowerCase();
+    // Plyr's built-in blank asset is a placeholder, not playable content.
+    if (host === "cdn.plyr.io" && p === "/static/blank.mp4") return true;
     if (/\.(gif|png|jpg|jpeg|webp|svg|css|js|ico)$/.test(p)) return true;
   } catch {
     return true;
