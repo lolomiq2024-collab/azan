@@ -438,19 +438,24 @@ function parseExpiry(url) {
   return 0;
 }
 
+async function inspectExternalPlayerScripts(html, pageUrl, map, limit = 5) {
+  // Inspect a small, bounded set of external scripts from both page and player frames.
+  // Static inspection only: never execute remote JavaScript in the Worker.
+  const scripts = extractScriptSources(html, pageUrl).slice(0, limit);
+  for (const scriptUrl of scripts) {
+    const script = await fetchHtml(scriptUrl, pageUrl, 5000, 5);
+    if (script.status === 200 && script.html) {
+      collectVideos(script.html, pageUrl, script.url, map);
+    }
+  }
+}
+
 async function extractEmbedUrl(embedUrl, referer, map, depth = 0) {
   if (depth > 2) return;
   const res = await fetchHtml(embedUrl, referer);
   if (res.status !== 200 || !res.html) return;
   collectVideos(res.html, res.url, res.url, map);
-
-  // Inspect external player scripts as text; do not execute untrusted JavaScript.
-  for (const scriptUrl of extractScriptSources(res.html, res.url)) {
-    const script = await fetchHtml(scriptUrl, res.url, 8000, 5);
-    if (script.status === 200 && script.html) {
-      collectVideos(script.html, res.url, script.url, map);
-    }
-  }
+  await inspectExternalPlayerScripts(res.html, res.url, map, 5);
 
   const subs = sortEmbeds(extractIframes(res.html, res.url)).slice(0, 8);
   for (const sub of subs) {
@@ -571,6 +576,8 @@ async function extractGeneric(pageUrl, map) {
   if (res.status !== 200 || !res.html) return;
   const originRef = originReferer(res.url);
   collectVideos(res.html, originRef, res.url, map);
+  // Generic sites may load their player configuration from external JS on the top-level page.
+  await inspectExternalPlayerScripts(res.html, res.url, map, 8);
   if (map.size > 0) return;
 
   // Some providers expose player configuration on an intermediate page or nested iframe.
