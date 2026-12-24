@@ -218,15 +218,5 @@
     "seasons": 10,
     "title": "توب شيف",
     "year": "2016"
-  },
-  "movie:9023": {
-    "title": "Spirit: Stallion of the Cimarron",
-    "year": "2002",
-    "rating": "",
-    "genres": "رسوم متحركة، مغامرة، عائلي، دراما، غرب أمريكي، رومانسية",
-    "runtime": 83,
-    "seasons": 0,
-    "overview": "يظل حصان موستانغ بري أسير مصممًا على العودة إلى قطيعه مهما كلفه الأمر.",
-    "poster": "https://image.tmdb.org/t/p/w500/cUgYrz4twiJ3QgVGpRfey984NIB.jpg"
   }
 }

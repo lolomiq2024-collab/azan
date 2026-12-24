@@ -5573,17 +5573,5 @@
         ]
       }
     ]
-  },
-  {
-    "title": "أفلام أطفال",
-    "category": "movies",
-    "items": [
-      {
-        "title": "سبيريت: حصان من سيمارون",
-        "tmdb": 9023,
-        "type": "movie",
-        "url": "https://ww.shahidwbas.tv/play.php?vid=6bce9f243"
-      }
-    ]
   }
 ]
