@@ -628,5 +628,14 @@
     "seasons": 0,
     "title": "Summit Fever",
     "year": "2022"
+  },
+  "movie:9023": {
+    "genres": "رسوم متحركة، مغامرة، عائلي، دراما، ويسترن",
+    "overview": "يرفض الحصان البري سبيريت الاستسلام بعد أسره، ويخوض رحلة مليئة بالمخاطر ليعود إلى قطيعه ويحافظ على حريته.",
+    "poster": "https://image.tmdb.org/t/p/w500/cUgYrz4twiJ3QgVGpRfey984NIB.jpg",
+    "runtime": 83,
+    "seasons": 0,
+    "title": "سبيريت: حصان من سيمارون",
+    "year": "2002"
   }
 }
