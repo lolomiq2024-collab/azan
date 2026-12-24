@@ -109,11 +109,24 @@ final class LinkExtractor {
                     return;
                 }
                 try (Response response = call.execute()) {
+                    ResponseBody body = response.body();
+                    String raw = body == null ? "" : body.string();
                     if (!response.isSuccessful()) {
-                        failure = "خادم الاستخراج أعاد HTTP " + response.code();
+                        String detail = raw == null ? "" : raw.trim();
+                        if (!detail.isEmpty()) {
+                            try {
+                                JSONObject errorJson = new JSONObject(detail);
+                                String message = errorJson.optString("error",
+                                        errorJson.optString("message", ""));
+                                if (!message.isEmpty()) detail = message;
+                            } catch (Exception ignored) {
+                                // Keep the raw response when the server did not return JSON.
+                            }
+                            if (detail.length() > 300) detail = detail.substring(0, 300);
+                        }
+                        failure = "خادم الاستخراج أعاد HTTP " + response.code()
+                                + (detail.isEmpty() ? "" : ": " + detail);
                     } else {
-                        ResponseBody body = response.body();
-                        String raw = body == null ? "" : body.string();
                         failure = parseWorkerResponse(raw, streams);
                     }
                 }
