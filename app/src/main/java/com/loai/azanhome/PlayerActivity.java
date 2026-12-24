@@ -69,8 +69,8 @@ public class PlayerActivity extends Activity {
     static final String EXTRA_TITLE = "title";
     static final String EXTRA_URLS = "urls";
     static final String EXTRA_HEADERS = "headers";
-    /** نتيجة: فشل التشغيل الأصلي، مع إعادة الاستخراج عند الحاجة. */
-    static final int RESULT_PLAYBACK_FAILED = RESULT_FIRST_USER;
+    /** نتيجة: فلتشغّل الصفحة القناة بمشغّل WebView (بعد الفشل أو بطلب المستخدم). */
+    static final int RESULT_USE_WEB = RESULT_FIRST_USER;
     static final String EXTRA_ERROR = "error";
     /** «تشغيل من رابط»: المشغّل المدمج وحده، بلا رجوع إلى WebView. */
     static final String EXTRA_NATIVE_ONLY = "native_only";
@@ -591,11 +591,16 @@ public class PlayerActivity extends Activity {
         } else if (reextractIfFails) {
             setResult(RESULT_REEXTRACT);
             finish();
+        } else if (nativeOnly) {
+            fail("تعذّر التشغيل: " + lastError + "\nاضغط «موافق» لإعادة المحاولة");
         } else {
-            String error = lastError + " | TLS: " + NetUtil.tls;
-            setResult(RESULT_PLAYBACK_FAILED, new Intent().putExtra(EXTRA_ERROR, error));
-            finish();
+            useWeb(lastError + " | TLS: " + NetUtil.tls);   // فشلت كل الروابط: جرّب مشغّل WebView
         }
+    }
+
+    private void useWeb(String error) {
+        setResult(RESULT_USE_WEB, new Intent().putExtra(EXTRA_ERROR, error));
+        finish();
     }
 
     private void fail(String message) {
