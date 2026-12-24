@@ -638,5 +638,15 @@
     "seasons": 0,
     "title": "Summit Fever",
     "year": "2022"
+  },
+  "movie:420818": {
+    "genres": "مغامرة، دراما، عائلي، رسوم متحركة",
+    "overview": "يخوض الشبل سيمبا رحلة لاستعادة مكانه كملك لصخرة العزة، بعد أن يتسبب عمه سكار في مقتل والده موفاسا والاستيلاء على العرش.",
+    "poster": "https://image.tmdb.org/t/p/w500/dzBtMocZuJbjLOXvrl4zGYigDzh.jpg",
+    "rating": "7.1",
+    "runtime": 118,
+    "seasons": 0,
+    "title": "الأسد الملك",
+    "year": "2019"
   }
 }
