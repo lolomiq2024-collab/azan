@@ -723,7 +723,7 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
       })).filter((x) => x.src),
       resources: performance.getEntriesByType("resource")
         .map((entry) => entry.name)
-        .filter((name) => /\\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name))
+        .filter((name) => /\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name))
         .slice(0, 100),
     }));
 
@@ -744,7 +744,7 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
         if (frameHtml) collectVideos(frameHtml, frame.url(), frame.url(), map);
         const frameResources = await frame.evaluate(() =>
           performance.getEntriesByType("resource").map((entry) => entry.name)
-            .filter((name) => /\\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name))
+            .filter((name) => /\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name))
             .slice(0, 50)
         );
         for (const resourceUrl of frameResources || []) {
