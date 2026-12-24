@@ -2,10 +2,10 @@ name = "azan-http-extractor"
 main = "worker.js"
 compatibility_date = "2026-08-04"
 compatibility_flags = ["nodejs_compat"]
+workers_dev = true
 
 [browser]
 binding = "BROWSER"
-workers_dev = true
 
 [previews]
 
