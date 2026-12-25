@@ -51,7 +51,7 @@ jobs:
               "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
           }
           results = []
-          print("READ-ONLY SOURCE AUDIT")
+          print("READ-ONLY SOURCE AUDIT (isolated trial)")
           print("Catalog entries:", len(data), "| selected Arabic/Turkish entries:", len(targets))
           print("No episode data is extracted or written. No access restrictions are bypassed.")
           for item in targets:
