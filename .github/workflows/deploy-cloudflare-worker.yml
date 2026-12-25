@@ -3,7 +3,7 @@ name: Deploy Cloudflare Worker
 on:
   push:
     branches:
-      - final
+      - cloudflare-preview
   workflow_dispatch:
 
 permissions:
@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/cloudflare-preview'
     name: Deploy azan-http-extractor
     runs-on: ubuntu-latest
 
