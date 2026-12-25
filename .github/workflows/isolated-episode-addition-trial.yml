@@ -22,3 +22,5 @@ jobs:
           python-version: "3.12"
       - name: Validate isolated episode additions
         run: python -m unittest tests/test_episode_sync_addition_trial.py -v
+      - name: Validate Android-to-Worker playback contract
+        run: python -m unittest tests/test_episode_sync_playback_contract_trial.py -v
