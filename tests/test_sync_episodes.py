@@ -167,6 +167,96 @@ class SyncEpisodeTests(unittest.TestCase):
         )
         self.assertTrue(all("الموسم 10" in ep["title"] for ep in episodes))
 
+    def test_bet_baba_laroza_season_two_collects_episode_21_only(self):
+        html = (
+            '<section class="ls-season-panel" data-season="1">'
+            '<a href="video.php?vid=s1e32">الحلقة 32</a></section>'
+            '<section class="ls-season-panel" data-season="2">'
+            '<a href="video.php?vid=s2e20">الحلقة 20</a>'
+            '<a href="video.php?vid=s2e21">الحلقة 21</a></section>'
+        )
+        episodes = self.scrape(
+            "https://laroza-tv.bond/view-serie1.php?ser=bet-baba",
+            "309165",
+            season=2,
+            html=html,
+            final_url="https://laroza1.monster/view-serie1.php?ser=bet-baba",
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], [20, 21])
+        self.assertTrue(all("الموسم 2" in ep["title"] for ep in episodes))
+        self.assertTrue(all("s2" in ep["page_url"] for ep in episodes))
+
+    def test_ahla_naseeb_laroza_season_one_collects_episodes_63_to_65(self):
+        html = (
+            '<section class="ls-season-panel" data-season="1">'
+            '<a href="video.php?vid=e62">الحلقة 62</a>'
+            '<a href="video.php?vid=e63">الحلقة 63</a>'
+            '<a href="video.php?vid=e64">الحلقة 64</a>'
+            '<a href="video.php?vid=e65">الحلقة 65</a></section>'
+        )
+        episodes = self.scrape(
+            "https://laroza-tv.bond/view-serie1.php?ser=ahla-naseeb",
+            "336153",
+            season=1,
+            html=html,
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], [62, 63, 64, 65])
+
+    def test_kirmizi_summer_dry_episode_slug_is_exact(self):
+        html = (
+            '<a href="/episode/susuz-yaz-4/">الحلقة 4</a>'
+            '<a href="/episode/susuz-yaz-5/">الحلقة 5</a>'
+            '<a href="/episode/karakuyu-6/">الحلقة 6</a>'
+        )
+        episodes = self.scrape(
+            "https://kirmizi.cam/series/susuz-yaz/",
+            "340591",
+            html=html,
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], [4, 5])
+
+    def test_kirmizi_esref_tek_episode_slug_is_exact(self):
+        html = (
+            '<a href="/episode/esref-tek-1/">الحلقة 1</a>'
+            '<a href="/episode/esref-tek-2/">الحلقة 2</a>'
+            '<a href="/episode/susuz-yaz-3/">الحلقة 3</a>'
+        )
+        episodes = self.scrape(
+            "https://kirmizi.cam/series/esref-tek/",
+            "337372",
+            html=html,
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], [1, 2])
+
+    def test_missing_episode_ranges_are_discovered_without_replacing_existing(self):
+        cases = [
+            ({20}, {21}),
+            (set(range(1, 63)), {63, 64, 65}),
+            ({1}, {2}),
+            (set(range(1, 4)), {4, 5}),
+            ({1}, {2}),
+            (set(range(1, 8)), {8, 9, 10}),
+        ]
+        for existing, expected_new in cases:
+            scraped = [
+                {"episode_number": number, "page_url": f"https://example.test/episode-{number}/"}
+                for number in sorted(existing | expected_new)
+            ]
+            existing_urls = {
+                f"https://example.test/episode-{number}/" for number in existing
+            }
+            new_items = sync_episodes.get_new_episodes(
+                scraped, set(existing), existing_urls
+            )
+            self.assertEqual(
+                {ep["episode_number"] for ep in new_items},
+                expected_new,
+            )
+            self.assertEqual(
+                {ep["episode_number"] for ep in scraped if ep["page_url"] in existing_urls},
+                existing,
+            )
+
     def test_mycima_listing_extracts_only_numbered_fransawi_episodes(self):
         html = "".join(
             f'<a href="https://mycinema.top/watch.php?vid=id{n}">الفرنساوي الحلقة {n}</a>'
