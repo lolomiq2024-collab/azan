@@ -2,8 +2,8 @@ name: Scheduled episode sync preview
 
 on:
   schedule:
-    # فحص صفحات المسلسلات مرتين يومياً (بتوقيت UTC).
-    - cron: "23 */12 * * *"
+    # فحص صفحات المسلسلات يومياً الساعة 4 فجراً و4 عصراً بتوقيت الأردن (UTC+3).
+    - cron: "0 1,13 * * *"
   workflow_dispatch:
 
 permissions:
