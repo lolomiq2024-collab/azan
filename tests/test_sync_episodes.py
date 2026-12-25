@@ -50,14 +50,22 @@ class SyncEpisodeTests(unittest.TestCase):
                 episode_offset=offset,
             )
 
-    def test_sync_scope_excludes_anime_and_completed_omar(self):
-        for series_id in ("30983", "42573", "60572", "46260", "65930", "202897"):
+    def test_sync_scope_excludes_anime_completed_omar_and_unknown_titles(self):
+        for series_id in ("30983", "42573", "60572", "46260", "65930", "202897", "999999"):
             self.assertFalse(sync_episodes.should_sync_series({
                 "type": "tv", "tmdb": series_id,
             }))
+        self.assertFalse(sync_episodes.should_sync_series({
+            "type": "movie", "tmdb": "302063",
+        }))
 
-    def test_sync_scope_keeps_arabic_turkish_and_top_chef(self):
-        for series_id in ("302063", "278272", "344149", "76456"):
+    def test_sync_scope_keeps_only_approved_arabic_turkish_and_arabic_programs(self):
+        approved_ids = (
+            "302063", "300388", "322280", "309328", "330784", "309165",
+            "307825", "336153", "299984", "76456", "340693", "340591",
+            "337372", "344149", "278272", "311859",
+        )
+        for series_id in approved_ids:
             self.assertTrue(sync_episodes.should_sync_series({
                 "type": "tv", "tmdb": series_id,
             }))
