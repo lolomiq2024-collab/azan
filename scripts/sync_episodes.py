@@ -404,13 +404,22 @@ def main() -> None:
 
         # افحص كل مواسم المسلسل، وليس الموسم الأخير فقط. الاستثناء الوحيد
         # هو توب شيف: طلب المستخدم صراحةً فحص الموسم العاشر دون المواسم 4–9.
-        if str(item.get("tmdb", "")) == "76456" or series_title == "برنامج توب شيف":
+        series_id = str(item.get("tmdb", ""))
+        audited_arabic_turkish_ids = {
+            "302063", "300388", "322280", "309328", "330784",
+            "309165", "307825", "336153", "299984", "76456",
+            "340693", "340591", "337372", "344149", "278272", "311859",
+        }
+        if series_id == "76456" or series_title == "برنامج توب شيف":
             season_entries = [
                 (index, season) for index, season in enumerate(seasons)
                 if season.get("season_number") == 10
             ]
-        else:
+        elif series_id in audited_arabic_turkish_ids:
             season_entries = list(enumerate(seasons))
+        else:
+            # احتفظ بالسلوك السابق لبقية الكتالوج خارج نطاق التدقيق الحالي.
+            season_entries = [(len(seasons) - 1, seasons[-1])]
 
         for season_index, target_season in season_entries:
             season_num = target_season.get("season_number", season_index + 1)
@@ -420,7 +429,6 @@ def main() -> None:
             )
             existing_numbers = {ep.get("episode_number") for ep in episodes}
             existing_urls = {ep.get("page_url") for ep in episodes}
-            series_id = str(item.get("tmdb", ""))
             # روابط qeseh تستخدم ترقيمًا متسلسلاً عبر المواسم؛ احسب الإزاحة
             # من المواسم السابقة لهذا الموسم تحديدًا، لا من كل المواسم السابقة
             # للموسم الأخير فقط.
