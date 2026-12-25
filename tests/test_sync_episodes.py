@@ -246,7 +246,7 @@ class SyncEpisodeTests(unittest.TestCase):
                 f"https://example.test/episode-{number}/" for number in existing
             }
             new_items = sync_episodes.get_new_episodes(
-                scraped, set(existing), existing_urls
+                scraped, set(existing), set(existing_urls)
             )
             self.assertEqual(
                 {ep["episode_number"] for ep in new_items},
