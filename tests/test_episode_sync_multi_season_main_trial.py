@@ -13,7 +13,7 @@ class MultiSeasonMainTrial(unittest.TestCase):
         catalog = [
             {
                 "type": "tv",
-                "tmdb": 111,
+                "tmdb": 302063,
                 "title": "مسلسل متعدد المواسم",
                 "series_page_url": "https://example.test/series",
                 "seasons": [
@@ -27,6 +27,16 @@ class MultiSeasonMainTrial(unittest.TestCase):
                             }
                         ],
                     },
+                    {"season_number": 2, "episodes": []},
+                ],
+            },
+            {
+                "type": "tv",
+                "tmdb": 202897,
+                "title": "عمر بن الخطاب",
+                "series_page_url": "https://example.test/omar",
+                "seasons": [
+                    {"season_number": 1, "episodes": []},
                     {"season_number": 2, "episodes": []},
                 ],
             },
@@ -68,6 +78,7 @@ class MultiSeasonMainTrial(unittest.TestCase):
                 [
                     ("مسلسل متعدد المواسم", 1, 0),
                     ("مسلسل متعدد المواسم", 2, 5),
+                    ("عمر بن الخطاب", 2, 0),
                     ("برنامج توب شيف", 10, 0),
                 ],
             )
