@@ -578,6 +578,9 @@ async function extractQeseh(pageUrl, map, env) {
         candidate = `https://arabveturk.com/embed-${encodeURIComponent(id)}.html`;
       } else if (name.includes("express") && /^https?:\/\//i.test(id)) {
         candidate = id;
+      } else if ((name === "ok" || name.includes("ok.ru")) && /^\d+$/.test(id)) {
+        // Qesen OK provider uses the public OK.ru video page for numeric IDs.
+        candidate = `https://ok.ru/video/${encodeURIComponent(id)}`;
       }
 
       if (!candidate) continue;
