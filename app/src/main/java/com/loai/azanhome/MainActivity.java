@@ -149,7 +149,7 @@ public class MainActivity extends Activity {
                 final String list = loadRemote("extract_list.json", "list", false);
                 final String meta = loadRemote("vod_meta.json", "meta", true);
                 loadRemote("links.json", "links", true);
-                runOnUiThread(() -> js("window.__vodSrc=" + jsString(loadSource.get("list")) + ";"));
+                runOnUiThread(() -> js("window.__vodSrc=" + jsString("extract_list.json — " + String.valueOf(loadSource.get("list"))) + ";"));
                 runOnUiThread(() -> js("if(window.__vod){window.__vod(" + id + ","
                         + jsString(list) + "," + jsString(meta) + ");}"));
             }).start();
@@ -162,7 +162,7 @@ public class MainActivity extends Activity {
                 final String list = loadRemote("series_list.json", "slist", false);
                 final String meta = loadRemote("series_meta.json", "smeta", true);
                 loadRemote("links.json", "links", true);
-                runOnUiThread(() -> js("window.__vodSrc=" + jsString(loadSource.get("slist")) + ";"));
+                runOnUiThread(() -> js("window.__vodSrc=" + jsString("series_list.json — " + String.valueOf(loadSource.get("slist"))) + ";"));
                 runOnUiThread(() -> js("if(window.__vod){window.__vod(" + id + ","
                         + jsString(list) + "," + jsString(meta) + ");}"));
             }).start();
@@ -562,9 +562,11 @@ public class MainActivity extends Activity {
 
     /** ملفات channels/ تُقرأ من GitHub عند كل فتح (فلا حاجة لإعادة البناء)، وإلا من آخر نسخة محفوظة، وإلا من النسخة المرفقة. */
     private static final String[] CHANNELS_URLS = {
+            // بيئة التجربة: اقرأ بيانات الفرع التجريبي أولاً، ولا تغيّر final.
+            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/fix/automatic-kirmizi-episode-sync/channels/",
+            // مصادر احتياطية عند تعذر الوصول إلى فرع التجربة.
             "https://raw.githubusercontent.com/lolomiq2024-collab/azan/final/channels/",
             "https://raw.githubusercontent.com/lolomiq2024-collab/azan/main/channels/",
-            // احتياط إن تعذر الوصول إلى GitHub (قد يتأخر في إظهار الجديد بضع ساعات)
             "https://cdn.jsdelivr.net/gh/lolomiq2024-collab/azan@final/channels/",
             "https://raw.githubusercontent.com/lolomiq2024-collab/azan/extractor-player/channels/"
     };
@@ -591,9 +593,10 @@ public class MainActivity extends Activity {
                     // يتأكد أن الملف صالح قبل حفظه
                     if (isObject) new org.json.JSONObject(txt); else new JSONArray(txt);
                     sp.edit().putString(key, txt).putInt(key + "_v", appVersion()).apply();
-                    String from = base.contains("jsdelivr") ? "jsDelivr"
-                            : base.contains("/final/") ? "GitHub"
-                            : base.contains("/main/") ? "GitHub main" : "احتياطي قديم";
+                    String from = base.contains("/fix/automatic-kirmizi-episode-sync/") ? "فرع التجربة"
+                            : base.contains("jsdelivr") ? "jsDelivr"
+                            : base.contains("/final/") ? "GitHub final"
+                            : base.contains("/main/") ? "GitHub main" : "مصدر احتياطي";
                     loadSource.put(key, error == null ? from : from + " — " + error);
                     return txt;
                 }

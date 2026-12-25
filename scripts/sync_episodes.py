@@ -26,6 +26,7 @@ QESSEH_EPISODE_SLUGS = {
 
 # صفحات محددة لا تحتوي على أقسام مواسم، لكن صفحتها مخصصة لمسلسل واحد.
 FLAT_AKWAM_SERIES = {"299984"}
+KIRMIZI_HOST_SUFFIXES = ("kirmizi.cam", "kirmizi.cyou")
 PROMO_MARKERS = ("إعلان", "اعلان", "fragman", "trailer", "promo")
 
 HEADERS = {
@@ -86,6 +87,22 @@ def extract_episode_number(text: str, url: str) -> int | None:
             if num > 0:
                 return num
     return None
+
+
+def extract_kirmizi_episode_number(url: str, series_slug: str) -> int | None:
+    """اقبل فقط رابط حلقة قرمزي المطابق تماماً لمسلسل الصفحة."""
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if not any(host == suffix or host.endswith("." + suffix) for suffix in KIRMIZI_HOST_SUFFIXES):
+        return None
+    match = re.fullmatch(
+        rf"/episode/{re.escape(series_slug)}-(\d+)/?",
+        unquote(parsed.path).lower(),
+    )
+    if not match:
+        return None
+    number = int(match.group(1))
+    return number if number > 0 else None
 
 
 def normalize_episode_page_url(url: str) -> str:
@@ -276,6 +293,18 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
     is_3shq_flat = not season_panels and (
         host == "3shq.net" or host.endswith(".3shq.net")
     )
+    is_kirmizi_flat = not season_panels and any(
+        host == suffix or host.endswith("." + suffix)
+        for suffix in KIRMIZI_HOST_SUFFIXES
+    )
+    kirmizi_slug = ""
+    if is_kirmizi_flat:
+        parts = [part for part in urlparse(page_url).path.split("/") if part]
+        if len(parts) == 2 and parts[0].lower() == "series":
+            kirmizi_slug = parts[1].lower()
+        if not re.fullmatch(r"[a-z0-9-]+", kirmizi_slug):
+            print(f"     [تخطي آمن] تعذر تحديد slug مسلسل قرمزي: {page_url}")
+            return []
     if not season_panels:
         if is_qeseh_flat:
             path_parts = [p for p in urlparse(page_url).path.split("/") if p]
@@ -284,6 +313,9 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
         elif is_3shq_flat:
             # صفحة 3shq تعرض حلقات المسلسل في قائمة مسطحة، وروابطها
             # تحتوي عادةً على «الحلقة-N» بالعربية أو على episode-N.
+            allowed_slugs = ()
+        elif is_kirmizi_flat:
+            # روابط قرمزي يجب أن تطابق slug صفحة المسلسل حرفياً.
             allowed_slugs = ()
         elif str(series_id) not in FLAT_AKWAM_SERIES or not (
             host == "akwam.ss" or host.endswith(".akwam.ss")
@@ -316,7 +348,10 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             or "الحلقة" in decoded_path
         ):
             continue
-        source_num = extract_episode_number(raw_text, full_url)
+        if is_kirmizi_flat:
+            source_num = extract_kirmizi_episode_number(full_url, kirmizi_slug)
+        else:
+            source_num = extract_episode_number(raw_text, full_url)
         if source_num is None:
             continue
         # صفحات qeseh المسطحة ترقم الحلقات عبر المواسم. حوّل إلى رقم محلي
@@ -338,6 +373,18 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
         }
     return [found[num] for num in sorted(found.keys())]
 
+
+
+def get_new_episodes(scraped, existing_numbers, existing_urls):
+    """أعد الحلقات الجديدة فقط، مع تحديث مجموعات منع التكرار."""
+    new_items = []
+    for ep in scraped:
+        if (ep["episode_number"] not in existing_numbers
+                and ep["page_url"] not in existing_urls):
+            new_items.append(ep)
+            existing_numbers.add(ep["episode_number"])
+            existing_urls.add(ep["page_url"])
+    return new_items
 
 def main() -> None:
     if not DATA_FILE.exists():
@@ -373,13 +420,7 @@ def main() -> None:
         except Exception as exc:
             print(f"[تخطي آمن] تعذر فحص ({series_title}): {exc}")
             continue
-        new_items = []
-        for ep in scraped:
-            if (ep["episode_number"] not in existing_numbers
-                    and ep["page_url"] not in existing_urls):
-                new_items.append(ep)
-                existing_numbers.add(ep["episode_number"])
-                existing_urls.add(ep["page_url"])
+        new_items = get_new_episodes(scraped, existing_numbers, existing_urls)
 
         # يُحفظ page_url دائماً كرابط الصفحة الأصلي في series_list.json؛
         # وتُحفظ الروابط المباشرة المؤقتة في channels/links.json عبر batch_extract.py.

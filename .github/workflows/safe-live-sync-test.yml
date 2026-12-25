@@ -1,0 +1,72 @@
+name: Safe live episode sync test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout selected experimental branch
+        uses: actions/checkout@v4
+        with:
+          ref: fix/automatic-kirmizi-episode-sync
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run live discovery against an isolated copy
+        shell: bash
+        run: |
+          set -euo pipefail
+          TEST_DIR="$RUNNER_TEMP/azan-live-sync-test"
+          mkdir -p "$TEST_DIR/channels"
+          cp channels/series_list.json "$TEST_DIR/channels/series_list.json"
+          echo "Running sync script from experimental branch against temporary data only."
+          cd "$TEST_DIR"
+          python "$GITHUB_WORKSPACE/scripts/sync_episodes.py" 2>&1 | tee "$RUNNER_TEMP/sync-output.log"
+
+      - name: Report newly discovered episodes
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          original = json.loads(Path("channels/series_list.json").read_text(encoding="utf-8"))
+          updated_path = Path(os.environ["RUNNER_TEMP"]) / "azan-live-sync-test/channels/series_list.json"
+          updated = json.loads(updated_path.read_text(encoding="utf-8"))
+          before = {str(x.get("tmdb")): x for x in original if x.get("type") == "tv"}
+          total = 0
+          for item in updated:
+              if item.get("type") != "tv":
+                  continue
+              old = before.get(str(item.get("tmdb")), {})
+              old_eps = {
+                  (e.get("episode_number"), e.get("page_url"))
+                  for s in old.get("seasons", []) for e in s.get("episodes", [])
+              }
+              new_eps = [
+                  e for s in item.get("seasons", []) for e in s.get("episodes", [])
+                  if (e.get("episode_number"), e.get("page_url")) not in old_eps
+              ]
+              if new_eps:
+                  total += len(new_eps)
+                  print(f"{item.get('title')}: " + ", ".join(
+                      f"episode {e.get('episode_number')} ({e.get('page_url')})" for e in new_eps
+                  ))
+          print(f"TOTAL_NEW_EPISODES={total}")
+          if total == 0:
+              print("No new episodes were found during this live scan.")
+          PY

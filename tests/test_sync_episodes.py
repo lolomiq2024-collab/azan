@@ -149,6 +149,45 @@ class SyncEpisodeTests(unittest.TestCase):
             [tasks[0], tasks[2]],
         )
 
+    def test_kirmizi_flat_series_matches_only_its_episode_slug(self):
+        html = (
+            '<a href="/episode/karakuyu-1/">الحلقة 1 مسلسل البئر المظلم</a>'
+            '<a href="/episode/karakuyu-2/">الحلقة 2 مسلسل البئر المظلم</a>'
+            '<a href="/episode/karakuyu-3-trailer/">Trailer الحلقة 3</a>'
+            '<a href="/episode/other-3/">الحلقة 3 مسلسل آخر</a>'
+            '<a href="/series/other/">مسلسل مقترح آخر</a>'
+            '<a href="https://v2.kirmizi.cyou/episode/karakuyu-4/">الحلقة 4</a>'
+        )
+        episodes = self.scrape(
+            "https://kirmizi.cam/series/karakuyu/",
+            "340693",
+            html=html,
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], [1, 2, 4])
+        self.assertEqual(
+            [ep["page_url"] for ep in episodes],
+            [
+                "https://kirmizi.cam/episode/karakuyu-1/",
+                "https://kirmizi.cam/episode/karakuyu-2/",
+                "https://v2.kirmizi.cyou/episode/karakuyu-4/",
+            ],
+        )
+
+    def test_kirmizi_sync_does_not_duplicate_existing_or_repeated_episodes(self):
+        existing_numbers = {1}
+        existing_urls = {"https://kirmizi.cam/episode/karakuyu-1/"}
+        scraped = [
+            {"episode_number": 1, "page_url": "https://kirmizi.cam/episode/karakuyu-1/"},
+            {"episode_number": 2, "page_url": "https://kirmizi.cam/episode/karakuyu-2/"},
+            {"episode_number": 2, "page_url": "https://kirmizi.cam/episode/karakuyu-2/"},
+        ]
+        new_items = sync_episodes.get_new_episodes(
+            scraped, existing_numbers, existing_urls
+        )
+        self.assertEqual([ep["episode_number"] for ep in new_items], [2])
+        self.assertEqual(len(existing_numbers), 2)
+        self.assertEqual(len(existing_urls), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
