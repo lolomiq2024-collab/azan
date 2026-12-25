@@ -1,7 +1,9 @@
 name: Diagnose q-ask series page
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - cloudflare-preview
 
 permissions:
   contents: read
