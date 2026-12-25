@@ -12,6 +12,20 @@ android {
         targetSdk 34
         versionCode 35
         versionName '3.13'
+        buildConfigField 'boolean', 'EPISODE_SYNC_TRIAL', 'false'
+    }
+
+    flavorDimensions 'dataSource'
+    productFlavors {
+        production {
+            dimension 'dataSource'
+        }
+        episodeTrial {
+            dimension 'dataSource'
+            applicationIdSuffix '.trial'
+            versionNameSuffix '-episode-trial'
+            buildConfigField 'boolean', 'EPISODE_SYNC_TRIAL', 'true'
+        }
     }
 
     // توقيع ثابت اختياري: إن حُدّد DEBUG_KEYSTORE_FILE يُوقَّع الـ APK به كي يُثبَّت التحديث فوق النسخة السابقة
