@@ -580,15 +580,20 @@ async function extractQeseh(pageUrl, map, env) {
       }
 
       if (!candidate) continue;
-      await extractEmbedUrl(candidate, "https://qesen.net/", map);
-      if (map.size > 0) return;
+      // Keep each server's extraction isolated so a successful earlier
+      // server does not prevent later configured servers from being tested.
+      const serverMap = new Map();
+      await extractEmbedUrl(candidate, "https://qesen.net/", serverMap);
 
-      // Some providers expose the HLS URL only after their normal player
-      // JavaScript runs. Use the same browser fallback on this server embed,
-      // not on the maintenance page. Popups remain blocked by the browser handler.
-      if (env && env.BROWSER) {
-        await extractWithCloudBrowser(candidate, env, map);
-        if (map.size > 0) return;
+      // Some providers expose HLS only after their player JavaScript runs.
+      // Use the browser fallback on this server embed, not on the maintenance
+      // page. Popups remain blocked by the browser handler.
+      if (serverMap.size === 0 && env && env.BROWSER) {
+        await extractWithCloudBrowser(candidate, env, serverMap);
+      }
+
+      for (const [videoUrl, video] of serverMap) {
+        if (!map.has(videoUrl)) map.set(videoUrl, video);
       }
     }
   } catch {
