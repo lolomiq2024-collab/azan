@@ -47,7 +47,7 @@ jobs:
               decoded = unquote(href)
               if "/episode/" not in decoded or "المتدرب" not in decoded:
                   continue
-              m = re.search(r"الموسم[-\s]*(\d+).*?الحلقة[-\s]*(\d+)", href, re.I)
+              m = re.search(r"الموسم[-\s]*(\d+).*?الحلقة[-\s]*(\d+)", decoded, re.I)
               if not m:
                   m = re.search(r"season[-\s]*(\d+).*?episode[-\s]*(\d+)", href, re.I)
               if not m:
