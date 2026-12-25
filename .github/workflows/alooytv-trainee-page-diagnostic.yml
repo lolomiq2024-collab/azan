@@ -21,6 +21,9 @@ jobs:
         with:
           ref: episode-sync-isolated-trial
 
+      - name: Install diagnostic dependencies
+        run: python -m pip install requests beautifulsoup4
+
       - name: Inspect page structure without changing catalog
         env:
           PAGE_URL: https://alooooytv.skin/series/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8/
