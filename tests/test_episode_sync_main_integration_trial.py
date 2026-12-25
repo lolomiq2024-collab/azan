@@ -31,7 +31,7 @@ def baseline_catalog():
     return data
 
 
-def discoveries_for(series_title, *args, **kwargs):
+def discoveries_for(series_url, series_title, *args, **kwargs):
     expected = ADDITIONS.get(series_title)
     if not expected:
         return []
