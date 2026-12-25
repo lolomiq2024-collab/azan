@@ -359,7 +359,9 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             or "الحلقة" in decoded_path
         ):
             continue
-        if source_num is None:
+        if is_kirmizi_flat:
+            source_num = extract_kirmizi_episode_number(full_url, kirmizi_slug)
+        else:
             source_num = extract_episode_number(raw_text, full_url)
         if source_num is None:
             continue
