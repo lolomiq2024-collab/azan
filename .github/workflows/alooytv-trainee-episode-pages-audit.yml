@@ -1,0 +1,128 @@
+name: Alooo TV trainee episode pages audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - episode-sync-isolated-trial
+    paths:
+      - .github/workflows/alooytv-trainee-episode-pages-audit.yml
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/episode-sync-isolated-trial'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout isolated trial
+        uses: actions/checkout@v4
+        with:
+          ref: episode-sync-isolated-trial
+
+      - name: Install read-only audit dependencies
+        run: python -m pip install requests beautifulsoup4
+
+      - name: Inspect all linked trainee episode pages
+        run: |
+          python - <<'PY'
+          import json, re, time
+          from urllib.parse import urljoin
+          import requests
+          from bs4 import BeautifulSoup
+
+          series_url = "https://alooooytv.skin/series/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8/"
+          headers = {"User-Agent": "Mozilla/5.0 (compatible; AzanReadOnlyAudit/1.0)"}
+          session = requests.Session()
+          session.headers.update(headers)
+          root = session.get(series_url, timeout=35)
+          root.raise_for_status()
+          soup = BeautifulSoup(root.text, "html.parser")
+
+          pages = {}
+          for a in soup.find_all("a", href=True):
+              href = urljoin(root.url, a["href"].strip())
+              if "/episode/" not in href or "المتدرب" not in href:
+                  continue
+              m = re.search(r"الموسم[-\s]*(\d+).*?الحلقة[-\s]*(\d+)", href, re.I)
+              if not m:
+                  m = re.search(r"season[-\s]*(\d+).*?episode[-\s]*(\d+)", href, re.I)
+              if not m:
+                  continue
+              season, episode = map(int, m.groups())
+              pages[href] = {"listed_season": season, "listed_episode": episode,
+                             "list_label": " ".join(a.get_text(" ", strip=True).split()),
+                             "source_episode_id": a.get("data-episode-id")}
+
+          results = []
+          for index, (url, listed) in enumerate(sorted(pages.items(), key=lambda x: (x[1]["listed_season"], x[1]["listed_episode"]))):
+              item = {"url": url, **listed}
+              try:
+                  response = session.get(url, timeout=35)
+                  item["http_status"] = response.status_code
+                  item["final_url"] = response.url
+                  page = BeautifulSoup(response.text, "html.parser")
+                  item["page_title"] = page.title.get_text(" ", strip=True) if page.title else ""
+                  canonical = page.find("link", rel="canonical")
+                  item["canonical_url"] = canonical.get("href") if canonical else None
+                  item["meta"] = {
+                      "og_title": (page.find("meta", property="og:title") or {}).get("content"),
+                      "description": (page.find("meta", attrs={"name":"description"}) or {}).get("content")
+                  }
+                  jsonld = []
+                  for node in page.find_all("script", type="application/ld+json"):
+                      raw = node.string or node.get_text()
+                      try:
+                          jsonld.append(json.loads(raw))
+                      except Exception:
+                          jsonld.append({"unparsed_prefix": raw[:500]})
+                  item["jsonld"] = jsonld[:8]
+                  body_text = " ".join(page.get_text(" ", strip=True).split())
+                  item["season_episode_mentions"] = list(dict.fromkeys(
+                      re.findall(r"(?:الموسم|season)\s*\d+|(?:الحلقة|episode)\s*\d+", body_text, re.I)
+                  ))[:30]
+                  item["iframes"] = [
+                      {"src": frame.get("src"), "title": frame.get("title")}
+                      for frame in page.find_all("iframe")[:15]
+                  ]
+                  item["player_elements"] = [
+                      {"tag": node.name, "id": node.get("id"),
+                       "class": node.get("class"),
+                       "data": {k:v for k,v in node.attrs.items() if k.startswith("data-")}}
+                      for node in page.find_all(True)
+                      if re.search(r"player|video|embed", " ".join([node.name, str(node.get("id") or ""), " ".join(node.get("class") or [])]), re.I)
+                  ][:20]
+                  item["response_bytes"] = len(response.content)
+              except Exception as exc:
+                  item["error"] = str(exc)[:400]
+              results.append(item)
+              time.sleep(0.4)
+
+          report = {
+              "series_url": root.url,
+              "series_http_status": root.status_code,
+              "episode_page_count": len(results),
+              "episodes": results
+          }
+          with open("trainee-episode-pages-audit.json", "w", encoding="utf-8") as f:
+              json.dump(report, f, ensure_ascii=False, indent=2)
+          with open("trainee-episode-pages-audit.txt", "w", encoding="utf-8") as f:
+              for item in results:
+                  f.write(json.dumps(item, ensure_ascii=False, indent=2) + "\n\n")
+          print(json.dumps({
+              "series_http_status": root.status_code,
+              "episode_page_count": len(results),
+              "http_statuses": [x.get("http_status", "ERROR") for x in results],
+              "titles": [x.get("page_title", "") for x in results]
+          }, ensure_ascii=False))
+          PY
+
+      - name: Upload read-only episode audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: alooytv-trainee-episode-pages-audit
+          path: |
+            trainee-episode-pages-audit.json
+            trainee-episode-pages-audit.txt
+          retention-days: 14
