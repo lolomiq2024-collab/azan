@@ -554,8 +554,9 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(false);
         s.setTextZoom(100);
 
-        web.addJavascriptInterface(new HomeBridge(), "HomeBridge");
-        web.addJavascriptInterface(new HomeBridge(), "AndroidBridge");
+        HomeBridge bridge = new HomeBridge();
+        web.addJavascriptInterface(bridge, "HomeBridge");
+        web.addJavascriptInterface(bridge, "AndroidBridge");
 
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
