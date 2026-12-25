@@ -3,7 +3,6 @@ import json
 import re
 from urllib.parse import quote, urljoin, urlparse
 
-from playwright.sync_api import sync_playwright
 
 SUPPORTED_EXTENSIONS = (
     "mp4",
@@ -118,6 +117,8 @@ def resolve_watch_url(url: str, wait_seconds: int = 5, headless: bool = True) ->
     parsed = urlparse(clean_url)
     if "/watch/" in parsed.path:
         return clean_url
+
+    from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
         browser = launch_browser(p, headless=headless)
