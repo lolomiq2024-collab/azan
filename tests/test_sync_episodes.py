@@ -28,6 +28,16 @@ class FakeResponse:
 
 
 class SyncEpisodeTests(unittest.TestCase):
+    def test_cloudflare_429_stops_without_retrying_request(self):
+        response = type(
+            "RateLimitedResponse",
+            (),
+            {"status_code": 429, "headers": {"Retry-After": "60"}},
+        )()
+        with patch.object(sync_episodes.requests, "get", return_value=response) as mocked:
+            with self.assertRaises(sync_episodes.CloudflareRateLimitError):
+                sync_episodes.safe_get("https://example.test/series")
+        mocked.assert_called_once()
     def scrape(self, url, series_id, season=1, offset=0, html="", final_url=None):
         response = FakeResponse(html, final_url or url)
         with patch.object(sync_episodes.requests, "get", return_value=response):
