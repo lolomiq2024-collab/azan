@@ -24,6 +24,9 @@ QESSEH_EPISODE_SLUGS = {
     "309328": ("yeralti",),
 }
 
+# صفحة q-ask الخاصة بالمتدرب تعرض روابط موسمية مسطحة ذات نمط slug موثق.
+QASK_SERIES_IDS = {"278272": "cirak"}
+
 # صفحات محددة لا تحتوي على أقسام مواسم، لكن صفحتها مخصصة لمسلسل واحد.
 FLAT_AKWAM_SERIES = {"299984"}
 KIRMIZI_HOST_SUFFIXES = ("kirmizi.cam", "kirmizi.cyou")
@@ -327,6 +330,9 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
         host == suffix or host.endswith("." + suffix)
         for suffix in KIRMIZI_HOST_SUFFIXES
     )
+    is_qask_flat = not season_panels and (
+        host == "q-ask.video" or host.endswith(".q-ask.video")
+    )
     kirmizi_slug = ""
     if is_kirmizi_flat:
         parts = [part for part in urlparse(page_url).path.split("/") if part]
@@ -347,6 +353,13 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
         elif is_kirmizi_flat:
             # روابط قرمزي يجب أن تطابق slug صفحة المسلسل حرفياً.
             allowed_slugs = ()
+        elif is_qask_flat:
+            path_parts = [p for p in urlparse(page_url).path.split("/") if p]
+            if str(series_id) not in QASK_SERIES_IDS or not (
+                len(path_parts) == 2 and path_parts[0].lower() == "series"
+            ):
+                print(f"     [تخطي آمن] صفحة q-ask غير معرّفة لهذا المسلسل: {page_url}")
+                return []
         elif str(series_id) not in FLAT_AKWAM_SERIES or not (
             host == "akwam.ss" or host.endswith(".akwam.ss")
         ):
@@ -380,6 +393,19 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             continue
         if is_kirmizi_flat:
             source_num = extract_kirmizi_episode_number(full_url, kirmizi_slug)
+        elif is_qask_flat:
+            # /video-cirak-e01/ للموسم الأول و /video-cirak-s02-e01/ للثاني.
+            qask_slug = QASK_SERIES_IDS[str(series_id)]
+            match = re.fullmatch(
+                rf"/video-{re.escape(qask_slug)}-(?:s(\\d+)-)?e(\\d+)/?",
+                parsed_path,
+            )
+            if not match:
+                continue
+            source_season = int(match.group(1) or 1)
+            if source_season != int(season_num):
+                continue
+            source_num = int(match.group(2))
         else:
             source_num = extract_episode_number(raw_text, full_url)
         if source_num is None:
