@@ -50,6 +50,32 @@ class SyncEpisodeTests(unittest.TestCase):
                 episode_offset=offset,
             )
 
+    def test_seasons_are_ordered_by_season_number_not_json_position(self):
+        seasons = [
+            {"season_number": 10, "episodes": []},
+            {"season_number": 1, "episodes": []},
+            {"season_number": 2, "episodes": []},
+        ]
+        ordered = sync_episodes.ordered_seasons(seasons)
+        self.assertEqual(
+            [season["season_number"] for season in ordered],
+            [1, 2, 10],
+        )
+        self.assertEqual(ordered[-1]["season_number"], 10)
+
+    def test_previous_season_offset_uses_all_seasons_before_highest(self):
+        seasons = [
+            {"season_number": 2, "episodes": [
+                {"episode_number": 1, "page_url": "https://example.test/episode-17/"},
+            ]},
+            {"season_number": 1, "episodes": [
+                {"episode_number": 1, "page_url": "https://example.test/episode-1/"},
+                {"episode_number": 16, "page_url": "https://example.test/episode-16/"},
+            ]},
+        ]
+        ordered = sync_episodes.ordered_seasons(seasons)
+        self.assertEqual(sync_episodes.previous_season_global_max(ordered), 16)
+
     def test_under_ground_global_episode_26_maps_to_s2e10(self):
         html = "".join(
             f'<a href="/clarus/yeralti-episode-{n}/">الحلقة {n}</a>'
