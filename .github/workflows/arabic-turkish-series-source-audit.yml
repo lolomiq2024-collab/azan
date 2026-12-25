@@ -2,6 +2,9 @@ name: Arabic and Turkish series source audit
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - episode-sync-isolated-trial
 
 permissions:
   contents: read
