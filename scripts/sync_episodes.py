@@ -230,6 +230,8 @@ def resolve_video_url(watch_url: str) -> str | None:
         resp = safe_get(watch_url, headers=HEADERS, timeout=25)
         resp.raise_for_status()
         resp.encoding = resp.apparent_encoding or "utf-8"
+    except CloudflareRateLimitError:
+        raise
     except Exception as exc:
         print(f"     [خطأ] تعذر فتح صفحة الحلقة {watch_url}: {exc}")
         return None
@@ -249,6 +251,8 @@ def resolve_video_url(watch_url: str) -> str | None:
                 r.raise_for_status()
                 r.encoding = r.apparent_encoding or "utf-8"
                 candidates.extend(find_video_urls(r.text, frame_url))
+            except CloudflareRateLimitError:
+                raise
             except Exception as exc:
                 print(f"     [تحذير] تعذر فتح iframe {frame_url}: {exc}")
             if candidates:
