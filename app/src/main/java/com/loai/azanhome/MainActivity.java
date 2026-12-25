@@ -613,9 +613,29 @@ public class MainActivity extends Activity {
             }
         });
 
-        web.loadUrl(START_URL);
+        boolean restoredWebState = false;
+        if (savedInstanceState != null) {
+            try {
+                restoredWebState = web.restoreState(savedInstanceState) != null;
+            } catch (Throwable e) {
+                Log.w("AzanHome", "Unable to restore WebView state", e);
+            }
+        }
+        if (!restoredWebState) web.loadUrl(START_URL);
         web.requestFocus();
         adhanHandler.postDelayed(adhanWatch, 2000);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        if (web != null) {
+            try {
+                web.saveState(outState);
+            } catch (Throwable e) {
+                Log.w("AzanHome", "Unable to save WebView state", e);
+            }
+        }
+        super.onSaveInstanceState(outState);
     }
 
     /** يفتح أول لانشر في الجهاز غير هذا التطبيق. إن لم يوجد يبقى التطبيق ظاهراً. */
