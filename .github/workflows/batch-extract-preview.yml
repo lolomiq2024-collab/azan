@@ -83,7 +83,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
-      # التشغيل المجدول يعمل على final (الفرع الذي يقرأ منه التطبيق)
+      # كل تشغيل يستهدف cloudflare-preview فقط
       TARGET_BRANCH: cloudflare-preview
     steps:
       - name: Checkout repository
