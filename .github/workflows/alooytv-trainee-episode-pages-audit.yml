@@ -1,4 +1,5 @@
 name: Alooo TV trainee episode pages audit
+# Read-only source inspection; no catalog writes.
 
 on:
   workflow_dispatch:
