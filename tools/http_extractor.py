@@ -17,6 +17,10 @@ import urllib.parse
 import urllib.request
 from typing import Iterable
 
+class HTTPRateLimitError(RuntimeError):
+    """Raised immediately when a source responds with HTTP 429."""
+
+
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -142,6 +146,8 @@ def fetch_html(url: str, referer: str = "", timeout: int = 15, max_bytes: int = 
                 raw = gzip.decompress(raw)
             return resp.status, normalize_url(resp.geturl()), raw.decode("utf-8", errors="replace")
     except urllib.error.HTTPError as exc:
+        if exc.code == 429:
+            raise HTTPRateLimitError(f"HTTP 429 rate limit from {normalize_url(exc.geturl() or norm)}") from exc
         raw = exc.read(200_000) if exc.fp else b""
         if exc.headers and (exc.headers.get("Content-Encoding") or "").lower() == "gzip":
             try:
