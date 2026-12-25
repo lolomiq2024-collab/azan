@@ -572,7 +572,7 @@ async function extractQeseh(pageUrl, map, env) {
 
       if (name.includes("arab") && id && !/^https?:\/\//i.test(id)) {
         candidate = `https://arabhd.onl/embed-${encodeURIComponent(id)}.html`;
-      if (name.includes("arab") && id && !/^https?:\/\//i.test(id)) {
+      } else if ((name.includes("estream") || name === "stream") && id && !/^https?:\/\//i.test(id)) {
         // Observed Qesen estream provider embed pattern.
         candidate = `https://arabveturk.com/embed-${encodeURIComponent(id)}.html`;
       } else if (name.includes("express") && /^https?:\/\//i.test(id)) {
