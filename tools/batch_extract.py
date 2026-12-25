@@ -9,7 +9,6 @@ import urllib.request
 from datetime import datetime, timezone
 from urllib.parse import parse_qs, parse_qsl, unquote, urlparse
 
-from playwright.sync_api import sync_playwright
 
 try:
     from tools.extractor import (
@@ -918,6 +917,8 @@ def main():
     # المرحلة الثانية (اختيارية/احتياطية): تشغيل Chromium فقط للعناصر التي فشل HTTP فيها
     if pending_browser_tasks and not args.no_browser:
         nav_ms = max(args.page_timeout, 5) * 1000
+        from playwright.sync_api import sync_playwright
+
         with sync_playwright() as p:
             browser = launch_browser(p, headless=True)
             context = make_context(browser)
