@@ -1,6 +1,7 @@
 package com.loai.azanhome;
 
 import android.app.Activity;
+import android.content.Context;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
@@ -46,6 +47,7 @@ final class LinkExtractor {
             "(?<![0-9])(2160|1440|1080|720|576|480|360|240)(?![0-9])");
 
     // أبقينا توقيعات المنشئات متوافقة مع MainActivity والإصدارات السابقة.
+    private final Context appContext;
     private final String pageUrl;
     private final Callback callback;
     private final int maxHeight;
@@ -65,6 +67,7 @@ final class LinkExtractor {
 
     LinkExtractor(Activity activity, android.view.ViewGroup host, String pageUrl, int maxHeight,
             boolean bypassWorkerCache, Callback callback) {
+        this.appContext = activity.getApplicationContext();
         this.pageUrl = pageUrl;
         this.maxHeight = maxHeight;
         this.bypassWorkerCache = bypassWorkerCache;
@@ -92,7 +95,7 @@ final class LinkExtractor {
             Map<String, String> streams = new LinkedHashMap<>();
             String failure = null;
             try {
-                OkHttpClient client = NetUtil.client(false).newBuilder()
+                OkHttpClient client = NetUtil.workerClient(appContext).newBuilder()
                         .connectTimeout(WORKER_CONNECT_TIMEOUT_S, TimeUnit.SECONDS)
                         .readTimeout(WORKER_READ_TIMEOUT_S, TimeUnit.SECONDS)
                         .callTimeout(WORKER_CALL_TIMEOUT_S, TimeUnit.SECONDS)
