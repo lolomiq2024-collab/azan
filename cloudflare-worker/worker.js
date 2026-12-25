@@ -527,7 +527,8 @@ async function extractQeseh(pageUrl, map, env) {
   let res = await fetchHtml(pageUrl);
   if (res.status === 200 && res.html) {
     collectVideos(res.html, originReferer(res.url), res.url, map);
-    if (map.size > 0) return;
+    // Continue into the encoded server list even if the page itself exposed
+    // one playable server; Qesen may offer additional independent providers.
   }
 
   let postB64 = "";
@@ -557,7 +558,7 @@ async function extractQeseh(pageUrl, map, env) {
   if (qres.status === 200 && qres.html) {
     for (const ifr of sortEmbeds(extractIframes(qres.html, qres.url)).slice(0, 3)) {
       await extractEmbedUrl(ifr, originReferer(qres.url), map);
-      if (map.size > 0) return;
+      // Do not stop here: still inspect the encoded provider list below.
     }
   }
 
