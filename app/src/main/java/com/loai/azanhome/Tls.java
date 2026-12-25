@@ -60,7 +60,7 @@ final class Tls {
         InputStream[] pems = new InputStream[ROOTS.length];
         try {
             for (int i = 0; i < ROOTS.length; i++) pems[i] = context.getAssets().open(ROOTS[i]);
-            combinedTrustManager = combine(manager(null), manager(keyStore(pems)));
+            combinedTrustManager = combine(manager((KeyStore) null), manager(keyStore(pems)));
             return combinedTrustManager;
         } catch (IOException e) {
             throw new GeneralSecurityException("Unable to load bundled CA roots", e);
