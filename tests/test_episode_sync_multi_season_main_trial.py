@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 
@@ -54,11 +55,12 @@ class MultiSeasonMainTrial(unittest.TestCase):
                 calls.append((title, season_num, kwargs.get("episode_offset")))
                 return []
 
-            with patch.object(sync_episodes, "DATA_FILE", data_path), \\
-                 patch.object(sync_episodes, "BACKUP_FILE", backup_path), \\
-                 patch.object(sync_episodes, "DRY_RUN", True), \\
-                 patch.object(sync_episodes, "scrape_episodes", side_effect=record_scrape), \\
-                 patch.object(sync_episodes, "write_new_episode_keys"):
+            with ExitStack() as stack:
+                stack.enter_context(patch.object(sync_episodes, "DATA_FILE", data_path))
+                stack.enter_context(patch.object(sync_episodes, "BACKUP_FILE", backup_path))
+                stack.enter_context(patch.object(sync_episodes, "DRY_RUN", True))
+                stack.enter_context(patch.object(sync_episodes, "scrape_episodes", side_effect=record_scrape))
+                stack.enter_context(patch.object(sync_episodes, "write_new_episode_keys"))
                 sync_episodes.main()
 
             self.assertEqual(
