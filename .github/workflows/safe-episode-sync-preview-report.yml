@@ -36,6 +36,7 @@ jobs:
           EPISODE_SYNC_DRY_RUN: "true"
         run: |
           set -o pipefail
+          before="$(sha256sum channels/series_list.json | cut -d' ' -f1)"
           {
             echo "Episode sync preview"
             echo "Branch: ${GITHUB_REF_NAME}"
@@ -49,11 +50,12 @@ jobs:
           sync.main()
           PY
           } 2>&1 | tee -a episode-sync-preview-report.txt
-
-      - name: Verify production data file was not changed
-        run: |
-          git diff --exit-code -- channels/series_list.json
-          echo "Verified: checked-out production data remains unchanged." >> episode-sync-preview-report.txt
+          after="$(sha256sum channels/series_list.json | cut -d' ' -f1)"
+          if [ "$before" != "$after" ]; then
+            echo "ERROR: production data file changed during preview." | tee -a episode-sync-preview-report.txt
+            exit 1
+          fi
+          echo "Verified: production data checksum unchanged ($after)." | tee -a episode-sync-preview-report.txt
 
       - name: Upload preview report
         if: always()
