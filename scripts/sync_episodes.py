@@ -29,6 +29,21 @@ FLAT_AKWAM_SERIES = {"299984"}
 KIRMIZI_HOST_SUFFIXES = ("kirmizi.cam", "kirmizi.cyou")
 PROMO_MARKERS = ("إعلان", "اعلان", "fragman", "trailer", "promo")
 
+class CloudflareRateLimitError(RuntimeError):
+    """توقف فوري عند حدّ Cloudflare لمنع تكرار الطلبات وتوسيع الحظر."""
+
+
+def safe_get(url: str, headers: dict | None = None, timeout: int = 25):
+    response = requests.get(url, headers=headers or HEADERS, timeout=timeout)
+    if response.status_code == 429:
+        retry_after = response.headers.get("Retry-After", "")
+        detail = f" (Retry-After: {retry_after})" if retry_after else ""
+        raise CloudflareRateLimitError(
+            f"Cloudflare أعاد 429 للموقع {url}{detail}. أُوقف الفحص فوراً دون إعادة الطلب."
+        )
+    return response
+
+
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -212,7 +227,7 @@ def resolve_video_url(watch_url: str) -> str | None:
     """يفتح صفحة الحلقة (وحتى 3 iframes) ويعيد أفضل رابط فيديو، أو None."""
     candidates: list[str] = []
     try:
-        resp = requests.get(watch_url, headers=HEADERS, timeout=25)
+        resp = safe_get(watch_url, headers=HEADERS, timeout=25)
         resp.raise_for_status()
         resp.encoding = resp.apparent_encoding or "utf-8"
     except Exception as exc:
@@ -230,7 +245,7 @@ def resolve_video_url(watch_url: str) -> str | None:
         for frame_url in iframes[:MAX_IFRAMES]:
             try:
                 headers = dict(HEADERS, Referer=watch_url)
-                r = requests.get(frame_url, headers=headers, timeout=25)
+                r = safe_get(frame_url, headers=headers, timeout=25)
                 r.raise_for_status()
                 r.encoding = r.apparent_encoding or "utf-8"
                 candidates.extend(find_video_urls(r.text, frame_url))
@@ -272,7 +287,7 @@ def write_new_episode_keys(keys: list[str]) -> None:
 
 def scrape_episodes(series_url, series_title, season_num, default_duration,
                     series_id="", episode_offset=0):
-    resp = requests.get(series_url, headers=HEADERS, timeout=25)
+    resp = safe_get(series_url, headers=HEADERS, timeout=25)
     resp.raise_for_status()
     resp.encoding = resp.apparent_encoding or "utf-8"
     soup = BeautifulSoup(resp.text, "html.parser")
@@ -416,6 +431,10 @@ def main() -> None:
                 scrape_url, series_title, season_num, default_duration,
                 series_id=series_id, episode_offset=episode_offset,
             )
+        except CloudflareRateLimitError as exc:
+            print(f"[إيقاف حماية] {exc}")
+            print("[إيقاف آمن] لن تُفحص بقية المسلسلات في هذه الجولة لتجنب توسيع الحظر.")
+            return
         except Exception as exc:
             print(f"[تخطي آمن] تعذر فحص ({series_title}): {exc}")
             continue
