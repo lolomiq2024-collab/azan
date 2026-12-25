@@ -50,6 +50,18 @@ class SyncEpisodeTests(unittest.TestCase):
                 episode_offset=offset,
             )
 
+    def test_sync_scope_excludes_anime_and_completed_omar(self):
+        for series_id in ("30983", "42573", "60572", "46260", "65930", "202897"):
+            self.assertFalse(sync_episodes.should_sync_series({
+                "type": "tv", "tmdb": series_id,
+            }))
+
+    def test_sync_scope_keeps_arabic_turkish_and_top_chef(self):
+        for series_id in ("302063", "278272", "344149", "76456"):
+            self.assertTrue(sync_episodes.should_sync_series({
+                "type": "tv", "tmdb": series_id,
+            }))
+
     def test_seasons_are_ordered_by_season_number_not_json_position(self):
         seasons = [
             {"season_number": 10, "episodes": []},
