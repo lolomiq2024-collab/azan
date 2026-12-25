@@ -1,0 +1,65 @@
+name: Safe episode sync preview report
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azan-episode-sync-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout isolated trial branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Fetch production data read-only
+        run: |
+          git fetch origin final:refs/remotes/origin/final
+          mkdir -p channels
+          git show origin/final:channels/series_list.json > channels/series_list.json
+          echo "Production data blob: $(git rev-parse origin/final:channels/series_list.json)" >> episode-sync-preview-report.txt
+
+      - name: Install preview dependencies
+        run: pip install -r requirements.txt
+
+      - name: Discover candidates without writing data
+        env:
+          EPISODE_SYNC_DRY_RUN: "true"
+        run: |
+          set -o pipefail
+          {
+            echo "Episode sync preview"
+            echo "Branch: ${GITHUB_REF_NAME}"
+            echo "Commit: ${GITHUB_SHA}"
+            echo "Mode: DRY RUN (no production writes)"
+            echo "Started: $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            echo
+            python - <<'PY'
+          import scripts.sync_episodes as sync
+          sync.DRY_RUN = True
+          sync.main()
+          PY
+          } 2>&1 | tee -a episode-sync-preview-report.txt
+
+      - name: Verify production data file was not changed
+        run: |
+          git diff --exit-code -- channels/series_list.json
+          echo "Verified: checked-out production data remains unchanged." >> episode-sync-preview-report.txt
+
+      - name: Upload preview report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-sync-preview-report
+          path: episode-sync-preview-report.txt
+          if-no-files-found: warn
+          retention-days: 14
