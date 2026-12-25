@@ -96,7 +96,7 @@ def extract_kirmizi_episode_number(url: str, series_slug: str) -> int | None:
     if not any(host == suffix or host.endswith("." + suffix) for suffix in KIRMIZI_HOST_SUFFIXES):
         return None
     match = re.fullmatch(
-        rf"/episode/{re.escape(series_slug)}-(\\d+)/?",
+        rf"/episode/{re.escape(series_slug)}-(\d+)/?",
         unquote(parsed.path).lower(),
     )
     if not match:
