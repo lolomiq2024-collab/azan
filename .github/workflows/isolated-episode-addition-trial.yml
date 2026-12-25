@@ -28,3 +28,5 @@ jobs:
         run: python -m unittest tests/test_episode_sync_playback_contract_trial.py -v
       - name: Simulate episode synchronization and duplicate prevention
         run: python -m unittest tests/test_episode_sync_simulation_trial.py -v
+      - name: Verify remote trial data source can be loaded
+        run: python -m unittest tests/test_remote_trial_data_source.py -v
