@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install episode sync dependencies
+        run: pip install -r requirements.txt
       - name: Validate isolated episode additions
         run: python -m unittest tests/test_episode_sync_addition_trial.py -v
       - name: Validate Android-to-Worker playback contract
