@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   dry-run:
@@ -14,7 +14,7 @@ jobs:
       - name: Checkout selected experimental branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: fix/automatic-kirmizi-episode-sync
           fetch-depth: 1
 
       - name: Set up Python
@@ -70,3 +70,25 @@ jobs:
           if total == 0:
               print("No new episodes were found during this live scan.")
           PY
+
+      - name: Publish updated episode list to the experimental branch only
+        shell: bash
+        env:
+          TARGET_BRANCH: fix/automatic-kirmizi-episode-sync
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF_NAME" != "$TARGET_BRANCH" ]; then
+            echo "Refusing to publish: workflow must be dispatched for $TARGET_BRANCH (got $GITHUB_REF_NAME)."
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/azan-live-sync-test/channels/series_list.json" "$GITHUB_WORKSPACE/channels/series_list.json"
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add channels/series_list.json
+          if git diff --cached --quiet; then
+            echo "No episode-list changes to publish."
+            exit 0
+          fi
+          git commit -m "Update discovered episodes [skip ci]"
+          git push origin "HEAD:$TARGET_BRANCH"
