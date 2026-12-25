@@ -2,6 +2,8 @@ name: Experimental episode sync publish
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
 
 permissions:
   contents: write
@@ -12,7 +14,11 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/fix/automatic-kirmizi-episode-sync'
+    # Scheduled runs originate on the default branch; manual runs remain
+    # restricted to the experimental branch.
+    if: >-
+      (github.event_name == 'schedule' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/fix/automatic-kirmizi-episode-sync')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -57,7 +63,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$GITHUB_REF" = "refs/heads/fix/automatic-kirmizi-episode-sync"
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            test "$GITHUB_REF" = "refs/heads/main"
+          else
+            test "$GITHUB_EVENT_NAME" = "workflow_dispatch"
+            test "$GITHUB_REF" = "refs/heads/fix/automatic-kirmizi-episode-sync"
+          fi
           cp "$RUNNER_TEMP/azan-experimental-sync/channels/series_list.json" "$GITHUB_WORKSPACE/channels/series_list.json"
           cd "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
