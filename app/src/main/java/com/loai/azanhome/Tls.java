@@ -29,6 +29,7 @@ final class Tls {
     private static final String[] ROOTS = {"certs/isrg_root_x1.pem", "certs/isrg_root_x2.pem"};
 
     private static SSLSocketFactory factory;
+    private static X509TrustManager combinedTrustManager;
 
     private Tls() {
     }
@@ -42,12 +43,27 @@ final class Tls {
 
     private static synchronized SSLSocketFactory factory(Context context) {
         if (factory != null) return factory;
+        try {
+            factory = socketFactory(manager(context));
+        } catch (GeneralSecurityException ignored) {
+            // يبقى الاتصال بجذور النظام
+        }
+        return factory;
+    }
+
+    /**
+     * مدير ثقة يجمع جذور النظام مع جذور ISRG المضمّنة.
+     * يظل فحص السلسلة واسم المضيف مفعّلاً؛ لا يقبل شهادات عشوائية.
+     */
+    static synchronized X509TrustManager manager(Context context) throws GeneralSecurityException {
+        if (combinedTrustManager != null) return combinedTrustManager;
         InputStream[] pems = new InputStream[ROOTS.length];
         try {
             for (int i = 0; i < ROOTS.length; i++) pems[i] = context.getAssets().open(ROOTS[i]);
-            factory = socketFactory(combine(manager(null), manager(keyStore(pems))));
-        } catch (IOException | GeneralSecurityException ignored) {
-            // يبقى الاتصال بجذور النظام
+            combinedTrustManager = combine(manager(null), manager(keyStore(pems)));
+            return combinedTrustManager;
+        } catch (IOException e) {
+            throw new GeneralSecurityException("Unable to load bundled CA roots", e);
         } finally {
             for (InputStream in : pems) {
                 if (in != null) {
@@ -58,7 +74,6 @@ final class Tls {
                 }
             }
         }
-        return factory;
     }
 
     static KeyStore keyStore(InputStream[] pems) throws IOException, GeneralSecurityException {
