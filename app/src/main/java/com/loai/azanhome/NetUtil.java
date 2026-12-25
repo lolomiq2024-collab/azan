@@ -1,5 +1,6 @@
 package com.loai.azanhome;
 
+import android.content.Context;
 import android.util.Log;
 
 import java.security.GeneralSecurityException;
@@ -27,6 +28,7 @@ final class NetUtil {
     private static final String TAG = "AzanNet";
     private static OkHttpClient strict;
     private static OkHttpClient lenient;
+    private static OkHttpClient workerStrict;
     /** طبقة TLS المستخدمة فعلاً، تظهر في رسالة فشل القناة. */
     static volatile String tls = "-";
 
@@ -39,6 +41,39 @@ final class NetUtil {
         }
         if (strict == null) strict = build(false);
         return strict;
+    }
+
+    /**
+     * عميل خاص بطلبات Cloudflare Worker، يستخدم جذور TLS الإضافية المضمّنة
+     * مع إبقاء التحقق القياسي من الشهادة واسم المضيف.
+     */
+    static synchronized OkHttpClient workerClient(Context context) {
+        if (workerStrict == null) workerStrict = buildWorker(context);
+        return workerStrict;
+    }
+
+    private static OkHttpClient buildWorker(Context context) {
+        OkHttpClient.Builder b = new OkHttpClient.Builder()
+                .connectTimeout(15, TimeUnit.SECONDS)
+                .readTimeout(20, TimeUnit.SECONDS)
+                .followRedirects(true)
+                .followSslRedirects(true)
+                .connectionSpecs(Arrays.asList(
+                        ConnectionSpec.MODERN_TLS,
+                        ConnectionSpec.COMPATIBLE_TLS,
+                        ConnectionSpec.CLEARTEXT));
+        try {
+            X509TrustManager tm = Tls.manager(context);
+            Provider provider = Conscrypt.newProvider();
+            SSLContext ctx = SSLContext.getInstance("TLS", provider);
+            ctx.init(null, new TrustManager[]{tm}, new SecureRandom());
+            b.sslSocketFactory(ctx.getSocketFactory(), tm);
+            Log.i(TAG, "Worker TLS: Conscrypt + system/bundled CA roots");
+        } catch (Throwable t) {
+            // لا نخفف التحقق عند فشل إعداد العميل؛ نستخدم TLS النظام الصارم.
+            Log.w(TAG, "Worker TLS: system trust fallback", t);
+        }
+        return b.build();
     }
 
     private static OkHttpClient build(boolean trustAll) {
