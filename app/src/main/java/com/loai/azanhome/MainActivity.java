@@ -586,7 +586,7 @@ public class MainActivity extends Activity {
 
         // نسخة الاختبار المعزولة: لا تسمح بالرجوع إلى بيانات الإنتاج عند طلب قائمة المسلسلات.
         if (BuildConfig.EPISODE_SYNC_TRIAL && "series_list.json".equals(file)) {
-            final String trialUrl = "https://raw.githubusercontent.com/lolomiq2024-collab/azan/episode-sync-isolated-trial/tests/fixtures/episode_sync_addition_trial.json";
+            final String trialUrl = "https://raw.githubusercontent.com/lolomiq2024-collab/azan/episode-sync-isolated-trial/tests/fixtures/episode_sync_full_catalog_trial.json";
             try {
                 String txt = new HomeBridge().httpGet(trialUrl);
                 if (txt == null) throw new java.io.IOException("مصدر الاختبار لم يُرجع استجابة ناجحة");
