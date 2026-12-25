@@ -1,0 +1,109 @@
+name: Q-Ask trainee Worker extraction audit
+
+on:
+  push:
+    branches:
+      - episode-sync-isolated-trial
+    paths:
+      - ".github/workflows/q-ask-trainee-worker-extraction-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/episode-sync-isolated-trial'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: episode-sync-isolated-trial
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test all 20 Q-Ask episode pages through preview Worker
+        run: |
+          python - <<'PY'
+          import json, time, urllib.parse, urllib.request, urllib.error
+
+          base = "https://azan-extractor-preview.salati-little.workers.dev/extract"
+          headers = {
+              "Accept": "application/json",
+              "User-Agent": "AzanEpisodeSyncWorkerAudit/1.0 (+https://github.com/lolomiq2024-collab/azan)",
+          }
+          episodes = [
+              (1, n, f"https://www.q-ask.video/video-cirak-e{n:02d}/")
+              for n in range(1, 11)
+          ] + [
+              (2, n, f"https://www.q-ask.video/video-cirak-s2-e{n:02d}/")
+              for n in range(1, 11)
+          ]
+          results = []
+          stop_reason = None
+
+          for season, episode, page in episodes:
+              query = urllib.parse.urlencode({"url": page, "refresh": "1"})
+              req = urllib.request.Request(base + "?" + query, headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=50) as response:
+                      raw = response.read().decode("utf-8", errors="replace")
+                      status = response.status
+                  data = json.loads(raw)
+                  videos = data.get("videos") or []
+                  direct = data.get("direct_url") or data.get("url")
+                  if direct:
+                      videos = [{"url": direct, "format": data.get("format", "")}] + videos
+                  unique = {}
+                  for video in videos:
+                      stream = video.get("url") or video.get("direct_url")
+                      if stream:
+                          unique[stream] = video
+                  videos = list(unique.values())
+                  item = {
+                      "season": season, "episode": episode, "http_status": status,
+                      "ok": bool(data.get("ok")) and bool(videos),
+                      "extractor": data.get("extractor"),
+                      "format": data.get("format") or (videos[0].get("format") if videos else None),
+                      "candidate_count": len(videos),
+                      "page_url": data.get("page_url") or page,
+                      "error": data.get("error") or data.get("note"),
+                  }
+              except urllib.error.HTTPError as exc:
+                  body = exc.read(1200).decode("utf-8", errors="replace")
+                  item = {"season": season, "episode": episode, "http_status": exc.code,
+                          "ok": False, "page_url": page, "error": body[:800]}
+                  if exc.code == 1010 or "Do not retry" in body:
+                      stop_reason = "Worker/source requested no retries; stopped immediately."
+              except Exception as exc:
+                  item = {"season": season, "episode": episode, "ok": False,
+                          "page_url": page, "error": repr(exc)[:300]}
+              results.append(item)
+              print(json.dumps(item, ensure_ascii=False))
+              if stop_reason:
+                  break
+              time.sleep(1.5)
+
+          summary = {
+              "tested": len(results),
+              "passed": sum(1 for x in results if x.get("ok")),
+              "failed": sum(1 for x in results if not x.get("ok")),
+              "stopped": stop_reason,
+              "results": results,
+          }
+          with open("q-ask-worker-extraction-audit.json", "w", encoding="utf-8") as f:
+              json.dump(summary, f, ensure_ascii=False, indent=2)
+          print("SUMMARY", json.dumps({k:v for k,v in summary.items() if k != "results"}, ensure_ascii=False))
+          if stop_reason or summary["failed"]:
+              raise SystemExit("Q-Ask Worker extraction audit did not pass all tested pages")
+          PY
+      - name: Upload extraction audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q-ask-trainee-worker-extraction-audit
+          path: q-ask-worker-extraction-audit.json
+          retention-days: 14
+          if-no-files-found: warn
