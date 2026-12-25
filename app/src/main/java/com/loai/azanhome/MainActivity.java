@@ -562,9 +562,11 @@ public class MainActivity extends Activity {
 
     /** ملفات channels/ تُقرأ من GitHub عند كل فتح (فلا حاجة لإعادة البناء)، وإلا من آخر نسخة محفوظة، وإلا من النسخة المرفقة. */
     private static final String[] CHANNELS_URLS = {
+            // بيئة التجربة: اقرأ بيانات الفرع التجريبي أولاً، ولا تغيّر final.
+            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/fix/automatic-kirmizi-episode-sync/channels/",
+            // مصادر احتياطية عند تعذر الوصول إلى فرع التجربة.
             "https://raw.githubusercontent.com/lolomiq2024-collab/azan/final/channels/",
             "https://raw.githubusercontent.com/lolomiq2024-collab/azan/main/channels/",
-            // احتياط إن تعذر الوصول إلى GitHub (قد يتأخر في إظهار الجديد بضع ساعات)
             "https://cdn.jsdelivr.net/gh/lolomiq2024-collab/azan@final/channels/",
             "https://raw.githubusercontent.com/lolomiq2024-collab/azan/extractor-player/channels/"
     };
