@@ -167,6 +167,41 @@ class SyncEpisodeTests(unittest.TestCase):
         )
         self.assertTrue(all("الموسم 10" in ep["title"] for ep in episodes))
 
+    def test_mycima_listing_extracts_only_numbered_fransawi_episodes(self):
+        html = "".join(
+            f'<a href="https://mycinema.top/watch.php?vid=id{n}">الفرنساوي الحلقة {n}</a>'
+            for n in range(1, 11)
+        ) + (
+            '<a href="https://mycinema.top/watch.php?vid=promo">إعلان الحلقة 11</a>'
+            '<a href="https://other.example/watch.php?vid=bad">الفرنساوي الحلقة 12</a>'
+            '<a href="https://mycinema.top/watch.php?vid=related">مسلسل آخر الحلقة 13</a>'
+        )
+        episodes = self.scrape(
+            "https://mycimashow.online/watch.php?vid=series",
+            "311859",
+            html=html,
+        )
+        self.assertEqual(
+            [ep["episode_number"] for ep in episodes],
+            list(range(1, 11)),
+        )
+        self.assertEqual(
+            episodes[0]["page_url"],
+            "https://mycinema.top/watch.php?vid=id1",
+        )
+
+    def test_mycima_listing_is_restricted_to_fransawi_series_id(self):
+        html = (
+            '<a href="https://mycinema.top/watch.php?vid=id1">'
+            'الفرنساوي الحلقة 1</a>'
+        )
+        episodes = self.scrape(
+            "https://mycimashow.online/watch.php?vid=series",
+            "999999",
+            html=html,
+        )
+        self.assertEqual(episodes, [])
+
     def test_qask_flat_listing_separates_trainee_seasons(self):
         html = "".join(
             f'<a href="/video-cirak-e{n:02d}/">مسلسل المتدرب الحلقة {n} مترجم</a>'
