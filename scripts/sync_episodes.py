@@ -412,6 +412,9 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
                 continue
             if str(series_id) not in MYCIMA_SERIES_IDS:
                 continue
+            # لا نلتقط حلقات مسلسلات أخرى من صفحة تجميع قد تحتوي روابط مختلطة.
+            if "الفرنساوي" not in normalize_digits(raw_text):
+                continue
             source_num = extract_episode_number(raw_text, full_url)
             if source_num is None:
                 continue
