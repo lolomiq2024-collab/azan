@@ -1,6 +1,7 @@
 name: Isolated episode Worker extraction check
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - episode-sync-isolated-trial
