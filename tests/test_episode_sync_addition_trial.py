@@ -29,3 +29,5 @@ class IsolatedEpisodeAdditionTrial(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# CI trigger after workflow registration on the default branch.
