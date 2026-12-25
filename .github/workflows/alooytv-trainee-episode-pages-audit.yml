@@ -1,5 +1,5 @@
 name: Q-Ask trainee episode pages audit
-# Read-only source inspection; no catalog writes.
+# Read-only Q-Ask episode inspection; no catalog writes.
 
 on:
   workflow_dispatch:
