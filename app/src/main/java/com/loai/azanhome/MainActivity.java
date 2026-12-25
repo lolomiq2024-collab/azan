@@ -18,6 +18,8 @@ import android.content.pm.ResolveInfo;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.util.Log;
@@ -56,6 +58,7 @@ public class MainActivity extends Activity {
     private FrameLayout root;
     private MoviesPanel movies;      // أفلام ومسلسلات (يوتيوب)، فوق الصفحة
     private boolean adhanActive = false;
+    private MediaPlayer adhanPlayer;
     private static final int REQ_PLAYER = 10;
     private static final int REQ_EXTERNAL = 12;
     /** نية المشغّل الخارجي المفتوح الآن، أو null. */
@@ -249,6 +252,69 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** يعرض الأذان داخل واجهة الصفحة؛ الواجهة نفسها ترسم اللوحة. */
+        @JavascriptInterface
+        public void showAdhanOverlay(String name) {
+            // triggerAdhan يعرض اللوحة في index.html قبل استدعاء هذا الجسر.
+        }
+
+        /** يشغّل ملف الأذان المضمّن عبر MediaPlayer بصوت تنبيه، بعيداً عن قيود WebView. */
+        @JavascriptInterface
+        public void playAdhanAudio() {
+            runOnUiThread(() -> {
+                if (web == null) return;
+                web.evaluateJavascript(
+                        "(function(){try{return CFG.adhanFile||'';}catch(e){return '';}})()",
+                        value -> {
+                            try {
+                                Object parsed = new org.json.JSONTokener(value).nextValue();
+                                if (!(parsed instanceof String)) return;
+                                String data = (String) parsed;
+                                String prefix = "data:audio/mpeg;base64,";
+                                if (!data.startsWith(prefix)) {
+                                    Log.w("AzanHome", "Embedded adhan audio is missing or has an unsupported format");
+                                    return;
+                                }
+                                byte[] audio = android.util.Base64.decode(
+                                        data.substring(prefix.length()), android.util.Base64.DEFAULT);
+                                File audioFile = new File(getCacheDir(), "adhan-playback.mp3");
+                                try (java.io.FileOutputStream out = new java.io.FileOutputStream(audioFile)) {
+                                    out.write(audio);
+                                }
+                                stopAdhanAudioInternal();
+                                MediaPlayer player = new MediaPlayer();
+                                adhanPlayer = player;
+                                player.setAudioAttributes(new AudioAttributes.Builder()
+                                        .setUsage(AudioAttributes.USAGE_ALARM)
+                                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                                        .build());
+                                player.setDataSource(audioFile.getAbsolutePath());
+                                player.setOnPreparedListener(MediaPlayer::start);
+                                player.setOnCompletionListener(mp -> stopAdhanAudioInternal());
+                                player.setOnErrorListener((mp, what, extra) -> {
+                                    Log.e("AzanHome", "Adhan audio playback failed: " + what + "/" + extra);
+                                    stopAdhanAudioInternal();
+                                    return true;
+                                });
+                                player.prepareAsync();
+                            } catch (Throwable error) {
+                                Log.e("AzanHome", "Unable to start adhan audio", error);
+                                stopAdhanAudioInternal();
+                            }
+                        });
+            });
+        }
+
+        @JavascriptInterface
+        public void stopAdhanAudio() {
+            runOnUiThread(() -> stopAdhanAudioInternal());
+        }
+
+        @JavascriptInterface
+        public void hideAdhanOverlay() {
+            // تخفي الصفحة اللوحة المرئية؛ لا توجد نافذة نظام منفصلة.
+        }
+
         /** يُظهر لوحة المفاتيح (لتغيير اسم قناة بالريموت). */
         @JavascriptInterface
         public void showKeyboard() {
@@ -342,6 +408,19 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void allowStartOnBoot() {
             runOnUiThread(() -> requestOverlayPermission());
+        }
+    }
+
+    private void stopAdhanAudioInternal() {
+        MediaPlayer player = adhanPlayer;
+        adhanPlayer = null;
+        if (player != null) {
+            try { player.setOnPreparedListener(null); } catch (Throwable ignored) { }
+            try { player.setOnCompletionListener(null); } catch (Throwable ignored) { }
+            try { player.setOnErrorListener(null); } catch (Throwable ignored) { }
+            try { if (player.isPlaying()) player.stop(); } catch (Throwable ignored) { }
+            try { player.reset(); } catch (Throwable ignored) { }
+            try { player.release(); } catch (Throwable ignored) { }
         }
     }
 
@@ -475,7 +554,9 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(false);
         s.setTextZoom(100);
 
-        web.addJavascriptInterface(new HomeBridge(), "HomeBridge");
+        HomeBridge bridge = new HomeBridge();
+        web.addJavascriptInterface(bridge, "HomeBridge");
+        web.addJavascriptInterface(bridge, "AndroidBridge");
 
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
