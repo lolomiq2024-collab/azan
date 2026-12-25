@@ -1,0 +1,103 @@
+name: Alooo TV trainee source check
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/alooytv-trainee-source-check.yml
+    branches:
+      - episode-sync-isolated-trial
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azan-alooytv-trainee-source-check
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/episode-sync-isolated-trial'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout isolated trial
+        uses: actions/checkout@v4
+        with:
+          ref: episode-sync-isolated-trial
+
+      - name: Inspect supplied series page without changing catalog
+        run: |
+          python -m pip install requests beautifulsoup4
+          python - <<'PY'
+          import json, re
+          from urllib.parse import urljoin, unquote
+          import requests
+          from bs4 import BeautifulSoup
+
+          url = "https://alooooytv.skin/series/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8/"
+          headers = {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36",
+              "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
+          }
+          result = {"requested_url": url}
+          try:
+              response = requests.get(url, headers=headers, timeout=30)
+              response.encoding = response.apparent_encoding or "utf-8"
+              soup = BeautifulSoup(response.text, "html.parser")
+              panels = soup.select("section.ls-season-panel[data-season]")
+              season_rows = []
+              for panel in panels:
+                  eps = []
+                  for a in panel.find_all("a", href=True):
+                      href = urljoin(response.url, a.get("href", ""))
+                      label = " ".join(a.get_text(" ", strip=True).split())
+                      combined = unquote(label + " " + href)
+                      match = re.search(r"(?:الحلق[هة]|episode|ep)[\\s_-]*(\\d{1,3})", combined, re.I)
+                      if match:
+                          eps.append({"number": int(match.group(1)), "label": label[:140], "url": href})
+                  unique = {(e["number"], e["url"]): e for e in eps}
+                  values = sorted(unique.values(), key=lambda e: (e["number"], e["url"]))
+                  season_rows.append({
+                      "season": panel.get("data-season"),
+                      "episode_count": len(values),
+                      "episodes": values,
+                  })
+              flat = []
+              if not panels:
+                  for a in soup.find_all("a", href=True):
+                      href = urljoin(response.url, a.get("href", ""))
+                      label = " ".join(a.get_text(" ", strip=True).split())
+                      combined = unquote(label + " " + href)
+                      match = re.search(r"(?:الحلق[هة]|episode|ep)[\\s_-]*(\\d{1,3})", combined, re.I)
+                      if match and any(x in href.lower() for x in ("episode", "watch", "video", "الحلق")):
+                          flat.append({"number": int(match.group(1)), "label": label[:140], "url": href})
+                  flat = list({(e["number"], e["url"]): e for e in flat}.values())
+                  flat.sort(key=lambda e: (e["number"], e["url"]))
+              result.update({
+                  "http_status": response.status_code,
+                  "final_url": response.url,
+                  "page_title": soup.title.get_text(" ", strip=True) if soup.title else "",
+                  "season_panels": [p.get("data-season") for p in panels],
+                  "seasons": season_rows,
+                  "flat_episode_count": len(flat),
+                  "flat_episodes": flat,
+                  "response_bytes": len(response.content),
+              })
+          except Exception as exc:
+              result["error"] = type(exc).__name__ + ": " + str(exc)
+          with open("trainee-source-audit.json", "w", encoding="utf-8") as f:
+              json.dump(result, f, ensure_ascii=False, indent=2)
+          with open("trainee-source-audit.txt", "w", encoding="utf-8") as f:
+              f.write(json.dumps(result, ensure_ascii=False, indent=2) + "\\n")
+          print(json.dumps(result, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Upload read-only source audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alooytv-trainee-source-audit
+          path: trainee-source-audit.*
+          if-no-files-found: warn
+          retention-days: 14
