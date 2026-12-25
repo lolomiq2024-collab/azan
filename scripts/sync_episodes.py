@@ -397,7 +397,7 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             # /video-cirak-e01/ للموسم الأول و /video-cirak-s02-e01/ للثاني.
             qask_slug = QASK_SERIES_IDS[str(series_id)]
             match = re.fullmatch(
-                rf"/video-{re.escape(qask_slug)}-(?:s(\\d+)-)?e(\\d+)/?",
+                rf"/video-{re.escape(qask_slug)}-(?:s(\d+)-)?e(\d+)/?",
                 parsed_path,
             )
             if not match:
