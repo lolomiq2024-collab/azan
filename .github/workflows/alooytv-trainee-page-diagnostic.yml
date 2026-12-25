@@ -1,0 +1,99 @@
+name: Alooo TV trainee page structure diagnostic
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - episode-sync-isolated-trial
+    paths:
+      - .github/workflows/alooytv-trainee-page-diagnostic.yml
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    if: github.ref == 'refs/heads/episode-sync-isolated-trial'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout isolated trial
+        uses: actions/checkout@v4
+        with:
+          ref: episode-sync-isolated-trial
+
+      - name: Inspect page structure without changing catalog
+        env:
+          PAGE_URL: https://alooooytv.skin/series/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8/
+        run: |
+          python - <<'PY'
+          import json, os, re
+          import requests
+          from bs4 import BeautifulSoup
+
+          url = os.environ["PAGE_URL"]
+          headers = {"User-Agent": "Mozilla/5.0 (compatible; AzanReadOnlyAudit/1.0)"}
+          response = requests.get(url, headers=headers, timeout=35)
+          response.raise_for_status()
+          soup = BeautifulSoup(response.text, "html.parser")
+
+          links = []
+          for a in soup.find_all("a", href=True):
+              href = a.get("href", "").strip()
+              label = " ".join(a.get_text(" ", strip=True).split())
+              attrs = {k: v for k, v in a.attrs.items() if k != "href"}
+              if href and (label or re.search(r"episode|ep-|watch|season|الحلق|الموسم|مسلسل", href + " " + label, re.I)):
+                  links.append({"text": label[:180], "href": href[:500], "attrs": attrs})
+
+          candidates = []
+          for tag in soup.find_all(True):
+              attrs = " ".join(f"{k}={v}" for k, v in tag.attrs.items())
+              text = " ".join(tag.get_text(" ", strip=True).split())
+              if re.search(r"season|episode|الحلق|الموسم|الحلقة", attrs + " " + text, re.I):
+                  candidates.append({
+                      "tag": tag.name,
+                      "id": tag.get("id"),
+                      "class": tag.get("class"),
+                      "attrs": attrs[:500],
+                      "text": text[:500]
+                  })
+
+          scripts = []
+          for script in soup.find_all("script"):
+              src = script.get("src")
+              body = script.string or script.get_text(" ", strip=True)
+              if src or re.search(r"episode|season|الحلق|الموسم|playlist|ajax", body, re.I):
+                  scripts.append({"src": src, "text": (body or "")[:1200]})
+
+          report = {
+              "http_status": response.status_code,
+              "final_url": response.url,
+              "page_title": soup.title.get_text(" ", strip=True) if soup.title else "",
+              "response_bytes": len(response.content),
+              "links_count": len(links),
+              "links": links[:250],
+              "season_episode_candidates_count": len(candidates),
+              "season_episode_candidates": candidates[:120],
+              "scripts": scripts[:40],
+              "iframes": [{"src": x.get("src"), "title": x.get("title")} for x in soup.find_all("iframe")]
+          }
+          with open("trainee-page-diagnostic.json", "w", encoding="utf-8") as f:
+              json.dump(report, f, ensure_ascii=False, indent=2)
+          with open("trainee-page-diagnostic.txt", "w", encoding="utf-8") as f:
+              json.dump(report, f, ensure_ascii=False, indent=2)
+          print(json.dumps({
+              "http_status": report["http_status"],
+              "links_count": report["links_count"],
+              "candidate_count": report["season_episode_candidates_count"],
+              "scripts_count": len(report["scripts"]),
+              "iframes_count": len(report["iframes"])
+          }, ensure_ascii=False))
+          PY
+
+      - name: Upload read-only diagnostic
+        uses: actions/upload-artifact@v4
+        with:
+          name: alooytv-trainee-page-diagnostic
+          path: |
+            trainee-page-diagnostic.json
+            trainee-page-diagnostic.txt
+          retention-days: 14
