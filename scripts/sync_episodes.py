@@ -401,45 +401,76 @@ def main() -> None:
         seasons = item.get("seasons", [])
         if not series_url or not seasons:
             continue
-        target_season = seasons[-1]
-        season_num = target_season.get("season_number", 1)
-        episodes = target_season.setdefault("episodes", [])
-        default_duration = episodes[-1].get("duration", "42:00") if episodes else "42:00"
-        existing_numbers = {ep.get("episode_number") for ep in episodes}
-        existing_urls = {ep.get("page_url") for ep in episodes}
-        series_id = str(item.get("tmdb", ""))
-        episode_offset = previous_season_global_max(seasons)
-        try:
-            # لو للموسم الأخير رابط صفحة خاص به (season_page_url) نستخدمه بدل رابط المسلسل
-            scrape_url = target_season.get("season_page_url") or series_url
-            scraped = scrape_episodes(
-                scrape_url, series_title, season_num, default_duration,
-                series_id=series_id, episode_offset=episode_offset,
-            )
-        except Exception as exc:
-            print(f"[تخطي آمن] تعذر فحص ({series_title}): {exc}")
-            continue
-        new_items = get_new_episodes(scraped, existing_numbers, existing_urls)
 
-        # يُحفظ page_url دائماً كرابط الصفحة الأصلي في series_list.json؛
-        # وتُحفظ الروابط المباشرة المؤقتة في channels/links.json عبر batch_extract.py.
-        for ep in new_items:
-            print(f"     [صفحة الحلقة] الحلقة {ep['episode_number']}: {ep['page_url']}")
-
-        if new_items:
-            print(f"[مكتشف] يوجد {len(new_items)} حلقة جديدة لـ ({series_title}): "
-                  f"{[e['episode_number'] for e in new_items]}")
-            if not DRY_RUN:
-                episodes.extend(new_items)
-                episodes.sort(key=lambda x: x.get("episode_number", 0))
-                has_changes = True
-                if series_id:
-                    new_task_keys.extend(
-                        f"tv_{series_id}_s{season_num}_e{ep['episode_number']}"
-                        for ep in new_items
-                    )
+        # افحص كل مواسم المسلسل، وليس الموسم الأخير فقط. الاستثناء الوحيد
+        # هو توب شيف: طلب المستخدم صراحةً فحص الموسم العاشر دون المواسم 4–9.
+        if str(item.get("tmdb", "")) == "76456" or series_title == "برنامج توب شيف":
+            season_entries = [
+                (index, season) for index, season in enumerate(seasons)
+                if season.get("season_number") == 10
+            ]
         else:
-            print(f"[مستقر] لا توجد حلقات جديدة لـ ({series_title}).")
+            season_entries = list(enumerate(seasons))
+
+        for season_index, target_season in season_entries:
+            season_num = target_season.get("season_number", season_index + 1)
+            episodes = target_season.setdefault("episodes", [])
+            default_duration = (
+                episodes[-1].get("duration", "42:00") if episodes else "42:00"
+            )
+            existing_numbers = {ep.get("episode_number") for ep in episodes}
+            existing_urls = {ep.get("page_url") for ep in episodes}
+            series_id = str(item.get("tmdb", ""))
+            # روابط qeseh تستخدم ترقيمًا متسلسلاً عبر المواسم؛ احسب الإزاحة
+            # من المواسم السابقة لهذا الموسم تحديدًا، لا من كل المواسم السابقة
+            # للموسم الأخير فقط.
+            episode_offset = previous_season_global_max(
+                seasons[:season_index + 1]
+            )
+            try:
+                scrape_url = target_season.get("season_page_url") or series_url
+                scraped = scrape_episodes(
+                    scrape_url, series_title, season_num, default_duration,
+                    series_id=series_id, episode_offset=episode_offset,
+                )
+            except Exception as exc:
+                print(
+                    f"[تخطي آمن] تعذر فحص ({series_title}) "
+                    f"الموسم {season_num}: {exc}"
+                )
+                continue
+            new_items = get_new_episodes(scraped, existing_numbers, existing_urls)
+
+            # يُحفظ page_url دائماً كرابط الصفحة الأصلي؛ وتُحفظ روابط الفيديو
+            # المؤقتة في channels/links.json عبر batch_extract.py.
+            for ep in new_items:
+                print(
+                    f"     [صفحة الحلقة] {series_title} "
+                    f"الموسم {season_num} الحلقة {ep['episode_number']}: "
+                    f"{ep['page_url']}"
+                )
+
+            if new_items:
+                print(
+                    f"[مكتشف] يوجد {len(new_items)} حلقة جديدة لـ "
+                    f"({series_title}) الموسم {season_num}: "
+                    f"{[e['episode_number'] for e in new_items]}"
+                )
+                if not DRY_RUN:
+                    episodes.extend(new_items)
+                    episodes.sort(key=lambda x: x.get("episode_number", 0))
+                    has_changes = True
+                    if series_id:
+                        new_task_keys.extend(
+                            f"tv_{series_id}_s{season_num}_e{ep['episode_number']}"
+                            for ep in new_items
+                        )
+            else:
+                print(
+                    f"[مستقر] لا توجد حلقات جديدة لـ "
+                    f"({series_title}) الموسم {season_num}."
+                )
+
     if DRY_RUN:
         print("[وضع المعاينة DRY_RUN=True] لم يتم تعديل channels/series_list.json.")
         return
