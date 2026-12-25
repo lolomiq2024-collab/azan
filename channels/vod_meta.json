@@ -647,5 +647,15 @@
     "seasons": 0,
     "title": "كيف تروض تنينك",
     "year": "2010"
+  },
+  "movie:1117898": {
+    "genres": "رسوم متحركة، مغامرة، كوميديا، فانتازيا، عائلي",
+    "overview": "يتولى القط ذو القبعة مهمة إسعاد الشقيقين غابي وسيباستيان بعد انتقالهما إلى بلدة جديدة، فيأخذهما في مغامرة مليئة بالفوضى والسحر والمرح.",
+    "poster": "https://media.themoviedb.org/t/p/w300_and_h450_bestv2/tYH4rQZlHtuFSeDS0bsV17khvJC.jpg",
+    "rating": "0",
+    "runtime": 107,
+    "seasons": 0,
+    "title": "The Cat in the Hat",
+    "year": "2026"
   }
 }
