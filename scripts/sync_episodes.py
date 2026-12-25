@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import html as html_lib
-from urllib.parse import unquote, urljoin, urlparse
+from urllib.parse import parse_qs, unquote, urljoin, urlparse
 from bs4 import BeautifulSoup
 import requests
 
