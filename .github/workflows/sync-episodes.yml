@@ -1,48 +1,33 @@
-name: Discover new episodes
+name: Safe episode sync validation (offline)
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: azan-final-writer
+  group: azan-preview-episode-validation
   cancel-in-progress: false
 
 jobs:
-  discover:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
     steps:
-      - name: Checkout final branch
+      - name: Checkout cloudflare-preview
         uses: actions/checkout@v4
         with:
-          ref: final
-          fetch-depth: 0
+          ref: cloudflare-preview
+          fetch-depth: 1
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-      - name: Discover and save new episodes
-        run: python scripts/sync_episodes.py
+      - name: Install test dependencies
+        run: python -m pip install -r requirements.txt
 
-      - name: Commit episode list once
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add channels/series_list.json
-          if git diff --staged --quiet; then
-            echo "لم تكتشف حلقات جديدة."
-            exit 0
-          fi
-          git commit -m "chore: sync new episodes"
-          for i in 1 2 3; do
-            if git pull --rebase origin final && git push origin HEAD:final; then exit 0; fi
-            git rebase --abort 2>/dev/null || true
-            sleep $((i * 5))
-          done
-          echo "فشل دفع قائمة الحلقات الجديدة"
-          exit 1
+      - name: Run offline episode parser tests only
+        run: python -m unittest discover -s tests -p "test_sync_episodes.py" -v
