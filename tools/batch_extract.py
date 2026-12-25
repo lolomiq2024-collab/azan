@@ -439,6 +439,10 @@ def wait_for_media(page, found: dict, max_seconds: float = POST_PLAY_WAIT_SECOND
         page.wait_for_timeout(800)
 
 
+class BrowserRateLimitError(RuntimeError):
+    """Raised when any browser navigation receives HTTP 429."""
+
+
 def extract_with_shared_browser(
     context,
     page_url: str,
@@ -447,28 +451,26 @@ def extract_with_shared_browser(
     nav_timeout_ms: int = 12000,
 ) -> list[dict]:
     found: dict[str, dict] = {}
+    rate_limited = {"value": False, "url": ""}
+
+    def check_rate_limit():
+        if rate_limited["value"]:
+            raise BrowserRateLimitError(f"HTTP 429 rate limit from {rate_limited['url']}")
 
     def add(url: str, referer: str, source: str, fmt: str | None = None):
         url = normalize_media_url(url)
         if url and url not in found:
-            found[url] = {
-                "url": url,
-                "format": fmt or detect_format(url),
-                "referer": referer,
-                "source": source,
-            }
+            found[url] = {"url": url, "format": fmt or detect_format(url),
+                          "referer": referer, "source": source}
 
-    try:
-        resolved_url = resolve_watch_url_in_context(
-            context, page_url, wait_seconds=min(wait_seconds, 3)
-        )
-    except Exception:
-        resolved_url = normalize_ar_url(page_url)
-
-    current = {"referer": resolved_url, "source": "page"}
+    current = {"referer": page_url, "source": "page"}
 
     def handle_response(response):
         try:
+            if response.status == 429:
+                rate_limited["value"] = True
+                rate_limited["url"] = response.url
+                return
             req_url = response.url
             referer = response.request.headers.get("referer", current["referer"])
             if VIDEO_PATTERN.search(req_url):
@@ -488,94 +490,114 @@ def extract_with_shared_browser(
         except Exception:
             pass
 
+    # Observe responses before URL resolution because the resolver navigates too.
     context.on("response", handle_response)
     context.on("request", handle_request)
-    page = context.new_page()
-    page.set_default_timeout(nav_timeout_ms)
-    embeds = []
-
     try:
-        page.goto(resolved_url, wait_until="domcontentloaded", timeout=nav_timeout_ms)
-        page.wait_for_timeout(wait_seconds * 1000)
-        try_play(page, rounds=1)
-        wait_for_media(page, found)
-        for fr in page.frames:
-            for u in scan_resources(fr):
-                add(u, fr.url or resolved_url, "resource-timing")
-
-        for frame in page.frames:
-            try:
-                html = clean(frame.content())
-            except Exception:
-                continue
-            for m in VIDEO_PATTERN.findall(html):
-                add(
-                    m,
-                    frame.url or resolved_url,
-                    "page" if frame == page.main_frame else "iframe",
-                )
-            if frame != page.main_frame and frame.url.startswith("http"):
-                embeds.append(frame.url)
-
         try:
-            for src in page.eval_on_selector_all(
-                "iframe[src]", "els => els.map(e => e.getAttribute('src'))"
-            ):
-                if src and src.startswith("http"):
-                    embeds.append(clean(src))
+            resolved_url = resolve_watch_url_in_context(
+                context, page_url, wait_seconds=min(wait_seconds, 3)
+            )
         except Exception:
-            pass
-    except Exception as exc:
-        print(f"  [!] تعذر إكمال الصفحة {resolved_url}: {str(exc)[:100]}", flush=True)
+            check_rate_limit()
+            resolved_url = normalize_ar_url(page_url)
+        check_rate_limit()
+
+        current["referer"] = resolved_url
+        page = context.new_page()
+        page.set_default_timeout(nav_timeout_ms)
+        embeds = []
+        try:
+            page.goto(resolved_url, wait_until="domcontentloaded", timeout=nav_timeout_ms)
+            check_rate_limit()
+            page.wait_for_timeout(wait_seconds * 1000)
+            check_rate_limit()
+            try_play(page, rounds=1)
+            check_rate_limit()
+            wait_for_media(page, found)
+            check_rate_limit()
+            for fr in page.frames:
+                for u in scan_resources(fr):
+                    add(u, fr.url or resolved_url, "resource-timing")
+            check_rate_limit()
+
+            for frame in page.frames:
+                try:
+                    html = clean(frame.content())
+                except Exception:
+                    check_rate_limit()
+                    continue
+                for m in VIDEO_PATTERN.findall(html):
+                    add(m, frame.url or resolved_url,
+                        "page" if frame == page.main_frame else "iframe")
+                if frame != page.main_frame and frame.url.startswith("http"):
+                    embeds.append(frame.url)
+            try:
+                for src in page.eval_on_selector_all(
+                    "iframe[src]", "els => els.map(e => e.getAttribute('src'))"
+                ):
+                    if src and src.startswith("http"):
+                        embeds.append(clean(src))
+            except Exception:
+                check_rate_limit()
+        except BrowserRateLimitError:
+            raise
+        except Exception as exc:
+            check_rate_limit()
+            print(f"  [!] تعذر إكمال الصفحة {resolved_url}: {str(exc)[:100]}", flush=True)
+        finally:
+            try:
+                page.close()
+            except Exception:
+                pass
+
+        check_rate_limit()
+        embeds = list(dict.fromkeys(embeds))[:max_embeds]
+        for embed_url in embeds:
+            check_rate_limit()
+            current["referer"] = embed_url
+            current["source"] = embed_url
+            sub = context.new_page()
+            sub.set_default_timeout(nav_timeout_ms)
+            try:
+                sub.set_extra_http_headers({"Referer": resolved_url})
+                sub.goto(embed_url, wait_until="domcontentloaded", timeout=nav_timeout_ms)
+                check_rate_limit()
+                sub.wait_for_timeout(min(wait_seconds, 3) * 1000)
+                check_rate_limit()
+                try_play(sub, rounds=1)
+                check_rate_limit()
+                wait_for_media(sub, found, 6)
+                check_rate_limit()
+                for fr in sub.frames:
+                    for u in scan_resources(fr):
+                        add(u, embed_url, embed_url)
+                for frame in sub.frames:
+                    try:
+                        html = clean(frame.content())
+                    except Exception:
+                        check_rate_limit()
+                        continue
+                    for m in VIDEO_PATTERN.findall(html):
+                        add(m, embed_url, embed_url)
+            except BrowserRateLimitError:
+                raise
+            except Exception:
+                check_rate_limit()
+            finally:
+                try:
+                    sub.close()
+                except Exception:
+                    pass
+
+        check_rate_limit()
+        return list(found.values())
     finally:
         try:
             context.remove_listener("response", handle_response)
             context.remove_listener("request", handle_request)
         except Exception:
             pass
-        try:
-            page.close()
-        except Exception:
-            pass
-
-    embeds = list(dict.fromkeys(embeds))[:max_embeds]
-    for embed_url in embeds:
-        current["referer"] = embed_url
-        current["source"] = embed_url
-        context.on("response", handle_response)
-        context.on("request", handle_request)
-        sub = context.new_page()
-        sub.set_default_timeout(nav_timeout_ms)
-        try:
-            sub.set_extra_http_headers({"Referer": resolved_url})
-            sub.goto(embed_url, wait_until="domcontentloaded", timeout=nav_timeout_ms)
-            sub.wait_for_timeout(min(wait_seconds, 3) * 1000)
-            try_play(sub, rounds=1)
-            wait_for_media(sub, found, 6)
-            for fr in sub.frames:
-                for u in scan_resources(fr):
-                    add(u, embed_url, embed_url)
-            for frame in sub.frames:
-                try:
-                    html = clean(frame.content())
-                except Exception:
-                    continue
-                for m in VIDEO_PATTERN.findall(html):
-                    add(m, embed_url, embed_url)
-        except Exception:
-            pass
-        finally:
-            try:
-                context.remove_listener("response", handle_response)
-                context.remove_listener("request", handle_request)
-            except Exception:
-                pass
-            try:
-                sub.close()
-            except Exception:
-                pass
-
-    return list(found.values())
 
 
 def load_json_file(path: str, default):
@@ -940,12 +962,16 @@ def main():
 
                 key = task["key"]
                 print(f"[{idx}/{len(pending_browser_tasks)}] استخراج (متصفح): {key} -> {task['title']}", flush=True)
-                videos = extract_with_shared_browser(
-                    context,
-                    task["page_url"],
-                    wait_seconds=args.wait,
-                    nav_timeout_ms=nav_ms,
-                )
+                try:
+                    videos = extract_with_shared_browser(
+                        context,
+                        task["page_url"],
+                        wait_seconds=args.wait,
+                        nav_timeout_ms=nav_ms,
+                    )
+                except BrowserRateLimitError as exc:
+                    print(f"    [!] إيقاف الدفعة فوراً بسبب HTTP 429 في المتصفح: {str(exc)[:160]}", flush=True)
+                    break
                 best = pick_best_nonduplicate_stream(
                     videos, task, results, task_by_key, active_keys, updated_keys
                 )
