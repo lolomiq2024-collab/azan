@@ -1,0 +1,127 @@
+name: Arabic and Turkish series source audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azan-arabic-turkish-source-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/episode-sync-isolated-trial'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout isolated trial branch
+        uses: actions/checkout@v4
+        with:
+          ref: episode-sync-isolated-trial
+          fetch-depth: 0
+
+      - name: Read production catalog without modifying it
+        run: |
+          git fetch origin final:refs/remotes/origin/final
+          mkdir -p audit
+          git show origin/final:channels/series_list.json > audit/series_list.json
+          echo "Production catalog blob: $(git rev-parse origin/final:channels/series_list.json)" > audit/source-audit.txt
+
+      - name: Install read-only audit dependencies
+        run: python -m pip install requests beautifulsoup4
+
+      - name: Inspect Arabic and Turkish series pages
+        run: |
+          python - <<'PY' | tee -a audit/source-audit.txt
+          import json, re, time
+          from urllib.parse import urlparse, unquote
+          import requests
+          from bs4 import BeautifulSoup
+
+          data = json.load(open("audit/series_list.json", encoding="utf-8"))
+          excluded = re.compile(r"كونان|سلام دانك|بوكيمون|ناروتو|أكاديمية بطلي|عمر بن الخطاب")
+          targets = [x for x in data if x.get("type") == "tv" and not excluded.search(x.get("title", ""))]
+          headers = {
+              "User-Agent": "Mozilla/5.0 (compatible; AzanCatalogAudit/1.0)",
+              "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
+          }
+          results = []
+          print("READ-ONLY SOURCE AUDIT")
+          print("Catalog entries:", len(data), "| selected Arabic/Turkish entries:", len(targets))
+          print("No episode data is extracted or written. No access restrictions are bypassed.")
+          for item in targets:
+              title = item.get("title", "بدون عنوان")
+              url = item.get("series_page_url", "")
+              seasons = item.get("seasons", [])
+              counts = [{"season": s.get("season_number"), "registered": len(s.get("episodes", []))} for s in seasons]
+              row = {"title": title, "url": url, "registered_seasons": counts}
+              print("\n==", title, "==")
+              print("URL:", url)
+              print("Registered:", counts)
+              if not url:
+                  row["error"] = "missing series_page_url"
+                  results.append(row)
+                  continue
+              try:
+                  response = requests.get(url, headers=headers, timeout=18, allow_redirects=True)
+                  response.encoding = response.apparent_encoding or "utf-8"
+                  soup = BeautifulSoup(response.text, "html.parser")
+                  text = soup.get_text(" ", strip=True)
+                  title_tag = soup.title.get_text(" ", strip=True) if soup.title else ""
+                  season_panels = soup.select("section.ls-season-panel[data-season]")
+                  data_season_nodes = soup.select("[data-season]")
+                  anchors = soup.find_all("a", href=True)
+                  episode_links = []
+                  pattern = re.compile(r"episode|ep[-_/]?\d|الحلق[هة]|/watch/|/episode/", re.I)
+                  for a in anchors:
+                      href = a.get("href", "")
+                      label = a.get_text(" ", strip=True)
+                      if pattern.search(unquote(href)) or pattern.search(label):
+                          episode_links.append({"text": label[:100], "href": href[:300]})
+                  season_words = len(re.findall(r"الموسم|موسم|season", text, re.I))
+                  row.update({
+                      "status": response.status_code,
+                      "final_url": response.url,
+                      "content_type": response.headers.get("content-type", ""),
+                      "bytes": len(response.content),
+                      "page_title": title_tag[:250],
+                      "h1": [h.get_text(" ", strip=True)[:160] for h in soup.find_all("h1")[:4]],
+                      "season_panel_count": len(season_panels),
+                      "season_panel_values": [p.get("data-season") for p in season_panels[:20]],
+                      "data_season_node_count": len(data_season_nodes),
+                      "season_word_count": season_words,
+                      "anchor_count": len(anchors),
+                      "episode_like_link_count": len(episode_links),
+                      "episode_like_link_samples": episode_links[:12],
+                      "html_sample": response.text[:600].replace("\n", " ") if response.status_code == 200 else "",
+                  })
+                  print("HTTP:", response.status_code, "| final:", response.url)
+                  print("Page title:", title_tag[:180])
+                  print("Season panels:", len(season_panels), [p.get("data-season") for p in season_panels[:12]],
+                        "| data-season nodes:", len(data_season_nodes), "| season words:", season_words)
+                  print("Links:", len(anchors), "| episode-like:", len(episode_links))
+                  for link in episode_links[:5]:
+                      print("LINK:", link)
+                  if response.status_code >= 400:
+                      print("SOURCE RESPONSE:", response.text[:300].replace("\n", " "))
+              except Exception as exc:
+                  row["error"] = f"{type(exc).__name__}: {exc}"
+                  print("REQUEST ERROR:", row["error"])
+              results.append(row)
+              time.sleep(0.5)
+
+          with open("audit/source-audit.json", "w", encoding="utf-8") as f:
+              json.dump(results, f, ensure_ascii=False, indent=2)
+          print("\nAudit completed. Results:", len(results))
+          PY
+
+      - name: Upload source audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arabic-turkish-series-source-audit
+          path: audit/source-audit.*
+          if-no-files-found: warn
+          retention-days: 14
