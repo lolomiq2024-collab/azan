@@ -1,0 +1,45 @@
+name: Build Episode Trial APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - episode-sync-isolated-trial
+    paths:
+      - 'app/**'
+      - '.github/workflows/build-episode-trial-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: episode-sync-isolated-trial
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Restore signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/debug.keystore"
+            echo "DEBUG_KEYSTORE_FILE=$RUNNER_TEMP/debug.keystore" >> "$GITHUB_ENV"
+          else
+            echo "::warning::DEBUG_KEYSTORE_BASE64 is not configured; APK will use a temporary debug signature"
+          fi
+      - name: Build isolated episode trial APK
+        run: gradle assembleEpisodeTrialDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AzanHome-episode-trial-apk
+          path: app/build/outputs/apk/episodeTrial/debug/*.apk
+          if-no-files-found: error
