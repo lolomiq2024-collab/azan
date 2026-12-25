@@ -7,7 +7,7 @@ on:
     branches:
       - episode-sync-isolated-trial
     paths:
-      - .github/workflows/q-ask-trainee-episode-pages-audit.yml
+      - .github/workflows/alooytv-trainee-episode-pages-audit.yml
 
 permissions:
   contents: read
