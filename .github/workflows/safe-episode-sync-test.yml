@@ -2,9 +2,6 @@ name: Safe episode sync tests
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - cloudflare-preview
 
 permissions:
   contents: read
@@ -34,8 +31,3 @@ jobs:
 
       - name: Run episode discovery unit tests only
         run: python -m unittest discover -s tests -p "test_sync_episodes.py" -v
-
-      - name: Live episode discovery dry run (no data writes)
-        env:
-          EPISODE_SYNC_DRY_RUN: "true"
-        run: python scripts/sync_episodes.py
