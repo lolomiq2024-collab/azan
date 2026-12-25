@@ -364,8 +364,14 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean playExternal(final String player, final String title, final String url,
                 final String headersJson) {
-            final Intent i = ExternalPlayer.intent(MainActivity.this, player, title, url,
-                    headersJson);
+            final Intent i;
+            try {
+                i = ExternalPlayer.intent(MainActivity.this, player, title, url, headersJson);
+            } catch (RuntimeException e) {
+                android.util.Log.e("AzanHome", "تعذر تجهيز Intent للمشغل الخارجي", e);
+                runOnUiThread(() -> toast("تعذّر تجهيز المشغّل الخارجي، سيتم استخدام المشغّل المدمج"));
+                return false;
+            }
             if (i == null) {
                 runOnUiThread(() -> toast(ExternalPlayer.name(player)
                         + " غير مثبت، التشغيل بالمشغّل المدمج"));
