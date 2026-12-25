@@ -374,6 +374,18 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
     return [found[num] for num in sorted(found.keys())]
 
 
+
+def get_new_episodes(scraped, existing_numbers, existing_urls):
+    """أعد الحلقات الجديدة فقط، مع تحديث مجموعات منع التكرار."""
+    new_items = []
+    for ep in scraped:
+        if (ep["episode_number"] not in existing_numbers
+                and ep["page_url"] not in existing_urls):
+            new_items.append(ep)
+            existing_numbers.add(ep["episode_number"])
+            existing_urls.add(ep["page_url"])
+    return new_items
+
 def main() -> None:
     if not DATA_FILE.exists():
         raise FileNotFoundError(f"لم يتم العثور على الملف: {DATA_FILE}")
@@ -408,13 +420,7 @@ def main() -> None:
         except Exception as exc:
             print(f"[تخطي آمن] تعذر فحص ({series_title}): {exc}")
             continue
-        new_items = []
-        for ep in scraped:
-            if (ep["episode_number"] not in existing_numbers
-                    and ep["page_url"] not in existing_urls):
-                new_items.append(ep)
-                existing_numbers.add(ep["episode_number"])
-                existing_urls.add(ep["page_url"])
+        new_items = get_new_episodes(scraped, existing_numbers, existing_urls)
 
         # يُحفظ page_url دائماً كرابط الصفحة الأصلي في series_list.json؛
         # وتُحفظ الروابط المباشرة المؤقتة في channels/links.json عبر batch_extract.py.
