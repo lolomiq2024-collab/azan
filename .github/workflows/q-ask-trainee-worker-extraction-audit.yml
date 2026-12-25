@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Test all 20 Q-Ask episode pages through preview Worker
+      - name: Test all 20 Q-Ask episode pages through preview Worker (sequential, rate-limited)
         run: |
           python - <<'PY'
           import json, time, urllib.parse, urllib.request, urllib.error
