@@ -562,11 +562,10 @@ public class MainActivity extends Activity {
 
     /** ملفات channels/ تُقرأ من GitHub عند كل فتح (فلا حاجة لإعادة البناء)، وإلا من آخر نسخة محفوظة، وإلا من النسخة المرفقة. */
     private static final String[] CHANNELS_URLS = {
-            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/final/channels/",
-            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/main/channels/",
-            // احتياط إن تعذر الوصول إلى GitHub (قد يتأخر في إظهار الجديد بضع ساعات)
-            "https://cdn.jsdelivr.net/gh/lolomiq2024-collab/azan@final/channels/",
-            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/extractor-player/channels/"
+            // فرع التطبيق الوحيد: cloudflare-preview
+            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/cloudflare-preview/channels/",
+            // CDN لنفس الفرع فقط، دون الرجوع إلى أي فرع آخر
+            "https://cdn.jsdelivr.net/gh/lolomiq2024-collab/azan@cloudflare-preview/channels/"
     };
 
     /** مصدر كل ملف في آخر تحميل، ويظهر في صفحة VOD كي لا يبقى فشل التحديث صامتاً. */
