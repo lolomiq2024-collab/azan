@@ -521,24 +521,39 @@ async function extractLarozaOrMycima(pageUrl, map) {
   }
 }
 
-async function extractQeseh(pageUrl, map) {
-  const res = await fetchHtml(pageUrl);
-  if (res.status !== 200 || !res.html) return;
-  collectVideos(res.html, originReferer(res.url), res.url, map);
-  if (map.size > 0) return;
+async function extractQeseh(pageUrl, map, env) {
+  // Qesen pages may be temporarily unavailable while the watch URL still
+  // contains the encoded server list. Prefer that query parameter over page HTML.
+  let res = await fetchHtml(pageUrl);
+  if (res.status === 200 && res.html) {
+    collectVideos(res.html, originReferer(res.url), res.url, map);
+    if (map.size > 0) return;
+  }
 
-  const m = cleanText(res.html).match(/https?:\/\/qesen\.net\/watch\?post=([A-Za-z0-9+/=_-]+)/);
-  if (!m) {
-    for (const ifr of sortEmbeds(extractIframes(res.html, res.url)).slice(0, 3)) {
-      await extractEmbedUrl(ifr, originReferer(res.url), map);
-      if (map.size > 0) return;
+  let postB64 = "";
+  try {
+    postB64 = new URL(pageUrl).searchParams.get("post") || "";
+  } catch { /* ignore invalid URL */ }
+  if (!postB64 && res.status === 200 && res.html) {
+    const m = cleanText(res.html).match(/https?:\\/\\/qesen\\.net\\/watch\\?post=([A-Za-z0-9+/=_-]+)/);
+    if (m) postB64 = m[1];
+  }
+
+  if (!postB64) {
+    if (res.status === 200 && res.html) {
+      for (const ifr of sortEmbeds(extractIframes(res.html, res.url)).slice(0, 3)) {
+        await extractEmbedUrl(ifr, originReferer(res.url), map);
+        if (map.size > 0) return;
+      }
     }
     return;
   }
 
-  const postB64 = m[1];
+  // Try the canonical watch page if available, but do not depend on it:
+  // some Qesen responses show a maintenance page while the encoded server
+  // configuration remains usable.
   const qesenUrl = `https://qesen.net/watch?post=${postB64}`;
-  const qres = await fetchHtml(qesenUrl, res.url);
+  const qres = await fetchHtml(qesenUrl, res.url || pageUrl);
   if (qres.status === 200 && qres.html) {
     for (const ifr of sortEmbeds(extractIframes(qres.html, qres.url)).slice(0, 3)) {
       await extractEmbedUrl(ifr, originReferer(qres.url), map);
@@ -553,13 +568,31 @@ async function extractQeseh(pageUrl, map) {
     for (const sv of data.servers || []) {
       const name = String(sv.name || "").toLowerCase();
       const id = String(sv.id || "").trim();
-      if (name.includes("arab") && id && !id.startsWith("http")) {
-        await extractEmbedUrl(`https://arabhd.onl/embed-${id}.html`, "https://qesen.net/", map);
+      let candidate = "";
+
+      if (name.includes("arab") && id && !/^https?:\\/\\//i.test(id)) {
+        candidate = `https://arabhd.onl/embed-${encodeURIComponent(id)}.html`;
+      } else if ((name.includes("estream") || name === "stream") && id && !/^https?:\\/\\//i.test(id)) {
+        // Observed Qesen estream provider embed pattern.
+        candidate = `https://arabveturk.com/embed-${encodeURIComponent(id)}.html`;
+      } else if (name.includes("express") && /^https?:\\/\\//i.test(id)) {
+        candidate = id;
+      }
+
+      if (!candidate) continue;
+      await extractEmbedUrl(candidate, "https://qesen.net/", map);
+      if (map.size > 0) return;
+
+      // Some providers expose the HLS URL only after their normal player
+      // JavaScript runs. Use the same browser fallback on this server embed,
+      // not on the maintenance page. Popups remain blocked by the browser handler.
+      if (env && env.BROWSER) {
+        await extractWithCloudBrowser(candidate, env, map);
         if (map.size > 0) return;
       }
     }
   } catch {
-    // ignore malformed base64
+    // ignore malformed base64 or unsupported server entries
   }
 }
 
@@ -988,7 +1021,7 @@ async function extractPage(rawUrl, env) {
   if (host.includes("laroza") || host.includes("mycima")) {
     await extractLarozaOrMycima(norm, map);
   } else if (host.endsWith("qeseh.net") || host.endsWith("qesen.net")) {
-    await extractQeseh(norm, map);
+    await extractQeseh(norm, map, env);
   } else if (host.endsWith("akwam.ss")) {
     await extractAkwamSs(norm, map);
   } else if (host.endsWith("alooy.skin")) {
