@@ -35,8 +35,8 @@ class CloudflareRateLimitError(RuntimeError):
 
 def safe_get(url: str, headers: dict | None = None, timeout: int = 25):
     response = requests.get(url, headers=headers or HEADERS, timeout=timeout)
-    if response.status_code == 429:
-        retry_after = response.headers.get("Retry-After", "")
+    if getattr(response, "status_code", None) == 429:
+        retry_after = getattr(response, "headers", {}).get("Retry-After", "")
         detail = f" (Retry-After: {retry_after})" if retry_after else ""
         raise CloudflareRateLimitError(
             f"Cloudflare أعاد 429 للموقع {url}{detail}. أُوقف الفحص فوراً دون إعادة الطلب."
