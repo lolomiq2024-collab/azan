@@ -583,6 +583,25 @@ public class MainActivity extends Activity {
 
     private String loadRemote(String file, String key, boolean isObject) {
         SharedPreferences sp = getSharedPreferences("extract", MODE_PRIVATE);
+
+        // نسخة الاختبار المعزولة: لا تسمح بالرجوع إلى بيانات الإنتاج عند طلب قائمة المسلسلات.
+        if (BuildConfig.EPISODE_SYNC_TRIAL && "series_list.json".equals(file)) {
+            final String trialUrl = "https://raw.githubusercontent.com/lolomiq2024-collab/azan/episode-sync-isolated-trial/tests/fixtures/episode_sync_addition_trial.json";
+            try {
+                String txt = new HomeBridge().httpGet(trialUrl);
+                if (txt == null) throw new java.io.IOException("مصدر الاختبار لم يُرجع استجابة ناجحة");
+                new JSONArray(txt);
+                sp.edit().putString(key + "_trial", txt)
+                        .putInt(key + "_trial_v", appVersion()).apply();
+                loadSource.put(key, "GitHub — بيانات اختبار معزولة");
+                return txt;
+            } catch (Throwable t) {
+                loadSource.put(key, "فشل مصدر الاختبار المعزول: "
+                        + t.getClass().getSimpleName() + ": " + t.getMessage());
+                return "[]";
+            }
+        }
+
         String error = null;
         for (String base : CHANNELS_URLS) {
             try {
