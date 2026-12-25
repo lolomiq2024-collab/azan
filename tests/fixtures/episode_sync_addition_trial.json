@@ -1,0 +1,91 @@
+[
+  {
+    "series_id": "340693",
+    "title": "البئر المظلم",
+    "tmdb": 340693,
+    "type": "tv",
+    "series_page_url": "https://kirmizi.cam/series/karakuyu/",
+    "poster": "https://3shq.net/wp-content/uploads/2026/12/Mozlem-large.jpg",
+    "description": "تعود فردا إلى مسقط رأسها بعد سنوات من الغياب بسبب ميراث غير متوقع، لتجد نفسها في مواجهة أسرار الماضي وصراعات النفوذ. وبينما تسعى لحماية إخوتها واستعادة السيطرة على حياتها، تدخل في صراع يغيّر موازين القوى في كاراكويو، وتلتقي بكهرمان في قصة حب معقدة مليئة بالتحديات والصراعات.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "البئر المظلم - الموسم 1 - الحلقة 1",
+            "page_url": "https://v2.kirmizi.cyou/episode/karakuyu-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "البئر المظلم - الموسم 1 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://kirmizi.cam/episode/karakuyu-2/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series_id": "340591",
+    "title": "صيف جاف",
+    "tmdb": 340591,
+    "type": "tv",
+    "series_page_url": "https://kirmizi.cam/series/susuz-yaz/",
+    "description": "تدور الأحداث في سبعينيات القرن الماضي حول عثمان وشقيقه الأكبر حسن، اللذين يعملان في الزراعة بقرية في أضنة، بينما يؤدي حب عثمان لباهار إلى اضطراب العلاقة بين الشقيقين.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "صيف جاف - الموسم 1 - الحلقة 1",
+            "page_url": "https://v2.kirmizi.cyou/episode/susuz-yaz-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "صيف جاف - الموسم 1 - الحلقة 2",
+            "page_url": "https://v2.kirmizi.cyou/episode/susuz-yaz-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "صيف جاف - الموسم 1 - الحلقة 3",
+            "page_url": "https://v2.kirmizi.cyou/episode/susuz-yaz-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "صيف جاف - الموسم 1 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://kirmizi.cam/episode/susuz-yaz-4/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series_id": "337372",
+    "title": "اشرف تيك",
+    "tmdb": 337372,
+    "type": "tv",
+    "series_page_url": "https://kirmizi.cam/series/esref-tek/",
+    "description": "يهرب أشرف من حادثة دموية في قبرص برفقة صديقه قدير، ويؤسس كازينو سريًا في إسطنبول بهدف شراء سيارة كلاسيكية تمثل ذكرى حبه الأول، لكنه يدخل في مواجهة مع عالم الجريمة بعد تقاطع طريقه مع جماعة اليتامى وابنة إمبراطور القمار.",
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "اشرف تيك - الموسم 1 - الحلقة 1",
+            "page_url": "https://v2.kirmizi.cyou/episode/esref-tek-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "اشرف تيك - الموسم 1 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://kirmizi.cam/episode/esref-tek-2/"
+          }
+        ]
+      }
+    ]
+  }
+]
