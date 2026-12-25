@@ -271,6 +271,11 @@ def resolve_video_url(watch_url: str) -> str | None:
     return sorted(candidates, key=video_rank)[0]
 
 
+def ordered_seasons(seasons: list[dict]) -> list[dict]:
+    """يرتب المواسم رقمياً حتى يكون آخر موسم هو الأعلى رقماً لا آخر عنصر مدرج."""
+    return sorted(seasons, key=lambda season: int(season.get("season_number", 1)))
+
+
 def previous_season_global_max(seasons) -> int:
     """يستنتج فاصل الترقيم العالمي من روابط المواسم السابقة عند الحاجة."""
     nums = []
@@ -446,14 +451,15 @@ def main() -> None:
         seasons = item.get("seasons", [])
         if not series_url or not seasons:
             continue
-        target_season = seasons[-1]
+        seasons_in_order = ordered_seasons(seasons)
+        target_season = seasons_in_order[-1]
         season_num = target_season.get("season_number", 1)
         episodes = target_season.setdefault("episodes", [])
         default_duration = episodes[-1].get("duration", "42:00") if episodes else "42:00"
         existing_numbers = {ep.get("episode_number") for ep in episodes}
         existing_urls = {ep.get("page_url") for ep in episodes}
         series_id = str(item.get("tmdb", ""))
-        episode_offset = previous_season_global_max(seasons)
+        episode_offset = previous_season_global_max(seasons_in_order)
         try:
             # لو للموسم الأخير رابط صفحة خاص به (season_page_url) نستخدمه بدل رابط المسلسل
             scrape_url = target_season.get("season_page_url") or series_url
