@@ -26,8 +26,16 @@ jobs:
           import json
           import urllib.parse
           import urllib.request
+          import urllib.error
 
           base = "https://azan-extractor-preview.salati-little.workers.dev/extract"
+          try:
+              with urllib.request.urlopen(base.replace("/extract", "/health"), timeout=15) as response:
+                  print("WORKER_HEALTH", response.status, response.read(1000).decode("utf-8", errors="replace"))
+          except urllib.error.HTTPError as exc:
+              print("WORKER_HEALTH_ERROR", exc.code, exc.read(1000).decode("utf-8", errors="replace"))
+          except Exception as exc:
+              print("WORKER_HEALTH_ERROR", repr(exc))
           episodes = [
               ("البئر المظلم", 2, "https://kirmizi.cam/episode/karakuyu-2/"),
               ("صيف جاف", 4, "https://kirmizi.cam/episode/susuz-yaz-4/"),
@@ -62,14 +70,13 @@ jobs:
                       "page_url": data.get("page_url"),
                       "error": data.get("error") or data.get("note"),
                   }, ensure_ascii=False))
+              except urllib.error.HTTPError as exc:
+                  failed = True
+                  body = exc.read(1200).decode("utf-8", errors="replace")
+                  print(json.dumps({"series": title, "episode": number, "ok": False, "http_status": exc.code, "response": body[:800]}, ensure_ascii=False))
               except Exception as exc:
                   failed = True
-                  print(json.dumps({
-                      "series": title,
-                      "episode": number,
-                      "ok": False,
-                      "error": str(exc)[:300],
-                  }, ensure_ascii=False))
+                  print(json.dumps({"series": title, "episode": number, "ok": False, "error": repr(exc)[:300]}, ensure_ascii=False))
           if failed:
               raise SystemExit("At least one episode failed Worker extraction")
           PY
