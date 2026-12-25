@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-23T22:14:42Z",
-  "total": 937,
+  "total": 938,
   "items": {
     "tv_309165_s1_e1": {
       "key": "tv_309165_s1_e1",
@@ -14148,6 +14148,18 @@
       "referer": "https://akwam.ss/watch/73738/4900/zootopia-4",
       "extractor": "http",
       "updated_at": "2026-12-23T17:35:39Z"
+    },
+    "movie_1117898": {
+      "key": "movie_1117898",
+      "type": "movie",
+      "tmdb": 1117898,
+      "title": "The Cat in the Hat",
+      "page_url": "https://laroza0.lat/play.php?vid=e9ca9242f",
+      "direct_url": "",
+      "format": "",
+      "referer": "https://laroza0.lat/play.php?vid=e9ca9242f",
+      "extractor": "pending",
+      "updated_at": "2026-12-26T00:00:00Z"
     }
   }
 }
