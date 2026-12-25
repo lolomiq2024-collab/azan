@@ -1,0 +1,39 @@
+name: Scheduled episode sync preview
+
+on:
+  schedule:
+    # فحص صفحات المسلسلات مرتين يومياً (بتوقيت UTC).
+    - cron: "23 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# مشاركة القفل مع استخراج الروابط لمنع تداخل عمليات القراءة/الكتابة.
+concurrency:
+  group: azan-preview-writer
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EPISODE_SYNC_DRY_RUN: "true"
+    steps:
+      - name: Checkout cloudflare-preview
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-preview
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run scheduled episode discovery (dry run)
+        run: python scripts/sync_episodes.py
