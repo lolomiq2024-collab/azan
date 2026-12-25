@@ -1600,12 +1600,21 @@ public class MainActivity extends Activity {
         super.onPause();
     }
 
+    /** بعض أجهزة التلفاز ترسل ESC أو زر B بدلاً من KEYCODE_BACK. */
+    private boolean isBackKeyCode(int keyCode) {
+        return keyCode == KeyEvent.KEYCODE_BACK
+                || keyCode == KeyEvent.KEYCODE_ESCAPE
+                || keyCode == KeyEvent.KEYCODE_BUTTON_B
+                || keyCode == KeyEvent.KEYCODE_DEL;
+    }
+
     /** زر الرجوع يُمرَّر للصفحة ولا يغلق التطبيق (وضع كشك). */
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
+        final boolean backKey = isBackKeyCode(e.getKeyCode());
         // «أفلام ومسلسلات» مفتوحة (ولا أذان الآن): الأزرار لها
         if (movies != null && !movies.isHeld()) {
-            if (e.getKeyCode() == KeyEvent.KEYCODE_BACK) {
+            if (backKey) {
                 if (e.getAction() == KeyEvent.ACTION_UP) movies.back();
                 return true;
             }
@@ -1613,7 +1622,7 @@ public class MainActivity extends Activity {
             if (e.getKeyCode() == KeyEvent.KEYCODE_MENU) return true;
             return super.dispatchKeyEvent(e);
         }
-        if (e.getKeyCode() == KeyEvent.KEYCODE_BACK) {
+        if (backKey) {
             if (e.getAction() == KeyEvent.ACTION_UP && web != null) {
                 web.evaluateJavascript(
                         "if(document.onkeydown){document.onkeydown({keyCode:27,preventDefault:function(){}});}",
