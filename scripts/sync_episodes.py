@@ -26,6 +26,7 @@ QESSEH_EPISODE_SLUGS = {
 
 # صفحة q-ask الخاصة بالمتدرب تعرض روابط موسمية مسطحة ذات نمط slug موثق.
 QASK_SERIES_IDS = {"278272": "cirak"}
+MYCIMA_SERIES_IDS = {"311859"}
 
 # عناصر خارج نطاق المزامنة المتفق عليه: الأنمي وعمر بن الخطاب (مكتمل).
 SKIP_SYNC_SERIES_IDS = {"30983", "42573", "60572", "46260", "65930", "202897"}
@@ -349,6 +350,7 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
     is_qask_flat = not season_panels and (
         host == "q-ask.video" or host.endswith(".q-ask.video")
     )
+    is_mycima_flat = not season_panels and host == "mycimashow.online"
     kirmizi_slug = ""
     if is_kirmizi_flat:
         parts = [part for part in urlparse(page_url).path.split("/") if part]
@@ -369,6 +371,10 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
         elif is_kirmizi_flat:
             # روابط قرمزي يجب أن تطابق slug صفحة المسلسل حرفياً.
             allowed_slugs = ()
+        elif is_mycima_flat:
+            if str(series_id) not in MYCIMA_SERIES_IDS:
+                print(f"     [تخطي آمن] صفحة MyCima غير معرّفة لهذا المسلسل: {page_url}")
+                return []
         elif is_qask_flat:
             path_parts = [p for p in urlparse(page_url).path.split("/") if p]
             if str(series_id) not in QASK_SERIES_IDS or not (
@@ -398,7 +404,18 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             continue
         if any(marker in f"{raw_text} {full_url}".lower() for marker in PROMO_MARKERS):
             continue
-        if not (
+        if is_mycima_flat:
+            parsed_link = urlparse(full_url)
+            if (parsed_link.hostname or "").lower() != "mycinema.top":
+                continue
+            if parsed_path != "/watch.php" or not parse_qs(parsed_link.query).get("vid"):
+                continue
+            if str(series_id) not in MYCIMA_SERIES_IDS:
+                continue
+            source_num = extract_episode_number(raw_text, full_url)
+            if source_num is None:
+                continue
+        elif not (
             "/watch/" in parsed_path
             or "/episode/" in parsed_path
             or "episode" in parsed_path
@@ -407,7 +424,9 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             or "الحلقة" in decoded_path
         ):
             continue
-        if is_kirmizi_flat:
+        if is_mycima_flat:
+            pass  # تم استخراج رقم الحلقة من نص الرابط أعلاه.
+        elif is_kirmizi_flat:
             source_num = extract_kirmizi_episode_number(full_url, kirmizi_slug)
         elif is_qask_flat:
             # /video-cirak-e01/ للموسم الأول و /video-cirak-s02-e01/ للثاني.
