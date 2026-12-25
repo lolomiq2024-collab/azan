@@ -1,0 +1,75 @@
+name: Isolated episode Worker extraction check
+
+on:
+  push:
+    branches:
+      - episode-sync-isolated-trial
+
+permissions:
+  contents: read
+
+jobs:
+  worker-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: episode-sync-isolated-trial
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Extract the three episode pages through Cloudflare Worker
+        run: |
+          python - <<'PY'
+          import json
+          import urllib.parse
+          import urllib.request
+
+          base = "https://azan-extractor-preview.salati-little.workers.dev/extract"
+          episodes = [
+              ("البئر المظلم", 2, "https://kirmizi.cam/episode/karakuyu-2/"),
+              ("صيف جاف", 4, "https://kirmizi.cam/episode/susuz-yaz-4/"),
+              ("اشرف تيك", 2, "https://kirmizi.cam/episode/esref-tek-2/"),
+          ]
+          failed = False
+          for title, number, page in episodes:
+              url = base + "?" + urllib.parse.urlencode({"url": page, "refresh": "1"})
+              req = urllib.request.Request(url, headers={"Accept": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=50) as response:
+                      data = json.loads(response.read().decode("utf-8"))
+                  videos = data.get("videos") or []
+                  direct = data.get("direct_url") or data.get("url")
+                  if direct:
+                      videos = [{"url": direct, "format": data.get("format", "")}] + videos
+                  unique = {}
+                  for video in videos:
+                      stream = video.get("url") or video.get("direct_url")
+                      if stream:
+                          unique[stream] = video
+                  videos = list(unique.values())
+                  ok = bool(data.get("ok")) and bool(videos)
+                  failed = failed or not ok
+                  print(json.dumps({
+                      "series": title,
+                      "episode": number,
+                      "ok": ok,
+                      "extractor": data.get("extractor"),
+                      "format": data.get("format") or (videos[0].get("format") if videos else None),
+                      "candidate_count": len(videos),
+                      "page_url": data.get("page_url"),
+                      "error": data.get("error") or data.get("note"),
+                  }, ensure_ascii=False))
+              except Exception as exc:
+                  failed = True
+                  print(json.dumps({
+                      "series": title,
+                      "episode": number,
+                      "ok": False,
+                      "error": str(exc)[:300],
+                  }, ensure_ascii=False))
+          if failed:
+              raise SystemExit("At least one episode failed Worker extraction")
+          PY
