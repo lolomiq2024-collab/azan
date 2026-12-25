@@ -535,7 +535,7 @@ async function extractQeseh(pageUrl, map, env) {
     postB64 = new URL(pageUrl).searchParams.get("post") || "";
   } catch { /* ignore invalid URL */ }
   if (!postB64 && res.status === 200 && res.html) {
-    const m = cleanText(res.html).match(/https?:\\/\\/qesen\\.net\\/watch\\?post=([A-Za-z0-9+/=_-]+)/);
+    const m = cleanText(res.html).match(/https?:\/\/qesen\.net\/watch\?post=([A-Za-z0-9+/=_-]+)/);
     if (m) postB64 = m[1];
   }
 
@@ -570,12 +570,12 @@ async function extractQeseh(pageUrl, map, env) {
       const id = String(sv.id || "").trim();
       let candidate = "";
 
-      if (name.includes("arab") && id && !/^https?:\\/\\//i.test(id)) {
+      if (name.includes("arab") && id && !/^https?:\/\//i.test(id)) {
         candidate = `https://arabhd.onl/embed-${encodeURIComponent(id)}.html`;
-      } else if ((name.includes("estream") || name === "stream") && id && !/^https?:\\/\\//i.test(id)) {
+      if (name.includes("arab") && id && !/^https?:\/\//i.test(id)) {
         // Observed Qesen estream provider embed pattern.
         candidate = `https://arabveturk.com/embed-${encodeURIComponent(id)}.html`;
-      } else if (name.includes("express") && /^https?:\\/\\//i.test(id)) {
+      } else if (name.includes("express") && /^https?:\/\//i.test(id)) {
         candidate = id;
       }
 
