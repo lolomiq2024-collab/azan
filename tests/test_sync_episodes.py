@@ -129,6 +129,42 @@ class SyncEpisodeTests(unittest.TestCase):
         )
         self.assertTrue(all("الموسم 10" in ep["title"] for ep in episodes))
 
+    def test_qask_flat_listing_separates_trainee_seasons(self):
+        html = "".join(
+            f'<a href="/video-cirak-e{n:02d}/">مسلسل المتدرب الحلقة {n} مترجم</a>'
+            for n in range(1, 11)
+        ) + "".join(
+            f'<a href="/video-cirak-s02-e{n:02d}/">مسلسل المتدرب الموسم الثاني الحلقة {n} مترجم</a>'
+            for n in range(1, 11)
+        ) + (
+            '<a href="/video-other-e11/">مسلسل آخر الحلقة 11</a>'
+            '<a href="/video-cirak-s02-e11-trailer/">إعلان الموسم الثاني الحلقة 11</a>'
+        )
+        url = "https://www.q-ask.video/series/مسلسل-المتدرب/"
+        season_one = self.scrape(url, "278272", season=1, html=html)
+        season_two = self.scrape(url, "278272", season=2, html=html)
+        self.assertEqual(
+            [ep["episode_number"] for ep in season_one],
+            list(range(1, 11)),
+        )
+        self.assertEqual(
+            [ep["episode_number"] for ep in season_two],
+            list(range(1, 11)),
+        )
+        self.assertTrue(all("/video-cirak-e" in ep["page_url"] for ep in season_one))
+        self.assertTrue(all("/video-cirak-s02-e" in ep["page_url"] for ep in season_two))
+        self.assertTrue(all("الموسم 1" in ep["title"] for ep in season_one))
+        self.assertTrue(all("الموسم 2" in ep["title"] for ep in season_two))
+
+    def test_qask_flat_listing_is_restricted_to_trainee_series_id(self):
+        html = '<a href="/video-cirak-e01/">مسلسل المتدرب الحلقة 1</a>'
+        episodes = self.scrape(
+            "https://www.q-ask.video/series/مسلسل-المتدرب/",
+            "999999",
+            html=html,
+        )
+        self.assertEqual(episodes, [])
+
     def test_akwam_flat_listing_is_limited_to_allowlisted_series(self):
         html = (
             '<a href="/episode/5105/المحامية/الحلقة-1">الحلقة 1</a>'
