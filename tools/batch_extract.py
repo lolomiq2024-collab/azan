@@ -36,12 +36,13 @@ except ImportError:
     )
 
 try:
-    from tools.http_extractor import extract_http
+    from tools.http_extractor import extract_http, HTTPRateLimitError
 except ImportError:
     try:
-        from http_extractor import extract_http
+        from http_extractor import extract_http, HTTPRateLimitError
     except ImportError:
         extract_http = None
+        HTTPRateLimitError = RuntimeError
 
 STEALTH_JS = "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});"
 
@@ -857,6 +858,7 @@ def main():
     if pending_browser_tasks and not args.no_http and extract_http is not None:
         http_ok = 0
         fallback_tasks: list[dict] = []
+        rate_limited = False
         total_http = len(pending_browser_tasks)
         print(f"بدء الاستخراج السريع عبر HTTP فقط ({total_http} صفحة)...", flush=True)
         for idx, task in enumerate(pending_browser_tasks, start=1):
@@ -870,6 +872,10 @@ def main():
             key = task["key"]
             try:
                 videos = extract_http(task["page_url"], timeout=max(args.http_timeout, 5))
+            except HTTPRateLimitError as exc:
+                rate_limited = True
+                print(f"    [!] تم إيقاف الدفعة فوراً بسبب HTTP 429: {str(exc)[:160]}", flush=True)
+                break
             except Exception as exc:
                 print(f"    [!] خطأ HTTP لـ {key}: {str(exc)[:100]}", flush=True)
                 videos = []
@@ -912,7 +918,7 @@ def main():
             f"نتيجة HTTP فقط: نجح={http_ok} | يحتاج متصفح احتياطي={len(fallback_tasks)}",
             flush=True,
         )
-        pending_browser_tasks = fallback_tasks
+        pending_browser_tasks = [] if rate_limited else fallback_tasks
 
     # المرحلة الثانية (اختيارية/احتياطية): تشغيل Chromium فقط للعناصر التي فشل HTTP فيها
     if pending_browser_tasks and not args.no_browser:
