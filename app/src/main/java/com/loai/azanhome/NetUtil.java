@@ -111,7 +111,7 @@ final class NetUtil {
             @Override public void checkClientTrusted(X509Certificate[] c, String a) { }
             @Override public void checkServerTrusted(X509Certificate[] c, String a) { }
             @Override public X509Certificate[] getAcceptedIssuers() { return new X509Certificate[0]; }
-        } : Tls.manager(null);
+        } : Tls.manager((java.security.KeyStore) null);
         SSLContext ctx = provider == null
                 ? SSLContext.getInstance("TLS") : SSLContext.getInstance("TLS", provider);
         ctx.init(null, new TrustManager[]{tm}, new SecureRandom());
