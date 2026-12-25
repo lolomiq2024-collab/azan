@@ -15,7 +15,7 @@ BACKUP_FILE = Path("channels/series_list.backup.json")
 
 # اجعلها True في أول تشغيل لمعاينة الحلقات في السجل دون تعديل الملف
 # ثم اجعلها False لتفعيل الكتابة الفعلية في channels/series_list.json
-DRY_RUN = False
+DRY_RUN = os.environ.get("EPISODE_SYNC_DRY_RUN", "false").strip().lower() in ("1", "true", "yes", "on")
 
 # أسماء slug التي تستعملها صفحات حلقات qeseh.net وتختلف عن slug صفحة المسلسل.
 QESSEH_EPISODE_SLUGS = {
