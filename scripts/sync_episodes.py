@@ -27,6 +27,9 @@ QESSEH_EPISODE_SLUGS = {
 # صفحة q-ask الخاصة بالمتدرب تعرض روابط موسمية مسطحة ذات نمط slug موثق.
 QASK_SERIES_IDS = {"278272": "cirak"}
 
+# عناصر خارج نطاق المزامنة المتفق عليه: الأنمي وعمر بن الخطاب (مكتمل).
+SKIP_SYNC_SERIES_IDS = {"30983", "42573", "60572", "46260", "65930", "202897"}
+
 # صفحات محددة لا تحتوي على أقسام مواسم، لكن صفحتها مخصصة لمسلسل واحد.
 FLAT_AKWAM_SERIES = {"299984"}
 KIRMIZI_HOST_SUFFIXES = ("kirmizi.cam", "kirmizi.cyou")
@@ -271,6 +274,14 @@ def resolve_video_url(watch_url: str) -> str | None:
     return sorted(candidates, key=video_rank)[0]
 
 
+def should_sync_series(item: dict) -> bool:
+    """يحصر المزامنة في المسلسلات الداخلة بالنطاق ويستثني الأنمي وعمر."""
+    return (
+        item.get("type") == "tv"
+        and str(item.get("tmdb", "")) not in SKIP_SYNC_SERIES_IDS
+    )
+
+
 def ordered_seasons(seasons: list[dict]) -> list[dict]:
     """يرتب المواسم رقمياً حتى يكون آخر موسم هو الأعلى رقماً لا آخر عنصر مدرج."""
     return sorted(seasons, key=lambda season: int(season.get("season_number", 1)))
@@ -444,7 +455,7 @@ def main() -> None:
     new_task_keys: list[str] = []
     write_new_episode_keys([])
     for item in series_list:
-        if item.get("type") != "tv":
+        if not should_sync_series(item):
             continue
         series_url = item.get("series_page_url")
         series_title = item.get("title", "مسلسل")
