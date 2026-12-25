@@ -1,4 +1,5 @@
-name: Alooo TV trainee episode pages audit
+name: Q-Ask trainee episode pages audit
+# Read-only source inspection; no catalog writes.
 
 on:
   workflow_dispatch:
@@ -6,7 +7,7 @@ on:
     branches:
       - episode-sync-isolated-trial
     paths:
-      - .github/workflows/alooytv-trainee-episode-pages-audit.yml
+      - .github/workflows/q-ask-trainee-episode-pages-audit.yml
 
 permissions:
   contents: read
@@ -28,11 +29,11 @@ jobs:
         run: |
           python - <<'PY'
           import json, re, time
-          from urllib.parse import urljoin
+          from urllib.parse import urljoin, unquote
           import requests
           from bs4 import BeautifulSoup
 
-          series_url = "https://alooooytv.skin/series/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d8%af%d8%b1%d8%a8/"
+          series_url = "https://www.q-ask.video/series/%D9%85%D8%B3%D9%84%D8%B3%D9%84-%D8%A7%D9%84%D9%85%D8%AA%D8%AF%D8%B1%D8%A8/"
           headers = {"User-Agent": "Mozilla/5.0 (compatible; AzanReadOnlyAudit/1.0)"}
           session = requests.Session()
           session.headers.update(headers)
@@ -43,14 +44,17 @@ jobs:
           pages = {}
           for a in soup.find_all("a", href=True):
               href = urljoin(root.url, a["href"].strip())
-              if "/episode/" not in href or "المتدرب" not in href:
+              decoded = unquote(href)
+              if "q-ask.video/video-cirak-" not in decoded:
                   continue
-              m = re.search(r"الموسم[-\s]*(\d+).*?الحلقة[-\s]*(\d+)", href, re.I)
-              if not m:
-                  m = re.search(r"season[-\s]*(\d+).*?episode[-\s]*(\d+)", href, re.I)
-              if not m:
-                  continue
-              season, episode = map(int, m.groups())
+              m = re.search(r"/video-cirak-s(\d+)-e(\d+)/?$", decoded, re.I)
+              if m:
+                  season, episode = map(int, m.groups())
+              else:
+                  m = re.search(r"/video-cirak-e(\d+)/?$", decoded, re.I)
+                  if not m:
+                      continue
+                  season, episode = 1, int(m.group(1))
               pages[href] = {"listed_season": season, "listed_episode": episode,
                              "list_label": " ".join(a.get_text(" ", strip=True).split()),
                              "source_episode_id": a.get("data-episode-id")}
