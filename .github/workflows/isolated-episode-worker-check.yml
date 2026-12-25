@@ -30,8 +30,13 @@ jobs:
           import urllib.error
 
           base = "https://azan-extractor-preview.salati-little.workers.dev/extract"
+          headers = {
+              "Accept": "application/json",
+              "User-Agent": "AzanEpisodeSyncWorkerCheck/1.0 (+https://github.com/lolomiq2024-collab/azan)",
+          }
           try:
-              with urllib.request.urlopen(base.replace("/extract", "/health"), timeout=15) as response:
+              health_req = urllib.request.Request(base.replace("/extract", "/health"), headers=headers)
+              with urllib.request.urlopen(health_req, timeout=15) as response:
                   print("WORKER_HEALTH", response.status, response.read(1000).decode("utf-8", errors="replace"))
           except urllib.error.HTTPError as exc:
               print("WORKER_HEALTH_ERROR", exc.code, exc.read(1000).decode("utf-8", errors="replace"))
@@ -45,7 +50,7 @@ jobs:
           failed = False
           for title, number, page in episodes:
               url = base + "?" + urllib.parse.urlencode({"url": page, "refresh": "1"})
-              req = urllib.request.Request(url, headers={"Accept": "application/json"})
+              req = urllib.request.Request(url, headers=headers)
               try:
                   with urllib.request.urlopen(req, timeout=50) as response:
                       data = json.loads(response.read().decode("utf-8"))
