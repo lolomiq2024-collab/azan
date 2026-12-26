@@ -507,7 +507,7 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
         elif is_laroza_episode_index:
             # نص الرابط في الفهرس يأتي بصيغة «1 حلقة» أو «الحلقة 1».
             match = re.fullmatch(
-                r"(?:(?:الحلقة|حلقة)\\s*(\\d+)|(\\d+)\\s*حلقة)",
+                r"(?:(?:الحلقة|حلقة)\s*(\d+)|(\d+)\s*حلقة)",
                 normalize_digits(raw_text),
             )
             if not match:
