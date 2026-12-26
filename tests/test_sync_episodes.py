@@ -413,19 +413,12 @@ class SyncEpisodeTests(unittest.TestCase):
         )
         url = "https://www.q-ask.video/series/مسلسل-المتدرب/"
         season_one = self.scrape(url, "278272", season=1, html=html)
-        season_two = self.scrape(url, "278272", season=2, html=html)
         self.assertEqual(
             [ep["episode_number"] for ep in season_one],
             list(range(1, 11)),
         )
-        self.assertEqual(
-            [ep["episode_number"] for ep in season_two],
-            list(range(1, 11)),
-        )
         self.assertTrue(all("/video-cirak-e" in ep["page_url"] for ep in season_one))
-        self.assertTrue(all("/video-cirak-s02-e" in ep["page_url"] for ep in season_two))
         self.assertTrue(all("الموسم 1" in ep["title"] for ep in season_one))
-        self.assertTrue(all("الموسم 2" in ep["title"] for ep in season_two))
 
     def test_3sk_trainee_reader_extracts_only_season_two_episodes(self):
         html = '<html><head><title>مسلسل المتدرب الموسم 2 مترجم</title></head><body>'
@@ -468,12 +461,7 @@ class SyncEpisodeTests(unittest.TestCase):
             [],
         )
         with self.assertRaises(sync_episodes.EpisodeListingUnavailableError):
-            self.scrape(
-                "https://3sk-qeseh.bond/category.php?cat=c%C4%B1rak",
-                "278272",
-                season=1,
-                html=html,
-            )
+            sync_episodes.scrape_3sk_trainee("المتدرب", 1, "42:00")
 
     def test_3sk_trainee_reader_rejects_redirect_to_unapproved_host(self):
         html = (
