@@ -351,6 +351,43 @@ class SyncEpisodeTests(unittest.TestCase):
         )
         self.assertEqual([ep["episode_number"] for ep in episodes], [65])
 
+    def test_ahla_naseeb_laroza_episode_index_extracts_all_65_links(self):
+        html = "".join(
+            f'<a href="/video.php?vid=ep{number:03d}">{number} حلقة</a>'
+            for number in range(1, 66)
+        )
+        episodes = self.scrape(
+            "https://laroza-tv.monster/video.php?vid=61e04fbe5",
+            "336153",
+            season=1,
+            html=html,
+        )
+        self.assertEqual(
+            [episode["episode_number"] for episode in episodes],
+            list(range(1, 66)),
+        )
+        self.assertEqual(
+            episodes[0]["page_url"],
+            "https://laroza-tv.monster/video.php?vid=ep001",
+        )
+        self.assertEqual(
+            episodes[-1]["page_url"],
+            "https://laroza-tv.monster/video.php?vid=ep065",
+        )
+
+    def test_ahla_naseeb_laroza_episode_index_rejects_incomplete_list(self):
+        html = "".join(
+            f'<a href="/video.php?vid=ep{number:03d}">{number} حلقة</a>'
+            for number in range(1, 65)
+        )
+        with self.assertRaises(sync_episodes.EpisodeListingUnavailableError):
+            self.scrape(
+                "https://laroza-tv.monster/video.php?vid=61e04fbe5",
+                "336153",
+                season=1,
+                html=html,
+            )
+
     def test_kirmizi_summer_dry_episode_slug_is_exact(self):
         html = (
             '<a href="/episode/susuz-yaz-4/">الحلقة 4</a>'
