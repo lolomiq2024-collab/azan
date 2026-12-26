@@ -82,43 +82,71 @@ jobs:
               diagnostics.append((page_no, len(response.text), soup.title.get_text(" ", strip=True) if soup.title else ""))
 
               # Follow only pagination links for this exact search term and host.
-              for a in soup.select("a[href]"):
-                  target = urljoin(response.url, a.get("href", ""))
-                  tp = urlparse(target)
-                  tq = parse_qs(tp.query)
-                  if (tp.hostname == "laroza-tv.monster" and tp.path == "/search.php"
-                      and norm(tq.get("keywords", [""])[0]) == norm(KEYWORD)):
-                      n = tq.get("page", [""])[0]
-                      if n.isdigit() and int(n) > 0 and int(n) <= 30:
-                          nxt = BASE + "?" + urlencode({"keywords": KEYWORD, "page": int(n)})
-                          if nxt not in seen_pages and nxt not in pending:
-                              pending.append(nxt)
+              def normalize_title(s):
+              s = norm(s)
+              s = re.sub(r"[أإآٱ]", "ا", s)
+              return re.sub(r"ـ", "", s)
 
-              for a in soup.select('a[href*="video.php?vid="], a[href*="video.php&vid="]'):
-                  target = urljoin(response.url, a.get("href", ""))
-                  tp = urlparse(target)
-                  vids = parse_qs(tp.query).get("vid", [])
-                  if tp.hostname != "laroza-tv.monster" or tp.path != "/video.php" or len(vids) != 1:
-                      continue
-                  # Use the result card text, not unrelated page-wide text.
-                  card = a.find_parent(["article", "li"])
-                  if card is None:
-                      for parent in a.parents:
-                          if getattr(parent, "name", None) == "div":
-                              txt = norm(parent.get_text(" ", strip=True))
-                              if "احلى نصيب" in txt or "أحلى نصيب" in txt:
-                                  card = parent
-                                  break
-                  text = norm((card or a).get_text(" ", strip=True))
-                  if "احلى نصيب" not in text and "أحلى نصيب" not in text:
-                      continue
-                  match = re.search(r"(?:الحلقة|الحلقه)\\s*[-_:]?\\s*(\\d+)", text)
+          def episode_number(text, href, node):
+              candidates = [text, unquote(href)]
+              for attr in ("data-episode", "data-episode-number", "data-number"):
+                  value = node.get(attr)
+                  if value:
+                      candidates.append(str(value))
+              for value in candidates:
+                  value = norm(value)
+                  match = re.search(r"(?:الحلقة|الحلقه)\s*[-_:：]?\s*(\d+)", value)
                   if not match:
-                      match = re.search(r"(?:episode|ep)\\s*[-_:]?\\s*(\\d+)", text)
-                  if not match:
+                      match = re.search(r"(?:episode|ep)\s*[-_:：]?\s*(\d+)", value)
+                  if match:
+                      number = int(match.group(1))
+                      if number > 0:
+                          return number
+              return None
+
+          # Search results may link to video.php, play.php, or watch.php.
+          # Do not assume a particular card tag/class: inspect each vid link
+          # and its nearby ancestors, selecting the smallest matching result block.
+          seen_vids = set()
+          for a in soup.select("a[href]"):
+              href = a.get("href", "").strip()
+              if not href or href.startswith(("javascript:", "#")):
+                  continue
+              target = urljoin(response.url, href)
+              tp = urlparse(target)
+              tq = parse_qs(tp.query)
+              vids = tq.get("vid", [])
+              if (tp.hostname or "").lower() != "laroza-tv.monster" or len(vids) != 1:
+                  continue
+              if tp.path.lower() not in ("/video.php", "/play.php", "/watch.php"):
+                  continue
+              if not re.fullmatch(r"[A-Za-z0-9_-]{5,64}", vids[0]):
+                  continue
+              if target in seen_vids:
+                  continue
+              seen_vids.add(target)
+
+              nodes = [a]
+              parent = a.parent
+              depth = 0
+              while parent is not None and getattr(parent, "name", None) not in ("body", "html") and depth < 7:
+                  nodes.append(parent)
+                  parent = parent.parent
+                  depth += 1
+
+              for node in nodes:
+                  block_text = " ".join(node.get_text(" ", strip=True).split())
+                  title = normalize_title(block_text)
+                  if "احلى نصيب" not in title and not ("احلى" in title and "نصيب" in title):
                       continue
-                  number = int(match.group(1))
+                  number = episode_number(block_text, href, node)
+                  if number is None:
+                      continue
+                  if any(marker in normalize_title(block_text) for marker in ("اعلان", "trailer", "promo", "fragman")):
+                      continue
                   episodes.setdefault(number, target)
+                  break
+
 
           nums = sorted(episodes)
           print("\\n===== SEARCH EXTRACTION REPORT =====")
