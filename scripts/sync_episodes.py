@@ -38,8 +38,8 @@ ALLOWED_SYNC_SERIES_IDS = {
 
 # صفحات محددة لا تحتوي على أقسام مواسم، لكن صفحتها مخصصة لمسلسل واحد.
 FLAT_AKWAM_SERIES = {"299984"}
-# صفحة لاروزا المسطحة الموثقة لأحلى نصيب؛ لا نعمم الدعم على مواقع أخرى.
-LAROZA_FLAT_SERIES = {"336153"}
+# صفحات لاروزا المسطحة الموثقة: أحلى نصيب وبيت بابا؛ بقية المسلسلات لا تتأثر.
+LAROZA_FLAT_SERIES = {"336153", "309165"}
 LAROZA_HOST_SUFFIXES = ("laroza0.lat", "laroza-tv.bond")
 KIRMIZI_HOST_SUFFIXES = ("kirmizi.cam", "kirmizi.cyou")
 PROMO_MARKERS = ("إعلان", "اعلان", "fragman", "trailer", "promo")
