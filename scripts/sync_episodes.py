@@ -702,7 +702,7 @@ def main() -> None:
         episode_offset = previous_season_global_max(seasons_in_order)
         try:
             # لو للموسم الأخير رابط صفحة خاص به (season_page_url) نستخدمه بدل رابط المسلسل
-            scrape_url = target_season.get("season_page_url") or series_url
+            scrape_url = (series_url if series_id == "336153" else (target_season.get("season_page_url") or series_url))
             scraped = scrape_episodes(
                 scrape_url, series_title, season_num, default_duration,
                 series_id=series_id, episode_offset=episode_offset,
