@@ -40,6 +40,10 @@ ALLOWED_SYNC_SERIES_IDS = {
 FLAT_AKWAM_SERIES = {"299984"}
 # صفحة لاروزا المسطحة الموثقة لأحلى نصيب؛ لا نعمم الدعم على مواقع أخرى.
 LAROZA_FLAT_SERIES = {"336153"}
+# صفحة حلقة لاروزا التي تعرض فهرس الحلقات كاملاً؛ مقيّدة بهذا المسلسل ومعرّف الصفحة.
+LAROZA_EPISODE_INDEX_URLS = {
+    "336153": "https://laroza-tv.monster/video.php?vid=61e04fbe5",
+}
 LAROZA_HOST_SUFFIXES = ("laroza0.lat", "laroza-tv.bond")
 KIRMIZI_HOST_SUFFIXES = ("kirmizi.cam", "kirmizi.cyou")
 PROMO_MARKERS = ("إعلان", "اعلان", "fragman", "trailer", "promo")
@@ -368,6 +372,13 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
         host == suffix or host.endswith("." + suffix)
         for suffix in LAROZA_HOST_SUFFIXES
     ) and str(series_id) in LAROZA_FLAT_SERIES
+    index_vids = parse_qs(urlparse(page_url).query).get("vid", [])
+    is_laroza_episode_index = (
+        str(series_id) == "336153"
+        and host == "laroza-tv.monster"
+        and urlparse(page_url).path.lower() == "/video.php"
+        and index_vids == ["61e04fbe5"]
+    )
     kirmizi_slug = ""
     if is_kirmizi_flat:
         parts = [part for part in urlparse(page_url).path.split("/") if part]
@@ -390,6 +401,9 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             allowed_slugs = ()
         elif is_laroza_flat:
             # صفحة أحلى نصيب تعرض بطاقات ls-card مسطحة؛ نتحقق من رقم الموسم داخل كل بطاقة.
+            pass
+        elif is_laroza_episode_index:
+            # صفحة حلقة محددة تعرض فهرس الموسم كاملاً بروابط «رقم حلقة».
             pass
         elif is_mycima_flat:
             if str(series_id) not in MYCIMA_SERIES_IDS:
@@ -418,6 +432,16 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
         raw_text = " ".join(link.get_text(" ", strip=True).split())
         decoded_path = unquote(parsed_path).lower()
         laroza_card = None
+        if is_laroza_episode_index:
+            parsed_link = urlparse(full_url)
+            link_vids = parse_qs(parsed_link.query).get("vid", [])
+            if (
+                (parsed_link.hostname or "").lower() != "laroza-tv.monster"
+                or parsed_path != "/video.php"
+                or len(link_vids) != 1
+                or not re.fullmatch(r"[A-Za-z0-9_-]{5,32}", link_vids[0])
+            ):
+                continue
         if is_laroza_flat:
             laroza_card = link.find_parent("article", class_="ls-card")
             if not laroza_card or not laroza_card.get("data-episode", "").isdigit():
@@ -454,6 +478,7 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
                 continue
         elif not (
             is_laroza_flat
+            or is_laroza_episode_index
             or "/watch/" in parsed_path
             or "/episode/" in parsed_path
             or "episode" in parsed_path
@@ -479,6 +504,15 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             if source_season != int(season_num):
                 continue
             source_num = int(match.group(2))
+        elif is_laroza_episode_index:
+            # نص الرابط في الفهرس يأتي بصيغة «1 حلقة» أو «الحلقة 1».
+            match = re.fullmatch(
+                r"(?:(?:الحلقة|حلقة)\\s*(\\d+)|(\\d+)\\s*حلقة)",
+                normalize_digits(raw_text),
+            )
+            if not match:
+                continue
+            source_num = int(match.group(1) or match.group(2))
         elif is_laroza_flat:
             # في بطاقات لاروزا، data-episode هو المصدر الموثوق للرقم؛
             # رابط video.php?vid لا يحمل رقم الحلقة بالضرورة.
@@ -504,6 +538,17 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             "duration": default_duration,
             "page_url": full_url,
         }
+    if is_laroza_episode_index:
+        required_numbers = set(range(1, 66))
+        missing_numbers = sorted(required_numbers - set(found))
+        if missing_numbers:
+            raise EpisodeListingUnavailableError(
+                f"فهرس أحلى نصيب غير مكتمل؛ الحلقات الناقصة: {missing_numbers}"
+            )
+        print(
+            f"     [فهرس لاروزا] أحلى نصيب، الموسم {season_num}: "
+            f"{len(found)} رابط حلقة، وتم التحقق من الحلقات 1–65."
+        )
     if is_laroza_flat:
         card_count = len(soup.select("article.ls-card"))
         if card_count == 0:
@@ -554,7 +599,11 @@ def main() -> None:
         episode_offset = previous_season_global_max(seasons_in_order)
         try:
             # لو للموسم الأخير رابط صفحة خاص به (season_page_url) نستخدمه بدل رابط المسلسل
-            scrape_url = target_season.get("season_page_url") or series_url
+            scrape_url = (
+                target_season.get("season_page_url")
+                or LAROZA_EPISODE_INDEX_URLS.get(series_id)
+                or series_url
+            )
             scraped = scrape_episodes(
                 scrape_url, series_title, season_num, default_duration,
                 series_id=series_id, episode_offset=episode_offset,
