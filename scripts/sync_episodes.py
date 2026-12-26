@@ -489,9 +489,8 @@ def scrape_3sk_trainee(series_title, season_num, default_duration):
         )
     soup = BeautifulSoup(response.text, "html.parser")
     page_title = soup.title.get_text(" ", strip=True) if soup.title else ""
-    page_heading = soup.find(["h1", "h2"])
-    heading_text = page_heading.get_text(" ", strip=True) if page_heading else ""
-    identity_text = f"{page_title} {heading_text}"
+    page_text = soup.get_text(" ", strip=True)
+    identity_text = f"{page_title} {page_text[:5000]}"
     if "المتدرب" not in identity_text or not re.search(r"الموسم\s*2", identity_text):
         raise EpisodeListingUnavailableError(
             "عنوان فهرس 3sk لا يثبت أنه خاص بالمتدرب الموسم الثاني."
