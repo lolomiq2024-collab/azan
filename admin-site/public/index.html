@@ -38,7 +38,7 @@ input,textarea,select{width:100%;background:#0b1422;border:1px solid #30445f;col
 <div id="seriesOptions" class="field wide hidden">
 <label>سياسة مزامنة الحلقات</label>
 <label class="choice"><input type="checkbox" name="syncEpisodes" checked><span><b>إضافة / مزامنة الحلقات الجديدة</b><span>فعّلها للمسلسل المستمر، وأزل العلامة للمسلسل المكتمل.</span></span></label>
-<div class="field"><label>بيانات المواسم والحلقات (JSON اختياري)</label><textarea name="seasonsJson" dir="ltr" placeholder='[{"season_number":1,"episodes":[{"episode_number":1,"title":"اسم الحلقة","duration":"45:00","page_url":"https://..."}]}]'></textarea><div class="hint">اتركه فارغاً لإنشاء موسم أول بلا حلقات. يجب أن تكون صيغة JSON صحيحة.</div></div>
+<div class="field"><label>بيانات المواسم والحلقات (JSON اختياري)</label><textarea name="seasonsJson" dir="ltr" placeholder='[{"season_number":1,"episodes":[{"episode_number":1,"title":"اسم الحلقة","duration":"45:00","page_url":"https://..."}]}]'></textarea><div class="hint">اتركه فارغاً لإنشاء موسم أول بلا حلقات. يجب أن تكون صيغة JSON صحيحة.</div><div class="hint">تنبيه: المزامنة التلقائية مفعّلة فقط للمسلسلات التي يدعمها مستخرج الحلقات حالياً؛ ستمنع الخدمة حفظ اختيار المزامنة لمسلسل غير مدعوم.</div></div>
 </div>
 </div>
 <div class="note">ستُحفظ البيانات في ملفات المحتوى الأصلية على فرع cloudflare-preview فقط. لن تُعدّل اللوحة ملفات التطبيق أو روابط التشغيل.</div>
