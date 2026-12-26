@@ -113,6 +113,7 @@ class SyncEpisodeTests(unittest.TestCase):
         self.assertEqual(episodes[-1]["title"], "مسلسل اختبار - الموسم 2 - الحلقة 10")
 
     def test_eishq_world_virtual_extracts_only_its_numbered_episodes(self):
+        # Only the exact eishq series slug may enter this episode list.
         html = '<title>مسلسل عالم افتراضي الحلقة 1 الاولى</title>' + "".join(
             f'<a href="/video/alam-eftrady-ep-{n:02d}/">الحلقة {n}</a>'
             for n in range(1, 11)
