@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>إدارة محتوى أذان</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#26364d;--muted:#9fb0c5;--text:#f3f6fb;--accent:#69a7ff;--ok:#47c58a;--bad:#ff7373}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101b2c);color:var(--text);font:16px system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:920px;margin:auto;padding:22px 15px 50px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+h1{font-size:25px;margin:0}h2{font-size:19px;margin:0 0 16px}.sub,.hint{color:var(--muted);font-size:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px;margin:14px 0;box-shadow:0 12px 35px #0002}
+.tabs{display:flex;gap:9px;margin:16px 0}.tab,button{border:1px solid var(--line);background:#1a2940;color:var(--text);border-radius:11px;padding:11px 15px;font:inherit;cursor:pointer}.tab.active,button.primary{background:#245a9c;border-color:#3978bf}.tab{flex:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px}.wide{grid-column:1/-1}label{font-size:14px;color:#dce7f5}
+input,textarea,select{width:100%;background:#0b1422;border:1px solid #30445f;color:var(--text);border-radius:9px;padding:11px;font:inherit;min-width:0}textarea{min-height:105px;resize:vertical}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}.status{padding:11px 13px;border-radius:10px;background:#17263a;color:var(--muted);margin-top:12px;white-space:pre-wrap}.status.ok{color:var(--ok)}.status.err{color:var(--bad)}
+.hidden{display:none!important}.choice{display:flex;align-items:flex-start;gap:10px;background:#0d1929;border:1px solid var(--line);padding:13px;border-radius:11px}.choice input{width:auto;margin-top:4px}.choice b{display:block}.choice span{color:var(--muted);font-size:13px}
+#logout{font-size:13px;padding:8px 12px}.note{border-right:3px solid var(--accent);padding:9px 12px;background:#17263a;border-radius:7px;color:#c6d9f1;font-size:13px;margin-top:14px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.head{align-items:flex-start}h1{font-size:21px}}
+</style></head>
+<body><main>
+<header class="head"><div><h1>لوحة إدارة محتوى أذان</h1><div class="sub">إضافة الأفلام والمسلسلات إلى بيانات التطبيق</div></div><button id="logout" class="hidden">تسجيل الخروج</button></header>
+<section id="login" class="panel"><h2>تسجيل الدخول</h2><div class="field"><label for="password">كلمة مرور لوحة الإدارة</label><input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"></div><div class="actions"><button class="primary" id="loginBtn">دخول</button></div><div id="loginStatus" class="status">تحتاج كلمة المرور التي سيُعدّها مالك الخدمة في Cloudflare.</div></section>
+<section id="app" class="hidden">
+<div class="tabs"><button class="tab active" data-kind="movie">إضافة فيلم</button><button class="tab" data-kind="tv">إضافة مسلسل</button></div>
+<form id="contentForm" class="panel">
+<h2 id="formTitle">بيانات الفيلم</h2>
+<div class="grid">
+<div class="field"><label>اسم العرض</label><input name="title" required placeholder="اسم الفيلم أو المسلسل"></div>
+<div class="field"><label>رقم TMDB</label><input name="tmdb" type="number" min="1" required placeholder="مثال: 153518"></div>
+<div class="field"><label>رابط صفحة المصدر</label><input name="url" type="url" required placeholder="https://..."></div>
+<div class="field"><label>رابط البوستر</label><input name="poster" type="url" required placeholder="https://image.tmdb.org/..."></div>
+<div class="field"><label>القسم</label><select name="section" required></select></div>
+<div class="field"><label>سنة الإصدار</label><input name="year" inputmode="numeric" placeholder="2026"></div>
+<div class="field"><label>التصنيفات</label><input name="genres" placeholder="مغامرة، عائلي"></div>
+<div class="field"><label>التقييم</label><input name="rating" placeholder="8.2"></div>
+<div class="field"><label>مدة الفيلم بالدقائق</label><input name="runtime" type="number" min="0" value="0"></div>
+<div class="field"><label>عدد المواسم (للمسلسل)</label><input name="seasonCount" type="number" min="0" value="1"></div>
+<div class="field wide"><label>الوصف</label><textarea name="overview" placeholder="نبذة عن العمل"></textarea></div>
+<div id="seriesOptions" class="field wide hidden">
+<label>سياسة مزامنة الحلقات</label>
+<label class="choice"><input type="checkbox" name="syncEpisodes" checked><span><b>إضافة / مزامنة الحلقات الجديدة</b><span>فعّلها للمسلسل المستمر، وأزل العلامة للمسلسل المكتمل.</span></span></label>
+<div class="field"><label>بيانات المواسم والحلقات (JSON اختياري)</label><textarea name="seasonsJson" dir="ltr" placeholder='[{"season_number":1,"episodes":[{"episode_number":1,"title":"اسم الحلقة","duration":"45:00","page_url":"https://..."}]}]'></textarea><div class="hint">اتركه فارغاً لإنشاء موسم أول بلا حلقات. يجب أن تكون صيغة JSON صحيحة.</div></div>
+</div>
+</div>
+<div class="note">ستُحفظ البيانات في ملفات المحتوى الأصلية على فرع cloudflare-preview فقط. لن تُعدّل اللوحة ملفات التطبيق أو روابط التشغيل.</div>
+<div class="actions"><button type="submit" class="primary" id="saveBtn">حفظ على GitHub</button><button type="reset">مسح الحقول</button></div>
+<div id="saveStatus" class="status">لم يتم إرسال أي تغييرات بعد.</div>
+</form>
+</section></main>
+<script>
+const $=s=>document.querySelector(s);let kind="movie",token="";
+function status(el,msg,type=""){el.textContent=msg;el.className="status "+type}
+async function api(path,opts={}){const r=await fetch("/api/"+path,{...opts,headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,...(opts.headers||{})}});let j={};try{j=await r.json()}catch{}if(!r.ok)throw Error(j.error||"فشل الاتصال بالخدمة");return j}
+async function loadSections(){const d=await api("data?type="+kind);const s=$('[name="section"]');s.innerHTML="";for(const x of d.sections.sections||[]){const o=document.createElement("option");o.value=x.id;o.textContent=x.title;s.append(o)}}
+function switchKind(k){kind=k;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.kind===k));$("#formTitle").textContent=k==="movie"?"بيانات الفيلم":"بيانات المسلسل";$("#seriesOptions").classList.toggle("hidden",k!=="tv");$('[name="url"]').previousElementSibling.textContent=k==="movie"?"رابط صفحة المشاهدة":"رابط صفحة المسلسل";$('[name="runtime"]').closest(".field").classList.toggle("hidden",k!=="movie");$('[name="seasonCount"]').closest(".field").classList.toggle("hidden",k!=="tv");loadSections().catch(e=>status($("#saveStatus"),e.message,"err"))}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchKind(b.dataset.kind)));
+$("#loginBtn").onclick=async()=>{token=$("#password").value.trim();try{await api("data?type=movie");$("#login").classList.add("hidden");$("#app").classList.remove("hidden");$("#logout").classList.remove("hidden");switchKind("movie")}catch(e){token="";status($("#loginStatus"),e.message,"err")}};
+$("#logout").onclick=()=>{token="";$("#app").classList.add("hidden");$("#login").classList.remove("hidden");$("#logout").classList.add("hidden");$("#password").value=""};
+$("#contentForm").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const tmdb=Number(f.get("tmdb"));let seasons=[];if(kind==="tv"){const raw=String(f.get("seasonsJson")||"").trim();try{seasons=raw?JSON.parse(raw):[{season_number:1,episodes:[]}]}catch{status($("#saveStatus"),"صيغة المواسم والحلقات ليست JSON صحيحة.","err");return}if(!Array.isArray(seasons)){status($("#saveStatus"),"يجب أن تكون بيانات المواسم مصفوفة JSON.","err");return}}
+const item={kind,title:String(f.get("title")).trim(),tmdb,url:String(f.get("url")).trim(),poster:String(f.get("poster")).trim(),year:String(f.get("year")||""),genres:String(f.get("genres")||""),rating:String(f.get("rating")||""),runtime:Number(f.get("runtime")||0),overview:String(f.get("overview")||""),section:String(f.get("section")),seasonCount:Number(f.get("seasonCount")||0),seasons,syncEpisodes:kind==="tv"?f.get("syncEpisodes")==="on":false};
+$("#saveBtn").disabled=true;status($("#saveStatus"),"جارٍ التحقق والحفظ...");try{const r=await api("save",{method:"POST",body:JSON.stringify(item)});status($("#saveStatus"),"تم الحفظ بنجاح.\\nCommit: "+r.commit,"ok");e.currentTarget.reset();switchKind(kind)}catch(err){status($("#saveStatus"),err.message,"err")}finally{$("#saveBtn").disabled=false}});
+</script></body></html>
