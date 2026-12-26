@@ -38,7 +38,7 @@ ALLOWED_SYNC_SERIES_IDS = {
 
 # صفحات محددة لا تحتوي على أقسام مواسم، لكن صفحتها مخصصة لمسلسل واحد.
 FLAT_AKWAM_SERIES = {"299984"}
-# صفحات لاروزا المسطحة الموثقة: أحلى نصيب وبيت بابا؛ بقية المسلسلات لا تتأثر.
+# صفحات لاروزا المسطحة الموثقة: أحلى نصيب وبيت بابا؛ بقية المسلسلات لا تتأثر.\n# فحص بيت بابا يستخدم المضيف النهائي بعد التحويل، مع حصر القارئ بمعرّف TMDB.
 LAROZA_FLAT_SERIES = {"336153", "309165"}
 LAROZA_HOST_SUFFIXES = ("laroza0.lat", "laroza-tv.bond", "laroza-tv.monster")
 KIRMIZI_HOST_SUFFIXES = ("kirmizi.cam", "kirmizi.cyou")
