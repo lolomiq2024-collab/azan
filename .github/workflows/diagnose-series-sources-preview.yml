@@ -37,6 +37,7 @@ jobs:
               ("عالم افتراضي - current index", "https://laroza1.monster/view-serie1.php?ser=hylgc3nrf"),
               ("عالم افتراضي - alternate host index", "https://laroza-tv.monster/view-serie1.php?ser=hylgc3nrf"),
               ("عالم افتراضي - known episode 7", "https://laroza1.monster/video.php?vid=YTd4Ibw9J"),
+              ("عالم افتراضي - eishq candidate episode 1", "https://z.eishq.net/video/alam-eftrady-ep-01/"),
               ("الفرنساوي - current series source", "https://mycimashow.online/watch.php?vid=183f7396b"),
               ("الفرنساوي - known episode 10", "https://mycimanews.online/watch.php?vid=1f4d39872"),
           ]
