@@ -327,7 +327,7 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
     # بعض صفحات لاروزا تعرض جميع المواسم داخل HTML واحد. إذا وجدت الصفحة
     # أقساماً موسمية صريحة، لا نقرأ إلا القسم المطابق للموسم المطلوب؛ وإلا
     # ستُفسَّر حلقات المواسم السابقة على أنها حلقات الموسم الأخير.
-    all_season_panels = soup.select("section.ls-season-panel[data-season]")
+    all_season_panels = soup.select("[data-season]")
     season_panels = [
         panel for panel in all_season_panels
         if panel.get("data-season") == str(season_num)
