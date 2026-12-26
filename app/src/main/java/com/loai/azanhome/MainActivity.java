@@ -1012,11 +1012,9 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 playPreparing = false;
                 if (web == null || extractor != null || playerOpen || adhanActive) return;
-                if (!linksRefreshed && link == null) {
-                    toast("تعذر تحديث قائمة الروابط ولا يوجد رابط محفوظ صالح؛ أعد المحاولة لاحقاً.");
-                    return;
-                }
                 if (link == null) {
+                    // إذا لم يوجد رابط صالح، لا نوقف مسار الاستخراج التلقائي:
+                    // العامل يستخرج رابطاً جديداً وينشره إلى links.json ثم يسلّمه للمشغّل.
                     startExtract(pageUrl, title, maxHeight);
                     return;
                 }
