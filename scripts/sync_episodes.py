@@ -287,9 +287,10 @@ def resolve_video_url(watch_url: str) -> str | None:
 
 
 def should_sync_series(item: dict) -> bool:
-    """يسمح فقط بالمسلسلات العربية والتركية والبرامج العربية المعتمدة صراحةً."""
+    """يسمح بالمزامنة للمسلسلات المعتمدة فقط ما لم يوقفها المستخدم صراحةً."""
     return (
         item.get("type") == "tv"
+        and item.get("sync_episodes", True) is not False
         and str(item.get("tmdb", "")) in ALLOWED_SYNC_SERIES_IDS
     )
 
