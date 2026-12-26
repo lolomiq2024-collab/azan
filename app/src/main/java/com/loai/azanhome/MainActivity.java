@@ -593,9 +593,10 @@ public class MainActivity extends Activity {
                     // يتأكد أن الملف صالح قبل حفظه
                     if (isObject) new org.json.JSONObject(txt); else new JSONArray(txt);
                     sp.edit().putString(key, txt).putInt(key + "_v", appVersion()).apply();
-                    String from = base.contains("jsdelivr") ? "jsDelivr"
-                            : base.contains("/final/") ? "GitHub"
-                            : base.contains("/main/") ? "GitHub main" : "احتياطي قديم";
+                    String from = base.contains("jsdelivr") ? "jsDelivr (cloudflare-preview)"
+                            : base.contains("/cloudflare-preview/") ? "GitHub (cloudflare-preview)"
+                            : base.contains("/final/") ? "GitHub final"
+                            : base.contains("/main/") ? "GitHub main" : "مصدر غير معروف";
                     loadSource.put(key, error == null ? from : from + " — " + error);
                     return txt;
                 }
