@@ -81,7 +81,6 @@ jobs:
               soup = BeautifulSoup(response.text, "html.parser")
               diagnostics.append((page_no, len(response.text), soup.title.get_text(" ", strip=True) if soup.title else ""))
 
-              # Follow only pagination links for this exact search term and host.
               def normalize_title(s):
               s = norm(s)
               s = re.sub(r"[أإآٱ]", "ا", s)
@@ -104,9 +103,22 @@ jobs:
                           return number
               return None
 
+          # Follow only pagination links for this exact search term and host.
+          for a in soup.select("a[href]"):
+              target = urljoin(response.url, a.get("href", ""))
+              tp = urlparse(target)
+              tq = parse_qs(tp.query)
+              if (tp.hostname == "laroza-tv.monster" and tp.path == "/search.php"
+                  and norm(tq.get("keywords", [""])[0]) == norm(KEYWORD)):
+                  n = tq.get("page", [""])[0]
+                  if n.isdigit() and int(n) > 0 and int(n) <= 30:
+                      nxt = BASE + "?" + urlencode({"keywords": KEYWORD, "page": int(n)})
+                      if nxt not in seen_pages and nxt not in pending:
+                          pending.append(nxt)
+
           # Search results may link to video.php, play.php, or watch.php.
           # Do not assume a particular card tag/class: inspect each vid link
-          # and its nearby ancestors, selecting the smallest matching result block.
+          # and nearby ancestors, selecting the smallest matching result block.
           seen_vids = set()
           for a in soup.select("a[href]"):
               href = a.get("href", "").strip()
