@@ -3,8 +3,13 @@ name: Build APK
 on:
   push:
     branches: [ cloudflare-preview ]
-    # تعديل قائمتَي «تشغيل من رابط» (VOD وseries) وحدهما لا يحتاج APK جديداً: التطبيق يجلبهما من GitHub
-    paths-ignore: [ 'channels/extract_list.json', 'channels/vod_meta.json', 'channels/series_list.json', 'channels/series_meta.json', 'scripts/**', 'tests/**', '.github/workflows/**' ]
+    # لا نبني APK لتغييرات الخادم والاستخراج والبيانات؛ البناء عند تعديل كود Android فقط.
+    paths:
+      - 'app/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle.properties'
+      - 'gradle/**'
   workflow_dispatch:
 
 jobs:
