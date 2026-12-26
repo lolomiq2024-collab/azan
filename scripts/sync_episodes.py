@@ -362,7 +362,9 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
         host == "q-ask.video" or host.endswith(".q-ask.video")
     )
     is_mycima_flat = not season_panels and host == "mycimashow.online"
-    is_laroza_flat = not season_panels and any(
+    # أحلى نصيب قد يعرض بطاقات لاروزا داخل قسم data-season؛
+    # لا نشترط غياب أقسام المواسم لتفعيل قارئ بطاقات ls-card.
+    is_laroza_flat = any(
         host == suffix or host.endswith("." + suffix)
         for suffix in LAROZA_HOST_SUFFIXES
     ) and str(series_id) in LAROZA_FLAT_SERIES
