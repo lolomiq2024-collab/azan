@@ -340,6 +340,24 @@ class SyncEpisodeTests(unittest.TestCase):
             "https://mycinema.top/watch.php?vid=id1",
         )
 
+    def test_mycima_canonical_redirect_host_extracts_fransawi_listing(self):
+        html = "".join(
+            f'<a href="https://mycinema.top/watch.php?vid=id{n}">الفرنساوي الحلقة {n}</a>'
+            for n in range(1, 12)
+        ) + (
+            '<a href="https://mycinema.top/watch.php?vid=other">مسلسل آخر الحلقة 12</a>'
+        )
+        episodes = self.scrape(
+            "https://mycimashow.online/watch.php?vid=series",
+            "311859",
+            html=html,
+            final_url="https://mycinema.top/watch.php?vid=series",
+        )
+        self.assertEqual(
+            [ep["episode_number"] for ep in episodes],
+            list(range(1, 12)),
+        )
+
     def test_mycima_listing_is_restricted_to_fransawi_series_id(self):
         html = (
             '<a href="https://mycinema.top/watch.php?vid=id1">'
