@@ -929,6 +929,9 @@ public class MainActivity extends Activity {
                     c.referer = entry.optString("referer", "").trim();
                     c.userAgent = entry.optString("user_agent", "").trim();
                     c.expiryMs = linkExpiryMs(directUrl);
+                    if (c.expiryMs <= 0) {
+                        c.expiryMs = epochToMillis(entry.optLong("expires_at", 0));
+                    }
                     c.stamp = entry.optString("updated_at", rootObj.optString("updated_at", ""));
                     return c;
                 }
@@ -939,7 +942,7 @@ public class MainActivity extends Activity {
     }
 
     /**
-     * أفضل رابط محفوظ للصفحة من links_fast.json وlinks.json.
+     * أفضل رابط محفوظ للصفحة من links_fast.json وlinks.json وextracted_links.json.
      * المنتهي يُتجاهل، فيعيد null (استخراج حي). عند وجود الاثنين يُفضَّل الأبعد انتهاءً،
      * وعند غياب وقت الانتهاء الأحدث updated_at، وعند التعادل السريع.
      */
