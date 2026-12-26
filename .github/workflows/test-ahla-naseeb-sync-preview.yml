@@ -1,0 +1,90 @@
+name: Test Ahla Naseeb scheduled sync preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [cloudflare-preview]
+    paths:
+      - '.github/workflows/test-ahla-naseeb-sync-preview.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azan-ahla-naseeb-sync-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      EPISODE_SYNC_DRY_RUN: "true"
+    steps:
+      - name: Checkout cloudflare-preview
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-preview
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install parser dependencies
+        run: python -m pip install requests beautifulsoup4
+
+      - name: Preview only Ahla Naseeb from its approved search URL
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          import sync_episodes
+
+          assert sync_episodes.DRY_RUN is True, "Preview must never write episode data."
+          data = json.loads(Path("channels/series_list.json").read_text(encoding="utf-8"))
+          item = next(x for x in data if x.get("type") == "tv" and str(x.get("tmdb")) == "336153")
+          seasons = sync_episodes.ordered_seasons(item.get("seasons", []))
+          if not seasons:
+              raise SystemExit("Ahla Naseeb has no season data.")
+          season = seasons[-1]
+          episodes = season.get("episodes", [])
+          duration = episodes[-1].get("duration", "42:00") if episodes else "42:00"
+
+          source = item.get("series_page_url", "")
+          print(f"Approved source: {source}")
+          print(f"Season checked: {season.get('season_number', 1)}")
+          scraped = sync_episodes.scrape_episodes(
+              source,
+              item.get("title", "مسلسل أحلى نصيب"),
+              season.get("season_number", 1),
+              duration,
+              series_id="336153",
+          )
+
+          existing_by_number = {int(ep["episode_number"]): ep for ep in episodes}
+          scraped_by_number = {int(ep["episode_number"]): ep for ep in scraped}
+          missing_existing = sorted(set(existing_by_number) - set(scraped_by_number))
+          new_numbers = sorted(set(scraped_by_number) - set(existing_by_number))
+          mismatched_urls = sorted(
+              n for n in set(existing_by_number) & set(scraped_by_number)
+              if existing_by_number[n].get("page_url") != scraped_by_number[n].get("page_url")
+          )
+          duplicate_numbers = len(scraped) - len(scraped_by_number)
+          print(f"Existing episodes: {len(existing_by_number)}")
+          print(f"Discovered episodes: {len(scraped)}")
+          print(f"Discovered numbers: {sorted(scraped_by_number)}")
+          print(f"New episode numbers: {new_numbers}")
+          print(f"Missing existing numbers: {missing_existing}")
+          print(f"Changed existing URLs: {mismatched_urls}")
+          print(f"Duplicate episode numbers: {duplicate_numbers}")
+          print("DRY RUN: channels/series_list.json was not modified.")
+
+          if len(scraped) < 65 or missing_existing or duplicate_numbers:
+              raise SystemExit("Preview failed: the discovered list is incomplete or duplicated.")
+          PY
