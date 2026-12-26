@@ -112,6 +112,37 @@ class SyncEpisodeTests(unittest.TestCase):
         self.assertEqual(episodes[-1]["page_url"], "https://qeseh.net/clarus/yeralti-episode-26/")
         self.assertEqual(episodes[-1]["title"], "مسلسل اختبار - الموسم 2 - الحلقة 10")
 
+    def test_eishq_world_virtual_extracts_only_its_numbered_episodes(self):
+        html = '<title>مسلسل عالم افتراضي الحلقة 1 الاولى</title>' + "".join(
+            f'<a href="/video/alam-eftrady-ep-{n:02d}/">الحلقة {n}</a>'
+            for n in range(1, 11)
+        ) + '<a href="/video/other-series-ep-11/">الحلقة 11</a>'
+        episodes = self.scrape(
+            "https://laroza1.monster/view-serie1.php?ser=hylgc3nrf",
+            "344149",
+            html=html,
+            final_url="https://z.eishq.net/video/alam-eftrady-ep-01/",
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], list(range(1, 11)))
+        self.assertEqual(
+            episodes[-1]["page_url"],
+            "https://z.eishq.net/video/alam-eftrady-ep-10/",
+        )
+
+    def test_eishq_world_virtual_rejects_unrelated_links(self):
+        html = (
+            '<title>مسلسل عالم افتراضي الحلقة 1 الاولى</title>'
+            '<a href="/video/other-series-ep-01/">الحلقة 1</a>'
+            '<a href="/video/alam-eftrady-ep-02/">الحلقة 2</a>'
+        )
+        with self.assertRaises(sync_episodes.EpisodeListingUnavailableError):
+            self.scrape(
+                "https://laroza1.monster/view-serie1.php?ser=hylgc3nrf",
+                "344149",
+                html=html,
+                final_url="https://z.eishq.net/video/alam-eftrady-ep-01/",
+            )
+
     def test_qeseh_slug_aliases_are_supported_and_promo_is_filtered(self):
         html = (
             '<a href="/clarus/tasak-bu-deniz-episode-41/">الحلقة 41</a>'
