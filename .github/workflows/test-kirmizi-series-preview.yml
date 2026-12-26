@@ -1,0 +1,94 @@
+name: Kirmizi series read-only preview
+
+on:
+  push:
+    branches: [cloudflare-preview]
+    paths:
+      - '.github/workflows/test-kirmizi-series-preview.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kirmizi-series-readonly-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      EPISODE_SYNC_DRY_RUN: "true"
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-preview
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install parser dependencies
+        run: python -m pip install requests beautifulsoup4
+
+      - name: Read only the three approved Kirmizi series pages
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          import sync_episodes
+
+          assert sync_episodes.DRY_RUN is True, "Read-only preview required."
+          data = json.loads(Path("channels/series_list.json").read_text(encoding="utf-8"))
+          targets = {
+              "340693": "البئر المظلم",
+              "340591": "صيف جاف",
+              "337372": "اشرف تيك",
+          }
+          by_id = {
+              str(item.get("tmdb")): item
+              for item in data
+              if item.get("type") == "tv" and str(item.get("tmdb")) in targets
+          }
+          if set(by_id) != set(targets):
+              raise SystemExit(f"Target series missing from preview data: {sorted(set(targets)-set(by_id))}")
+
+          for series_id, expected_title in targets.items():
+              item = by_id[series_id]
+              if item.get("title") != expected_title:
+                  raise SystemExit(f"Unexpected title for {series_id}: {item.get('title')!r}")
+              seasons = sync_episodes.ordered_seasons(item.get("seasons", []))
+              if not seasons:
+                  raise SystemExit(f"No season data for {expected_title}")
+              season = seasons[-1]
+              existing = season.get("episodes", [])
+              duration = existing[-1].get("duration", "42:00") if existing else "42:00"
+              source = item.get("series_page_url", "")
+              print(f"\nSERIES: {expected_title} ({series_id})")
+              print(f"SOURCE: {source}")
+              print(f"SEASON: {season.get('season_number', 1)}")
+              try:
+                  scraped = sync_episodes.scrape_episodes(
+                      source, expected_title, season.get("season_number", 1),
+                      duration, series_id=series_id
+                  )
+              except sync_episodes.CloudflareRateLimitError as exc:
+                  print(f"STOP: {exc}")
+                  raise SystemExit(2)
+              existing_by_num = {int(ep["episode_number"]): ep for ep in existing}
+              scraped_by_num = {int(ep["episode_number"]): ep for ep in scraped}
+              print(f"EXISTING: {sorted(existing_by_num)}")
+              print(f"DISCOVERED: {sorted(scraped_by_num)}")
+              print(f"NEW: {sorted(set(scraped_by_num)-set(existing_by_num))}")
+              print(f"MISSING: {sorted(set(existing_by_num)-set(scraped_by_num))}")
+              print(f"DUPLICATES: {len(scraped)-len(scraped_by_num)}")
+              if not scraped:
+                  raise SystemExit(f"No episodes discovered for {expected_title}; inspect source response.")
+          print("\nREAD-ONLY PREVIEW COMPLETE. No JSON files were written.")
+          PY
