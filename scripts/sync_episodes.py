@@ -468,7 +468,13 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
     is_qask_flat = not season_panels and (
         host == "q-ask.video" or host.endswith(".q-ask.video")
     )
-    is_mycima_flat = not season_panels and host == "mycimashow.online"
+    # MyCima قد يحوّل صفحة الفهرس إلى النطاق canonical mycinema.top.
+    # نسمح بالنطاقين لهذا المسلسل وحده؛ وتبقى روابط الحلقات محصورة في
+    # watch.php?vid مع نص عنوان «الفرنساوي» ورقم حلقة واضح.
+    is_mycima_flat = (
+        not season_panels
+        and host in {"mycimashow.online", "mycinema.top"}
+    )
     # أحلى نصيب قد يعرض بطاقات لاروزا داخل قسم data-season؛
     # لا نشترط غياب أقسام المواسم لتفعيل قارئ بطاقات ls-card.
     is_laroza_flat = any(
