@@ -1,0 +1,88 @@
+name: Fransawi and World Virtual Preview
+
+on:
+  push:
+    branches:
+      - cloudflare-preview
+    paths:
+      - .github/workflows/test-fransawi-and-world-source-preview.yml
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cloudflare-preview
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Preview Fransawi extraction and inspect World Virtual candidate
+        env:
+          EPISODE_SYNC_DRY_RUN: "true"
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import requests
+          from bs4 import BeautifulSoup
+          from scripts.sync_episodes import (
+              CloudflareRateLimitError,
+              EpisodeListingUnavailableError,
+              ordered_seasons,
+              previous_season_global_max,
+              scrape_episodes,
+          )
+
+          data = json.loads(Path("channels/series_list.json").read_text(encoding="utf-8"))
+          item = next(x for x in data if str(x.get("tmdb")) == "311859")
+          seasons = ordered_seasons(item.get("seasons", []))
+          season = seasons[-1]
+          existing = season.get("episodes", [])
+          print(f"[FRANSAWI] source={item['series_page_url']} season={season.get('season_number')}")
+          try:
+              found = scrape_episodes(
+                  item["series_page_url"],
+                  item.get("title", "الفرنساوي"),
+                  season.get("season_number", 1),
+                  existing[-1].get("duration", "42:00") if existing else "42:00",
+                  series_id="311859",
+                  episode_offset=previous_season_global_max(seasons),
+              )
+          except CloudflareRateLimitError as exc:
+              print("[STOP 429]", exc)
+              raise SystemExit(2)
+          except EpisodeListingUnavailableError as exc:
+              print("[UNAVAILABLE]", exc)
+              found = []
+          existing_nums = {e.get("episode_number") for e in existing}
+          print("[FRANSAWI FOUND]", [e["episode_number"] for e in found])
+          print("[FRANSAWI NEW]", sorted({e["episode_number"] for e in found} - existing_nums))
+          for ep in found:
+              print("[FRANSAWI URL]", ep["episode_number"], ep["page_url"])
+
+          candidate = "https://laroza1.forum/video.php?vid=YcxkzctJx"
+          print(f"\n[WORLD VIRTUAL CANDIDATE] {candidate}")
+          try:
+              r = requests.get(candidate, headers={"User-Agent": "Mozilla/5.0"}, timeout=18, allow_redirects=True)
+              print("[WORLD HTTP]", r.status_code, "FINAL", r.url, "BYTES", len(r.content))
+              if r.status_code == 429:
+                  print("[WORLD STOP 429] no further requests to this host")
+              else:
+                  soup = BeautifulSoup(r.text, "html.parser")
+                  print("[WORLD TITLE]", soup.title.get_text(" ", strip=True) if soup.title else "(none)")
+                  links = []
+                  for a in soup.select("a[href]"):
+                      txt = " ".join(a.get_text(" ", strip=True).split())
+                      href = a.get("href", "")
+                      if "الحلقة" in txt or "video.php" in href:
+                          links.append((txt[:90], href[:200]))
+                  print("[WORLD LINKS]", links[:25])
+          except Exception as exc:
+              print("[WORLD ERROR]", type(exc).__name__, str(exc)[:250])
+          print("\nREAD-ONLY PREVIEW COMPLETE. No JSON files were written.")
+          PY
