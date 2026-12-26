@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Safely merge one on-demand Worker extraction into channels/links.json."""
+"""Safely merge one on-demand Worker extraction into channels/extracted_links.json."""
 
 import json
 import os
@@ -84,7 +84,7 @@ def main():
         raise ValueError(f"Expected exactly one known episode/movie page; found {len(matches)}")
     task = matches[0]
 
-    path = "channels/links.json"
+    path = "channels/extracted_links.json"
     root = load_json(path, {})
     if not isinstance(root, dict):
         raise ValueError("links.json root must be an object")
