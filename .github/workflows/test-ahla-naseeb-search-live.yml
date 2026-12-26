@@ -2,6 +2,10 @@ name: Test Ahla Naseeb search results (read only)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [cloudflare-preview]
+    paths:
+      - '.github/workflows/test-ahla-naseeb-search-live.yml'
 
 permissions:
   contents: read
@@ -36,7 +40,7 @@ jobs:
           import sys
           import unicodedata
           from collections import defaultdict
-          from urllib.parse import parse_qs, urlencode, urljoin, urlparse, urlunparse
+          from urllib.parse import parse_qs, urlencode, urljoin, urlparse, urlunparse, unquote
           import requests
           from bs4 import BeautifulSoup
 
