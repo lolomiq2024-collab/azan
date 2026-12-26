@@ -39,7 +39,9 @@ jobs:
 
           data = json.load(open("channels/series_list.json", encoding="utf-8"))
           series = next(item for item in data if str(item.get("tmdb")) == "309165")
-          url = "https://laroza0.lat/view-serie1.php?ser=2b57be879"
+          url = series["series_page_url"]
+          if "laroza-tv.bond/view-serie1.php?ser=2b57be879" not in url:
+              raise SystemExit(f"Unexpected Bet Baba canonical URL: {url}")
           expected = {1: 25, 2: 21}
           for season, count in expected.items():
               episodes = scrape_episodes(
