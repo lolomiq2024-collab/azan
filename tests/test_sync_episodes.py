@@ -212,21 +212,30 @@ class SyncEpisodeTests(unittest.TestCase):
         self.assertTrue(all("الموسم 2" in ep["title"] for ep in episodes))
         self.assertTrue(all("s2" in ep["page_url"] for ep in episodes))
 
-    def test_ahla_naseeb_laroza_season_one_collects_episodes_63_to_65(self):
+    def test_ahla_naseeb_laroza_season_one_maps_confirmed_play_ids_63_to_65(self):
         html = (
             '<section class="ls-season-panel" data-season="1">'
-            '<a href="video.php?vid=e62">الحلقة 62</a>'
-            '<a href="video.php?vid=e63">الحلقة 63</a>'
-            '<a href="video.php?vid=e64">الحلقة 64</a>'
-            '<a href="video.php?vid=e65">الحلقة 65</a></section>'
+            '<a href="play.php?vid=before62">الحلقة 62</a>'
+            '<a href="play.php?vid=9dad2e9bc">الحلقة 63</a>'
+            '<a href="play.php?vid=9012f893c">الحلقة 64</a>'
+            '<a href="play.php?vid=61e04fbe5">الحلقة 65</a></section>'
         )
         episodes = self.scrape(
-            "https://laroza-tv.bond/view-serie1.php?ser=ahla-naseeb",
+            "https://laroza-tv.bond/view-serie1.php?ser=zqdao36nb",
             "336153",
             season=1,
             html=html,
+            final_url="https://laroza0.lat/view-serie1.php?ser=zqdao36nb",
         )
         self.assertEqual([ep["episode_number"] for ep in episodes], [62, 63, 64, 65])
+        self.assertEqual(
+            [ep["page_url"] for ep in episodes if ep["episode_number"] >= 63],
+            [
+                "https://laroza0.lat/play.php?vid=9dad2e9bc",
+                "https://laroza0.lat/play.php?vid=9012f893c",
+                "https://laroza0.lat/play.php?vid=61e04fbe5",
+            ],
+        )
 
     def test_kirmizi_summer_dry_episode_slug_is_exact(self):
         html = (
