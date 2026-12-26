@@ -443,12 +443,12 @@ def scrape_eishq_world_virtual(series_title, season_num, default_duration):
         parsed = urlparse(full_url)
         if (parsed.hostname or "").lower() != "z.eishq.net":
             continue
-        match = re.fullmatch(r"/video/alam-eftrady-ep-(\\d+)/?", parsed.path.lower())
+        match = re.fullmatch(r"/video/alam-eftrady-ep-(\d+)/?", parsed.path.lower())
         if not match:
             continue
         number = int(match.group(1))
         label = normalize_digits(link.get_text(" ", strip=True))
-        if not re.search(rf"الحلقة\\s*{number}\\b", label):
+        if not re.search(rf"الحلقة\s*{number}\b", label):
             continue
         found[number] = {
             "episode_number": number,
@@ -466,9 +466,9 @@ def scrape_eishq_world_virtual(series_title, season_num, default_duration):
 
 
 def scrape_episodes(series_url, series_title, season_num, default_duration,
+                    series_id="", episode_offset=0):
     if str(series_id) == "344149":
         return scrape_eishq_world_virtual(series_title, season_num, default_duration)
-                    series_id="", episode_offset=0):
     if str(series_id) == "336153":
         return scrape_laroza_search_episodes(
             series_url, series_title, season_num, default_duration
