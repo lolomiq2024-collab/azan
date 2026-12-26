@@ -1,5 +1,6 @@
 const OWNER="lolomiq2024-collab", REPO="azan", BRANCH="cloudflare-preview";
 const FILES={movie:["channels/extract_list.json","channels/vod_meta.json","channels/vod_sections.json"],tv:["channels/series_list.json","channels/series_meta.json","channels/series_sections.json"]};
+const SYNC_APPROVED_IDS=new Set(["302063","300388","322280","309328","330784","309165","307825","336153","299984","76456","340693","340591","337372","344149","278272","311859"]);
 const headers=env=>({"Authorization":"Bearer "+env.GITHUB_TOKEN,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"});
 async function gh(env,path,options={}){const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+path,{...options,headers:{...headers(env),...(options.headers||{})}});const body=await r.json().catch(()=>({}));if(!r.ok)throw new Error(body.message||"GitHub API error "+r.status);return body}
 function decode64(s){const bin=atob(s.replace(/\n/g,""));const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
@@ -40,6 +41,7 @@ export async function onRequest({request,env}){
    }else{
     if(!Array.isArray(list)||list.some(v=>Number(v.tmdb)===tmdb))return json({error:"هذا المسلسل موجود مسبقاً في قائمة المسلسلات."},409);
     if(!sections.sections.some(s=>s.id===x.section))return json({error:"القسم المختار غير موجود."},400);
+    if(Boolean(x.syncEpisodes)&&!SYNC_APPROVED_IDS.has(String(tmdb)))return json({error:"المزامنة التلقائية متاحة حالياً للمسلسلات التي يدعمها مستخرج الحلقات فقط. أوقف خيار المزامنة لحفظ المسلسل دون مزامنة، أو أضف دعمه للمستخرج أولاً."},400);
     if(!Array.isArray(x.seasons))return json({error:"صيغة المواسم غير صالحة."},400);
     for(const season of x.seasons){if(!Number.isInteger(Number(season.season_number))||!Array.isArray(season.episodes))return json({error:"كل موسم يجب أن يحتوي رقماً ومصفوفة حلقات."},400);for(const ep of season.episodes){if(!Number.isInteger(Number(ep.episode_number))||!/^https?:\/\//i.test(ep.page_url||""))return json({error:"يوجد رقم حلقة أو رابط غير صالح."},400)}}
     list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:Boolean(x.syncEpisodes),seasons:x.seasons});
