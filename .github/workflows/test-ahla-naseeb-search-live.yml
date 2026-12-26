@@ -1,0 +1,140 @@
+name: Test Ahla Naseeb search results (read only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azan-ahla-naseeb-search-test
+  cancel-in-progress: false
+
+jobs:
+  test-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout cloudflare-preview
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-preview
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install parser dependencies
+        run: python -m pip install requests beautifulsoup4
+
+      - name: Read search pages and report episodes (no repository writes)
+        run: |
+          python - <<'PY'
+          import re
+          import sys
+          import unicodedata
+          from collections import defaultdict
+          from urllib.parse import parse_qs, urlencode, urljoin, urlparse, urlunparse
+          import requests
+          from bs4 import BeautifulSoup
+
+          BASE = "https://laroza-tv.monster/search.php"
+          KEYWORD = "احلى نصيب"
+          START = BASE + "?" + urlencode({"keywords": KEYWORD, "page": 1})
+          HEADERS = {
+              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36",
+              "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
+          }
+
+          def norm(s):
+              s = unicodedata.normalize("NFKC", s or "")
+              s = s.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+              return re.sub(r"\\s+", " ", s).strip().lower()
+
+          session = requests.Session()
+          session.headers.update(HEADERS)
+          pending = [START]
+          seen_pages = set()
+          episodes = {}
+          diagnostics = []
+          while pending and len(seen_pages) < 30:
+              url = pending.pop(0)
+              p = urlparse(url)
+              q = parse_qs(p.query)
+              if p.hostname != "laroza-tv.monster" or p.path != "/search.php":
+                  continue
+              if norm(q.get("keywords", [""])[0]) != norm(KEYWORD):
+                  continue
+              page_no = q.get("page", ["1"])[0]
+              canonical = BASE + "?" + urlencode({"keywords": KEYWORD, "page": page_no})
+              if canonical in seen_pages:
+                  continue
+              seen_pages.add(canonical)
+              response = session.get(canonical, timeout=25)
+              print(f"PAGE {page_no}: HTTP {response.status_code} {response.url}")
+              if response.status_code == 429:
+                  print("STOP: HTTP 429 from Cloudflare; no retry was attempted.")
+                  sys.exit(2)
+              response.raise_for_status()
+              soup = BeautifulSoup(response.text, "html.parser")
+              diagnostics.append((page_no, len(response.text), soup.title.get_text(" ", strip=True) if soup.title else ""))
+
+              # Follow only pagination links for this exact search term and host.
+              for a in soup.select("a[href]"):
+                  target = urljoin(response.url, a.get("href", ""))
+                  tp = urlparse(target)
+                  tq = parse_qs(tp.query)
+                  if (tp.hostname == "laroza-tv.monster" and tp.path == "/search.php"
+                      and norm(tq.get("keywords", [""])[0]) == norm(KEYWORD)):
+                      n = tq.get("page", [""])[0]
+                      if n.isdigit() and int(n) > 0 and int(n) <= 30:
+                          nxt = BASE + "?" + urlencode({"keywords": KEYWORD, "page": int(n)})
+                          if nxt not in seen_pages and nxt not in pending:
+                              pending.append(nxt)
+
+              for a in soup.select('a[href*="video.php?vid="], a[href*="video.php&vid="]'):
+                  target = urljoin(response.url, a.get("href", ""))
+                  tp = urlparse(target)
+                  vids = parse_qs(tp.query).get("vid", [])
+                  if tp.hostname != "laroza-tv.monster" or tp.path != "/video.php" or len(vids) != 1:
+                      continue
+                  # Use the result card text, not unrelated page-wide text.
+                  card = a.find_parent(["article", "li"])
+                  if card is None:
+                      for parent in a.parents:
+                          if getattr(parent, "name", None) == "div":
+                              txt = norm(parent.get_text(" ", strip=True))
+                              if "احلى نصيب" in txt or "أحلى نصيب" in txt:
+                                  card = parent
+                                  break
+                  text = norm((card or a).get_text(" ", strip=True))
+                  if "احلى نصيب" not in text and "أحلى نصيب" not in text:
+                      continue
+                  match = re.search(r"(?:الحلقة|الحلقه)\\s*[-_:]?\\s*(\\d+)", text)
+                  if not match:
+                      match = re.search(r"(?:episode|ep)\\s*[-_:]?\\s*(\\d+)", text)
+                  if not match:
+                      continue
+                  number = int(match.group(1))
+                  episodes.setdefault(number, target)
+
+          nums = sorted(episodes)
+          print("\\n===== SEARCH EXTRACTION REPORT =====")
+          print(f"Pages checked: {len(seen_pages)}")
+          print(f"Episode links found: {len(episodes)}")
+          print(f"Episode numbers: {nums}")
+          if nums:
+              expected = list(range(1, max(nums) + 1))
+              missing = sorted(set(expected) - set(nums))
+              print(f"Missing numbers from 1 to {max(nums)}: {missing}")
+              print("Episode links:")
+              for n in nums:
+                  print(f"{n}: {episodes[n]}")
+          else:
+              print("No episode cards matched the expected title + episode-number structure.")
+              print(f"Page diagnostics: {diagnostics}")
+              sys.exit(1)
+          print("NOTE: read-only test; channels/series_list.json was not read or changed.")
+          PY
