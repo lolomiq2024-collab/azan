@@ -1,0 +1,86 @@
+name: Failing Series Read-Only Preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - cloudflare-preview
+    paths:
+      - .github/workflows/test-failing-series-preview.yml
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-preview
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Preview only the two unresolved series
+        env:
+          EPISODE_SYNC_DRY_RUN: "true"
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          from scripts.sync_episodes import (
+              CloudflareRateLimitError,
+              EpisodeListingUnavailableError,
+              ordered_seasons,
+              previous_season_global_max,
+              scrape_episodes,
+          )
+
+          targets = {"344149", "311859"}
+          items = json.loads(Path("channels/series_list.json").read_text(encoding="utf-8"))
+          selected = [item for item in items if str(item.get("tmdb")) in targets]
+          if {str(item.get("tmdb")) for item in selected} != targets:
+              raise SystemExit("A target series is missing from series_list.json")
+
+          for item in selected:
+              series_id = str(item["tmdb"])
+              seasons = ordered_seasons(item.get("seasons", []))
+              if not seasons:
+                  print(f"[NO SEASONS] {item.get('title')}")
+                  continue
+              season = seasons[-1]
+              season_number = season.get("season_number", 1)
+              existing = season.get("episodes", [])
+              existing_numbers = {ep.get("episode_number") for ep in existing}
+              offset = previous_season_global_max(seasons)
+              print(f"\n[TARGET] {item.get('title')} | TMDB={series_id} | season={season_number}")
+              try:
+                  found = scrape_episodes(
+                      item["series_page_url"],
+                      item.get("title", "مسلسل"),
+                      season_number,
+                      existing[-1].get("duration", "42:00") if existing else "42:00",
+                      series_id=series_id,
+                      episode_offset=offset,
+                  )
+              except CloudflareRateLimitError as exc:
+                  print(f"[STOP 429] {exc}")
+                  raise SystemExit(2)
+              except EpisodeListingUnavailableError as exc:
+                  print(f"[UNAVAILABLE] {exc}")
+                  continue
+              numbers = [ep["episode_number"] for ep in found]
+              new_numbers = sorted(set(numbers) - existing_numbers)
+              print(f"[FOUND] {numbers}")
+              print(f"[NEW] {new_numbers}")
+              for ep in found:
+                  if ep["episode_number"] in new_numbers:
+                      print(f"[NEW URL] {ep['episode_number']} {ep['page_url']}")
+
+          print("\nREAD-ONLY PREVIEW COMPLETE. No JSON files were written.")
+          PY
