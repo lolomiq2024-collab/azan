@@ -166,7 +166,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit and push result
-        if: always()
+        if: success()
         run: |
           OUT_FILE="${{ inputs.output_file || 'channels/links.json' }}"
           if [ ! -f "$OUT_FILE" ]; then
