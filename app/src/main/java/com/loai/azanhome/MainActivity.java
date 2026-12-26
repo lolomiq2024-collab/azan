@@ -956,19 +956,29 @@ public class MainActivity extends Activity {
     }
 
     /** يحدّث links.json وlinks_fast.json من GitHub (بالتوازي، وبحدّ أقصى نحو 10 ثوانٍ). يُستدعى خارج خيط الواجهة. */
-    private void refreshLinksNow() {
+    private boolean refreshLinksNow() {
         Thread a = new Thread(() -> loadRemote("links.json", "links", true));
         Thread b = new Thread(() -> loadRemote("links_fast.json", "links_fast", true));
         a.start();
         b.start();
-        // Wait for the HTTP refresh to finish (8s connect + 15s read) before
-        // consuming SharedPreferences, or stale links may trigger needless extraction.
+        // Wait for both requests; a timeout is not a successful refresh.
         long end = SystemClock.elapsedRealtime() + 24000;
         try {
             a.join(Math.max(1, end - SystemClock.elapsedRealtime()));
             b.join(Math.max(1, end - SystemClock.elapsedRealtime()));
-        } catch (InterruptedException ignored) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return false;
         }
+        if (a.isAlive() || b.isAlive()) return false;
+        String linksSource = loadSource.get("links");
+        String fastSource = loadSource.get("links_fast");
+        return isRemoteLoadSource(linksSource) && isRemoteLoadSource(fastSource);
+    }
+
+    private boolean isRemoteLoadSource(String source) {
+        return source != null && !source.startsWith("نسخة محفوظة")
+                && !source.startsWith("نسخة مرفقة");
     }
 
     /** true أثناء تحديث الملفات قبل التشغيل، كي لا يبدأ تشغيلان معاً. */
@@ -988,16 +998,24 @@ public class MainActivity extends Activity {
         toast("جارٍ تجهيز الحلقة…");
         new Thread(() -> {
             CachedLink found = null;
+            boolean refreshed = false;
             try {
-                refreshLinksNow();
-                found = findCachedLink(pageUrl);
-                if (found != null && isDuplicateCachedStream(pageUrl, found.url)) found = null;
+                refreshed = refreshLinksNow();
+                if (refreshed) {
+                    found = findCachedLink(pageUrl);
+                    if (found != null && isDuplicateCachedStream(pageUrl, found.url)) found = null;
+                }
             } catch (Throwable ignored) {
             }
             final CachedLink link = found;
+            final boolean linksRefreshed = refreshed;
             runOnUiThread(() -> {
                 playPreparing = false;
                 if (web == null || extractor != null || playerOpen || adhanActive) return;
+                if (!linksRefreshed) {
+                    toast("تعذر تحديث قائمة الروابط؛ أعد المحاولة لاحقاً بدلاً من استخراج رابط قديم.");
+                    return;
+                }
                 if (link == null) {
                     startExtract(pageUrl, title, maxHeight);
                     return;
