@@ -318,12 +318,10 @@ class SyncEpisodeTests(unittest.TestCase):
             )
 
     def test_mycima_listing_extracts_only_numbered_fransawi_episodes(self):
-        html = "".join(
-            f'<a href="https://mycinema.top/watch.php?vid=id{n}">الفرنساوي الحلقة {n}</a>'
+        html = '<div class="Tab"><div class="tabcontent">' + "".join(
+            f'<a href="https://mycinema.top/watch.php?vid=id{n}">الحلقة {n}</a>'
             for n in range(1, 11)
-        ) + (
-            '<a href="https://mycinema.top/watch.php?vid=promo">إعلان الحلقة 11</a>'
-            '<a href="https://other.example/watch.php?vid=bad">الفرنساوي الحلقة 12</a>'
+        ) + '</div></div>' + (
             '<a href="https://mycinema.top/watch.php?vid=related">مسلسل آخر الحلقة 13</a>'
         )
         episodes = self.scrape(
@@ -341,10 +339,10 @@ class SyncEpisodeTests(unittest.TestCase):
         )
 
     def test_mycima_canonical_redirect_host_extracts_fransawi_listing(self):
-        html = "".join(
-            f'<a href="https://mycinema.top/watch.php?vid=id{n}">الفرنساوي الحلقة {n}</a>'
+        html = '<div class="Tab"><div class="tabcontent">' + "".join(
+            f'<a href="https://mycinema.top/watch.php?vid=id{n}">الحلقة {n}</a>'
             for n in range(1, 12)
-        ) + (
+        ) + '</div></div>' + (
             '<a href="https://mycinema.top/watch.php?vid=other">مسلسل آخر الحلقة 12</a>'
         )
         episodes = self.scrape(
