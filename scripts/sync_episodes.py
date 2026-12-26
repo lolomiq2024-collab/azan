@@ -47,6 +47,9 @@ PROMO_MARKERS = ("إعلان", "اعلان", "fragman", "trailer", "promo")
 class CloudflareRateLimitError(RuntimeError):
     """توقف فوري عند حدّ Cloudflare لمنع تكرار الطلبات وتوسيع الحظر."""
 
+class EpisodeListingUnavailableError(RuntimeError):
+    """صفحة المصدر لم تعرض بنية الحلقات المتوقعة؛ لا تعتبرها صفحة مستقرة."""
+
 
 def safe_get(url: str, headers: dict | None = None, timeout: int = 25):
     response = requests.get(url, headers=headers or HEADERS, timeout=timeout)
@@ -501,6 +504,27 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
         }
     if is_laroza_flat:
         card_count = len(soup.select("article.ls-card"))
+        if card_count == 0:
+            title = soup.title.get_text(" ", strip=True) if soup.title else ""
+            headers = getattr(resp, "headers", {}) or {}
+            content_type = headers.get("Content-Type", headers.get("content-type", "غير متاح"))
+            status = getattr(resp, "status_code", "غير متاح")
+            body_size = len(resp.text.encode("utf-8", errors="replace"))
+            body_lower = resp.text[:12000].lower()
+            markers = [
+                marker for marker in ("just a moment", "cf-chl-", "cloudflare",
+                                      "captcha", "access denied", "checking your browser")
+                if marker in body_lower
+            ]
+            print(
+                f"     [تشخيص لاروزا] لم تظهر بطاقات الحلقات. HTTP={status}، "
+                f"الرابط النهائي={page_url}، Content-Type={content_type}، "
+                f"حجم HTML={body_size} بايت، العنوان={title!r}، "
+                f"علامات الحماية={markers or 'غير ظاهرة'}."
+            )
+            raise EpisodeListingUnavailableError(
+                "لم تُعرض بطاقات article.ls-card؛ أُوقف اعتماد الصفحة كقائمة حلقات."
+            )
         print(
             f"     [تشخيص لاروزا] المسلسل {series_id}، الموسم {season_num}: "
             f"{card_count} بطاقة، {len(found)} حلقة مقبولة."
@@ -544,6 +568,9 @@ def main() -> None:
             print(f"[إيقاف حماية] {exc}")
             print("[إيقاف آمن] لن تُفحص بقية المسلسلات في هذه الجولة لتجنب توسيع الحظر.")
             return
+        except EpisodeListingUnavailableError as exc:
+            print(f"[تعذر التحقق] ({series_title}): {exc}")
+            continue
         except Exception as exc:
             print(f"[تخطي آمن] تعذر فحص ({series_title}): {exc}")
             continue

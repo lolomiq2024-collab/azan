@@ -254,6 +254,19 @@ class SyncEpisodeTests(unittest.TestCase):
             ],
         )
 
+    def test_ahla_naseeb_empty_or_challenge_page_is_not_treated_as_stable(self):
+        url = "https://laroza-tv.bond/view-serie1.php?ser=zqdao36nb"
+        response = FakeResponse(
+            "<html><head><title>Just a moment...</title></head>"
+            "<body>Checking your browser before accessing</body></html>",
+            "https://laroza0.lat/view-serie1.php?ser=nkkr4rlsx",
+        )
+        with patch.object(sync_episodes.requests, "get", return_value=response):
+            with self.assertRaises(sync_episodes.EpisodeListingUnavailableError):
+                sync_episodes.scrape_episodes(
+                    url, "مسلسل أحلى نصيب", 1, "42:00", series_id="336153"
+                )
+
     def test_ahla_naseeb_uses_data_episode_when_video_link_has_no_episode_text(self):
         html = (
             '<article class="ls-card" data-episode="63">'
