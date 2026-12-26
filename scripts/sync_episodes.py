@@ -516,10 +516,22 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
                                       "captcha", "access denied", "checking your browser")
                 if marker in body_lower
             ]
+            history = getattr(resp, "history", []) or []
+            redirect_chain = [
+                f"{getattr(hop, 'status_code', '?')}:{getattr(hop, 'url', '')}"
+                for hop in history
+            ]
+            redirect_chain.append(f"{status}:{page_url}")
+            response_headers = getattr(resp, "headers", {}) or {}
+            server = response_headers.get("Server", response_headers.get("server", "غير متاح"))
+            location = response_headers.get("Location", response_headers.get("location", ""))
+            body_preview = repr(resp.text[:300])
             print(
                 f"     [تشخيص لاروزا] لم تظهر بطاقات الحلقات. HTTP={status}، "
-                f"الرابط النهائي={page_url}، Content-Type={content_type}، "
+                f"الرابط النهائي={page_url}، سلسلة التحويل={redirect_chain}، "
+                f"Content-Type={content_type}، Server={server}، Location={location!r}، "
                 f"حجم HTML={body_size} بايت، العنوان={title!r}، "
+                f"مقتطف الاستجابة={body_preview}، "
                 f"علامات الحماية={markers or 'غير ظاهرة'}."
             )
             raise EpisodeListingUnavailableError(
