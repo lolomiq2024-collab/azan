@@ -1,0 +1,54 @@
+const OWNER="lolomiq2024-collab", REPO="azan", BRANCH="cloudflare-preview";
+const FILES={movie:["channels/extract_list.json","channels/vod_meta.json","channels/vod_sections.json"],tv:["channels/series_list.json","channels/series_meta.json","channels/series_sections.json"]};
+const headers=env=>({"Authorization":"Bearer "+env.GITHUB_TOKEN,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"});
+async function gh(env,path,options={}){const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+path,{...options,headers:{...headers(env),...(options.headers||{})}});const body=await r.json().catch(()=>({}));if(!r.ok)throw new Error(body.message||"GitHub API error "+r.status);return body}
+function decode64(s){const bin=atob(s.replace(/\n/g,""));const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
+async function readFile(env,path){const x=await gh(env,"/contents/"+path+"?ref="+BRANCH);return JSON.parse(decode64(x.content))}
+async function writeAtomic(env,updates){
+ const ref=await gh(env,"/git/ref/heads/"+BRANCH);const parent=ref.object.sha;
+ const commit=await gh(env,"/git/commits/"+parent);const baseTree=commit.tree.sha;
+ const entries=[];
+ for(const [path,value] of Object.entries(updates)){const blob=await gh(env,"/git/blobs",{method:"POST",body:JSON.stringify({content:JSON.stringify(value,null,2)+"\n",encoding:"utf-8"})});entries.push({path,mode:"100644",type:"blob",sha:blob.sha})}
+ const tree=await gh(env,"/git/trees",{method:"POST",body:JSON.stringify({base_tree:baseTree,tree:entries})});
+ const next=await gh(env,"/git/commits",{method:"POST",body:JSON.stringify({message:"Add content through admin panel",tree:tree.sha,parents:[parent]})});
+ await gh(env,"/git/refs/heads/"+BRANCH,{method:"PATCH",body:JSON.stringify({sha:next.sha,force:false})});
+ return next.sha;
+}
+function json(data,status=200){return new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}})}
+export async function onRequest({request,env}){
+ if(request.method==="OPTIONS")return new Response(null,{status:204});
+ if(!env.ADMIN_PASSWORD||!env.GITHUB_TOKEN)return json({error:"الخدمة غير مكتملة الإعداد في Cloudflare."},503);
+ const auth=request.headers.get("Authorization")||"";
+ if(auth!=="Bearer "+env.ADMIN_PASSWORD)return json({error:"كلمة المرور غير صحيحة أو انتهت الجلسة."},401);
+ try{
+  const url=new URL(request.url);
+  if(request.method==="GET"&&url.pathname.endsWith("/data")){
+   const kind=url.searchParams.get("type");if(!FILES[kind])return json({error:"نوع محتوى غير صالح."},400);
+   const [list,meta,sections]=await Promise.all(FILES[kind].map(p=>readFile(env,p)));
+   return json({list,meta,sections});
+  }
+  if(request.method==="POST"&&url.pathname.endsWith("/save")){
+   const x=await request.json();const kind=x.kind;if(!FILES[kind])return json({error:"نوع محتوى غير صالح."},400);
+   const tmdb=Number(x.tmdb);if(!Number.isSafeInteger(tmdb)||tmdb<=0||!x.title||!x.poster||!x.url)return json({error:"أكمل الاسم ورقم TMDB والروابط المطلوبة."},400);
+   const [list,meta,sections]=await Promise.all(FILES[kind].map(p=>readFile(env,p)));
+   if(kind==="movie"){
+    if(!Array.isArray(list)||list.some(v=>Number(v.tmdb)===tmdb))return json({error:"هذا الفيلم موجود مسبقاً في قائمة الأفلام."},409);
+    const id=String(tmdb);if(!sections.sections.some(s=>s.id===x.section))return json({error:"القسم المختار غير موجود."},400);
+    list.push({title:x.title,tmdb,type:"movie",url:x.url});
+    meta["movie:"+id]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:Number(x.runtime)||0,seasons:0,title:x.title,year:String(x.year||"")};
+    sections.items[id]=x.section;
+   }else{
+    if(!Array.isArray(list)||list.some(v=>Number(v.tmdb)===tmdb))return json({error:"هذا المسلسل موجود مسبقاً في قائمة المسلسلات."},409);
+    if(!sections.sections.some(s=>s.id===x.section))return json({error:"القسم المختار غير موجود."},400);
+    if(!Array.isArray(x.seasons))return json({error:"صيغة المواسم غير صالحة."},400);
+    for(const season of x.seasons){if(!Number.isInteger(Number(season.season_number))||!Array.isArray(season.episodes))return json({error:"كل موسم يجب أن يحتوي رقماً ومصفوفة حلقات."},400);for(const ep of season.episodes){if(!Number.isInteger(Number(ep.episode_number))||!/^https?:\/\//i.test(ep.page_url||""))return json({error:"يوجد رقم حلقة أو رابط غير صالح."},400)}}
+    list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:Boolean(x.syncEpisodes),seasons:x.seasons});
+    meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};
+    sections.items[String(tmdb)]=x.section;
+   }
+   const commit=await writeAtomic(env,{[FILES[kind][0]]:list,[FILES[kind][1]]:meta,[FILES[kind][2]]:sections});
+   return json({ok:true,commit});
+  }
+  return json({error:"المسار غير موجود."},404);
+ }catch(e){return json({error:e.message||"حدث خطأ غير متوقع."},500)}
+}
