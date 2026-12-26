@@ -48,8 +48,8 @@ jobs:
           const videos = Array.isArray(body.videos) ? body.videos : [];
           const compatibleVideo = videos.find(video =>
             video && typeof video.url === "string" &&
-            /^https?:\\/\\//i.test(video.url) &&
-            (!video.referer || /^https?:\\/\\//i.test(video.referer))
+            (video.url.startsWith("https://") || video.url.startsWith("http://")) &&
+            (!video.referer || (video.referer.startsWith("https://") || video.referer.startsWith("http://")))
           );
           console.log(JSON.stringify({
             status: response.status,
