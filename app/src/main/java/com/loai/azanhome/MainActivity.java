@@ -836,7 +836,8 @@ public class MainActivity extends Activity {
         if (targetHost == null || identity.isEmpty()) return false;
         String[] files = {
                 readCachedLinks("links_fast", "links_fast.json"),
-                readCachedLinks("links", "links.json")
+                readCachedLinks("links", "links.json"),
+                readCachedLinks("extracted_links", "extracted_links.json")
         };
         for (String raw : files) {
             if (raw == null || raw.isEmpty()) continue;
@@ -946,34 +947,50 @@ public class MainActivity extends Activity {
         if (pageUrl == null || pageUrl.isEmpty()) return null;
         CachedLink fast = findInLinksJson(readCachedLinks("links_fast", "links_fast.json"), pageUrl);
         CachedLink slow = findInLinksJson(readCachedLinks("links", "links.json"), pageUrl);
+        CachedLink extracted = findInLinksJson(
+                readCachedLinks("extracted_links", "extracted_links.json"), pageUrl);
         long now = System.currentTimeMillis();
         if (fast != null && fast.expiryMs > 0 && fast.expiryMs - LINK_EXPIRY_MARGIN_MS < now) fast = null;
         if (slow != null && slow.expiryMs > 0 && slow.expiryMs - LINK_EXPIRY_MARGIN_MS < now) slow = null;
-        if (fast == null) return slow;
-        if (slow == null) return fast;
-        if (fast.expiryMs > 0 && slow.expiryMs > 0) return slow.expiryMs > fast.expiryMs ? slow : fast;
-        return slow.stamp.compareTo(fast.stamp) > 0 ? slow : fast;
+        if (extracted != null && extracted.expiryMs > 0
+                && extracted.expiryMs - LINK_EXPIRY_MARGIN_MS < now) extracted = null;
+        CachedLink best = chooseBetterCachedLink(fast, slow);
+        return chooseBetterCachedLink(best, extracted);
+    }
+
+    private CachedLink chooseBetterCachedLink(CachedLink first, CachedLink second) {
+        if (first == null) return second;
+        if (second == null) return first;
+        if (first.expiryMs > 0 && second.expiryMs > 0) {
+            return second.expiryMs > first.expiryMs ? second : first;
+        }
+        return second.stamp.compareTo(first.stamp) > 0 ? second : first;
     }
 
     /** يحدّث links.json وlinks_fast.json من GitHub (بالتوازي، وبحدّ أقصى نحو 10 ثوانٍ). يُستدعى خارج خيط الواجهة. */
     private boolean refreshLinksNow() {
         Thread a = new Thread(() -> loadRemote("links.json", "links", true));
         Thread b = new Thread(() -> loadRemote("links_fast.json", "links_fast", true));
+        Thread c = new Thread(() -> loadRemote("extracted_links.json", "extracted_links", true));
         a.start();
         b.start();
-        // Wait for both requests; a timeout is not a successful refresh.
+        c.start();
+        // Wait for all three sources; local fallback remains usable if one is unavailable.
         long end = SystemClock.elapsedRealtime() + 24000;
         try {
             a.join(Math.max(1, end - SystemClock.elapsedRealtime()));
             b.join(Math.max(1, end - SystemClock.elapsedRealtime()));
+            c.join(Math.max(1, end - SystemClock.elapsedRealtime()));
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             return false;
         }
-        if (a.isAlive() || b.isAlive()) return false;
+        if (a.isAlive() || b.isAlive() || c.isAlive()) return false;
         String linksSource = loadSource.get("links");
         String fastSource = loadSource.get("links_fast");
-        return isRemoteLoadSource(linksSource) && isRemoteLoadSource(fastSource);
+        String extractedSource = loadSource.get("extracted_links");
+        return isRemoteLoadSource(linksSource) && isRemoteLoadSource(fastSource)
+                && isRemoteLoadSource(extractedSource);
     }
 
     private boolean isRemoteLoadSource(String source) {
@@ -1014,7 +1031,7 @@ public class MainActivity extends Activity {
                 if (web == null || extractor != null || playerOpen || adhanActive) return;
                 if (link == null) {
                     // إذا لم يوجد رابط صالح، لا نوقف مسار الاستخراج التلقائي:
-                    // العامل يستخرج رابطاً جديداً وينشره إلى links.json ثم يسلّمه للمشغّل.
+                    // العامل يستخرج رابطاً جديداً وينشره إلى extracted_links.json ثم يسلّمه للمشغّل.
                     startExtract(pageUrl, title, maxHeight);
                     return;
                 }
