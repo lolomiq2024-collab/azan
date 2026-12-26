@@ -423,7 +423,51 @@ def scrape_laroza_search_episodes(search_url, series_title, season_num, default_
     return episodes
 
 
+def scrape_eishq_world_virtual(series_title, season_num, default_duration):
+    """قارئ محدود بمسلسل عالم افتراضي على مصدر قصة عشق الذي تم التحقق منه."""
+    source_url = "https://z.eishq.net/video/alam-eftrady-ep-01/"
+    response = safe_get(source_url, headers=HEADERS, timeout=25)
+    response.raise_for_status()
+    response.encoding = response.apparent_encoding or "utf-8"
+    page_url = response.url or source_url
+    parsed_page = urlparse(page_url)
+    if (parsed_page.hostname or "").lower() != "z.eishq.net" or parsed_page.path.rstrip("/") != "/video/alam-eftrady-ep-01":
+        raise EpisodeListingUnavailableError("مصدر قصة عشق أعاد توجيهاً خارج صفحة عالم افتراضي المعتمدة.")
+    soup = BeautifulSoup(response.text, "html.parser")
+    page_title = soup.title.get_text(" ", strip=True) if soup.title else ""
+    if "عالم افتراضي" not in page_title or "الحلقة 1" not in page_title:
+        raise EpisodeListingUnavailableError("عنوان صفحة قصة عشق لا يطابق مسلسل عالم افتراضي الحلقة 1.")
+    found = {}
+    for link in soup.select("a[href]"):
+        full_url = urljoin(page_url, link.get("href", "").strip())
+        parsed = urlparse(full_url)
+        if (parsed.hostname or "").lower() != "z.eishq.net":
+            continue
+        match = re.fullmatch(r"/video/alam-eftrady-ep-(\\d+)/?", parsed.path.lower())
+        if not match:
+            continue
+        number = int(match.group(1))
+        label = normalize_digits(link.get_text(" ", strip=True))
+        if not re.search(rf"الحلقة\\s*{number}\\b", label):
+            continue
+        found[number] = {
+            "episode_number": number,
+            "title": f"{series_title} - الموسم {season_num} - الحلقة {number}",
+            "duration": default_duration,
+            "page_url": normalize_episode_page_url(full_url),
+        }
+    numbers = sorted(found)
+    if numbers != list(range(1, len(numbers) + 1)) or len(numbers) < 7:
+        raise EpisodeListingUnavailableError(
+            f"قائمة قصة عشق غير مكتملة أو غير متصلة: {numbers}"
+        )
+    print(f"     [قصة عشق] عالم افتراضي: تم التحقق من الحلقات {numbers[0]}–{numbers[-1]}.")
+    return [found[number] for number in numbers]
+
+
 def scrape_episodes(series_url, series_title, season_num, default_duration,
+    if str(series_id) == "344149":
+        return scrape_eishq_world_virtual(series_title, season_num, default_duration)
                     series_id="", episode_offset=0):
     if str(series_id) == "336153":
         return scrape_laroza_search_episodes(
