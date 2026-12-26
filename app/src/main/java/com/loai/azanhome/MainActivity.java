@@ -563,11 +563,9 @@ public class MainActivity extends Activity {
     private LinkExtractor extractor;
     private AlertDialog extractDialog;
 
-    /** ملفات channels/ تُقرأ من GitHub عند كل فتح (فلا حاجة لإعادة البناء)، وإلا من آخر نسخة محفوظة، وإلا من النسخة المرفقة. */
+    /** لا تُقرأ ملفات القوائم إلا من فرع cloudflare-preview (مباشرة أو عبر CDN لنفس الفرع). */
     private static final String[] CHANNELS_URLS = {
-            // فرع التطبيق الوحيد: cloudflare-preview
             "https://raw.githubusercontent.com/lolomiq2024-collab/azan/cloudflare-preview/channels/",
-            // CDN لنفس الفرع فقط، دون الرجوع إلى أي فرع آخر
             "https://cdn.jsdelivr.net/gh/lolomiq2024-collab/azan@cloudflare-preview/channels/"
     };
 
@@ -584,44 +582,27 @@ public class MainActivity extends Activity {
     }
 
     private String loadRemote(String file, String key, boolean isObject) {
-        SharedPreferences sp = getSharedPreferences("extract", MODE_PRIVATE);
         String error = null;
         for (String base : CHANNELS_URLS) {
             try {
                 String txt = new HomeBridge().httpGet(base + file);
                 if (txt != null) {
-                    // يتأكد أن الملف صالح قبل حفظه
+                    // لا نقبل إلا JSON صالحاً من cloudflare-preview، ولا نحفظ نسخة محلية قديمة.
                     if (isObject) new org.json.JSONObject(txt); else new JSONArray(txt);
-                    sp.edit().putString(key, txt).putInt(key + "_v", appVersion()).apply();
-                    String from = base.contains("jsdelivr") ? "jsDelivr (cloudflare-preview)"
-                            : base.contains("/cloudflare-preview/") ? "GitHub (cloudflare-preview)"
-                            : base.contains("/final/") ? "GitHub final"
-                            : base.contains("/main/") ? "GitHub main" : "مصدر غير معروف";
+                    String from = base.contains("jsdelivr")
+                            ? "jsDelivr (cloudflare-preview)"
+                            : "GitHub (cloudflare-preview)";
                     loadSource.put(key, error == null ? from : from + " — " + error);
                     return txt;
                 }
                 if (error == null) error = "رد غير ناجح من الخادم";
             } catch (Throwable t) {
-                // يُعرض خطأ المصدر الأول لأنه الأساسي
                 if (error == null) error = t.getClass().getSimpleName() + ": " + t.getMessage();
             }
         }
-        // المحفوظ من نسخة أقدم للتطبيق قد يكون أقدم من المرفق، فلا يُقدَّم عليه
-        String cached = sp.getString(key, null);
-        if (cached != null && sp.getInt(key + "_v", 0) == appVersion()) {
-            loadSource.put(key, "نسخة محفوظة — " + error);
-            return cached;
-        }
-        loadSource.put(key, "نسخة مرفقة مع التطبيق — " + error);
-        try (java.io.InputStream in = getAssets().open(file)) {
-            java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
-            byte[] buf = new byte[4096];
-            int n;
-            while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
-            return bos.toString("UTF-8");
-        } catch (Exception e) {
-            return isObject ? "{}" : "[]";
-        }
+        // لا نرجع إلى SharedPreferences أو assets أو أي فرع آخر؛ عند الفشل تظهر قائمة فارغة.
+        loadSource.put(key, "تعذر تحميل cloudflare-preview فقط — " + error);
+        return isObject ? "{}" : "[]";
     }
 
     /**
