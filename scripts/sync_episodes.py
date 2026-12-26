@@ -492,7 +492,7 @@ def scrape_3sk_trainee(series_title, season_num, default_duration):
     page_heading = soup.find(["h1", "h2"])
     heading_text = page_heading.get_text(" ", strip=True) if page_heading else ""
     identity_text = f"{page_title} {heading_text}"
-    if "المتدرب" not in identity_text or not re.search(r"الموسم\\s*2", identity_text):
+    if "المتدرب" not in identity_text or not re.search(r"الموسم\s*2", identity_text):
         raise EpisodeListingUnavailableError(
             "عنوان فهرس 3sk لا يثبت أنه خاص بالمتدرب الموسم الثاني."
         )
@@ -518,14 +518,14 @@ def scrape_3sk_trainee(series_title, season_num, default_duration):
             parent = parent.parent
             labels.append(parent.get_text(" ", strip=True))
             joined = " ".join(labels)
-            if "المتدرب" in joined and re.search(r"الموسم\\s*2", joined) and "الحلقة" in joined:
+            if "المتدرب" in joined and re.search(r"الموسم\s*2", joined) and "الحلقة" in joined:
                 break
         label = normalize_digits(" ".join(labels))
-        if "المتدرب" not in label or not re.search(r"الموسم\\s*2", label):
+        if "المتدرب" not in label or not re.search(r"الموسم\s*2", label):
             continue
         if any(marker in label.lower() for marker in PROMO_MARKERS):
             continue
-        number_match = re.search(r"الحلقة\\s*(\\d+)", label)
+        number_match = re.search(r"الحلقة\s*(\d+)", label)
         if not number_match:
             continue
         number = int(number_match.group(1))
