@@ -1,0 +1,80 @@
+name: Test Ahla Naseeb live episode index
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azan-ahla-naseeb-live-test
+  cancel-in-progress: false
+
+jobs:
+  test-live-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout cloudflare-preview
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-preview
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install parser dependencies
+        run: python -m pip install requests beautifulsoup4
+
+      - name: Run read-only test for Ahla Naseeb only
+        run: |
+          python - <<'PY'
+          import sys
+          from scripts.sync_episodes import (
+              scrape_episodes,
+              CloudflareRateLimitError,
+              EpisodeListingUnavailableError,
+          )
+
+          url = "https://laroza-tv.monster/video.php?vid=61e04fbe5"
+          try:
+              episodes = scrape_episodes(
+                  url,
+                  "مسلسل أحلى نصيب",
+                  1,
+                  "42:00",
+                  series_id="336153",
+              )
+          except CloudflareRateLimitError as exc:
+              print(f"STOP: {exc}")
+              with open("$GITHUB_STEP_SUMMARY", "a", encoding="utf-8") as f:
+                  f.write("## نتيجة الاختبار\\nتوقف فوراً بسبب HTTP 429 من Cloudflare.\\n")
+              sys.exit(2)
+          except EpisodeListingUnavailableError as exc:
+              print(f"FAIL: {exc}")
+              with open("$GITHUB_STEP_SUMMARY", "a", encoding="utf-8") as f:
+                  f.write(f"## نتيجة الاختبار\\nفشل فهرس الحلقات: {exc}\\n")
+              sys.exit(1)
+
+          numbers = [ep["episode_number"] for ep in episodes]
+          expected = list(range(1, 66))
+          ok = numbers == expected
+          print(f"Extracted episodes: {len(episodes)}")
+          print(f"Numbers: {numbers}")
+          print(f"Continuous 1-65: {ok}")
+          print(f"Episode 65 URL: {episodes[-1]['page_url'] if episodes else 'MISSING'}")
+          with open("$GITHUB_STEP_SUMMARY", "a", encoding="utf-8") as f:
+              f.write("## اختبار فهرس أحلى نصيب\\n")
+              f.write(f"- عدد الحلقات المستخرجة: {len(episodes)}\\n")
+              f.write(f"- الأرقام متصلة من 1 إلى 65: {'نعم' if ok else 'لا'}\\n")
+              f.write(f"- الحلقة 65: {'موجودة' if 65 in numbers else 'غير موجودة'}\\n")
+              if not ok:
+                  missing = sorted(set(expected) - set(numbers))
+                  duplicates = sorted({n for n in numbers if numbers.count(n) > 1})
+                  f.write(f"- الناقص: {missing}\\n- المكرر: {duplicates}\\n")
+          if not ok:
+              sys.exit(1)
+          PY
