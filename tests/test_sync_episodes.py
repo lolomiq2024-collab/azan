@@ -212,13 +212,30 @@ class SyncEpisodeTests(unittest.TestCase):
         self.assertTrue(all("الموسم 2" in ep["title"] for ep in episodes))
         self.assertTrue(all("s2" in ep["page_url"] for ep in episodes))
 
-    def test_ahla_naseeb_laroza_season_one_maps_confirmed_play_ids_63_to_65(self):
+    def test_ahla_naseeb_laroza_real_card_markup_maps_season_one_episodes_63_to_65(self):
         html = (
-            '<section class="ls-season-panel" data-season="1">'
-            '<a href="play.php?vid=before62">الحلقة 62</a>'
-            '<a href="play.php?vid=9dad2e9bc">الحلقة 63</a>'
-            '<a href="play.php?vid=9012f893c">الحلقة 64</a>'
-            '<a href="play.php?vid=61e04fbe5">الحلقة 65</a></section>'
+            '<section class="ls-episodes">'
+            '<article class="ls-card" data-episode="62">'
+            '<a href="video.php?vid=before62">'
+            '<span class="ls-episode-season-label">الموسم <bdi>1</bdi></span>'
+            '<span class="ls-episode-number-label">الحلقة <bdi>62</bdi></span>'
+            '</a></article>'
+            '<article class="ls-card" data-episode="63">'
+            '<a href="video.php?vid=9dad2e9bc">'
+            '<span class="ls-episode-season-label">الموسم <bdi>1</bdi></span>'
+            '<span class="ls-episode-number-label">الحلقة <bdi>63</bdi></span>'
+            '</a></article>'
+            '<article class="ls-card" data-episode="64">'
+            '<a href="video.php?vid=9012f893c">'
+            '<span class="ls-episode-season-label">الموسم <bdi>1</bdi></span>'
+            '<span class="ls-episode-number-label">الحلقة <bdi>64</bdi></span>'
+            '</a></article>'
+            '<article class="ls-card" data-episode="65">'
+            '<a href="video.php?vid=61e04fbe5">'
+            '<span class="ls-episode-season-label">الموسم <bdi>1</bdi></span>'
+            '<span class="ls-episode-number-label">الحلقة <bdi>65</bdi></span>'
+            '</a></article>'
+            '</section>'
         )
         episodes = self.scrape(
             "https://laroza-tv.bond/view-serie1.php?ser=zqdao36nb",
@@ -231,11 +248,32 @@ class SyncEpisodeTests(unittest.TestCase):
         self.assertEqual(
             [ep["page_url"] for ep in episodes if ep["episode_number"] >= 63],
             [
-                "https://laroza0.lat/play.php?vid=9dad2e9bc",
-                "https://laroza0.lat/play.php?vid=9012f893c",
-                "https://laroza0.lat/play.php?vid=61e04fbe5",
+                "https://laroza0.lat/video.php?vid=9dad2e9bc",
+                "https://laroza0.lat/video.php?vid=9012f893c",
+                "https://laroza0.lat/video.php?vid=61e04fbe5",
             ],
         )
+
+    def test_ahla_naseeb_laroza_flat_cards_exclude_other_seasons_and_non_episode_links(self):
+        html = (
+            '<article class="ls-card" data-episode="65">'
+            '<a href="video.php?vid=s1e65"><span class="ls-episode-season-label">الموسم 1</span>'
+            '<span>الحلقة 65</span></a></article>'
+            '<article class="ls-card" data-episode="1">'
+            '<a href="video.php?vid=s2e1"><span class="ls-episode-season-label">الموسم 2</span>'
+            '<span>الحلقة 1</span></a></article>'
+            '<article class="ls-card" data-episode="66">'
+            '<a href="video.php?vid=promo"><span class="ls-episode-season-label">الموسم 1</span>'
+            '<span>إعلان الحلقة 66</span></a></article>'
+            '<a href="video.php?vid=outside">الحلقة 67</a>'
+        )
+        episodes = self.scrape(
+            "https://laroza0.lat/view-serie1.php?ser=zqdao36nb",
+            "336153",
+            season=1,
+            html=html,
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], [65])
 
     def test_kirmizi_summer_dry_episode_slug_is_exact(self):
         html = (
