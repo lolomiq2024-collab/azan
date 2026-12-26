@@ -465,8 +465,91 @@ def scrape_eishq_world_virtual(series_title, season_num, default_duration):
     return [found[number] for number in numbers]
 
 
+
+def scrape_3sk_trainee(series_title, season_num, default_duration):
+    """قارئ مقيد بالموسم الثاني من المتدرب على فهرس 3sk-Qeseh."""
+    if int(season_num) != 2:
+        raise EpisodeListingUnavailableError(
+            "مصدر 3sk المعتمد هنا مخصص للموسم الثاني من المتدرب فقط."
+        )
+    source_url = "https://3sk-qeseh.bond/category.php?cat=c%C4%B1rak"
+    response = safe_get(source_url, headers=HEADERS, timeout=25)
+    response.raise_for_status()
+    response.encoding = response.apparent_encoding or "utf-8"
+    page_url = response.url or source_url
+    parsed_page = urlparse(page_url)
+    query = parse_qs(parsed_page.query)
+    if (
+        (parsed_page.hostname or "").lower() != "3sk-qeseh.bond"
+        or parsed_page.path.lower() != "/category.php"
+        or query.get("cat") != ["cırak"]
+    ):
+        raise EpisodeListingUnavailableError(
+            "مصدر 3sk أعاد توجيهاً خارج فهرس المتدرب المعتمد."
+        )
+    soup = BeautifulSoup(response.text, "html.parser")
+    page_title = soup.title.get_text(" ", strip=True) if soup.title else ""
+    page_heading = soup.find(["h1", "h2"])
+    heading_text = page_heading.get_text(" ", strip=True) if page_heading else ""
+    identity_text = f"{page_title} {heading_text}"
+    if "المتدرب" not in identity_text or not re.search(r"الموسم\\s*2", identity_text):
+        raise EpisodeListingUnavailableError(
+            "عنوان فهرس 3sk لا يثبت أنه خاص بالمتدرب الموسم الثاني."
+        )
+
+    found = {}
+    for link in soup.select("a[href]"):
+        full_url = urljoin(page_url, link.get("href", "").strip())
+        parsed = urlparse(full_url)
+        if (
+            (parsed.hostname or "").lower() != "3sk-qeseh.bond"
+            or parsed.path.lower() != "/watch.php"
+        ):
+            continue
+        vids = parse_qs(parsed.query).get("vid", [])
+        if len(vids) != 1 or not re.fullmatch(r"[A-Za-z0-9_-]{6,24}", vids[0]):
+            continue
+
+        labels = [link.get_text(" ", strip=True), link.get("title", ""), link.get("aria-label", "")]
+        parent = link
+        for _ in range(4):
+            if parent.parent is None:
+                break
+            parent = parent.parent
+            labels.append(parent.get_text(" ", strip=True))
+            joined = " ".join(labels)
+            if "المتدرب" in joined and re.search(r"الموسم\\s*2", joined) and "الحلقة" in joined:
+                break
+        label = normalize_digits(" ".join(labels))
+        if "المتدرب" not in label or not re.search(r"الموسم\\s*2", label):
+            continue
+        if any(marker in label.lower() for marker in PROMO_MARKERS):
+            continue
+        number_match = re.search(r"الحلقة\\s*(\\d+)", label)
+        if not number_match:
+            continue
+        number = int(number_match.group(1))
+        if number <= 0:
+            continue
+        found[number] = {
+            "episode_number": number,
+            "title": f"{series_title} - الموسم 2 - الحلقة {number}",
+            "duration": default_duration,
+            "page_url": full_url,
+        }
+
+    numbers = sorted(found)
+    if numbers != list(range(1, len(numbers) + 1)) or len(numbers) < 10:
+        raise EpisodeListingUnavailableError(
+            f"قائمة 3sk للمتدرب غير مكتملة أو غير متصلة: {numbers}"
+        )
+    print(f"     [3sk] المتدرب الموسم 2: تم التحقق من الحلقات {numbers[0]}–{numbers[-1]}.")
+    return [found[number] for number in numbers]
+
 def scrape_episodes(series_url, series_title, season_num, default_duration,
                     series_id="", episode_offset=0):
+    if str(series_id) == "278272" and int(season_num) == 2:
+        return scrape_3sk_trainee(series_title, season_num, default_duration)
     if str(series_id) == "344149":
         return scrape_eishq_world_virtual(series_title, season_num, default_duration)
     if str(series_id) == "336153":
