@@ -150,6 +150,24 @@ class SyncEpisodeTests(unittest.TestCase):
             "https://laroza1.hair/video.php?vid=s2e1",
         )
 
+    def test_laroza_detects_season_panels_without_section_tag_or_specific_class(self):
+        html = (
+            '<div class="season-content" data-season="1">'
+            '<a href="video.php?vid=old">الحلقة 55</a></div>'
+            '<div class="episodes-list" data-season="2">'
+            '<a href="video.php?vid=s2e1">الحلقة 1</a>'
+            '<a href="video.php?vid=s2e2">الحلقة 2</a></div>'
+        )
+        episodes = self.scrape(
+            "https://laroza-tv.bond/view-serie1.php?ser=abc",
+            "309165",
+            season=2,
+            html=html,
+            final_url="https://laroza1.hair/view-serie1.php?ser=abc",
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], [1, 2])
+        self.assertTrue(all("s2" in ep["page_url"] for ep in episodes))
+
     def test_laroza_current_season_collects_all_new_top_chef_episodes(self):
         html = (
             '<section class="ls-season-panel" data-season="9">'
