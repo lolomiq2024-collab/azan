@@ -8,9 +8,9 @@ on:
 permissions:
   contents: write
 
-# نفس قفل كاتب links.json المستخدم في الاستخراج الدوري والمزامنة.
+# ملف مستقل عن links.json؛ قفل مستقل لكُتّاب ملف الاستخراج وحدهم.
 concurrency:
-  group: azan-preview-writer
+  group: azan-preview-extracted-links-writer
   cancel-in-progress: false
 
 jobs:
@@ -28,11 +28,11 @@ jobs:
       - name: Validate and merge one extracted link
         run: python tools/publish_extracted_link.py
 
-      - name: Commit and publish links.json
+      - name: Commit and publish extracted_links.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add channels/links.json
+          git add channels/extracted_links.json
           if git diff --cached --quiet; then
             echo "الرابط موجود بالفعل؛ لا حاجة إلى commit."
             exit 0
