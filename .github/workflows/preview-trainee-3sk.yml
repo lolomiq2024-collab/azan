@@ -1,0 +1,99 @@
+name: Trainee Season 2 3sk Read-Only Extraction Preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - cloudflare-preview
+    paths:
+      - .github/workflows/preview-trainee-3sk.yml
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-preview
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Extract only Trainee season 2 without writing JSON
+        env:
+          EPISODE_SYNC_DRY_RUN: "true"
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.sync_episodes import (
+              CloudflareRateLimitError,
+              EpisodeListingUnavailableError,
+              scrape_episodes,
+          )
+          from tools.http_extractor import extract_http, HTTPRateLimitError, probe_stream_http
+
+          data = json.loads(Path("channels/series_list.json").read_text(encoding="utf-8"))
+          series = next((x for x in data if str(x.get("tmdb")) == "278272"), None)
+          if not series:
+              raise SystemExit("Trainee (TMDB 278272) is missing.")
+          season = next((x for x in series.get("seasons", []) if int(x.get("season_number", 0)) == 2), None)
+          if not season:
+              raise SystemExit("Trainee season 2 is missing.")
+          try:
+              episodes = scrape_episodes(
+                  series.get("series_page_url", ""),
+                  series.get("title", "المتدرب"),
+                  2,
+                  "42:00",
+                  series_id="278272",
+              )
+          except (CloudflareRateLimitError, HTTPRateLimitError) as exc:
+              print(f"[STOP 429] {exc}")
+              raise SystemExit(2)
+          except EpisodeListingUnavailableError as exc:
+              print(f"[UNAVAILABLE] {exc}")
+              raise SystemExit(3)
+
+          numbers = [ep["episode_number"] for ep in episodes]
+          if numbers != list(range(1, len(numbers) + 1)) or len(numbers) < 10:
+              raise SystemExit(f"Unexpected episode sequence: {numbers}")
+          print(f"[FOUND] {numbers}")
+          print("[SOURCE URLS]")
+          for ep in episodes:
+              print(f"[EPISODE] {ep['episode_number']} {ep['page_url']}")
+
+          successes = []
+          for ep in episodes:
+              try:
+                  streams = extract_http(ep["page_url"], timeout=20)
+              except HTTPRateLimitError as exc:
+                  print(f"[STOP 429] {exc}")
+                  raise SystemExit(2)
+              if not streams:
+                  print(f"[NO STREAM] episode={ep['episode_number']}")
+                  continue
+              best = streams[0]
+              try:
+                  alive = probe_stream_http(best["url"], referer=best.get("referer", ""), timeout=15)
+              except HTTPRateLimitError as exc:
+                  print(f"[STOP 429] {exc}")
+                  raise SystemExit(2)
+              print(
+                  f"[STREAM] episode={ep['episode_number']} format={best.get('format')} "
+                  f"alive={alive} url={best['url'][:260]}"
+              )
+              if alive:
+                  successes.append(ep["episode_number"])
+
+          print(f"[SUMMARY] source_episodes={len(episodes)} playable_streams={successes}")
+          print("READ-ONLY PREVIEW COMPLETE. No JSON files were written.")
+          if len(successes) != len(episodes):
+              raise SystemExit(4)
+          PY
