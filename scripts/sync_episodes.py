@@ -473,10 +473,12 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             if source_season != int(season_num):
                 continue
             source_num = int(match.group(2))
+        elif is_laroza_flat:
+            # في بطاقات لاروزا، data-episode هو المصدر الموثوق للرقم؛
+            # رابط video.php?vid لا يحمل رقم الحلقة بالضرورة.
+            source_num = int(laroza_card.get("data-episode", "0"))
         else:
             source_num = extract_episode_number(raw_text, full_url)
-            if is_laroza_flat and source_num != int(laroza_card.get("data-episode", "0")):
-                continue
         if source_num is None:
             continue
         # صفحات qeseh المسطحة ترقم الحلقات عبر المواسم. حوّل إلى رقم محلي
@@ -496,6 +498,12 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             "duration": default_duration,
             "page_url": full_url,
         }
+    if is_laroza_flat:
+        card_count = len(soup.select("article.ls-card"))
+        print(
+            f"     [تشخيص لاروزا] المسلسل {series_id}، الموسم {season_num}: "
+            f"{card_count} بطاقة، {len(found)} حلقة مقبولة."
+        )
     return [found[num] for num in sorted(found.keys())]
 
 
