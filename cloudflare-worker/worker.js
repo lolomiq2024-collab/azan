@@ -1097,6 +1097,55 @@ function computeCacheSeconds(payload) {
   return 1800; // 30 دقيقة للروابط الدائمة
 }
 
+async function publishExtractedLink(env, pageUrl, result) {
+  const token = env && env.GITHUB_PUBLISH_TOKEN
+    ? String(env.GITHUB_PUBLISH_TOKEN).trim()
+    : "";
+  if (!token || !result || !result.ok) return false;
+
+  const directUrl = String(result.direct_url || result.url || "").trim();
+  if (!/^https?:\\/\\//i.test(directUrl)) return false;
+
+  const payload = {
+    page_url: String(pageUrl || result.page_url || "").trim(),
+    direct_url: directUrl,
+    referer: String(result.referer || pageUrl || "").trim(),
+    format: String(result.format || detectFormat(directUrl)),
+    expires_at: Number(result.expires_at || 0),
+    ttl_seconds: Number(result.ttl_seconds || 0),
+  };
+  const response = await fetch(
+    "https://api.github.com/repos/lolomiq2024-collab/azan/dispatches",
+    {
+      method: "POST",
+      headers: {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+        "User-Agent": "Azan-Preview-Link-Publisher",
+      },
+      body: JSON.stringify({
+        event_type: "publish-extracted-link",
+        client_payload: payload,
+      }),
+    }
+  );
+  if (!response.ok) {
+    throw new Error(`GitHub repository_dispatch returned HTTP ${response.status}`);
+  }
+  return true;
+}
+
+function scheduleLinkPublish(ctx, env, pageUrl, result) {
+  if (!ctx || typeof ctx.waitUntil !== "function") return;
+  ctx.waitUntil(
+    publishExtractedLink(env, pageUrl, result).catch((error) => {
+      console.error("On-demand link publish failed:", String(error).slice(0, 200));
+    })
+  );
+}
+
 export default {
   async fetch(request, env, ctx) {
     if (request.method === "OPTIONS") {
@@ -1111,6 +1160,7 @@ export default {
         service: "azan-http-extractor",
         mode: browserBindingAvailable ? "http+cloud-browser" : "http-only-stateless",
         browser_binding_available: browserBindingAvailable,
+        github_publish_configured: Boolean(env && env.GITHUB_PUBLISH_TOKEN),
         conflicts_with_github_actions: false,
       });
     }
@@ -1164,6 +1214,7 @@ export default {
       const hit = await cache.match(cacheKey);
       if (hit) {
         const data = await hit.json();
+        scheduleLinkPublish(ctx, env, targetUrl, data);
         return jsonResponse({ ...data, cached: true }, 200, { "X-Cache": "HIT" });
       }
     }
@@ -1172,6 +1223,10 @@ export default {
     if (!result.ok) {
       return jsonResponse(result, 422, { "X-Cache": "MISS" });
     }
+
+    // النشر إلى links.json غير متزامن مع استجابة المشغّل، ويُنفّذ عبر
+    // GitHub Actions بقفل الكاتب المشترك مع الاستخراج الدوري.
+    scheduleLinkPublish(ctx, env, targetUrl, result);
 
     const maxAge = computeCacheSeconds(result);
     if (cache && maxAge > 60) {
