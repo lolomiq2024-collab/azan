@@ -7,6 +7,11 @@ on:
   schedule:
     # الروابط القصيرة تحتاج دورة أسرع من الروابط العادية.
     - cron: "47 * * * *"
+  push:
+    branches:
+      - cloudflare-preview
+    paths:
+      - "channels/series_list.json"
   workflow_dispatch:
     inputs:
       tmdb_ids:
@@ -78,7 +83,7 @@ jobs:
             --max-minutes "$MAX_MINS"
 
       - name: Commit and push result
-        if: always()
+        if: success()
         run: |
           OUT_FILE="channels/links_fast.json"
           if [ ! -f "$OUT_FILE" ]; then
