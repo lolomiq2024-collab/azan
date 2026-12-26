@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T17:55:04Z",
+  "updated_at": "2026-12-26T17:58:25Z",
   "total": 957,
   "items": {
     "tv_309165_s1_e1": {
@@ -14447,13 +14447,13 @@
       "episode": 20,
       "title": "مسلسل بيت بابا - الموسم 2 - الحلقة 20",
       "page_url": "https://laroza-tv.quest/video.php?vid=2da2ff91a",
-      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/3my0r7zhz91c_n/master.m3u8?t=eetnoWM2Rl0yYpgMscyLI18Bg18PzZHJcvbR4_O8VXk&s=1798307674&e=7200&v=1328171&i=0.0&sp=350",
+      "direct_url": "https://cdn2.okprimeone.site/hls2/01/00030/3my0r7zhz91c_n/master.m3u8?t=gPT8HO9wNM6E4Gus2Pocdejol7Ry0CNj4omJdYr0UfU&s=1798307889&e=7200&v=1328171&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/embed-3my0r7zhz91c.html",
       "extractor": "http-worker",
-      "updated_at": "2026-12-26T17:55:04Z",
-      "expires_at": 1798314874,
-      "ttl_seconds": 7196
+      "updated_at": "2026-12-26T17:58:25Z",
+      "expires_at": 1798315089,
+      "ttl_seconds": 7198
     }
   }
 }
