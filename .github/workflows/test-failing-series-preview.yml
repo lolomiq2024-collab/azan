@@ -79,6 +79,8 @@ jobs:
               print(f"[FOUND] {numbers}")
               print(f"[NEW] {new_numbers}")
               for ep in found:
+                  print(f"[FOUND URL] {ep['episode_number']} {ep['page_url']}")
+              for ep in found:
                   if ep["episode_number"] in new_numbers:
                       print(f"[NEW URL] {ep['episode_number']} {ep['page_url']}")
 
