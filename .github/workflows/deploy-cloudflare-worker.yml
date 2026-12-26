@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - cloudflare-preview
+    paths:
+      - 'cloudflare-worker/**'
   workflow_dispatch:
 
 permissions:
