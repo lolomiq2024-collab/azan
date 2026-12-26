@@ -244,6 +244,39 @@ class SyncEpisodeTests(unittest.TestCase):
         self.assertTrue(all("الموسم 2" in ep["title"] for ep in episodes))
         self.assertTrue(all("s2" in ep["page_url"] for ep in episodes))
 
+    def test_bet_baba_laroza_flat_cards_separate_both_seasons(self):
+        cards = []
+        for season, count in ((1, 25), (2, 21)):
+            cards.append(f'<div data-season="{season}" class="season-panel">')
+            for number in range(1, count + 1):
+                cards.append(
+                    '<article class="ls-card" data-episode="{0}">'.format(number)
+                    + '<a href="video.php?vid=s{0}e{1}">الحلقة {1}</a>'.format(season, number)
+                    + '<span class="ls-episode-season-label">الموسم {0}</span>'.format(season)
+                    + '</article>'
+                )
+            cards.append('</div>')
+        cards.append(
+            '<article class="ls-card" data-episode="99">'
+            '<a href="video.php?vid=unrelated">الحلقة 99</a>'
+            '<span class="ls-episode-season-label">مسلسل آخر</span></article>'
+        )
+        html = ''.join(cards)
+        season_one = self.scrape(
+            "https://laroza-tv.bond/view-serie1.php?ser=2b57be879",
+            "309165", season=1, html=html,
+            final_url="https://laroza0.lat/view-serie1.php?ser=2b57be879",
+        )
+        season_two = self.scrape(
+            "https://laroza-tv.bond/view-serie1.php?ser=2b57be879",
+            "309165", season=2, html=html,
+            final_url="https://laroza0.lat/view-serie1.php?ser=2b57be879",
+        )
+        self.assertEqual([ep["episode_number"] for ep in season_one], list(range(1, 26)))
+        self.assertEqual([ep["episode_number"] for ep in season_two], list(range(1, 22)))
+        self.assertTrue(all("s1e" in ep["page_url"] for ep in season_one))
+        self.assertTrue(all("s2e" in ep["page_url"] for ep in season_two))
+
     def test_ahla_naseeb_search_parser_follows_pagination_and_extracts_65(self):
         from urllib.parse import urlencode
 
