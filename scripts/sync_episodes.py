@@ -509,25 +509,40 @@ def scrape_3sk_trainee(series_title, season_num, default_duration):
         if len(vids) != 1 or not re.fullmatch(r"[A-Za-z0-9_-]{6,24}", vids[0]):
             continue
 
-        labels = [link.get_text(" ", strip=True), link.get("title", ""), link.get("aria-label", "")]
-        parent = link
-        for _ in range(4):
-            if parent.parent is None:
-                break
-            parent = parent.parent
-            labels.append(parent.get_text(" ", strip=True))
-            joined = " ".join(labels)
-            if "المتدرب" in joined and re.search(r"الموسم\s*2", joined) and "الحلقة" in joined:
-                break
-        label = normalize_digits(" ".join(labels))
-        if "المتدرب" not in label or not re.search(r"الموسم\s*2", label):
-            continue
+        label = normalize_digits(" ".join([
+            link.get_text(" ", strip=True),
+            link.get("title", ""),
+            link.get("aria-label", ""),
+        ]))
+        number_matches = re.findall(r"الحلقة\s*(\d+)", label)
+        if not (
+            "المتدرب" in label
+            and re.search(r"الموسم\s*2", label)
+            and len(number_matches) == 1
+        ):
+            parent = link
+            candidate = ""
+            for _ in range(4):
+                if parent.parent is None:
+                    break
+                parent = parent.parent
+                candidate = normalize_digits(parent.get_text(" ", strip=True))
+                candidate_numbers = re.findall(r"الحلقة\s*(\d+)", candidate)
+                if (
+                    "المتدرب" in candidate
+                    and re.search(r"الموسم\s*2", candidate)
+                    and len(candidate_numbers) == 1
+                ):
+                    label = candidate
+                    number_matches = candidate_numbers
+                    break
+            else:
+                continue
+            if not number_matches or len(number_matches) != 1:
+                continue
         if any(marker in label.lower() for marker in PROMO_MARKERS):
             continue
-        number_match = re.search(r"الحلقة\s*(\d+)", label)
-        if not number_match:
-            continue
-        number = int(number_match.group(1))
+        number = int(number_matches[0])
         if number <= 0:
             continue
         found[number] = {
