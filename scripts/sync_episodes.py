@@ -419,7 +419,7 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
                 continue
             season_label = laroza_card.select_one(".ls-episode-season-label")
             season_match = re.search(
-                r"الموسم\\s*(\\d+)",
+                r"الموسم\s*(\d+)",
                 normalize_digits(season_label.get_text(" ", strip=True)) if season_label else "",
             )
             if not season_match or int(season_match.group(1)) != int(season_num):
