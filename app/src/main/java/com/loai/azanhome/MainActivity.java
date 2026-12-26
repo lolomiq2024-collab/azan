@@ -115,9 +115,12 @@ public class MainActivity extends Activity {
             try {
                 c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
                 Tls.apply(MainActivity.this, c);
+                c.setUseCaches(false);
                 c.setConnectTimeout(8000);
                 c.setReadTimeout(15000);
                 c.setInstanceFollowRedirects(true);
+                c.setRequestProperty("Cache-Control", "no-cache, no-store, max-age=0");
+                c.setRequestProperty("Pragma", "no-cache");
                 c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 10) AzanHome");
                 if (c.getResponseCode() != 200) return null;
                 java.io.InputStream in = c.getInputStream();
@@ -958,7 +961,9 @@ public class MainActivity extends Activity {
         Thread b = new Thread(() -> loadRemote("links_fast.json", "links_fast", true));
         a.start();
         b.start();
-        long end = SystemClock.elapsedRealtime() + 10000;
+        // Wait for the HTTP refresh to finish (8s connect + 15s read) before
+        // consuming SharedPreferences, or stale links may trigger needless extraction.
+        long end = SystemClock.elapsedRealtime() + 24000;
         try {
             a.join(Math.max(1, end - SystemClock.elapsedRealtime()));
             b.join(Math.max(1, end - SystemClock.elapsedRealtime()));
