@@ -37,7 +37,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      - name: Test real episode extraction
+      - name: Test real episode extraction and app response schema
         run: |
           node --input-type=module <<'NODE'
           const endpoint = "https://azan-extractor-preview.salati-little.workers.dev/extract";
@@ -45,15 +45,22 @@ jobs:
           const target = endpoint + "?url=" + encodeURIComponent(source) + "&refresh=1";
           const response = await fetch(target, { headers: { "Accept": "application/json", "Cache-Control": "no-cache" } });
           const body = await response.json();
+          const videos = Array.isArray(body.videos) ? body.videos : [];
+          const compatibleVideo = videos.find(video =>
+            video && typeof video.url === "string" &&
+            /^https?:\\/\\//i.test(video.url) &&
+            (!video.referer || /^https?:\\/\\//i.test(video.referer))
+          );
           console.log(JSON.stringify({
             status: response.status,
             ok: body.ok === true,
             extractor: body.extractor || null,
-            video_count: Array.isArray(body.videos) ? body.videos.length : 0,
-            error: body.error || null,
-            browser_attempted: body.browser?.attempted ?? null
+            video_count: videos.length,
+            app_schema_compatible: Boolean(compatibleVideo),
+            referer_present: Boolean(compatibleVideo && compatibleVideo.referer),
+            error: body.error || null
           }));
-          if (!response.ok || body.ok !== true || !Array.isArray(body.videos) || body.videos.length === 0) {
+          if (!response.ok || body.ok !== true || !compatibleVideo) {
             console.error("REAL_EPISODE_EXTRACTION=FAIL");
             process.exit(1);
           }
