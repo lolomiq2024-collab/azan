@@ -1,0 +1,56 @@
+name: Bet Baba Laroza reader preview
+
+on:
+  push:
+    branches:
+      - cloudflare-preview
+    paths:
+      - "scripts/sync_episodes.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bet-baba-reader-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-preview
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run parser unit tests
+        run: python -m unittest discover -s tests -p "test_sync_episodes.py" -v
+      - name: Probe Bet Baba seasons (read-only)
+        run: |
+          python - <<'PY'
+          import json
+          from scripts.sync_episodes import scrape_episodes
+
+          data = json.load(open("channels/series_list.json", encoding="utf-8"))
+          series = next(item for item in data if str(item.get("tmdb")) == "309165")
+          url = series["series_page_url"]
+          expected = {1: 25, 2: 21}
+          for season, count in expected.items():
+              episodes = scrape_episodes(
+                  url, series["title"], season, "00:00",
+                  series_id=str(series["tmdb"])
+              )
+              numbers = [item["episode_number"] for item in episodes]
+              print(f"BET_BABA season={season} count={len(numbers)} numbers={numbers}")
+              if numbers != list(range(1, count + 1)):
+                  raise SystemExit(
+                      f"Season {season}: expected {count} consecutive episodes; got {numbers}"
+                  )
+          print("BET_BABA_READ_ONLY_PREVIEW_OK total=46")
+          PY
