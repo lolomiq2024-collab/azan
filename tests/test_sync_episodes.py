@@ -254,6 +254,36 @@ class SyncEpisodeTests(unittest.TestCase):
             ],
         )
 
+    def test_ahla_naseeb_uses_data_episode_when_video_link_has_no_episode_text(self):
+        html = (
+            '<article class="ls-card" data-episode="63">'
+            '<a href="video.php?vid=9dad2e9bc">'
+            '<span class="ls-episode-season-label">الموسم 1</span>'
+            '</a></article>'
+            '<article class="ls-card" data-episode="64">'
+            '<a href="video.php?vid=9012f893c">'
+            '<span class="ls-episode-season-label">الموسم 1</span>'
+            '</a></article>'
+            '<article class="ls-card" data-episode="1">'
+            '<a href="video.php?vid=s2e1">'
+            '<span class="ls-episode-season-label">الموسم 2</span>'
+            '</a></article>'
+        )
+        episodes = self.scrape(
+            "https://laroza0.lat/view-serie1.php?ser=nkkr4rlsx",
+            "336153",
+            season=1,
+            html=html,
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], [63, 64])
+        self.assertEqual(
+            [ep["page_url"] for ep in episodes],
+            [
+                "https://laroza0.lat/video.php?vid=9dad2e9bc",
+                "https://laroza0.lat/video.php?vid=9012f893c",
+            ],
+        )
+
     def test_ahla_naseeb_laroza_flat_cards_exclude_other_seasons_and_non_episode_links(self):
         html = (
             '<article class="ls-card" data-episode="65">'
