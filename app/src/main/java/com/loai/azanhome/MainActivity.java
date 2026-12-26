@@ -1001,10 +1001,10 @@ public class MainActivity extends Activity {
             boolean refreshed = false;
             try {
                 refreshed = refreshLinksNow();
-                if (refreshed) {
-                    found = findCachedLink(pageUrl);
-                    if (found != null && isDuplicateCachedStream(pageUrl, found.url)) found = null;
-                }
+                // حتى عند تعذر الشبكة، جرّب الرابط المحلي المحفوظ إن كان لا يزال صالحاً؛
+                // لكن لا تبدأ استخراجاً جديداً اعتماداً على نسخة قديمة.
+                found = findCachedLink(pageUrl);
+                if (found != null && isDuplicateCachedStream(pageUrl, found.url)) found = null;
             } catch (Throwable ignored) {
             }
             final CachedLink link = found;
@@ -1012,13 +1012,16 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 playPreparing = false;
                 if (web == null || extractor != null || playerOpen || adhanActive) return;
-                if (!linksRefreshed) {
-                    toast("تعذر تحديث قائمة الروابط؛ أعد المحاولة لاحقاً بدلاً من استخراج رابط قديم.");
+                if (!linksRefreshed && link == null) {
+                    toast("تعذر تحديث قائمة الروابط ولا يوجد رابط محفوظ صالح؛ أعد المحاولة لاحقاً.");
                     return;
                 }
                 if (link == null) {
                     startExtract(pageUrl, title, maxHeight);
                     return;
+                }
+                if (!linksRefreshed) {
+                    toast("الاتصال بقائمة الروابط متعذر؛ تشغيل رابط محفوظ صالح.");
                 }
                 usedCachedDirectUrl = true;
                 JSONObject entry = new JSONObject();
