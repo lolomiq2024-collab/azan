@@ -448,7 +448,8 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             if source_num is None:
                 continue
         elif not (
-            "/watch/" in parsed_path
+            is_laroza_flat
+            or "/watch/" in parsed_path
             or "/episode/" in parsed_path
             or "episode" in parsed_path
             or "الحلقة" in normalize_digits(raw_text)
