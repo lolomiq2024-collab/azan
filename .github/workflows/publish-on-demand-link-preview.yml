@@ -1,0 +1,50 @@
+name: Publish On-Demand Extracted Link — Preview
+
+on:
+  repository_dispatch:
+    types:
+      - publish-extracted-link
+
+permissions:
+  contents: write
+
+# نفس قفل كاتب links.json المستخدم في الاستخراج الدوري والمزامنة.
+concurrency:
+  group: azan-preview-writer
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.action == 'publish-extracted-link'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout cloudflare-preview
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-preview
+          fetch-depth: 0
+
+      - name: Validate and merge one extracted link
+        run: python tools/publish_extracted_link.py
+
+      - name: Commit and publish links.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add channels/links.json
+          if git diff --cached --quiet; then
+            echo "الرابط موجود بالفعل؛ لا حاجة إلى commit."
+            exit 0
+          fi
+          git commit -m "Publish on-demand extracted link"
+          for i in 1 2 3; do
+            if git pull --rebase origin cloudflare-preview && git push origin HEAD:cloudflare-preview; then
+              echo "ON_DEMAND_LINK_PUBLISH=PASS"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 3))
+          done
+          echo "ON_DEMAND_LINK_PUBLISH=FAIL"
+          exit 1
