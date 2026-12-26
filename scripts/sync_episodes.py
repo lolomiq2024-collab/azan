@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import html as html_lib
-from urllib.parse import parse_qs, unquote, urljoin, urlparse
+from urllib.parse import parse_qs, urlencode, unquote, urljoin, urlparse
 from bs4 import BeautifulSoup
 import requests
 
@@ -40,10 +40,6 @@ ALLOWED_SYNC_SERIES_IDS = {
 FLAT_AKWAM_SERIES = {"299984"}
 # صفحة لاروزا المسطحة الموثقة لأحلى نصيب؛ لا نعمم الدعم على مواقع أخرى.
 LAROZA_FLAT_SERIES = {"336153"}
-# صفحة حلقة لاروزا التي تعرض فهرس الحلقات كاملاً؛ مقيّدة بهذا المسلسل ومعرّف الصفحة.
-LAROZA_EPISODE_INDEX_URLS = {
-    "336153": "https://laroza-tv.monster/video.php?vid=61e04fbe5",
-}
 LAROZA_HOST_SUFFIXES = ("laroza0.lat", "laroza-tv.bond")
 KIRMIZI_HOST_SUFFIXES = ("kirmizi.cam", "kirmizi.cyou")
 PROMO_MARKERS = ("إعلان", "اعلان", "fragman", "trailer", "promo")
@@ -324,8 +320,115 @@ def write_new_episode_keys(keys: list[str]) -> None:
     path.write_text(json.dumps(keys, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def normalize_laroza_search_text(value: str) -> str:
+    value = normalize_digits(unquote(value or ""))
+    value = re.sub(r"\s+", " ", value).strip().lower()
+    value = re.sub(r"[أإآٱ]", "ا", value)
+    return value.replace("ـ", "")
+
+
+def scrape_laroza_search_episodes(search_url, series_title, season_num, default_duration):
+    """اقرأ صفحات بحث أحلى نصيب فقط، واتبع pagination المطابق لعبارة البحث."""
+    parsed = urlparse(search_url)
+    query = parse_qs(parsed.query)
+    if ((parsed.hostname or "").lower() != "laroza-tv.monster"
+            or parsed.path.lower() != "/search.php"
+            or normalize_laroza_search_text(query.get("keywords", [""])[0])
+            != normalize_laroza_search_text("احلى نصيب")):
+        raise EpisodeListingUnavailableError("مصدر أحلى نصيب ليس رابط البحث المعتمد.")
+
+    base = "https://laroza-tv.monster/search.php"
+    pending = [base + "?" + urlencode({"keywords": "احلى نصيب", "page": 1})]
+    seen_pages, found, seen_urls = set(), {}, set()
+    max_pages = 30
+
+    while pending and len(seen_pages) < max_pages:
+        current = pending.pop(0)
+        page_number = parse_qs(urlparse(current).query).get("page", ["1"])[0]
+        canonical = base + "?" + urlencode({"keywords": "احلى نصيب", "page": page_number})
+        if canonical in seen_pages:
+            continue
+        seen_pages.add(canonical)
+        response = safe_get(canonical, headers=HEADERS, timeout=25)
+        response.raise_for_status()
+        response.encoding = response.apparent_encoding or "utf-8"
+        page_url = response.url or canonical
+        soup = BeautifulSoup(response.text, "html.parser")
+
+        # Pagination مقيد بنفس النطاق والمسار وعبارة البحث.
+        for anchor in soup.select("a[href]"):
+            target = urljoin(page_url, anchor.get("href", ""))
+            tp, tq = urlparse(target), parse_qs(urlparse(target).query)
+            if ((tp.hostname or "").lower() == "laroza-tv.monster"
+                    and tp.path.lower() == "/search.php"
+                    and normalize_laroza_search_text(tq.get("keywords", [""])[0])
+                    == normalize_laroza_search_text("احلى نصيب")):
+                nxt = tq.get("page", [""])[0]
+                if nxt.isdigit() and 1 <= int(nxt) <= max_pages:
+                    nxt_url = base + "?" + urlencode({"keywords": "احلى نصيب", "page": int(nxt)})
+                    if nxt_url not in seen_pages and nxt_url not in pending:
+                        pending.append(nxt_url)
+
+        for anchor in soup.select("a[href]"):
+            href = (anchor.get("href") or "").strip()
+            if not href or href.startswith(("javascript:", "#")):
+                continue
+            target = urljoin(page_url, href)
+            tp = urlparse(target)
+            vids = parse_qs(tp.query).get("vid", [])
+            if ((tp.hostname or "").lower() != "laroza-tv.monster"
+                    or tp.path.lower() not in ("/video.php", "/play.php", "/watch.php")
+                    or len(vids) != 1
+                    or not re.fullmatch(r"[A-Za-z0-9_-]{5,64}", vids[0])
+                    or target in seen_urls):
+                continue
+            seen_urls.add(target)
+            node, number = anchor, None
+            for _ in range(8):
+                if node is None or getattr(node, "name", None) in ("body", "html"):
+                    break
+                block = " ".join(node.get_text(" ", strip=True).split())
+                title = normalize_laroza_search_text(block)
+                if "احلى" in title and "نصيب" in title:
+                    match = re.search(r"(?:الحلقة|الحلقه)\s*[-_:：]?\s*(\d+)",
+                                      normalize_digits(unquote(block)))
+                    if not match:
+                        match = re.search(r"(?:episode|ep)\s*[-_:：]?\s*(\d+)", title)
+                    if match and not any(x in title for x in PROMO_MARKERS):
+                        number = int(match.group(1))
+                    break
+                node = node.parent
+            if number and number > 0:
+                found.setdefault(number, target)
+
+        print(f"     [بحث لاروزا] الصفحة {page_number}: {len(found)} حلقة حتى الآن.")
+
+    if pending:
+        raise EpisodeListingUnavailableError(f"تجاوز البحث الحد الآمن ({max_pages} صفحة).")
+    if not found:
+        raise EpisodeListingUnavailableError("لم يعثر البحث على حلقات أحلى نصيب.")
+    numbers = sorted(found)
+    missing = sorted(set(range(1, numbers[-1] + 1)) - set(numbers))
+    if numbers[0] != 1 or numbers[-1] < 65 or missing:
+        raise EpisodeListingUnavailableError(
+            f"قائمة أحلى نصيب غير مكتملة؛ النطاق {numbers[0]}–{numbers[-1]}، الناقص: {missing}"
+        )
+    episodes = [{
+        "episode_number": n,
+        "title": f"{series_title} - الموسم {season_num} - الحلقة {n}",
+        "duration": default_duration,
+        "page_url": found[n],
+    } for n in numbers]
+    print(f"     [بحث لاروزا] {len(episodes)} حلقة متصلة: {numbers[0]}–{numbers[-1]}.")
+    return episodes
+
+
 def scrape_episodes(series_url, series_title, season_num, default_duration,
                     series_id="", episode_offset=0):
+    if str(series_id) == "336153":
+        return scrape_laroza_search_episodes(
+            series_url, series_title, season_num, default_duration
+        )
     resp = safe_get(series_url, headers=HEADERS, timeout=25)
     resp.raise_for_status()
     resp.encoding = resp.apparent_encoding or "utf-8"
@@ -599,11 +702,7 @@ def main() -> None:
         episode_offset = previous_season_global_max(seasons_in_order)
         try:
             # لو للموسم الأخير رابط صفحة خاص به (season_page_url) نستخدمه بدل رابط المسلسل
-            scrape_url = (
-                target_season.get("season_page_url")
-                or LAROZA_EPISODE_INDEX_URLS.get(series_id)
-                or series_url
-            )
+            scrape_url = target_season.get("season_page_url") or series_url
             scraped = scrape_episodes(
                 scrape_url, series_title, season_num, default_duration,
                 series_id=series_id, episode_offset=episode_offset,
