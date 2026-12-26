@@ -427,6 +427,73 @@ class SyncEpisodeTests(unittest.TestCase):
         self.assertTrue(all("الموسم 1" in ep["title"] for ep in season_one))
         self.assertTrue(all("الموسم 2" in ep["title"] for ep in season_two))
 
+    def test_3sk_trainee_reader_extracts_only_season_two_episodes(self):
+        html = '<html><head><title>مسلسل المتدرب الموسم 2 مترجم</title></head><body>'
+        html += '<h1>مسلسل المتدرب الموسم 2 مترجم</h1>'
+        html += "".join(
+            f'<div class="video-item"><a href="/watch.php?vid=vid{n:05d}">'
+            f'مسلسل المتدرب الموسم 2 الحلقة {n} مترجمة</a></div>'
+            for n in range(1, 11)
+        )
+        html += (
+            '<div><a href="/watch.php?vid=other123">مسلسل آخر الموسم 2 الحلقة 11</a></div>'
+            '<div><a href="/watch.php?vid=promo123">إعلان مسلسل المتدرب الموسم 2 الحلقة 11</a></div>'
+            '</body></html>'
+        )
+        episodes = self.scrape(
+            "https://3sk-qeseh.bond/category.php?cat=c%C4%B1rak",
+            "278272",
+            season=2,
+            html=html,
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], list(range(1, 11)))
+        self.assertTrue(all(
+            ep["page_url"].startswith("https://3sk-qeseh.bond/watch.php?vid=")
+            for ep in episodes
+        ))
+
+    def test_3sk_trainee_reader_is_limited_to_series_and_season_two(self):
+        html = (
+            '<title>مسلسل آخر الموسم 2</title>'
+            '<h1>مسلسل آخر الموسم 2</h1>'
+            '<a href="/watch.php?vid=other123">مسلسل آخر الموسم 2 الحلقة 1</a>'
+        )
+        self.assertEqual(
+            self.scrape(
+                "https://3sk-qeseh.bond/category.php?cat=c%C4%B1rak",
+                "999999",
+                season=2,
+                html=html,
+            ),
+            [],
+        )
+        with self.assertRaises(sync_episodes.EpisodeListingUnavailableError):
+            self.scrape(
+                "https://3sk-qeseh.bond/category.php?cat=c%C4%B1rak",
+                "278272",
+                season=1,
+                html=html,
+            )
+
+    def test_3sk_trainee_reader_rejects_redirect_to_unapproved_host(self):
+        html = (
+            '<title>مسلسل المتدرب الموسم 2</title>'
+            '<h1>مسلسل المتدرب الموسم 2</h1>'
+            + "".join(
+                f'<div><a href="/watch.php?vid=vid{n:05d}">'
+                f'مسلسل المتدرب الموسم 2 الحلقة {n}</a></div>'
+                for n in range(1, 11)
+            )
+        )
+        with self.assertRaises(sync_episodes.EpisodeListingUnavailableError):
+            self.scrape(
+                "https://3sk-qeseh.bond/category.php?cat=c%C4%B1rak",
+                "278272",
+                season=2,
+                html=html,
+                final_url="https://3sk-qeseh.cam/category.php?cat=c%C4%B1rak",
+            )
+
     def test_qask_flat_listing_is_restricted_to_trainee_series_id(self):
         html = '<a href="/video-cirak-e01/">مسلسل المتدرب الحلقة 1</a>'
         episodes = self.scrape(
