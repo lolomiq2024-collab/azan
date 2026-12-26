@@ -6,6 +6,7 @@ on:
       - cloudflare-preview
     paths:
       - "scripts/sync_episodes.py"
+      - ".github/workflows/bet-baba-reader-preview.yml"
 
 permissions:
   contents: read
