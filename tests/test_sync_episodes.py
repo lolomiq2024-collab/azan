@@ -59,6 +59,12 @@ class SyncEpisodeTests(unittest.TestCase):
             "type": "movie", "tmdb": "302063",
         }))
 
+    def test_explicit_episode_sync_false_disables_series_but_missing_flag_preserves_legacy(self):
+        approved = {"type": "tv", "tmdb": "302063"}
+        self.assertTrue(sync_episodes.should_sync_series(approved))
+        self.assertTrue(sync_episodes.should_sync_series({**approved, "sync_episodes": True}))
+        self.assertFalse(sync_episodes.should_sync_series({**approved, "sync_episodes": False}))
+
     def test_sync_scope_keeps_only_approved_arabic_turkish_and_arabic_programs(self):
         approved_ids = (
             "302063", "300388", "322280", "309328", "330784", "309165",
