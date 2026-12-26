@@ -518,6 +518,14 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             if str(series_id) not in MYCIMA_SERIES_IDS:
                 print(f"     [تخطي آمن] صفحة MyCima غير معرّفة لهذا المسلسل: {page_url}")
                 return []
+            # صفحة الفرنساوي تضع روابط الحلقات داخل .Tab .tabcontent فقط.
+            # عزل هذا القسم يمنع التقاط حلقات الأعمال المقترحة أسفل الصفحة.
+            mycima_episode_panel = soup.select_one(".Tab .tabcontent")
+            if mycima_episode_panel is None:
+                raise EpisodeListingUnavailableError(
+                    "لم يظهر قسم حلقات MyCima المتوقع .Tab .tabcontent."
+                )
+            link_scope = mycima_episode_panel
         elif is_qask_flat:
             path_parts = [p for p in urlparse(page_url).path.split("/") if p]
             if str(series_id) not in QASK_SERIES_IDS or not (
@@ -579,9 +587,8 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
                 continue
             if str(series_id) not in MYCIMA_SERIES_IDS:
                 continue
-            # لا نلتقط حلقات مسلسلات أخرى من صفحة تجميع قد تحتوي روابط مختلطة.
-            if "الفرنساوي" not in normalize_digits(raw_text):
-                continue
+            # الرابط موجود داخل قسم حلقات الفرنساوي المعزول .Tab .tabcontent.
+            # نص الرابط نفسه يكون «الحلقة N» دون اسم المسلسل.
             source_num = extract_episode_number(raw_text, full_url)
             if source_num is None:
                 continue
