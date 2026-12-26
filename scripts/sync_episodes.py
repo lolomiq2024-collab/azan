@@ -38,6 +38,9 @@ ALLOWED_SYNC_SERIES_IDS = {
 
 # صفحات محددة لا تحتوي على أقسام مواسم، لكن صفحتها مخصصة لمسلسل واحد.
 FLAT_AKWAM_SERIES = {"299984"}
+# صفحة لاروزا المسطحة الموثقة لأحلى نصيب؛ لا نعمم الدعم على مواقع أخرى.
+LAROZA_FLAT_SERIES = {"336153"}
+LAROZA_HOST_SUFFIXES = ("laroza0.lat", "laroza-tv.bond")
 KIRMIZI_HOST_SUFFIXES = ("kirmizi.cam", "kirmizi.cyou")
 PROMO_MARKERS = ("إعلان", "اعلان", "fragman", "trailer", "promo")
 
@@ -356,6 +359,10 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
         host == "q-ask.video" or host.endswith(".q-ask.video")
     )
     is_mycima_flat = not season_panels and host == "mycimashow.online"
+    is_laroza_flat = not season_panels and any(
+        host == suffix or host.endswith("." + suffix)
+        for suffix in LAROZA_HOST_SUFFIXES
+    ) and str(series_id) in LAROZA_FLAT_SERIES
     kirmizi_slug = ""
     if is_kirmizi_flat:
         parts = [part for part in urlparse(page_url).path.split("/") if part]
@@ -376,6 +383,9 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
         elif is_kirmizi_flat:
             # روابط قرمزي يجب أن تطابق slug صفحة المسلسل حرفياً.
             allowed_slugs = ()
+        elif is_laroza_flat:
+            # صفحة أحلى نصيب تعرض بطاقات ls-card مسطحة؛ نتحقق من رقم الموسم داخل كل بطاقة.
+            pass
         elif is_mycima_flat:
             if str(series_id) not in MYCIMA_SERIES_IDS:
                 print(f"     [تخطي آمن] صفحة MyCima غير معرّفة لهذا المسلسل: {page_url}")
@@ -402,6 +412,20 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
         parsed_path = urlparse(full_url).path.lower()
         raw_text = " ".join(link.get_text(" ", strip=True).split())
         decoded_path = unquote(parsed_path).lower()
+        laroza_card = None
+        if is_laroza_flat:
+            laroza_card = link.find_parent("article", class_="ls-card")
+            if not laroza_card or not laroza_card.get("data-episode", "").isdigit():
+                continue
+            season_label = laroza_card.select_one(".ls-episode-season-label")
+            season_match = re.search(
+                r"الموسم\\s*(\\d+)",
+                normalize_digits(season_label.get_text(" ", strip=True)) if season_label else "",
+            )
+            if not season_match or int(season_match.group(1)) != int(season_num):
+                continue
+            if parsed_path != "/video.php" or not parse_qs(urlparse(full_url).query).get("vid"):
+                continue
         if allowed_slugs and not any(
             re.search(rf"(?:^|/){re.escape(slug)}-(?:episode|ep)-\d+", decoded_path)
             for slug in allowed_slugs
@@ -451,6 +475,8 @@ def scrape_episodes(series_url, series_title, season_num, default_duration,
             source_num = int(match.group(2))
         else:
             source_num = extract_episode_number(raw_text, full_url)
+            if is_laroza_flat and source_num != int(laroza_card.get("data-episode", "0")):
+                continue
         if source_num is None:
             continue
         # صفحات qeseh المسطحة ترقم الحلقات عبر المواسم. حوّل إلى رقم محلي
