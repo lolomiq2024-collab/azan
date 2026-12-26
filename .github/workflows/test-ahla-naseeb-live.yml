@@ -32,6 +32,7 @@ jobs:
       - name: Run read-only test for Ahla Naseeb only
         run: |
           python - <<'PY'
+          import os
           import sys
           from scripts.sync_episodes import (
               scrape_episodes,
@@ -50,12 +51,12 @@ jobs:
               )
           except CloudflareRateLimitError as exc:
               print(f"STOP: {exc}")
-              with open("$GITHUB_STEP_SUMMARY", "a", encoding="utf-8") as f:
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
                   f.write("## نتيجة الاختبار\\nتوقف فوراً بسبب HTTP 429 من Cloudflare.\\n")
               sys.exit(2)
           except EpisodeListingUnavailableError as exc:
               print(f"FAIL: {exc}")
-              with open("$GITHUB_STEP_SUMMARY", "a", encoding="utf-8") as f:
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
                   f.write(f"## نتيجة الاختبار\\nفشل فهرس الحلقات: {exc}\\n")
               sys.exit(1)
 
@@ -66,7 +67,7 @@ jobs:
           print(f"Numbers: {numbers}")
           print(f"Continuous 1-65: {ok}")
           print(f"Episode 65 URL: {episodes[-1]['page_url'] if episodes else 'MISSING'}")
-          with open("$GITHUB_STEP_SUMMARY", "a", encoding="utf-8") as f:
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
               f.write("## اختبار فهرس أحلى نصيب\\n")
               f.write(f"- عدد الحلقات المستخرجة: {len(episodes)}\\n")
               f.write(f"- الأرقام متصلة من 1 إلى 65: {'نعم' if ok else 'لا'}\\n")
