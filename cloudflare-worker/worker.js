@@ -1104,7 +1104,7 @@ async function publishExtractedLink(env, pageUrl, result) {
   if (!token || !result || !result.ok) return false;
 
   const directUrl = String(result.direct_url || result.url || "").trim();
-  if (!/^https?:\\/\\//i.test(directUrl)) return false;
+  if (!/^https?:\/\//i.test(directUrl)) return false;
 
   const payload = {
     page_url: String(pageUrl || result.page_url || "").trim(),
