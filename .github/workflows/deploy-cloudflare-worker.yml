@@ -12,13 +12,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: cloudflare-worker-production
+  group: cloudflare-worker-preview
   cancel-in-progress: true
 
 jobs:
   deploy:
     if: github.ref == 'refs/heads/cloudflare-preview'
-    name: Deploy azan-http-extractor
+    name: Deploy azan-extractor-preview
     runs-on: ubuntu-latest
 
     steps:
