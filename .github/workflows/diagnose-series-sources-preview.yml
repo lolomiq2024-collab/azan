@@ -1,0 +1,73 @@
+name: Diagnose Series Sources (Read Only)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - cloudflare-preview
+    paths:
+      - .github/workflows/diagnose-series-sources-preview.yml
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-preview
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install requests beautifulsoup4
+      - name: Inspect only approved source pages
+        run: |
+          python - <<'PY'
+          import requests
+          from bs4 import BeautifulSoup
+          from urllib.parse import urlparse
+
+          urls = [
+              ("هذا البحر سوف يفيض - الحلقة 13", "https://qeseh.net/clarus/tasak-bu-deniz-episode-44/"),
+              ("عالم افتراضي - current index", "https://laroza1.monster/view-serie1.php?ser=hylgc3nrf"),
+              ("عالم افتراضي - alternate host index", "https://laroza-tv.monster/view-serie1.php?ser=hylgc3nrf"),
+              ("عالم افتراضي - known episode 7", "https://laroza1.monster/video.php?vid=YTd4Ibw9J"),
+              ("الفرنساوي - current series source", "https://mycimashow.online/watch.php?vid=183f7396b"),
+              ("الفرنساوي - known episode 10", "https://mycimanews.online/watch.php?vid=1f4d39872"),
+          ]
+          session = requests.Session()
+          session.headers.update({"User-Agent": "Mozilla/5.0 (compatible; AzanPreview/1.0)"})
+          blocked_hosts = set()
+          for label, url in urls:
+              host = urlparse(url).hostname
+              if host in blocked_hosts:
+                  print(f"\n[{label}] SKIPPED: host already returned HTTP 429")
+                  continue
+              print(f"\n[{label}] REQUEST {url}")
+              try:
+                  response = session.get(url, timeout=20, allow_redirects=True)
+                  print(f"HTTP={response.status_code} FINAL={response.url} BYTES={len(response.content)}")
+                  if response.status_code == 429:
+                      blocked_hosts.add(host)
+                      print("STOP: HTTP 429; no more requests to this host.")
+                      continue
+                  soup = BeautifulSoup(response.text, "html.parser")
+                  print("TITLE:", soup.title.get_text(" ", strip=True) if soup.title else "(none)")
+                  anchors = []
+                  for a in soup.select("a[href]"):
+                      href = a.get("href", "")
+                      label_text = a.get_text(" ", strip=True)
+                      low = (href + " " + label_text).lower()
+                      if any(k in low for k in ("episode", "الحلقة", "watch.php", "video.php", "play.php", "view-serie")):
+                          anchors.append((label_text[:90], href[:220]))
+                  print("MATCHING_LINKS:", anchors[:35])
+                  print("TEXT_SAMPLE:", soup.get_text(" ", strip=True)[:900])
+              except Exception as exc:
+                  print("REQUEST_ERROR:", type(exc).__name__, str(exc)[:300])
+          print("\nREAD-ONLY SOURCE DIAGNOSTICS COMPLETE. No repository data was modified.")
+          PY
