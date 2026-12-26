@@ -254,6 +254,39 @@ class SyncEpisodeTests(unittest.TestCase):
             ],
         )
 
+    def test_ahla_naseeb_laroza_cards_are_parsed_inside_matching_data_season_panel(self):
+        html = (
+            '<div class="season-panel" data-season="1">'
+            '<article class="ls-card" data-episode="63">'
+            '<a href="video.php?vid=9dad2e9bc">'
+            '<span class="ls-episode-season-label">الموسم <bdi>1</bdi></span>'
+            '</a></article>'
+            '<article class="ls-card" data-episode="64">'
+            '<a href="video.php?vid=9012f893c">'
+            '<span class="ls-episode-season-label">الموسم <bdi>1</bdi></span>'
+            '</a></article>'
+            '</div>'
+            '<div class="season-panel" data-season="2">'
+            '<article class="ls-card" data-episode="1">'
+            '<a href="video.php?vid=s2e1">'
+            '<span class="ls-episode-season-label">الموسم <bdi>2</bdi></span>'
+            '</a></article></div>'
+        )
+        episodes = self.scrape(
+            "https://laroza0.lat/view-serie1.php?ser=nkkr4rlsx",
+            "336153",
+            season=1,
+            html=html,
+        )
+        self.assertEqual([ep["episode_number"] for ep in episodes], [63, 64])
+        self.assertEqual(
+            [ep["page_url"] for ep in episodes],
+            [
+                "https://laroza0.lat/video.php?vid=9dad2e9bc",
+                "https://laroza0.lat/video.php?vid=9012f893c",
+            ],
+        )
+
     def test_ahla_naseeb_empty_or_challenge_page_is_not_treated_as_stable(self):
         url = "https://laroza-tv.bond/view-serie1.php?ser=zqdao36nb"
         response = FakeResponse(
