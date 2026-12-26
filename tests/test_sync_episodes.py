@@ -212,6 +212,43 @@ class SyncEpisodeTests(unittest.TestCase):
         self.assertTrue(all("الموسم 2" in ep["title"] for ep in episodes))
         self.assertTrue(all("s2" in ep["page_url"] for ep in episodes))
 
+    def test_ahla_naseeb_search_parser_follows_pagination_and_extracts_65(self):
+        from urllib.parse import urlencode
+
+        search = "https://laroza-tv.monster/search.php?" + urlencode({
+            "keywords": "احلى نصيب", "page": 1,
+        })
+        page_one = (
+            '<a href="/search.php?keywords=%D8%A7%D8%AD%D9%84%D9%89+%D9%86%D8%B5%D9%8A%D8%A8&page=2">التالي</a>'
+            + "".join(
+                f'<div class="result"><a href="/video.php?vid=ep{n:03d}">مسلسل أحلى نصيب الحلقة {n}</a></div>'
+                for n in range(1, 34)
+            )
+        )
+        page_two = "".join(
+            f'<div class="result"><a href="/video.php?vid=ep{n:03d}">مسلسل أحلى نصيب الحلقة {n}</a></div>'
+            for n in range(34, 66)
+        )
+        responses = [
+            FakeResponse(page_one, search),
+            FakeResponse(page_two, search.replace("page=1", "page=2")),
+        ]
+        with patch.object(sync_episodes.requests, "get", side_effect=responses) as mocked:
+            episodes = sync_episodes.scrape_episodes(
+                search, "مسلسل أحلى نصيب", 1, "134:00", series_id="336153"
+            )
+        self.assertEqual([ep["episode_number"] for ep in episodes], list(range(1, 66)))
+        self.assertEqual(episodes[0]["page_url"], "https://laroza-tv.monster/video.php?vid=ep001")
+        self.assertEqual(episodes[-1]["page_url"], "https://laroza-tv.monster/video.php?vid=ep065")
+        self.assertEqual(mocked.call_count, 2)
+
+    def test_ahla_naseeb_search_parser_rejects_unapproved_source(self):
+        with self.assertRaises(sync_episodes.EpisodeListingUnavailableError):
+            sync_episodes.scrape_episodes(
+                "https://laroza-tv.monster/video.php?vid=61e04fbe5",
+                "مسلسل أحلى نصيب", 1, "134:00", series_id="336153"
+            )
+
     def test_ahla_naseeb_laroza_real_card_markup_maps_season_one_episodes_63_to_65(self):
         html = (
             '<section class="ls-episodes">'
