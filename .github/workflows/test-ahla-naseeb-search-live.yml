@@ -51,7 +51,7 @@ jobs:
           def norm(s):
               s = unicodedata.normalize("NFKC", s or "")
               s = s.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
-              return re.sub(r"\\s+", " ", s).strip().lower()
+              return re.sub(r"\s+", " ", s).strip().lower()
 
           session = requests.Session()
           session.headers.update(HEADERS)
