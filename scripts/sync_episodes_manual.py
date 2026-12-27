@@ -36,6 +36,7 @@ def main() -> None:
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     if not isinstance(data, list):
         raise SystemExit("قائمة المسلسلات غير صالحة.")
+    original_count = len(data)
 
     matches = [
         item for item in data
@@ -95,13 +96,15 @@ def main() -> None:
         target_season = ordered[-1]
 
     season_num = int(target_season.get("season_number", 1))
+    target_index = ordered.index(target_season)
     episodes = target_season.setdefault("episodes", [])
     default_duration = (
         episodes[-1].get("duration", "42:00") if episodes else "42:00"
     )
     existing_numbers = {ep.get("episode_number") for ep in episodes}
     existing_urls = {ep.get("page_url") for ep in episodes}
-    episode_offset = previous_season_global_max(ordered)
+    # احسب الإزاحة من المواسم السابقة للموسم المختار فقط.
+    episode_offset = previous_season_global_max(ordered[:target_index + 1])
 
     scrape_url = (
         series_url if tmdb_id == "336153"
@@ -150,7 +153,7 @@ def main() -> None:
     episodes.sort(key=lambda ep: int(ep.get("episode_number", 0)))
     if is_new_series:
         data.append(item)
-    safe_save(DATA_FILE, data, len(data))
+    safe_save(DATA_FILE, data, original_count)
     print(
         f"[تم الحفظ] {'أُضيف المسلسل' if is_new_series else 'حُدّث المسلسل'} "
         f"TMDB {tmdb_id} مع {len(new_items)} حلقة جديدة."
