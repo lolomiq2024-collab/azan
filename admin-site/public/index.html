@@ -61,14 +61,36 @@ $("#previewBtn").onclick=async()=>{const watchUrl=$("#watchUrl").value.trim(),tm
 function renderEpisodeReport(report,runId){
  manualPreview={report,runId};
  const episodes=Array.isArray(report.new_episodes)?report.new_episodes:[];
- $("#episodeSummary").textContent="المسلسل: "+report.title+" • TMDB: "+report.tmdb_id+" • الموسم: "+report.season_number+" • الحلقات المكتشفة: "+report.found_episode_count+" • الموجودة مسبقاً: "+report.existing_episode_count+" • الجديدة: "+episodes.length;
+ const seasons=Array.isArray(report.season_reports)?report.season_reports:[];
+ const totalFound=Number(report.found_episode_count)||0;
+ const totalExisting=Number(report.existing_episode_count)||0;
+ $("#episodeSummary").textContent="المسلسل: "+report.title+" • TMDB: "+report.tmdb_id+" • المواسم: "+seasons.length+" • الحلقات المكتشفة: "+totalFound+" • الموجودة مسبقاً: "+totalExisting+" • الجديدة: "+episodes.length;
  const list=$("#episodeList");list.replaceChildren();
- episodes.forEach(ep=>{const li=document.createElement("li");const strong=document.createElement("strong");strong.textContent="الحلقة "+ep.episode_number;const span=document.createElement("span");span.textContent=" — "+(ep.title||"");li.append(strong,span);list.append(li);});
+ seasons.forEach(season=>{
+  const li=document.createElement("li");
+  const heading=document.createElement("strong");
+  heading.textContent="الموسم "+season.season_number+" — المكتشفة: "+season.found_episode_count+" — الموجودة: "+season.existing_episode_count+" — الجديدة: "+season.new_episode_count;
+  li.append(heading);
+  const seasonEpisodes=episodes.filter(ep=>Number(ep.season_number)===Number(season.season_number));
+  if(seasonEpisodes.length){
+   const nested=document.createElement("ol");
+   seasonEpisodes.forEach(ep=>{
+    const row=document.createElement("li");
+    const strong=document.createElement("strong");
+    strong.textContent="الحلقة "+ep.episode_number;
+    const span=document.createElement("span");
+    span.textContent=" — "+(ep.title||"");
+    row.append(strong,span);nested.append(row);
+   });
+   li.append(nested);
+  }
+  list.append(li);
+ });
  $("#episodePanel").classList.remove("hidden");
  $("#approveBtn").classList.remove("hidden");
  $("#approveBtn").disabled=episodes.length===0;
  if(!episodes.length)status($("#approveStatus"),"لا توجد حلقات جديدة لإضافتها. لم يتم إرسال طلب الحفظ.");
- else status($("#approveStatus"),"راجع أرقام الحلقات وعناوينها، ثم اضغط اعتماد وإضافة الحلقات.");
+ else status($("#approveStatus"),"راجع توزيع الحلقات على المواسم وأرقامها، ثم اضغط اعتماد وإضافة الحلقات.");
 }
 async function pollManual(tmdb,since,phase){
  try{
