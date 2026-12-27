@@ -657,5 +657,15 @@
     "seasons": 0,
     "title": "The Cat in the Hat",
     "year": "2026"
+  },
+  "movie:277834": {
+    "genres": "مغامرة, كوميديا, عائلي, رسوم متحركة",
+    "overview": "تنطلق \"موانا\" مع \"ماوي\" في رحلة عبر المحيط لإنقاذ العالم",
+    "poster": "https://image.tmdb.org/t/p/w500/lEQSWIyc8wbtszrwG9Xx6DG7gGY.jpg",
+    "rating": "7.563",
+    "runtime": 107,
+    "seasons": 0,
+    "title": "موانا",
+    "year": "2016"
   }
 }
