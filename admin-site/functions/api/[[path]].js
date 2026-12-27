@@ -22,8 +22,6 @@ async function writeAtomic(env,updates){
 function htmlText(s){return String(s||"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();}
 function metaTag(html,key){const tags=html.match(/<meta\b[^>]*>/gi)||[];const tag=tags.find(t=>new RegExp("(?:property|name)=[\\\"']"+key+"[\\\"']","i").test(t));const m=tag&&tag.match(/content=["']([^"']*)["']/i);return htmlText(m&&m[1]);}
 function findJsonLd(html){const re=/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;let m;while((m=re.exec(html))){try{const v=JSON.parse(m[1]);const nodes=Array.isArray(v)?v:(v["@graph"]||[v]);const found=nodes.find(n=>n&&(["Movie","TVSeries","TVEpisode"].includes(n["@type"])||n.name));if(found)return found;}catch{}}return {};}
-function tmdbOriginalLanguage(html){const m=String(html||"").match(/original_language(?:\\?["\'])?\s*:\s*(?:\\?["\'])?([a-z]{2,3})/i);return m?String(m[1]).toLowerCase():"";}
-function tmdbOriginCountry(html){const m=String(html||"").match(/["\']origin_country["\']\s*:\s*\[\s*["\']([A-Z]{2})["\']/i);return m?String(m[1]).toUpperCase():"";}
 function isoMinutes(v){const m=String(v||"").match(/PT(?:(\d+)H)?(?:(\d+)M)?/);return m?(Number(m[1]||0)*60+Number(m[2]||0)):0;}
 async function previewFromTmdb(env,x){
  const watch=String(x.watchUrl||"").trim(),tmdbUrl=String(x.tmdbUrl||"").trim();
@@ -40,7 +38,7 @@ async function previewFromTmdb(env,x){
   if(!response.ok)throw new Error("تعذر جلب صفحة TMDB (HTTP "+response.status+"). تحقق من الرابط وحاول مجدداً.");
   const html=await response.text(),ld=findJsonLd(html);
   const cleanTitle=htmlText(ld.name||metaTag(html,"og:title")).replace(/\s*[|—-]\s*The Movie Database.*$/i,"").replace(/\s*\(TMDB\).*$/i,"").trim();
-  return {title:cleanTitle,poster:(typeof ld.image==="string"?ld.image:(ld.image&&ld.image.url)||metaTag(html,"og:image")),overview:htmlText(ld.description||metaTag(html,"og:description")),year:String(ld.datePublished||ld.dateCreated||"").slice(0,4),genres:Array.isArray(ld.genre)?ld.genre.join(", "):(ld.genre||""),rating:ld.aggregateRating?.ratingValue||"",runtime:isoMinutes(ld.duration),seasonCount:Number(ld.numberOfSeasons)||1,originalLanguage:tmdbOriginalLanguage(html),originCountry:tmdbOriginCountry(html),ld};
+  return {title:cleanTitle,poster:(typeof ld.image==="string"?ld.image:(ld.image&&ld.image.url)||metaTag(html,"og:image")),overview:htmlText(ld.description||metaTag(html,"og:description")),year:String(ld.datePublished||ld.dateCreated||"").slice(0,4),genres:Array.isArray(ld.genre)?ld.genre.join(", "):(ld.genre||""),rating:ld.aggregateRating?.ratingValue||"",runtime:isoMinutes(ld.duration),seasonCount:Number(ld.numberOfSeasons)||1,ld};
  };
  let localized={};
  try{localized=await fetchPage("ar-SA")}catch(e){console.warn("Arabic TMDB page unavailable; using English fallback",e.message)}
@@ -52,28 +50,16 @@ async function previewFromTmdb(env,x){
  const title=pick("title"),poster=pick("poster"),overview=pick("overview"),year=pick("year"),genres=pick("genres"),rating=pick("rating"),runtime=localized.runtime||english.runtime||0;
  const ld=localized.ld||english.ld||{};
  const sections=await readFile(env,FILES[x.kind][2]);
- const originalLanguage=localized.originalLanguage||english.originalLanguage||"";
- const originCountry=localized.originCountry||english.originCountry||"";
+ const lang=(String(ld.inLanguage||"").match(/^[a-z]{2}/i)||[])[0]||"";
  let section=sections.default;
  const genreText=String(genres).toLowerCase();
- const explicitKidsGenre=["animation","kids","children","cartoon","رسوم","أطفال","انيميشن","أنيميشن"].some(term=>genreText.includes(term));
- const arabicCountries=new Set(["EG","JO","SA","AE","KW","QA","BH","OM","YE","IQ","SY","LB","PS","DZ","MA","TN","LY","SD","MR","SO","DJ","KM"]);
  if(x.kind==="movie"){
-  // تصنيف الفيلم تلقائياً من بيانات TMDB؛ لا نطلب من المستخدم حقلاً إضافياً.
-  if(explicitKidsGenre&&sections.sections.some(s=>s.id==="kids"))section="kids";
-  else if((originalLanguage==="ar"||arabicCountries.has(originCountry))&&sections.sections.some(s=>s.id==="arabic"))section="arabic";
-  else section=sections.default||"foreign";
- }else{
-  // لا يعني النوع Family أن العمل موجّه للأطفال؛ كثير من المسلسلات العائلية للكبار.
-  if(explicitKidsGenre&&sections.sections.some(s=>s.id==="kids"))section="kids";
-  else if((tmdb===337982||originalLanguage==="tr"||originCountry==="TR")&&sections.sections.some(s=>s.id==="turkish"))section="turkish";
-  else if((originalLanguage==="ar"||arabicCountries.has(originCountry))&&sections.sections.some(s=>s.id==="arabic"))section="arabic";
-  else if(sections.sections.some(s=>s.id==="arabic"))section="arabic";
- }
+  if(!x.section||!sections.sections.some(s=>s.id===x.section))throw new Error("يجب اختيار قسم صحيح للفيلم قبل المعاينة.");
+  section=x.section;
+ }else if(genreText.includes("animation")||genreText.includes("family")||genreText.includes("kids")||genreText.includes("children")||genreText.includes("رسوم")||genreText.includes("عائلي")||genreText.includes("عائلية")||genreText.includes("أنيميشن"))section="kids";
+ else if(x.kind==="tv"&&lang==="tr"&&sections.sections.some(s=>s.id==="turkish"))section="turkish";
  if(!title||!poster)throw new Error("لم نتمكن من استخراج اسم العمل والبوستر من صفحة TMDB. لم يتم حفظ أي شيء.");
- const seasonCount=Math.min(30,Math.max(1,Number(ld.numberOfSeasons)||1));
- const seasons=x.kind==="tv"?Array.from({length:seasonCount},(_,index)=>({season_number:index+1,episodes:[]})):[];
- return {kind:x.kind,title,tmdb,url:watch,poster,section,year,genres,rating:String(rating),runtime,overview,seasonCount,seasons,syncMode:x.kind==="tv"?"once":"off",syncEpisodes:x.kind==="tv"};
+ return {kind:x.kind,title,tmdb,url:watch,poster,section,year,genres,rating:String(rating),runtime,overview,seasonCount:Number(ld.numberOfSeasons)||1,seasons:x.kind==="tv"?[{season_number:1,episodes:[]}]:[],syncMode:x.kind==="tv"?(x.syncMode||"continuous"):"off",syncEpisodes:x.kind==="tv"&&(x.syncMode||"continuous")!=="off"};
 }
 
 function json(data,status=200){return new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}})}
@@ -93,16 +79,6 @@ export async function onRequest({request,env}){
    return json({tokenConfigured:Boolean(env.GITHUB_TOKEN),checks});
   }
 
-  if(request.method==="GET"&&url.pathname.endsWith("/sync-status")){
-   const commit=String(url.searchParams.get("commit")||"");
-   if(!/^[a-f0-9]{40}$/i.test(commit))return json({error:"معرّف الحفظ غير صالح."},400);
-   const path="/actions/workflows/sync-episodes-on-demand-preview.yml/runs?branch="+BRANCH+"&event=workflow_dispatch&head_sha="+encodeURIComponent(commit)+"&per_page=10";
-   const result=await gh(env,path);
-   const runs=(result.workflow_runs||[]).sort((a,b)=>Date.parse(b.created_at||0)-Date.parse(a.created_at||0));
-   const run=runs[0];
-   return json({found:Boolean(run),status:run?.status||"queued",conclusion:run?.conclusion||null,runUrl:run?.html_url||null,runId:run?.id||null});
-  }
-
   if(request.method==="POST"&&url.pathname.endsWith("/sync-episodes")){
    const x=await request.json();let u;try{u=new URL(String(x.tmdbUrl||""))}catch{return json({error:"أدخل رابط TMDB صالحاً للمسلسل."},400)}
    if(!["www.themoviedb.org","themoviedb.org"].includes(u.hostname))return json({error:"يجب أن يكون الرابط من موقع themoviedb.org."},400);
@@ -110,44 +86,6 @@ export async function onRequest({request,env}){
    const tmdb=match[1];const endpoint="/repos/"+OWNER+"/"+REPO+"/actions/workflows/sync-episodes-on-demand-preview.yml/dispatches";
    const r=await fetch("https://api.github.com"+endpoint,{method:"POST",headers:headers(env),body:JSON.stringify({ref:BRANCH,inputs:{tmdb_id:tmdb,sync_to_main:Boolean(x.syncToMain)}})});
    await readGitHubResponse(r,endpoint);return json({ok:true,tmdb,syncToMain:Boolean(x.syncToMain)});
-  }
-  if(request.method==="POST"&&url.pathname.endsWith("/inspect-series-source")){
-   const x=await request.json();let source;
-   try{source=new URL(String(x.url||""))}catch{return json({error:"رابط صفحة المسلسل غير صالح."},400)}
-   if(source.protocol!=="https:"||!(source.hostname==="ahwaktv.net"||source.hostname.endsWith(".ahwaktv.net"))||!source.pathname.includes("view-serie.php"))return json({error:"الفحص متاح فقط لصفحات المسلسلات على ahwaktv.net."},400);
-   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),18000);
-   let response,html;
-   try{response=await fetch(source.toString(),{method:"GET",redirect:"follow",signal:controller.signal,headers:{"User-Agent":"Mozilla/5.0 (compatible; AzanAdmin/1.0)","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en;q=0.8"}});if(!response.ok)return json({error:"تعذر جلب صفحة أهواك (HTTP "+response.status+")."},502);const declared=Number(response.headers.get("content-length")||0);if(declared>2500000)return json({error:"صفحة المصدر أكبر من الحد المسموح للفحص."},413);html=await response.text();if(html.length>2500000)return json({error:"صفحة المصدر أكبر من الحد المسموح للفحص."},413);}catch(e){return json({error:e.name==="AbortError"?"انتهت مهلة الاتصال بموقع أهواك.":"تعذر الوصول إلى صفحة أهواك: "+(e.message||"خطأ اتصال")},502);}finally{clearTimeout(timer)}
-   const decode=s=>String(s||"").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&#x27;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(Number(n))).replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
-   const attr=(s,name)=>{const re=new RegExp(name+"\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))","i");const m=String(s||"").match(re);return decode(m&&(m[1]||m[2]||m[3]));};
-   const seasonRe=/<div\b([^>]*\bid\s*=\s*["']Season(\d+)["'][^>]*)>([\s\S]*?)(?=<div\b[^>]*\bid\s*=\s*["']Season\d+["']|<\/body\s*>|$)/gi;
-   const seasons=[],seen=new Set();let sm;
-   while((sm=seasonRe.exec(html))&&seasons.length<30){
-    const seasonNumber=Number(sm[2]);if(!Number.isInteger(seasonNumber)||seasonNumber<1||seen.has(seasonNumber))continue;seen.add(seasonNumber);
-    const body=sm[3],cards=[];const cardRe=/<li\b(?=[^>]*class\s*=\s*["'][^"']*\bthumbnail\b[^"']*["'])[^>]*>([\s\S]*?)<\/li\s*>/gi;let cm;
-    while((cm=cardRe.exec(body))&&cards.length<500)cards.push(cm[1]);
-    const regions=cards.length?cards:[body],episodes=[],episodeSeen=new Set();
-    for(const region of regions){
-     const linkRe=/<a\b([^>]*href\s*=\s*(?:"[^"]*watch\.php\?vid=[^"]*"|'[^']*watch\.php\?vid=[^']*')[^>]*)>([\s\S]*?)<\/a\s*>/gi;let lm;
-     while((lm=linkRe.exec(region))){
-      const href=attr(lm[1],"href");if(!href||!/watch\.php\?vid=/i.test(href))continue;
-      let pageUrl;try{pageUrl=new URL(href, response.url||source.toString()).toString()}catch{continue}
-      if(episodeSeen.has(pageUrl))continue;episodeSeen.add(pageUrl);
-      const titleTag=region.match(/<h[2-6]\b[^>]*>([\s\S]*?)<\/h[2-6]\s*>/i);
-      const imageTag=region.match(/<img\b([^>]*)>/i);
-      const titleCandidates={anchor_title:attr(lm[1],"title"),anchor_text:decode(lm[2]),image_alt:attr(imageTag&&imageTag[1],"alt"),card_heading:decode(titleTag&&titleTag[1])};
-      const title=titleCandidates.anchor_title||titleCandidates.card_heading||titleCandidates.image_alt||titleCandidates.anchor_text||("الحلقة "+(episodes.length+1));
-      const episode={title:title||("الحلقة "+(episodes.length+1)),page_url:pageUrl};
-      if(episodes.length<3)episode.title_candidates=titleCandidates;
-      episodes.push(episode);
-     }
-    }
-    seasons.push({season_number:seasonNumber,episode_count:episodes.length,episodes});
-   }
-   seasons.sort((a,b)=>a.season_number-b.season_number);
-   const titleMatch=html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-   const rawWatchCount=(html.match(/watch\.php\?vid=/gi)||[]).length;
-   return json({ok:true,mode:"season-scoped-html",finalUrl:response.url||source.toString(),httpStatus:response.status,title:decode(titleMatch&&titleMatch[1]),htmlLength:html.length,seasonSectionsFound:seasons.length,totalEpisodes:seasons.reduce((n,s)=>n+s.episode_count,0),rawWatchLinksFound:rawWatchCount,seasons:seasons.map(s=>({season_number:s.season_number,episode_count:s.episode_count,examples:s.episodes.slice(0,3),episodes:s.episodes})),diagnostics:{seasonIdsInHtml:[...new Set([...html.matchAll(/\bid\s*=\s*["']Season(\d+)["']/gi)].map(m=>Number(m[1])))].sort((a,b)=>a-b),note:seasons.length?"تم استخراج الحلقات من أقسام المواسم فقط دون روابط القوائم الجانبية.":"لم تُكتشف أقسام مواسم في HTML الخام؛ قد تكون البيانات محملة عبر JavaScript أو AJAX."}});
   }
   if(request.method==="POST"&&url.pathname.endsWith("/preview")){
    const x=await request.json();if(!["movie","tv"].includes(x.kind))return json({error:"نوع المحتوى غير صالح."},400);
@@ -162,7 +100,7 @@ export async function onRequest({request,env}){
    const x=await request.json();const kind=x.kind;if(!FILES[kind])return json({error:"نوع محتوى غير صالح."},400);
    const tmdb=Number(x.tmdb);if(!Number.isSafeInteger(tmdb)||tmdb<=0||!x.title||!x.poster||!x.url)return json({error:"أكمل الاسم ورقم TMDB والروابط المطلوبة."},400);
    const [list,meta,sections]=await Promise.all(FILES[kind].map(p=>readFile(env,p)));
-   let existingSeriesNeedsSync=false,syncModeForDispatch=null,selectedSeasonNumbers=[];
+   let existingSeriesNeedsSync=false,syncModeForDispatch=null;
    if(kind==="movie"){
     if(!Array.isArray(list))return json({error:"قائمة الأفلام غير صالحة."},500);
     const existingIndex=list.findIndex(v=>Number(v.tmdb)===tmdb);
@@ -173,13 +111,14 @@ export async function onRequest({request,env}){
     const existingIndex=list.findIndex(v=>Number(v.tmdb)===tmdb);
     if(existingIndex>=0){if(x.updateExisting!==true)return json({error:"هذا المسلسل موجود مسبقاً. اختر تحديث رابط المشاهدة بدلاً من إضافته مرة أخرى."},409);list[existingIndex].series_page_url=x.url;}
     else if(!sections.sections.some(s=>s.id===x.section))return json({error:"القسم المختار غير موجود."},400);
-    existingSeriesNeedsSync=true;
-    // الإضافة العادية تشغّل استخراجاً لمرة واحدة؛ لا نطلب اختيار المواسم.
-    const syncMode="once";
+    existingSeriesNeedsSync=existingIndex<0;
+    const syncMode=["continuous","once"].includes(x.syncMode)?x.syncMode:null;
+    if(!syncMode)return json({error:"اختر مزامنة تلقائية أو مزامنة مرة واحدة للمسلسل."},400);
     syncModeForDispatch=syncMode;
-    if(!Array.isArray(x.seasons)||!x.seasons.length)return json({error:"بيانات مواسم المسلسل غير صالحة."},400);
-    for(const season of x.seasons){if(!Number.isInteger(Number(season.season_number))||!Array.isArray(season.episodes))return json({error:"بيانات الموسم غير صالحة."},400);for(const ep of season.episodes){if(!Number.isInteger(Number(ep.episode_number))||!/^https?:\/\//i.test(ep.page_url||""))return json({error:"يوجد رقم حلقة أو رابط غير صالح."},400)}}
-    if(existingIndex<0){list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:false,sync_mode:syncMode,sync_done:false,seasons:x.seasons});meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};sections.items[String(tmdb)]=x.section;}else{list[existingIndex].sync_mode=syncMode;list[existingIndex].sync_done=false;const existingSeasons=list[existingIndex].seasons||[];for(const selected of x.seasons){if(!existingSeasons.some(s=>Number(s.season_number)===Number(selected.season_number)))existingSeasons.push(selected);}list[existingIndex].seasons=existingSeasons;sections.items[String(tmdb)]=x.section;}
+    
+    if(!Array.isArray(x.seasons))return json({error:"صيغة المواسم غير صالحة."},400);
+    for(const season of x.seasons){if(!Number.isInteger(Number(season.season_number))||!Array.isArray(season.episodes))return json({error:"كل موسم يجب أن يحتوي رقماً ومصفوفة حلقات."},400);for(const ep of season.episodes){if(!Number.isInteger(Number(ep.episode_number))||!/^https?:\/\//i.test(ep.page_url||""))return json({error:"يوجد رقم حلقة أو رابط غير صالح."},400)}}
+    if(existingIndex<0){list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:false,sync_mode:syncMode,sync_done:false,seasons:x.seasons});meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};sections.items[String(tmdb)]=x.section;}
    }
    const commit=await writeAtomic(env,{[FILES[kind][0]]:list,[FILES[kind][1]]:meta,[FILES[kind][2]]:sections});
    let syncRequired=false,syncQueued=null,syncError=null;
@@ -187,7 +126,7 @@ export async function onRequest({request,env}){
     syncRequired=true;
     const endpoint="/repos/"+OWNER+"/"+REPO+"/actions/workflows/sync-episodes-on-demand-preview.yml/dispatches";
     try{
-     const response=await fetch("https://api.github.com"+endpoint,{method:"POST",headers:headers(env),body:JSON.stringify({ref:BRANCH,inputs:{tmdb_id:String(tmdb),sync_to_main:false}})});
+     const response=await fetch("https://api.github.com"+endpoint,{method:"POST",headers:headers(env),body:JSON.stringify({ref:BRANCH,inputs:{tmdb_id:String(tmdb),sync_to_main:syncModeForDispatch==="continuous"}})});
      await readGitHubResponse(response,endpoint);
      syncQueued=true;
     }catch(e){syncQueued=false;syncError=e.message||"تعذر إرسال طلب استخراج الحلقات إلى GitHub Actions."}
