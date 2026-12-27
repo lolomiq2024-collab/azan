@@ -1,0 +1,46 @@
+name: Deploy isolated Prestige extractor test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azan-prestige-extractor-test
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy isolated Prestige test Worker
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout isolated test branch
+        uses: actions/checkout@v4
+        with:
+          ref: prestige-extractor-test
+
+      - name: Install Worker dependencies
+        working-directory: cloudflare-worker
+        run: npm install --no-audit --no-fund
+
+      - name: Deploy isolated test Worker
+        working-directory: cloudflare-worker
+        run: npx wrangler deploy --config wrangler-prestige-test.toml
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Verify isolated Worker health
+        run: |
+          node --input-type=module <<'NODE'
+          const endpoint = "https://azan-prestige-extractor-test.salati-little.workers.dev/health";
+          const response = await fetch(endpoint, { headers: { "Accept": "application/json", "Cache-Control": "no-cache" } });
+          const body = await response.json();
+          console.log(JSON.stringify({ status: response.status, body }));
+          if (!response.ok || body.ok !== true || body.browser_binding_available !== true || body.github_publish_configured !== false) {
+            console.error("ISOLATED_WORKER_HEALTH=FAIL");
+            process.exit(1);
+          }
+          console.log("ISOLATED_WORKER_HEALTH=PASS");
+          NODE
