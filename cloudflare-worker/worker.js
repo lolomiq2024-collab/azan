@@ -1228,8 +1228,9 @@ export default {
       if (!checkAuth(request, env, urlObj)) {
         return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
       }
-      // This isolated route accepts only the exact episode page registered in the app.
-      // No arbitrary URL can be passed to this test endpoint.
+      // Isolated test allowlist: only the 15 known episode IDs for بابا وماما جيران.
+      // Keep the host, scheme, paths, and query shape restricted; never accept arbitrary URLs.
+      const approvedEpisodeIds = new Set(["cfda6a479","bcca94258","3549e60d1","1558b1dfa","1774b69be","4bbb11a8d","e95d15abd","e64dae252","e127520aa","78338e3ea","2e96fe12d","e8c6b0f8a","2769c6ec6","4f5a1fccc","e9d559f0f"]);
       const requestedUrl = urlObj.searchParams.get("url")
         || "https://brstejj.mom/watch1.php?vid=cfda6a479";
       let target;
@@ -1238,11 +1239,13 @@ export default {
       } catch {
         return jsonResponse({ ok: false, error: "Invalid test URL" }, 400);
       }
+      const requestedVid = target.searchParams.get("vid") || "";
       if (target.protocol !== "https:" || target.hostname.toLowerCase() !== "brstejj.mom"
           || !["/watch1.php", "/play.php"].includes(target.pathname)
-          || target.searchParams.get("vid") !== "cfda6a479"
-          || [...target.searchParams.keys()].some((key) => key !== "vid")) {
-        return jsonResponse({ ok: false, error: "This test route is restricted to the approved بابا وماما جيران episode 1 watch/play pages." }, 403);
+          || !approvedEpisodeIds.has(requestedVid)
+          || [...target.searchParams.keys()].some((key) => key !== "vid")
+          || [...target.searchParams.values()].length !== 1) {
+        return jsonResponse({ ok: false, error: "This test route is restricted to the 15 approved بابا وماما جيران episode watch/play pages." }, 403);
       }
       const targetUrl = target.toString();
       const result = await extractPage(targetUrl, env);
