@@ -80,6 +80,14 @@ export async function onRequest({request,env}){
    return json({tokenConfigured:Boolean(env.GITHUB_TOKEN),checks});
   }
 
+  if(request.method==="POST"&&url.pathname.endsWith("/sync-episodes")){
+   const x=await request.json();let u;try{u=new URL(String(x.tmdbUrl||""))}catch{return json({error:"أدخل رابط TMDB صالحاً للمسلسل."},400)}
+   if(!["www.themoviedb.org","themoviedb.org"].includes(u.hostname))return json({error:"يجب أن يكون الرابط من موقع themoviedb.org."},400);
+   const match=u.pathname.match(/^\\/tv\\/(\\d+)(?:-|$)/);if(!match)return json({error:"الرابط يجب أن يكون صفحة مسلسل TMDB بصيغة /tv/رقم. روابط الأفلام غير مقبولة."},400);
+   const tmdb=match[1];const endpoint="/repos/"+OWNER+"/"+REPO+"/actions/workflows/sync-episodes-preview.yml/dispatches";
+   const r=await fetch("https://api.github.com"+endpoint,{method:"POST",headers:headers(env),body:JSON.stringify({ref:BRANCH,inputs:{tmdb_id:tmdb,sync_to_main:Boolean(x.syncToMain)}})});
+   await readGitHubResponse(r,endpoint);return json({ok:true,tmdb,syncToMain:Boolean(x.syncToMain)});
+  }
   if(request.method==="POST"&&url.pathname.endsWith("/preview")){
    const x=await request.json();if(!["movie","tv"].includes(x.kind))return json({error:"نوع المحتوى غير صالح."},400);
    const item=await previewFromTmdb(env,x);const existingList=await readFile(env,FILES[x.kind][0]);const existing=(existingList||[]).some(v=>Number(v.tmdb)===Number(item.tmdb));return json({item,existing});
