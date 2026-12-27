@@ -1,4 +1,5 @@
 name: Manual episode extraction for one TMDB series
+run-name: "TMDB ${{ inputs.tmdb_id }} - ${{ inputs.write_changes && 'save' || 'preview' }}"
 
 on:
   workflow_dispatch:
@@ -70,6 +71,21 @@ jobs:
           name: manual-episodes-tmdb-${{ inputs.tmdb_id }}
           path: manual_episode_preview.json
           if-no-files-found: ignore
+
+      - name: Publish preview report on the isolated branch
+        if: ${{ !inputs.write_changes && success() }}
+        run: |
+          if [ ! -f manual_episode_preview.json ]; then
+            echo "No preview report was produced."
+            exit 0
+          fi
+          mkdir -p .manual-previews
+          cp manual_episode_preview.json ".manual-previews/${{ inputs.tmdb_id }}-${GITHUB_RUN_ID}.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ".manual-previews/${{ inputs.tmdb_id }}-${GITHUB_RUN_ID}.json"
+          git commit -m "Publish manual preview for TMDB ${{ inputs.tmdb_id }}"
+          git push origin manual-tmdb-episode-extractor-preview
 
       - name: Commit target-only JSON change on this isolated branch
         if: inputs.write_changes
