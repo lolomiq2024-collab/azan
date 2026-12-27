@@ -17,11 +17,185 @@ from scripts.sync_episodes import (
     ordered_seasons,
     previous_season_global_max,
     safe_save,
-    scrape_episodes,
 )
 
 DATA_FILE = Path("channels/series_list.json")
 PREVIEW_FILE = Path("manual_episode_preview.json")
+
+
+
+def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
+                            default_duration: str) -> list[dict]:
+    """اكتشاف عام لقوائم الحلقات اعتماداً على دلالات HTML، دون قواعد مرتبطة بموقع."""
+    import html as html_lib
+    import re
+    from urllib.parse import unquote, urljoin, urlparse
+    import requests
+    from bs4 import BeautifulSoup
+
+    headers = {
+        "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                       "AppleWebKit/537.36 (KHTML, like Gecko) "
+                       "Chrome/126.0.0.0 Safari/537.36"),
+        "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
+    }
+    response = requests.get(series_url, headers=headers, timeout=30)
+    if response.status_code == 429:
+        raise EpisodeListingUnavailableError(
+            "المصدر أعاد HTTP 429؛ أُوقف الطلب دون إعادة المحاولة."
+        )
+    response.raise_for_status()
+    response.encoding = response.apparent_encoding or "utf-8"
+    page_url = response.url or series_url
+    soup = BeautifulSoup(response.text, "html.parser")
+    page_title = soup.title.get_text(" ", strip=True) if soup.title else ""
+    normalized_title = re.sub(r"\s+", " ", series_title).strip().casefold()
+    title_words = {
+        w for w in re.findall(r"[\w\u0600-\u06ff]+", normalized_title)
+        if len(w) > 1 and w not in {"مسلسل", "series", "الموسم"}
+    }
+
+    def clean(value):
+        value = html_lib.unescape(unquote(str(value or "")))
+        value = value.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+        return re.sub(r"\s+", " ", value).strip()
+
+    def episode_number(text, url, attrs_text=""):
+        combined = clean(" ".join((text, url, attrs_text))).casefold()
+        if re.search(r"(?:إعلان|اعلان|trailer|promo|fragman|teaser)", combined):
+            return None
+        patterns = (
+            r"(?:الحلقة|الحلقه|حلقة)\s*[-_:：#]?\s*(\d{1,4})",
+            r"\b(?:episode|epis|ep)\s*[-_.:# ]?\s*(\d{1,4})\b",
+            r"(?:^|[/_-])(?:episode|ep)[-_/]?(\d{1,4})(?:[/_.-]|$)",
+        )
+        hits = []
+        for pattern in patterns:
+            hits.extend(int(m) for m in re.findall(pattern, combined, re.I))
+        hits = [n for n in hits if n > 0]
+        return hits[0] if len(set(hits)) == 1 else None
+
+    def season_number(text):
+        m = re.search(r"(?:الموسم|season|س|م)\s*[-_:：#]?\s*(\d{1,2})", clean(text), re.I)
+        return int(m.group(1)) if m else None
+
+    # ابحث أولاً عن حاويات موسم معلنة دلالياً؛ لا تخلط مواسم متعددة.
+    season_containers = []
+    for node in soup.select("[data-season], [data-season-number], [id*='season' i], "
+                            "[class*='season' i], [aria-label*='season' i]"):
+        marker = " ".join(str(node.get(k, "")) for k in
+                          ("data-season", "data-season-number", "id", "class", "aria-label"))
+        sn = season_number(marker) or season_number(node.get_text(" ", strip=True)[:300])
+        if sn == season_num and node not in season_containers:
+            season_containers.append(node)
+
+    # اجمع الروابط المرشحة ثم قيّم أقرب حاوية مشتركة لتجنب روابط المقترحات.
+    anchors = soup.select("a[href]")
+    candidates = []
+    for a in anchors:
+        href = (a.get("href") or "").strip()
+        if not href or href.startswith(("#", "javascript:", "mailto:")):
+            continue
+        target = urljoin(page_url, href)
+        parsed = urlparse(target)
+        if parsed.scheme not in ("http", "https"):
+            continue
+        label = clean(" ".join((a.get_text(" ", strip=True), a.get("title", ""),
+                                a.get("aria-label", ""))))
+        attrs = " ".join(str(a.get(k, "")) for k in
+                         ("data-episode", "data-number", "data-title", "class", "id"))
+        number = episode_number(label, target, attrs)
+        if number is None:
+            continue
+        candidates.append((a, target, number, label, attrs))
+
+    if not candidates:
+        raise EpisodeListingUnavailableError(
+            "لم تُكتشف روابط حلقات مرقمة بوضوح في HTML؛ لم يتم إنشاء معاينة تخمينية."
+        )
+
+    def container_score(node, rows):
+        text = clean(node.get_text(" ", strip=True)[:5000]).casefold()
+        words = set(re.findall(r"[\w\u0600-\u06ff]+", text))
+        overlap = len(title_words & words)
+        heading_text = " ".join(h.get_text(" ", strip=True) for h in
+                                node.find_all(["h1", "h2", "h3", "h4"], limit=8))
+        heading_match = bool(title_words and
+                             len(title_words & set(re.findall(r"[\w\u0600-\u06ff]+",
+                                                               clean(heading_text).casefold()))) >= 1)
+        numbers = {row[2] for row in rows}
+        continuity = len(numbers & set(range(min(numbers), max(numbers) + 1))) if numbers else 0
+        promo = any(x in text for x in ("اعلانات", "إعلانات", "مقترح", "قد يعجبك", "related"))
+        return (len(numbers), int(heading_match), overlap, continuity, -int(promo))
+
+    scopes = []
+    if season_containers:
+        for panel in season_containers:
+            rows = [row for row in candidates if panel in row[0].parents]
+            if rows:
+                scopes.append((panel, rows))
+    else:
+        # لا توجد حاوية موسم: ابحث عن أقرب سلف يجمع عدة روابط حلقات.
+        scored = {}
+        for row in candidates:
+            a = row[0]
+            for parent in list(a.parents)[:7]:
+                if getattr(parent, "name", None) in ("body", "html"):
+                    continue
+                key = id(parent)
+                scored.setdefault(key, [parent, []])[1].append(row)
+        for node, rows in scored.values():
+            unique = {r[2] for r in rows}
+            if len(unique) >= 3:
+                scopes.append((node, rows))
+
+    if not scopes:
+        raise EpisodeListingUnavailableError(
+            f"تم العثور على {len(candidates)} رابطاً مرشحاً، لكن لم تظهر مجموعة حلقات موثوقة."
+        )
+
+    # أزل تكرار الحاويات المتداخلة، ثم اختر المجموعة الأعلى دلالة.
+    ranked = []
+    for node, rows in scopes:
+        unique = {r[2] for r in rows}
+        if len(unique) < 3:
+            continue
+        ranked.append((container_score(node, rows), node, rows))
+    if not ranked:
+        raise EpisodeListingUnavailableError("مجموعة الحلقات المكتشفة أصغر من الحد الآمن (3).")
+    ranked.sort(key=lambda item: item[0], reverse=True)
+    best_score, best_node, best_rows = ranked[0]
+    best_numbers = sorted({r[2] for r in best_rows})
+    if len(best_numbers) < 3:
+        raise EpisodeListingUnavailableError("لم تتأكد مجموعة حلقات كافية.")
+    # إذا كانت الصفحة تعرض مواسم متعددة ولا يوجد حاوية للموسم المطلوب، لا نخلطها.
+    if not season_containers:
+        page_season = season_number(page_title)
+        if page_season and page_season != season_num:
+            raise EpisodeListingUnavailableError(
+                f"عنوان الصفحة يشير إلى الموسم {page_season} وليس الموسم {season_num}."
+            )
+
+    found = {}
+    for a, target, number, label, attrs in best_rows:
+        if number in found:
+            continue
+        found[number] = {
+            "episode_number": number,
+            "title": label or f"{series_title} - الموسم {season_num} - الحلقة {number}",
+            "duration": default_duration,
+            "page_url": target,
+        }
+    result = [found[n] for n in sorted(found)]
+    # الثقة تعتمد على تجمع روابط مرقمة ضمن حاوية واحدة؛ الفجوات تعرض في التقرير ولا تُملأ.
+    if len(result) < 3:
+        raise EpisodeListingUnavailableError("تعذر التحقق من قائمة حلقات متماسكة.")
+    print(
+        f"     [المستخرج العام] الموسم {season_num}: "
+        f"{len(result)} رابط حلقة مرشح، النطاق {result[0]['episode_number']}–"
+        f"{result[-1]['episode_number']}."
+    )
+    return result
 
 
 def main() -> None:
@@ -112,18 +286,10 @@ def main() -> None:
     # احسب الإزاحة من المواسم السابقة للموسم المختار فقط.
     episode_offset = previous_season_global_max(ordered[:target_index + 1])
 
-    scrape_url = (
-        series_url if tmdb_id == "336153"
-        else (target_season.get("season_page_url") or series_url)
-    )
+    scrape_url = target_season.get("season_page_url") or series_url
     try:
-        scraped = scrape_episodes(
-            scrape_url,
-            item.get("title", "مسلسل"),
-            season_num,
-            default_duration,
-            series_id=tmdb_id,
-            episode_offset=episode_offset,
+        scraped = generic_scrape_episodes(
+            scrape_url, item.get("title", "مسلسل"), season_num, default_duration
         )
     except (CloudflareRateLimitError, EpisodeListingUnavailableError) as exc:
         raise SystemExit(f"توقف آمن: {exc}") from exc
