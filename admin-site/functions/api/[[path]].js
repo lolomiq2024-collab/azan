@@ -115,11 +115,32 @@ export async function onRequest({request,env}){
    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),18000);
    let response,html;
    try{response=await fetch(source.toString(),{method:"GET",redirect:"follow",signal:controller.signal,headers:{"User-Agent":"Mozilla/5.0 (compatible; AzanAdmin/1.0)","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en;q=0.8"}});if(!response.ok)return json({error:"تعذر جلب صفحة أهواك (HTTP "+response.status+")."},502);const declared=Number(response.headers.get("content-length")||0);if(declared>2500000)return json({error:"صفحة المصدر أكبر من الحد المسموح للفحص."},413);html=await response.text();if(html.length>2500000)return json({error:"صفحة المصدر أكبر من الحد المسموح للفحص."},413);}catch(e){return json({error:e.name==="AbortError"?"انتهت مهلة الاتصال بموقع أهواك.":"تعذر الوصول إلى صفحة أهواك: "+(e.message||"خطأ اتصال")},502);}finally{clearTimeout(timer)}
-   const decode=s=>String(s||"").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&#x27;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(Number(n))).replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
-   const anchors=[];const re=/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi;let m;
-   while((m=re.exec(html))&&anchors.length<700){const hrefMatch=m[1].match(/href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);const href=decode(hrefMatch&&(hrefMatch[1]||hrefMatch[2]||hrefMatch[3]));const label=decode(m[2]);if(!href)continue;const lower=(href+" "+label).toLowerCase();if(/watch\.php|season|موسم|الحلقة|episode/.test(lower)){const start=Math.max(0,m.index-420),end=Math.min(html.length,re.lastIndex+420);anchors.push({href,label,context:html.slice(start,end).replace(/\s+/g," ").slice(0,1000)});}}
-   const titleMatch=html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-   return json({ok:true,finalUrl:response.url||source.toString(),httpStatus:response.status,title:decode(titleMatch&&titleMatch[1]),htmlLength:html.length,anchorsFound:anchors.length,anchors});
+   const decode=s=>String(s||"").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&#x27;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&#(\\d+);/g,(_,n)=>String.fromCharCode(Number(n))).replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/<[^>]*>/g," ").replace(/\\s+/g," ").trim();
+   const attr=(s,name)=>{const re=new RegExp(name+"\\\\s*=\\\\s*(?:\\"([^\\"]*)\\"|'([^']*)'|([^\\\\s>]+))","i");const m=String(s||"").match(re);return decode(m&&(m[1]||m[2]||m[3]));};
+   const seasonRe=/<div\\b([^>]*\\bid\\s*=\\s*["']Season(\\d+)["'][^>]*)>([\\s\\S]*?)(?=<div\\b[^>]*\\bid\\s*=\\s*["']Season\\d+["']|<\\/body\\s*>|$)/gi;
+   const seasons=[],seen=new Set();let sm;
+   while((sm=seasonRe.exec(html))&&seasons.length<30){
+    const seasonNumber=Number(sm[2]);if(!Number.isInteger(seasonNumber)||seasonNumber<1||seen.has(seasonNumber))continue;seen.add(seasonNumber);
+    const body=sm[3],cards=[];const cardRe=/<li\\b(?=[^>]*class\\s*=\\s*["'][^"']*\\bthumbnail\\b[^"']*["'])[^>]*>([\\s\\S]*?)<\\/li\\s*>/gi;let cm;
+    while((cm=cardRe.exec(body))&&cards.length<500)cards.push(cm[1]);
+    const regions=cards.length?cards:[body],episodes=[],episodeSeen=new Set();
+    for(const region of regions){
+     const linkRe=/<a\\b([^>]*href\\s*=\\s*(?:"[^"]*watch\\.php\\?vid=[^"]*"|'[^']*watch\\.php\\?vid=[^']*')[^>]*)>([\\s\\S]*?)<\\/a\\s*>/gi;let lm;
+     while((lm=linkRe.exec(region))){
+      const href=attr(lm[1],"href");if(!href||!/watch\\.php\\?vid=/i.test(href))continue;
+      let pageUrl;try{pageUrl=new URL(href, response.url||source.toString()).toString()}catch{continue}
+      if(episodeSeen.has(pageUrl))continue;episodeSeen.add(pageUrl);
+      const titleTag=region.match(/<h[2-6]\\b[^>]*>([\\s\\S]*?)<\\/h[2-6]\\s*>/i);
+      const title=decode(titleTag?titleTag[1]:attr(lm[1],"title")||attr(region.match(/<img\\b([^>]*)>/i)?.[1],"alt")||lm[2]);
+      episodes.push({title:title||("الحلقة "+(episodes.length+1)),page_url:pageUrl});
+     }
+    }
+    seasons.push({season_number:seasonNumber,episode_count:episodes.length,episodes});
+   }
+   seasons.sort((a,b)=>a.season_number-b.season_number);
+   const titleMatch=html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i);
+   const rawWatchCount=(html.match(/watch\\.php\\?vid=/gi)||[]).length;
+   return json({ok:true,mode:"season-scoped-html",finalUrl:response.url||source.toString(),httpStatus:response.status,title:decode(titleMatch&&titleMatch[1]),htmlLength:html.length,seasonSectionsFound:seasons.length,totalEpisodes:seasons.reduce((n,s)=>n+s.episode_count,0),rawWatchLinksFound:rawWatchCount,seasons:seasons.map(s=>({season_number:s.season_number,episode_count:s.episode_count,examples:s.episodes.slice(0,3),episodes:s.episodes})),diagnostics:{seasonIdsInHtml:[...new Set([...html.matchAll(/\\bid\\s*=\\s*["']Season(\\d+)["']/gi)].map(m=>Number(m[1])))].sort((a,b)=>a-b),note:seasons.length?"تم استخراج الحلقات من أقسام المواسم فقط دون روابط القوائم الجانبية.":"لم تُكتشف أقسام مواسم في HTML الخام؛ قد تكون البيانات محملة عبر JavaScript أو AJAX."}});
   }
   if(request.method==="POST"&&url.pathname.endsWith("/preview")){
    const x=await request.json();if(!["movie","tv"].includes(x.kind))return json({error:"نوع المحتوى غير صالح."},400);
