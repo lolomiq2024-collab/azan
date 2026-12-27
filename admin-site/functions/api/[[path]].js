@@ -133,7 +133,7 @@ export async function onRequest({request,env}){
       const titleTag=region.match(/<h[2-6]\b[^>]*>([\s\S]*?)<\/h[2-6]\s*>/i);
       const imageTag=region.match(/<img\b([^>]*)>/i);
       const titleCandidates={anchor_title:attr(lm[1],"title"),anchor_text:decode(lm[2]),image_alt:attr(imageTag&&imageTag[1],"alt"),card_heading:decode(titleTag&&titleTag[1])};
-      const title=decode(titleTag?titleTag[1]:titleCandidates.anchor_title||titleCandidates.image_alt||titleCandidates.anchor_text);
+      const title=titleCandidates.anchor_title||titleCandidates.card_heading||titleCandidates.image_alt||titleCandidates.anchor_text||("الحلقة "+(episodes.length+1));
       const episode={title:title||("الحلقة "+(episodes.length+1)),page_url:pageUrl};
       if(episodes.length<3)episode.title_candidates=titleCandidates;
       episodes.push(episode);
