@@ -1140,7 +1140,7 @@ async function publishExtractedLink(env, pageUrl, result) {
 async function inspectHlsMasterPlaylist(playlistUrl, referer) {
   try {
     const parsed = new URL(playlistUrl);
-    if (parsed.protocol !== "https:" || !/\\.m3u8(?:$|\\?)/i.test(parsed.href)) {
+    if (parsed.protocol !== "https:" || !parsed.pathname.toLowerCase().endsWith(".m3u8")) {
       return { ok: false, error: "Extracted URL is not a valid HTTPS HLS playlist." };
     }
     const response = await fetch(parsed.href, {
@@ -1158,16 +1158,22 @@ async function inspectHlsMasterPlaylist(playlistUrl, referer) {
     if (!body.includes("#EXTM3U")) {
       return { ok: false, status: response.status, error: "Response is not an HLS playlist.", response_excerpt: body.slice(0, 240) };
     }
-    const lines = body.split(/\\r?\\n/).map((line) => line.trim()).filter(Boolean);
+    const lines = body.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
     const variants = [];
     for (let i = 0; i < lines.length; i++) {
       if (!lines[i].startsWith("#EXT-X-STREAM-INF:")) continue;
       const attrs = lines[i].slice("#EXT-X-STREAM-INF:".length);
-      const next = lines.slice(i + 1).find((line) => !line.startsWith("#"));
+      let next = null;
+      for (let j = i + 1; j < lines.length; j++) {
+        if (!lines[j].startsWith("#")) {
+          next = lines[j];
+          break;
+        }
+      }
       if (!next) continue;
-      const resolution = (attrs.match(/(?:^|,)RESOLUTION=(\\d+x\\d+)/i) || [])[1] || null;
-      const bandwidth = Number((attrs.match(/(?:^|,)BANDWIDTH=(\\d+)/i) || [])[1] || 0) || null;
-      const averageBandwidth = Number((attrs.match(/(?:^|,)AVERAGE-BANDWIDTH=(\\d+)/i) || [])[1] || 0) || null;
+      const resolution = (attrs.match(/(?:^|,)RESOLUTION=(\d+x\d+)/i) || [])[1] || null;
+      const bandwidth = Number((attrs.match(/(?:^|,)BANDWIDTH=(\d+)/i) || [])[1] || 0) || null;
+      const averageBandwidth = Number((attrs.match(/(?:^|,)AVERAGE-BANDWIDTH=(\d+)/i) || [])[1] || 0) || null;
       variants.push({
         resolution,
         width: resolution ? Number(resolution.split("x")[0]) : null,
@@ -1190,7 +1196,6 @@ async function inspectHlsMasterPlaylist(playlistUrl, referer) {
     return { ok: false, error: String(error && error.message || error).slice(0, 240) };
   }
 }
-
 function scheduleLinkPublish(ctx, env, pageUrl, result) {
   if (!ctx || typeof ctx.waitUntil !== "function") return;
   ctx.waitUntil(
