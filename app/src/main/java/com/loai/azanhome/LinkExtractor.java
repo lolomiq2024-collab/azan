@@ -88,8 +88,11 @@ final class LinkExtractor {
             return;
         }
 
+        // Prestige: use the matching play page only for the 15 verified episodes.
+        // All other sources keep their original URL and extraction flow.
+        final String extractionPageUrl = prestigePlayerUrl(pageUrl);
         final String endpoint = WORKER_EXTRACT_URL
-                + "?url=" + Uri.encode(pageUrl)
+                + "?url=" + Uri.encode(extractionPageUrl)
                 + (bypassWorkerCache ? "&refresh=1" : "");
         new Thread(() -> {
             Map<String, String> streams = new LinkedHashMap<>();
@@ -158,6 +161,35 @@ final class LinkExtractor {
                 }
             });
         }, "worker-extract").start();
+    }
+
+    private static String prestigePlayerUrl(String sourceUrl) {
+        final String[] approvedEpisodeIds = {
+                "cfda6a479", "bcca94258", "3549e60d1", "1558b1dfa", "1774b69be",
+                "4bbb11a8d", "e95d15abd", "e64dae252", "e127520aa", "78338e3ea",
+                "2e96fe12d", "e8c6b0f8a", "2769c6ec6", "4f5a1fccc", "e9d559f0f"
+        };
+        try {
+            Uri source = Uri.parse(sourceUrl);
+            String vid = source.getQueryParameter("vid");
+            boolean approved = false;
+            for (String approvedId : approvedEpisodeIds) {
+                if (approvedId.equals(vid)) {
+                    approved = true;
+                    break;
+                }
+            }
+            if ("https".equalsIgnoreCase(source.getScheme())
+                    && "brstejj.mom".equalsIgnoreCase(source.getHost())
+                    && "/watch1.php".equals(source.getPath())
+                    && approved
+                    && source.getQueryParameterNames().size() == 1) {
+                return source.buildUpon().path("/play.php").build().toString();
+            }
+        } catch (Exception ignored) {
+            // Keep the original URL if it cannot be safely parsed.
+        }
+        return sourceUrl;
     }
 
     private String parseWorkerResponse(String raw, Map<String, String> out) throws Exception {
