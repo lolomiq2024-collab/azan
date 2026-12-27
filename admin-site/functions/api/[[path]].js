@@ -56,7 +56,8 @@ async function previewFromTmdb(env,x){
  if(x.kind==="movie"){
   if(!x.section||!sections.sections.some(s=>s.id===x.section))throw new Error("يجب اختيار قسم صحيح للفيلم قبل المعاينة.");
   section=x.section;
- }else if(genreText.includes("animation")||genreText.includes("family")||genreText.includes("kids")||genreText.includes("children")||genreText.includes("رسوم")||genreText.includes("عائلي")||genreText.includes("عائلية")||genreText.includes("أنيميشن"))section="kids";
+ }else if(x.kind==="tv"&&(genreText.includes("kids")||genreText.includes("children")||genreText.includes("childrens")||genreText.includes("رسوم أطفال")||genreText.includes("أطفال"))&&sections.sections.some(s=>s.id==="kids"))section="kids";
+ else if(x.kind==="tv"&&lang==="ar"&&sections.sections.some(s=>s.id==="arabic"))section="arabic";
  else if(x.kind==="tv"&&lang==="tr"&&sections.sections.some(s=>s.id==="turkish"))section="turkish";
  if(!title||!poster)throw new Error("لم نتمكن من استخراج اسم العمل والبوستر من صفحة TMDB. لم يتم حفظ أي شيء.");
  return {kind:x.kind,title,tmdb,url:watch,poster,section,year,genres,rating:String(rating),runtime,overview,seasonCount:Number(ld.numberOfSeasons)||1,seasons:x.kind==="tv"?[{season_number:1,episodes:[]}]:[],syncMode:x.kind==="tv"?(x.syncMode||"continuous"):"off",syncEpisodes:x.kind==="tv"&&(x.syncMode||"continuous")!=="off"};
