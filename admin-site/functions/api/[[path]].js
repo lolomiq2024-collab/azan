@@ -101,6 +101,7 @@ export async function onRequest({request,env}){
    const x=await request.json();const kind=x.kind;if(!FILES[kind])return json({error:"نوع محتوى غير صالح."},400);
    const tmdb=Number(x.tmdb);if(!Number.isSafeInteger(tmdb)||tmdb<=0||!x.title||!x.poster||!x.url)return json({error:"أكمل الاسم ورقم TMDB والروابط المطلوبة."},400);
    const [list,meta,sections]=await Promise.all(FILES[kind].map(p=>readFile(env,p)));
+   let existingSeriesNeedsSync=false,syncModeForDispatch=null;
    if(kind==="movie"){
     if(!Array.isArray(list))return json({error:"قائمة الأفلام غير صالحة."},500);
     const existingIndex=list.findIndex(v=>Number(v.tmdb)===tmdb);
@@ -111,14 +112,27 @@ export async function onRequest({request,env}){
     const existingIndex=list.findIndex(v=>Number(v.tmdb)===tmdb);
     if(existingIndex>=0){if(x.updateExisting!==true)return json({error:"هذا المسلسل موجود مسبقاً. اختر تحديث رابط المشاهدة بدلاً من إضافته مرة أخرى."},409);list[existingIndex].series_page_url=x.url;}
     else if(!sections.sections.some(s=>s.id===x.section))return json({error:"القسم المختار غير موجود."},400);
-    const syncMode=["continuous","once","off"].includes(x.syncMode)?x.syncMode:(x.syncEpisodes?"continuous":"off");
-    if(syncMode!=="off"&&!SYNC_APPROVED_IDS.has(String(tmdb)))return json({error:"المزامنة التلقائية متاحة حالياً للمسلسلات التي يدعمها مستخرج الحلقات فقط. اختر بدون مزامنة أو أضف دعم المصدر أولاً."},400);
+    existingSeriesNeedsSync=existingIndex<0;
+    const syncMode=["continuous","once"].includes(x.syncMode)?x.syncMode:null;
+    if(!syncMode)return json({error:"اختر مزامنة تلقائية أو مزامنة مرة واحدة للمسلسل."},400);
+    syncModeForDispatch=syncMode;
+    if(!SYNC_APPROVED_IDS.has(String(tmdb)))return json({error:"استخراج الحلقات متاح حالياً للمسلسلات التي يدعمها مستخرج الحلقات فقط."},400);
     if(!Array.isArray(x.seasons))return json({error:"صيغة المواسم غير صالحة."},400);
     for(const season of x.seasons){if(!Number.isInteger(Number(season.season_number))||!Array.isArray(season.episodes))return json({error:"كل موسم يجب أن يحتوي رقماً ومصفوفة حلقات."},400);for(const ep of season.episodes){if(!Number.isInteger(Number(ep.episode_number))||!/^https?:\/\//i.test(ep.page_url||""))return json({error:"يوجد رقم حلقة أو رابط غير صالح."},400)}}
-    if(existingIndex<0){list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:syncMode!=="off",sync_mode:syncMode,sync_done:false,seasons:x.seasons});meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};sections.items[String(tmdb)]=x.section;}
+    if(existingIndex<0){list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:false,sync_mode:syncMode,sync_done:false,seasons:x.seasons});meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};sections.items[String(tmdb)]=x.section;}
    }
    const commit=await writeAtomic(env,{[FILES[kind][0]]:list,[FILES[kind][1]]:meta,[FILES[kind][2]]:sections});
-   return json({ok:true,commit,updated:Boolean(x.updateExisting)});
+   let syncRequired=false,syncQueued=null,syncError=null;
+   if(kind==="tv"&&existingSeriesNeedsSync){
+    syncRequired=true;
+    const endpoint="/repos/"+OWNER+"/"+REPO+"/actions/workflows/sync-episodes-preview.yml/dispatches";
+    try{
+     const response=await fetch("https://api.github.com"+endpoint,{method:"POST",headers:headers(env),body:JSON.stringify({ref:BRANCH,inputs:{tmdb_id:String(tmdb),sync_to_main:syncModeForDispatch==="continuous"}})});
+     await readGitHubResponse(response,endpoint);
+     syncQueued=true;
+    }catch(e){syncQueued=false;syncError=e.message||"تعذر إرسال طلب استخراج الحلقات إلى GitHub Actions."}
+   }
+   return json({ok:true,commit,updated:Boolean(x.updateExisting),syncRequired,syncQueued,syncError});
   }
   return json({error:"المسار غير موجود."},404);
  }catch(e){if(e instanceof GitHubApiError)return json({error:"فشل طلب GitHub API.",github:{status:e.status,endpoint:e.endpoint,message:e.message,details:e.details||null}},502);return json({error:e.message||"حدث خطأ غير متوقع."},500)}
