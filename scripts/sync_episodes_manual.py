@@ -86,7 +86,7 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
         marker = " ".join(str(node.get(k, "")) for k in
                           ("data-season", "data-season-number", "id", "class", "aria-label"))
         sn = season_number(marker) or season_number(node.get_text(" ", strip=True)[:300])
-        if sn == season_num and node not in season_containers:
+        if (season_num is None or sn == season_num) and node not in season_containers:
             season_containers.append(node)
 
     # اجمع الروابط المرشحة ثم قيّم أقرب حاوية مشتركة لتجنب روابط المقترحات.
@@ -135,10 +135,16 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
 
     scopes = []
     if season_containers:
-        for panel in season_containers:
-            rows = [row for row in candidates if panel in row[0].parents]
+        if season_num is None:
+            rows = [row for row in candidates
+                    if any(panel in row[0].parents for panel in season_containers)]
             if rows:
-                scopes.append((panel, rows))
+                scopes.append((soup, rows))
+        else:
+            for panel in season_containers:
+                rows = [row for row in candidates if panel in row[0].parents]
+                if rows:
+                    scopes.append((panel, rows))
     else:
         # لا توجد حاوية موسم: ابحث عن أقرب سلف يجمع عدة روابط حلقات.
         scored = {}
@@ -174,7 +180,7 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
     if len(best_numbers) < 3:
         raise EpisodeListingUnavailableError("لم تتأكد مجموعة حلقات كافية.")
     # إذا كانت الصفحة تعرض مواسم متعددة ولا يوجد حاوية للموسم المطلوب، لا نخلطها.
-    if not season_containers:
+    if not season_containers and season_num is not None:
         page_season = season_number(page_title)
         if page_season and page_season != season_num:
             raise EpisodeListingUnavailableError(
@@ -208,12 +214,25 @@ def main() -> None:
     if not tmdb_id.isdigit() or int(tmdb_id) <= 0:
         raise SystemExit("خطأ: أدخل TMDB ID رقميًا وصحيحًا.")
 
-    requested_season = os.environ.get("SEASON_NUMBER", "").strip()
     series_url_input = os.environ.get("SERIES_URL", "").strip()
     series_title_input = os.environ.get("SERIES_TITLE", "").strip()
+    raw_season_map = os.environ.get("SEASON_MAP", "").strip()
     dry_run = os.environ.get("WRITE_CHANGES", "false").strip().lower() not in {
         "1", "true", "yes", "on"
     }
+
+    try:
+        season_map_raw = json.loads(raw_season_map)
+        season_map = {
+            int(k): int(v) for k, v in season_map_raw.items()
+            if str(k).isdigit() and int(k) > 0 and int(v) > 0
+        }
+    except Exception as exc:
+        raise SystemExit("تعذر قراءة خريطة مواسم TMDB؛ أوقفنا المعاينة دون حفظ.") from exc
+    if not season_map or sorted(season_map) != list(season_map):
+        raise SystemExit("لم تصل خريطة مواسم صحيحة من TMDB؛ أوقفنا المعاينة دون حفظ.")
+    season_map = dict(sorted(season_map.items()))
+    total_tmdb_episodes = sum(season_map.values())
 
     if not DATA_FILE.exists():
         raise SystemExit(f"لم يُعثر على الملف: {DATA_FILE}")
@@ -245,7 +264,7 @@ def main() -> None:
             "tmdb": int(tmdb_id),
             "type": "tv",
             "series_page_url": series_url_input,
-            "seasons": [{"season_number": 1, "episodes": []}],
+            "seasons": [],
         }
     else:
         item = matches[0]
@@ -263,53 +282,113 @@ def main() -> None:
     if not isinstance(seasons, list):
         seasons = []
         item["seasons"] = seasons
-    if not seasons:
-        seasons.append({"season_number": 1, "episodes": []})
 
-    ordered = ordered_seasons(seasons)
-    if requested_season:
-        if not requested_season.isdigit():
-            raise SystemExit("رقم الموسم يجب أن يكون عددًا صحيحًا.")
-        chosen = [
-            season for season in ordered
-            if str(season.get("season_number", "")) == requested_season
-        ]
-        if len(chosen) != 1:
-            raise SystemExit(f"لم يُعثر على موسم واحد برقم {requested_season}.")
-        target_season = chosen[0]
-    else:
-        target_season = ordered[-1]
+    by_season = {}
+    for season in seasons:
+        try:
+            number = int(season.get("season_number"))
+        except (TypeError, ValueError):
+            continue
+        if number in by_season:
+            raise SystemExit(f"إيقاف آمن: الموسم {number} مكرر في بيانات المسلسل.")
+        if not isinstance(season.get("episodes"), list):
+            raise SystemExit(f"إيقاف آمن: قائمة حلقات الموسم {number} غير صالحة.")
+        by_season[number] = season
 
-    season_num = int(target_season.get("season_number", 1))
-    target_index = ordered.index(target_season)
-    episodes = target_season.setdefault("episodes", [])
-    default_duration = (
-        episodes[-1].get("duration", "42:00") if episodes else "42:00"
-    )
-    existing_numbers = {ep.get("episode_number") for ep in episodes}
-    existing_urls = {ep.get("page_url") for ep in episodes}
-    # احسب الإزاحة من المواسم السابقة للموسم المختار فقط.
-    episode_offset = previous_season_global_max(ordered[:target_index + 1])
+    for number in season_map:
+        if number not in by_season:
+            season = {"season_number": number, "episodes": []}
+            seasons.append(season)
+            by_season[number] = season
 
-    scrape_url = target_season.get("season_page_url") or series_url
+    existing_numbers = {
+        number: {
+            int(ep.get("episode_number")) for ep in by_season[number].get("episodes", [])
+            if str(ep.get("episode_number", "")).isdigit()
+        }
+        for number in season_map
+    }
+    existing_urls = {
+        ep.get("page_url")
+        for season in seasons
+        for ep in season.get("episodes", [])
+        if ep.get("page_url")
+    }
+
     try:
         scraped = generic_scrape_episodes(
-            scrape_url, item.get("title", "مسلسل"), season_num, default_duration
+            series_url, item.get("title", "مسلسل"), None, "42:00"
         )
     except (CloudflareRateLimitError, EpisodeListingUnavailableError) as exc:
         raise SystemExit(f"توقف آمن: {exc}") from exc
 
-    new_items = get_new_episodes(scraped, existing_numbers, existing_urls)
+    # بعض مواقع المشاهدة تعرض ترقيمًا متصلاً عبر المواسم؛
+    # نعيد تحويل الرقم الإجمالي إلى رقم الموسم والحلقة وفق خريطة TMDB.
+    new_items = []
+    mapped_items = []
+    for source_ep in scraped:
+        global_number = int(source_ep["episode_number"])
+        if global_number > total_tmdb_episodes:
+            raise SystemExit(
+                f"توقف آمن: المصدر يعرض الحلقة الإجمالية {global_number}، "
+                f"بينما خريطة TMDB الحالية تضم {total_tmdb_episodes} حلقة فقط. "
+                "لم يتم إنشاء معاينة قابلة للاعتماد."
+            )
+        offset = 0
+        target_season = None
+        local_number = None
+        for season_number, episode_count in season_map.items():
+            if global_number <= offset + episode_count:
+                target_season = season_number
+                local_number = global_number - offset
+                break
+            offset += episode_count
+        if target_season is None or local_number is None:
+            raise SystemExit("تعذر إسناد حلقة إلى موسم موثوق؛ أوقفنا العملية.")
+        mapped = {
+            "season_number": target_season,
+            "episode_number": local_number,
+            "title": f"{item.get('title', 'مسلسل')} - الموسم {target_season} - الحلقة {local_number}",
+            "duration": source_ep.get("duration", "42:00"),
+            "page_url": source_ep["page_url"],
+            "source_episode_number": global_number,
+        }
+        mapped_items.append(mapped)
+        if local_number not in existing_numbers[target_season] and mapped["page_url"] not in existing_urls:
+            new_items.append(mapped)
+            existing_numbers[target_season].add(local_number)
+            existing_urls.add(mapped["page_url"])
+
+    if not mapped_items:
+        raise SystemExit("لم يتم العثور على حلقات قابلة للتوزيع على المواسم.")
+
+    season_reports = []
+    for season_number, episode_count in season_map.items():
+        found = [ep for ep in mapped_items if ep["season_number"] == season_number]
+        added = [ep for ep in new_items if ep["season_number"] == season_number]
+        season_reports.append({
+            "season_number": season_number,
+            "tmdb_episode_count": episode_count,
+            "found_episode_count": len(found),
+            "existing_episode_count": len(found) - len(added),
+            "new_episode_count": len(added),
+            "new_episode_numbers": [ep["episode_number"] for ep in added],
+        })
+
     report = {
         "tmdb_id": tmdb_id,
         "title": item.get("title", ""),
         "is_new_series": is_new_series,
-        "season_number": season_num,
-        "source_url": scrape_url,
-        "existing_episode_count": len(episodes),
-        "found_episode_count": len(scraped),
+        "season_map": {str(k): v for k, v in season_map.items()},
+        "season_reports": season_reports,
+        "season_number": None,
+        "source_url": series_url,
+        "existing_episode_count": sum(r["existing_episode_count"] for r in season_reports),
+        "found_episode_count": len(mapped_items),
         "new_episode_count": len(new_items),
-        "new_episode_numbers": [ep["episode_number"] for ep in new_items],
+        "new_episode_numbers": [
+            f"S{ep['season_number']:02d}E{ep['episode_number']:02d}" for ep in new_items
+        ],
         "new_episodes": new_items,
         "write_changes": not dry_run,
     }
@@ -326,14 +405,22 @@ def main() -> None:
         print("[لا تغيير] لا توجد حلقات جديدة للحفظ.")
         return
 
-    episodes.extend(new_items)
-    episodes.sort(key=lambda ep: int(ep.get("episode_number", 0)))
+    for episode in new_items:
+        target = by_season[episode["season_number"]]
+        clean_episode = {k: v for k, v in episode.items()
+                         if k not in ("season_number", "source_episode_number")}
+        target.setdefault("episodes", []).append(clean_episode)
+    for season in seasons:
+        season.setdefault("episodes", []).sort(
+            key=lambda ep: int(ep.get("episode_number", 0))
+        )
+    seasons.sort(key=lambda season: int(season.get("season_number", 0)))
     if is_new_series:
         data.append(item)
     safe_save(DATA_FILE, data, original_count)
     print(
         f"[تم الحفظ] {'أُضيف المسلسل' if is_new_series else 'حُدّث المسلسل'} "
-        f"TMDB {tmdb_id} مع {len(new_items)} حلقة جديدة."
+        f"TMDB {tmdb_id} مع {len(new_items)} حلقة جديدة موزعة على المواسم."
     )
 
 
