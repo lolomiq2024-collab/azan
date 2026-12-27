@@ -54,7 +54,10 @@ async function previewFromTmdb(env,x){
  const lang=(String(ld.inLanguage||"").match(/^[a-z]{2}/i)||[])[0]||"";
  let section=sections.default;
  const genreText=String(genres).toLowerCase();
- if(genreText.includes("animation")||genreText.includes("family")||genreText.includes("kids")||genreText.includes("children")||genreText.includes("رسوم")||genreText.includes("عائلي")||genreText.includes("عائلية")||genreText.includes("أنيميشن"))section="kids";
+ if(x.kind==="movie"){
+  if(!x.section||!sections.sections.some(s=>s.id===x.section))throw new Error("يجب اختيار قسم صحيح للفيلم قبل المعاينة.");
+  section=x.section;
+ }else if(genreText.includes("animation")||genreText.includes("family")||genreText.includes("kids")||genreText.includes("children")||genreText.includes("رسوم")||genreText.includes("عائلي")||genreText.includes("عائلية")||genreText.includes("أنيميشن"))section="kids";
  else if(x.kind==="tv"&&lang==="tr"&&sections.sections.some(s=>s.id==="turkish"))section="turkish";
  if(!title||!poster)throw new Error("لم نتمكن من استخراج اسم العمل والبوستر من صفحة TMDB. لم يتم حفظ أي شيء.");
  return {kind:x.kind,title,tmdb,url:watch,poster,section,year,genres,rating:String(rating),runtime,overview,seasonCount:Number(ld.numberOfSeasons)||1,seasons:x.kind==="tv"?[{season_number:1,episodes:[]}]:[],syncEpisodes:false};
@@ -94,7 +97,7 @@ export async function onRequest({request,env}){
     if(!Array.isArray(list))return json({error:"قائمة الأفلام غير صالحة."},500);
     const existingIndex=list.findIndex(v=>Number(v.tmdb)===tmdb);
     if(existingIndex>=0){if(x.updateExisting!==true)return json({error:"هذا الفيلم موجود مسبقاً. اختر تحديث رابط المشاهدة بدلاً من إضافته مرة أخرى."},409);list[existingIndex].url=x.url;}
-    else{const id=String(tmdb);if(!sections.sections.some(s=>s.id===x.section))return json({error:"القسم المختار غير موجود."},400);list.push({title:x.title,tmdb,type:"movie",url:x.url});meta["movie:"+id]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:Number(x.runtime)||0,seasons:0,title:x.title,year:String(x.year||"")};sections.items[id]=x.section;}
+    else{const id=String(tmdb);if(!x.section||!sections.sections.some(s=>s.id===x.section))return json({error:"اختر قسماً صحيحاً للفيلم قبل الحفظ."},400);list.push({title:x.title,tmdb,type:"movie",url:x.url});meta["movie:"+id]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:Number(x.runtime)||0,seasons:0,title:x.title,year:String(x.year||"")};sections.items[id]=x.section;}
    }else{
     if(!Array.isArray(list))return json({error:"قائمة المسلسلات غير صالحة."},500);
     const existingIndex=list.findIndex(v=>Number(v.tmdb)===tmdb);
