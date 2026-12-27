@@ -94,7 +94,7 @@ async function fetchTmdbSeasonMap(tmdb) {
     const n = Number(match[1]);
     if (Number.isInteger(n) && n > 0) seasonNumbers.add(n);
   }
-  const ldMatch = mainHtml.match(/"numberOfSeasons"\\s*:\\s*(\\d+)/i);
+  const ldMatch = mainHtml.match(/"numberOfSeasons"\s*:\s*(\d+)/i);
   if (!seasonNumbers.size && ldMatch) {
     for (let n = 1; n <= Number(ldMatch[1]); n++) seasonNumbers.add(n);
   }
@@ -113,7 +113,7 @@ async function fetchTmdbSeasonMap(tmdb) {
       if (Number.isInteger(n) && n > 0) episodes.add(n);
     }
     if (!episodes.size) {
-      const jsonEpisodePattern = /"episode_number"\\s*:\\s*(\\d+)/g;
+      const jsonEpisodePattern = /"episode_number"\s*:\s*(\d+)/g;
       while ((episodeMatch = jsonEpisodePattern.exec(html))) {
         const n = Number(episodeMatch[1]);
         if (Number.isInteger(n) && n > 0) episodes.add(n);
@@ -122,7 +122,11 @@ async function fetchTmdbSeasonMap(tmdb) {
     if (!episodes.size) {
       throw new Error("لم نتمكن من التحقق من عدد حلقات الموسم " + seasonNumber + " على TMDB؛ أوقفنا المعاينة لتجنب ترقيم خاطئ.");
     }
-    result[String(seasonNumber)] = Math.max(...episodes);
+    const maxEpisode = Math.max(...episodes);
+    if (episodes.size !== maxEpisode) {
+      throw new Error("ترقيم حلقات الموسم " + seasonNumber + " غير متصل في بيانات TMDB؛ أوقفنا المعاينة الآمنة.");
+    }
+    result[String(seasonNumber)] = maxEpisode;
   }
   return result;
 }
