@@ -166,11 +166,26 @@ final class LinkExtractor {
     }
 
     private static String prestigeTestPlayerUrl(String sourceUrl) {
+        final String[] approvedEpisodeIds = {
+                "cfda6a479", "bcca94258", "3549e60d1", "1558b1dfa", "1774b69be",
+                "4bbb11a8d", "e95d15abd", "e64dae252", "e127520aa", "78338e3ea",
+                "2e96fe12d", "e8c6b0f8a", "2769c6ec6", "4f5a1fccc", "e9d559f0f"
+        };
         try {
             Uri source = Uri.parse(sourceUrl);
-            if ("brstejj.mom".equalsIgnoreCase(source.getHost())
+            String vid = source.getQueryParameter("vid");
+            boolean approved = false;
+            for (String approvedId : approvedEpisodeIds) {
+                if (approvedId.equals(vid)) {
+                    approved = true;
+                    break;
+                }
+            }
+            if ("https".equalsIgnoreCase(source.getScheme())
+                    && "brstejj.mom".equalsIgnoreCase(source.getHost())
                     && "/watch1.php".equals(source.getPath())
-                    && "cfda6a479".equals(source.getQueryParameter("vid"))) {
+                    && approved
+                    && source.getQueryParameterNames().size() == 1) {
                 return source.buildUpon().path("/play.php").build().toString();
             }
         } catch (Exception ignored) {
