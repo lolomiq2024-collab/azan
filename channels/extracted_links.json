@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T15:36:21Z",
-  "total": 8,
+  "updated_at": "2026-12-27T17:06:21Z",
+  "total": 9,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -113,6 +113,18 @@
       "updated_at": "2026-12-27T15:36:21Z",
       "expires_at": 1798392964,
       "ttl_seconds": 7196
+    },
+    "movie_1260649": {
+      "key": "movie_1260649",
+      "type": "movie",
+      "tmdb": 1260649,
+      "title": "جومانجي: عالم مفتوح",
+      "page_url": "https://akwam.ss/watch/187575/11854/jumanji-open-world",
+      "direct_url": "https://s203d1.dl365s.com/download/1798477568/6b314580c028c/Jumanji.Open.World.2026.CAM-Rip.720p.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/watch/187575/11854/jumanji-open-world",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-27T17:06:21Z"
     }
   }
 }
