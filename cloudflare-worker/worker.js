@@ -1259,6 +1259,39 @@ export default {
       }, result.ok ? 200 : 422, { "Cache-Control": "no-store" });
     }
 
+    if (urlObj.pathname === "/browser-limits-ahwak-test") {
+      if (!checkAuth(request, env, urlObj)) {
+        return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+      }
+      if (!env || !env.BROWSER) {
+        return jsonResponse({ ok: false, error: "Browser binding unavailable" }, 503);
+      }
+      try {
+        // Read Cloudflare Browser Run capacity without creating or consuming a browser session.
+        const limits = await puppeteer.limits();
+        return jsonResponse({
+          ok: true,
+          diagnostic_only: true,
+          browser_limits: {
+            active_sessions: Array.isArray(limits.activeSessions) ? limits.activeSessions.length : null,
+            max_concurrent_sessions: Number.isFinite(limits.maxConcurrentSessions) ? limits.maxConcurrentSessions : null,
+            allowed_browser_acquisitions: Number.isFinite(limits.allowedBrowserAcquisitions) ? limits.allowedBrowserAcquisitions : null,
+            time_until_next_allowed_acquisition_ms: Number.isFinite(limits.timeUntilNextAllowedBrowserAcquisition) ? limits.timeUntilNextAllowedBrowserAcquisition : null
+          },
+          browser_launch_attempted: false,
+          publication: "disabled"
+        }, 200, { "Cache-Control": "no-store" });
+      } catch (error) {
+        return jsonResponse({
+          ok: false,
+          diagnostic_only: true,
+          error: String(error && error.message ? error.message : error).slice(0, 240),
+          browser_launch_attempted: false,
+          publication: "disabled"
+        }, 503, { "Cache-Control": "no-store" });
+      }
+    }
+
     if (urlObj.pathname === "/extract-ahwak-test") {
       if (!checkAuth(request, env, urlObj)) {
         return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
