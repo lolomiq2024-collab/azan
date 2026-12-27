@@ -1228,7 +1228,22 @@ export default {
       if (!checkAuth(request, env, urlObj)) {
         return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
       }
-      const targetUrl = "https://brstejj.mom/play.php?vid=cfda6a479";
+      // This isolated route accepts only the exact episode page registered in the app.
+      // No arbitrary URL can be passed to this test endpoint.
+      const requestedUrl = urlObj.searchParams.get("url")
+        || "https://brstejj.mom/watch1.php?vid=cfda6a479";
+      let target;
+      try {
+        target = new URL(requestedUrl);
+      } catch {
+        return jsonResponse({ ok: false, error: "Invalid test URL" }, 400);
+      }
+      if (target.protocol !== "https:" || target.hostname.toLowerCase() !== "brstejj.mom"
+          || target.pathname !== "/watch1.php"
+          || target.searchParams.get("vid") !== "cfda6a479") {
+        return jsonResponse({ ok: false, error: "This test route is restricted to بابا وماما جيران episode 1." }, 403);
+      }
+      const targetUrl = target.toString();
       const result = await extractPage(targetUrl, env);
       // Read the freshly extracted HLS master playlist only in this isolated test route.
       const playlistInspection = result.ok && result.direct_url && result.format === "m3u8"
