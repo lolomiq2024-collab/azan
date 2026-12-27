@@ -119,10 +119,16 @@ async function fetchTmdbSeasonMap(tmdb) {
     const response = await fetch(url, { headers });
     if (!response.ok) throw new Error("تعذر قراءة الموسم " + seasonNumber + " من TMDB (HTTP " + response.status + ").");
     const html = await response.text();
-    const episodePattern = new RegExp("/tv/" + tmdb + "/season/" + seasonNumber + "/episode/(\\d+)", "g");
+    // TMDB episode links can also contain the title slug after the numeric ID.
+    // Normalize encoded/escaped separators just as on the series page.
+    const normalizedSeasonHtml = html
+      .replace(/\\\\\\//g, "/")
+      .replace(/&#x2f;|&#47;|&sol;/gi, "/")
+      .replace(/%2f/gi, "/");
+    const episodePattern = new RegExp("/tv/" + tmdb + "(?:-[^/\\\"'?# ]*)?/season/" + seasonNumber + "/episode/(\\\\d+)", "gi");
     const episodes = new Set();
     let episodeMatch;
-    while ((episodeMatch = episodePattern.exec(html))) {
+    while ((episodeMatch = episodePattern.exec(normalizedSeasonHtml))) {
       const n = Number(episodeMatch[1]);
       if (Number.isInteger(n) && n > 0) episodes.add(n);
     }
