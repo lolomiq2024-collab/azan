@@ -62,29 +62,40 @@ function renderEpisodeReport(report,runId){
  manualPreview={report,runId};
  const episodes=Array.isArray(report.new_episodes)?report.new_episodes:[];
  const foundEpisodes=Array.isArray(report.found_episodes)?report.found_episodes:episodes;
+ let rawSeasonMap=report.season_map;
+ if(typeof rawSeasonMap==="string"){
+  try{rawSeasonMap=JSON.parse(rawSeasonMap);}catch{rawSeasonMap={};}
+ }
+ const seasonMap=rawSeasonMap&&typeof rawSeasonMap==="object"&&!Array.isArray(rawSeasonMap)?rawSeasonMap:{};
  const reportedSeasons=Array.isArray(report.season_reports)?report.season_reports:[];
- const seasonMap=report.season_map&&typeof report.season_map==="object"?report.season_map:{};
  const seasonNumbers=[...new Set([
-  ...reportedSeasons.map(s=>Number(s.season_number)),
-  ...foundEpisodes.map(ep=>Number(ep.season_number)),
-  ...Object.keys(seasonMap).map(Number)
+  ...reportedSeasons.map(s=>Number(s&&s.season_number)),
+  ...Object.keys(seasonMap).map(Number),
+  ...foundEpisodes.map(ep=>Number(ep&&ep.season_number)),
+  ...episodes.map(ep=>Number(ep&&ep.season_number)),
+  Number(report.season_number)
  ].filter(n=>Number.isInteger(n)&&n>0))].sort((a,b)=>a-b);
  const seasons=seasonNumbers.map(number=>{
-  const saved=reportedSeasons.find(s=>Number(s.season_number)===number)||{};
-  const items=foundEpisodes.filter(ep=>Number(ep.season_number)===number);
-  const newItems=episodes.filter(ep=>Number(ep.season_number)===number);
-  const found=Number(saved.found_episode_count)||items.length;
-  const fresh=Number(saved.new_episode_count)||newItems.length;
+  const saved=reportedSeasons.find(s=>Number(s&&s.season_number)===number)||{};
+  const items=foundEpisodes.filter(ep=>Number(ep&&ep.season_number)===number);
+  const newItems=episodes.filter(ep=>Number(ep&&ep.season_number)===number);
+  const foundValue=Number(saved.found_episode_count);
+  const freshValue=Number(saved.new_episode_count);
+  const existingValue=Number(saved.existing_episode_count);
+  const found=Number.isFinite(foundValue)&&foundValue>=0?foundValue:items.length;
+  const fresh=Number.isFinite(freshValue)&&freshValue>=0?freshValue:newItems.length;
   return {
    season_number:number,
    found_episode_count:found,
-   existing_episode_count:Number.isFinite(Number(saved.existing_episode_count))?Number(saved.existing_episode_count):Math.max(0,found-fresh),
+   existing_episode_count:Number.isFinite(existingValue)&&existingValue>=0?existingValue:Math.max(0,found-fresh),
    new_episode_count:fresh
   };
  });
- const totalFound=Number(report.found_episode_count)||foundEpisodes.length;
- const totalExisting=Number(report.existing_episode_count)||0;
- const seasonLabel=seasons.length?("جميع المواسم ("+seasonNumbers.join("، ")+")"):"غير محدد";
+ const totalFoundValue=Number(report.found_episode_count);
+ const totalExistingValue=Number(report.existing_episode_count);
+ const totalFound=Number.isFinite(totalFoundValue)&&totalFoundValue>=0?totalFoundValue:seasons.reduce((sum,s)=>sum+s.found_episode_count,0);
+ const totalExisting=Number.isFinite(totalExistingValue)&&totalExistingValue>=0?totalExistingValue:seasons.reduce((sum,s)=>sum+s.existing_episode_count,0);
+ const seasonLabel=seasonNumbers.length?("المواسم: "+seasonNumbers.join("، ")):"المواسم: غير محددة";
  $("#episodeSummary").textContent="المسلسل: "+report.title+" • TMDB: "+report.tmdb_id+" • "+seasonLabel+" • الحلقات المكتشفة: "+totalFound+" • الموجودة مسبقاً: "+totalExisting+" • الجديدة: "+episodes.length;
  const list=$("#episodeList");list.replaceChildren();
  seasons.forEach(season=>{
@@ -92,7 +103,7 @@ function renderEpisodeReport(report,runId){
   const heading=document.createElement("strong");
   heading.textContent="الموسم "+season.season_number+" — المكتشفة: "+season.found_episode_count+" — الموجودة: "+season.existing_episode_count+" — الجديدة: "+season.new_episode_count;
   li.append(heading);
-  const seasonEpisodes=foundEpisodes.filter(ep=>Number(ep.season_number)===season.season_number);
+  const seasonEpisodes=foundEpisodes.filter(ep=>Number(ep&&ep.season_number)===season.season_number);
   if(seasonEpisodes.length){
    const nested=document.createElement("ol");
    seasonEpisodes.forEach(ep=>{
