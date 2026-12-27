@@ -159,7 +159,7 @@ export async function onRequest({request,env}){
    const x=await request.json();const kind=x.kind;if(!FILES[kind])return json({error:"نوع محتوى غير صالح."},400);
    const tmdb=Number(x.tmdb);if(!Number.isSafeInteger(tmdb)||tmdb<=0||!x.title||!x.poster||!x.url)return json({error:"أكمل الاسم ورقم TMDB والروابط المطلوبة."},400);
    const [list,meta,sections]=await Promise.all(FILES[kind].map(p=>readFile(env,p)));
-   let existingSeriesNeedsSync=false,syncModeForDispatch=null;
+   let existingSeriesNeedsSync=false,syncModeForDispatch=null,selectedSeasonNumbers=[];
    if(kind==="movie"){
     if(!Array.isArray(list))return json({error:"قائمة الأفلام غير صالحة."},500);
     const existingIndex=list.findIndex(v=>Number(v.tmdb)===tmdb);
@@ -176,8 +176,10 @@ export async function onRequest({request,env}){
     syncModeForDispatch=syncMode;
     
     if(!Array.isArray(x.seasons))return json({error:"صيغة المواسم غير صالحة."},400);
+    selectedSeasonNumbers=x.seasons.map(s=>Number(s.season_number));
+    if(!selectedSeasonNumbers.length||selectedSeasonNumbers.some(n=>!Number.isInteger(n)||n<1)||new Set(selectedSeasonNumbers).size!==selectedSeasonNumbers.length)return json({error:"حدد مواسماً صحيحة دون تكرار."},400);
     for(const season of x.seasons){if(!Number.isInteger(Number(season.season_number))||!Array.isArray(season.episodes))return json({error:"كل موسم يجب أن يحتوي رقماً ومصفوفة حلقات."},400);for(const ep of season.episodes){if(!Number.isInteger(Number(ep.episode_number))||!/^https?:\/\//i.test(ep.page_url||""))return json({error:"يوجد رقم حلقة أو رابط غير صالح."},400)}}
-    if(existingIndex<0){list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:false,sync_mode:syncMode,sync_done:false,seasons:x.seasons});meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};sections.items[String(tmdb)]=x.section;}else{sections.items[String(tmdb)]=x.section;}
+    if(existingIndex<0){list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:false,sync_mode:syncMode,sync_done:false,seasons:x.seasons});meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};sections.items[String(tmdb)]=x.section;}else{list[existingIndex].sync_mode=syncMode;list[existingIndex].sync_done=false;const existingSeasons=list[existingIndex].seasons||[];for(const selected of x.seasons){if(!existingSeasons.some(s=>Number(s.season_number)===Number(selected.season_number)))existingSeasons.push(selected);}list[existingIndex].seasons=existingSeasons;sections.items[String(tmdb)]=x.section;}
    }
    const commit=await writeAtomic(env,{[FILES[kind][0]]:list,[FILES[kind][1]]:meta,[FILES[kind][2]]:sections});
    let syncRequired=false,syncQueued=null,syncError=null;
@@ -185,7 +187,7 @@ export async function onRequest({request,env}){
     syncRequired=true;
     const endpoint="/repos/"+OWNER+"/"+REPO+"/actions/workflows/sync-episodes-on-demand-preview.yml/dispatches";
     try{
-     const response=await fetch("https://api.github.com"+endpoint,{method:"POST",headers:headers(env),body:JSON.stringify({ref:BRANCH,inputs:{tmdb_id:String(tmdb),sync_to_main:syncModeForDispatch==="continuous"}})});
+     const response=await fetch("https://api.github.com"+endpoint,{method:"POST",headers:headers(env),body:JSON.stringify({ref:BRANCH,inputs:{tmdb_id:String(tmdb),sync_to_main:syncModeForDispatch==="continuous",season_numbers:selectedSeasonNumbers.join(",")}})});
      await readGitHubResponse(response,endpoint);
      syncQueued=true;
     }catch(e){syncQueued=false;syncError=e.message||"تعذر إرسال طلب استخراج الحلقات إلى GitHub Actions."}
