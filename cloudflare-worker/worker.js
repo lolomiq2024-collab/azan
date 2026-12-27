@@ -1259,6 +1259,40 @@ export default {
       }, result.ok ? 200 : 422, { "Cache-Control": "no-store" });
     }
 
+    if (urlObj.pathname === "/extract-ahwak-test") {
+      if (!checkAuth(request, env, urlObj)) {
+        return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+      }
+      // This isolated test accepts only the exact Ahwak page supplied for diagnosis.
+      // It never publishes extracted links and never writes to application data.
+      const requestedUrl = urlObj.searchParams.get("url")
+        || "https://ahwaktv.net/watch.php?vid=E63299b16";
+      let target;
+      try {
+        target = new URL(requestedUrl);
+      } catch {
+        return jsonResponse({ ok: false, error: "Invalid test URL" }, 400);
+      }
+      if (target.protocol !== "https:" || target.hostname.toLowerCase() !== "ahwaktv.net"
+          || target.pathname !== "/watch.php"
+          || target.searchParams.get("vid") !== "E63299b16"
+          || [...target.searchParams.keys()].some((key) => key !== "vid")) {
+        return jsonResponse({ ok: false, error: "This test route is restricted to the supplied Ahwak watch page." }, 403);
+      }
+      const targetUrl = target.toString();
+      const result = await extractPage(targetUrl, env);
+      const playlistInspection = result.ok && result.direct_url && result.format === "m3u8"
+        ? await inspectHlsMasterPlaylist(result.direct_url, result.referer)
+        : { ok: false, skipped: true, reason: "No extracted HLS master playlist was returned." };
+      return jsonResponse({
+        ...result,
+        playlist_inspection: playlistInspection,
+        test_mode: true,
+        publication: "disabled",
+        cache: "bypassed"
+      }, result.ok ? 200 : 422, { "Cache-Control": "no-store" });
+    }
+
     if (urlObj.pathname === "/diagnose") {
       if (!checkAuth(request, env, urlObj)) {
         return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
