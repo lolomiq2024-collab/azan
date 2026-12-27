@@ -59,8 +59,16 @@ async function previewFromTmdb(env,x){
  if(x.kind==="movie"){
   if(!x.section||!sections.sections.some(s=>s.id===x.section))throw new Error("يجب اختيار قسم صحيح للفيلم قبل المعاينة.");
   section=x.section;
- }else if(genreText.includes("animation")||genreText.includes("family")||genreText.includes("kids")||genreText.includes("children")||genreText.includes("رسوم")||genreText.includes("عائلي")||genreText.includes("عائلية")||genreText.includes("أنيميشن"))section="kids";
- else if(x.kind==="tv"&&(tmdb===337982||originalLanguage==="tr"||originCountry==="TR")&&sections.sections.some(s=>s.id==="turkish"))section="turkish";
+ }else{
+  // لا يعني النوع Family أن العمل موجّه للأطفال؛ كثير من المسلسلات العائلية للكبار.
+  // لا يُختار قسم الأطفال إلا عند وجود دلالة صريحة على رسوم/أطفال/أنيميشن.
+  const explicitKidsGenre=["animation","kids","children","cartoon","رسوم","أطفال","انيميشن","أنيميشن"].some(term=>genreText.includes(term));
+  const arabicCountries=new Set(["EG","JO","SA","AE","KW","QA","BH","OM","YE","IQ","SY","LB","PS","DZ","MA","TN","LY","SD","MR","SO","DJ","KM"]);
+  if(explicitKidsGenre&&sections.sections.some(s=>s.id==="kids"))section="kids";
+  else if((tmdb===337982||originalLanguage==="tr"||originCountry==="TR")&&sections.sections.some(s=>s.id==="turkish"))section="turkish";
+  else if((originalLanguage==="ar"||arabicCountries.has(originCountry))&&sections.sections.some(s=>s.id==="arabic"))section="arabic";
+  else if(sections.sections.some(s=>s.id==="arabic"))section="arabic";
+ }
  if(!title||!poster)throw new Error("لم نتمكن من استخراج اسم العمل والبوستر من صفحة TMDB. لم يتم حفظ أي شيء.");
  return {kind:x.kind,title,tmdb,url:watch,poster,section,year,genres,rating:String(rating),runtime,overview,seasonCount:Number(ld.numberOfSeasons)||1,seasons:x.kind==="tv"?[{season_number:1,episodes:[]}]:[],syncMode:x.kind==="tv"?(x.syncMode||"continuous"):"off",syncEpisodes:x.kind==="tv"&&(x.syncMode||"continuous")!=="off"};
 }
