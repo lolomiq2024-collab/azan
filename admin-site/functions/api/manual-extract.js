@@ -69,7 +69,7 @@ async function writeBranchJson(env, path, value, sha, message) {
     method: "PUT",
     body: JSON.stringify({
       message,
-      content: encodeBase64Utf8(JSON.stringify(value, null, 2) + "\\n"),
+      content: encodeBase64Utf8(JSON.stringify(value, null, 2) + "\n"),
       sha,
       branch: WORKFLOW_BRANCH
     })
@@ -208,6 +208,25 @@ async function approve(env, input) {
     }
     existing.push(...episodes);
     existing.sort((a, b) => Number(a.episode_number) - Number(b.episode_number));
+  }
+
+  // مطابق لفحص schema الذي يستخدمه المستخرج قبل حفظ series_list.json.
+  if (list.length < listFile.data.length) return json({ error: "فشل فحص سلامة القائمة؛ أوقفنا الحفظ." }, 409);
+  for (const item of list) {
+    if (!item || typeof item !== "object" || !item.title) {
+      return json({ error: "يوجد سجل مسلسل تالف؛ أوقفنا الحفظ الآمن." }, 409);
+    }
+    if (item.type === "tv") {
+      if (!Array.isArray(item.seasons)) return json({ error: "سجل مسلسل بلا قائمة مواسم صالحة." }, 409);
+      for (const season of item.seasons) {
+        if (!Array.isArray(season.episodes)) return json({ error: "قائمة حلقات موسم غير صالحة." }, 409);
+        for (const episode of season.episodes) {
+          if (!Number.isInteger(episode.episode_number) || typeof episode.page_url !== "string" || !episode.page_url.startsWith("http")) {
+            return json({ error: "فشل فحص بيانات الحلقات قبل الحفظ." }, 409);
+          }
+        }
+      }
+    }
   }
 
   const commit = await writeBranchJson(
