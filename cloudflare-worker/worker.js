@@ -1268,7 +1268,7 @@ export default {
       }
       try {
         // Read Cloudflare Browser Run capacity without creating or consuming a browser session.
-        const limits = await puppeteer.limits();
+        const limits = await puppeteer.limits(env.BROWSER);
         return jsonResponse({
           ok: true,
           diagnostic_only: true,
