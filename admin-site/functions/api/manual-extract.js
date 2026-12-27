@@ -117,7 +117,7 @@ async function findRun(env, tmdb, since, phase) {
 async function status(env, url) {
   const tmdb = String(url.searchParams.get("tmdb") || "");
   const since = String(url.searchParams.get("since") || "");
-  if (!/^\\d+$/.test(tmdb) || !since) {
+  if (!/^\d+$/.test(tmdb) || !since) {
     return json({ error: "بيانات متابعة عملية الاستخراج غير مكتملة." }, 400);
   }
   const run = await findRun(env, tmdb, since, "preview");
@@ -143,7 +143,7 @@ async function status(env, url) {
 async function approve(env, input) {
   const tmdb = String(input.tmdb || "");
   const runId = Number(input.runId);
-  if (!/^\\d+$/.test(tmdb) || !Number.isSafeInteger(runId) || runId <= 0) {
+  if (!/^\d+$/.test(tmdb) || !Number.isSafeInteger(runId) || runId <= 0) {
     return json({ error: "معرّف المعاينة غير صالح." }, 400);
   }
   const run = await github(env, "/repos/" + OWNER + "/" + REPO + "/actions/runs/" + runId);
@@ -165,7 +165,7 @@ async function approve(env, input) {
   for (const episode of episodes) {
     const number = Number(episode.episode_number);
     if (!Number.isInteger(number) || number <= 0 || seenNumbers.has(number) ||
-        !/^https?:\\/\\//i.test(String(episode.page_url || ""))) {
+        !/^https?:\/\//i.test(String(episode.page_url || ""))) {
       return json({ error: "تقرير المعاينة يحتوي على حلقة مكررة أو بيانات غير صالحة." }, 409);
     }
     seenNumbers.add(number);
