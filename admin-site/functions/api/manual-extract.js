@@ -43,11 +43,38 @@ function decodeBase64Utf8(value) {
   return new TextDecoder().decode(bytes);
 }
 
-async function readBranchJson(env, path) {
+async function readBranchFile(env, path) {
   const query = "?ref=" + encodeURIComponent(WORKFLOW_BRANCH);
   const file = await github(env, "/repos/" + OWNER + "/" + REPO + "/contents/" + path.split("/").map(encodeURIComponent).join("/") + query);
-  if (file.encoding !== "base64" || !file.content) throw new Error("ملف المعاينة غير متاح أو بترميز غير مدعوم.");
-  return JSON.parse(decodeBase64Utf8(file.content));
+  if (file.encoding !== "base64" || !file.content || !file.sha) throw new Error("الملف المطلوب غير متاح على الفرع المستقل.");
+  return { sha: file.sha, data: JSON.parse(decodeBase64Utf8(file.content)) };
+}
+
+async function readBranchJson(env, path) {
+  return (await readBranchFile(env, path)).data;
+}
+
+function encodeBase64Utf8(value) {
+  const bytes = new TextEncoder().encode(value);
+  let binary = "";
+  for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+  }
+  return btoa(binary);
+}
+
+async function writeBranchJson(env, path, value, sha, message) {
+  const endpoint = "/repos/" + OWNER + "/" + REPO + "/contents/" + path.split("/").map(encodeURIComponent).join("/");
+  const result = await github(env, endpoint, {
+    method: "PUT",
+    body: JSON.stringify({
+      message,
+      content: encodeBase64Utf8(JSON.stringify(value, null, 2) + "\\n"),
+      sha,
+      branch: WORKFLOW_BRANCH
+    })
+  });
+  return result.commit && result.commit.sha;
 }
 
 async function dispatch(env, input) {
@@ -90,11 +117,10 @@ async function findRun(env, tmdb, since, phase) {
 async function status(env, url) {
   const tmdb = String(url.searchParams.get("tmdb") || "");
   const since = String(url.searchParams.get("since") || "");
-  const phase = String(url.searchParams.get("phase") || "preview");
-  if (!/^\d+$/.test(tmdb) || !since || !["preview", "save"].includes(phase)) {
+  if (!/^\\d+$/.test(tmdb) || !since) {
     return json({ error: "بيانات متابعة عملية الاستخراج غير مكتملة." }, 400);
   }
-  const run = await findRun(env, tmdb, since, phase);
+  const run = await findRun(env, tmdb, since, "preview");
   if (!run) return json({ state: "waiting", message: "بانتظار بدء GitHub Actions..." });
   if (run.status !== "completed") {
     return json({ state: run.status || "queued", runId: run.id, message: "جارٍ استخراج الحلقات..." });
@@ -102,48 +128,102 @@ async function status(env, url) {
   if (run.conclusion !== "success") {
     return json({ state: "failed", runId: run.id, conclusion: run.conclusion, message: "فشلت عملية الاستخراج. لم يتم حفظ الحلقات." });
   }
-  if (phase === "save") {
-    return json({ state: "completed", runId: run.id, conclusion: "success", message: "اكتمل الحفظ على الفرع المستقل." });
+  try {
+    const report = await readBranchJson(env, ".manual-previews/" + tmdb + "-" + run.id + ".json");
+    if (String(report.tmdb_id) !== tmdb || report.write_changes !== false || !Array.isArray(report.new_episodes)) {
+      throw new Error("ملف المعاينة لا يطابق طلب TMDB أو ليس تقرير معاينة آمن.");
+    }
+    return json({ state: "completed", runId: run.id, conclusion: "success", report });
+  } catch (error) {
+    if (error.status === 404) return json({ state: "waiting", message: "يتم تجهيز ملف المعاينة..." });
+    throw error;
   }
-  const reportPath = ".manual-previews/" + tmdb + "-" + run.id + ".json";
-  const report = await readBranchJson(env, reportPath);
-  if (String(report.tmdb_id) !== tmdb || report.write_changes !== false || !Array.isArray(report.new_episodes)) {
-    throw new Error("ملف المعاينة لا يطابق طلب TMDB أو ليس تقرير معاينة آمن.");
-  }
-  return json({ state: "completed", runId: run.id, conclusion: "success", report });
 }
 
 async function approve(env, input) {
   const tmdb = String(input.tmdb || "");
   const runId = Number(input.runId);
-  if (!/^\d+$/.test(tmdb) || !Number.isSafeInteger(runId) || runId <= 0) {
+  if (!/^\\d+$/.test(tmdb) || !Number.isSafeInteger(runId) || runId <= 0) {
     return json({ error: "معرّف المعاينة غير صالح." }, 400);
   }
   const run = await github(env, "/repos/" + OWNER + "/" + REPO + "/actions/runs/" + runId);
   if (run.path !== WORKFLOW_PATH || run.event !== "workflow_dispatch" ||
       run.head_branch !== WORKFLOW_BRANCH || run.status !== "completed" ||
       run.conclusion !== "success") {
-    return json({ error: "المعاينة غير مكتملة أو لا تخص هذا المسلسل على الفرع المستقل." }, 409);
+    return json({ error: "المعاينة غير مكتملة أو لا تخص الفرع المستقل." }, 409);
   }
+
   const report = await readBranchJson(env, ".manual-previews/" + tmdb + "-" + runId + ".json");
+  const episodes = report.new_episodes;
   if (String(report.tmdb_id) !== tmdb || report.write_changes !== false ||
-      !report.title || !report.source_url || !Array.isArray(report.new_episodes)) {
-    return json({ error: "تعذر التحقق من تقرير المعاينة؛ لم يتم إرسال طلب الحفظ." }, 409);
+      !report.title || !report.source_url || !Array.isArray(episodes) ||
+      episodes.length === 0 || Number(report.new_episode_count) !== episodes.length) {
+    return json({ error: "تعذر التحقق من تقرير المعاينة أو لا توجد حلقات جديدة للاعتماد." }, 409);
   }
-  const requestedAt = await dispatch(env, {
-    tmdb_id: tmdb,
-    series_url: report.source_url,
-    series_title: report.title,
-    season_number: report.season_number,
-    write_changes: true
-  });
+
+  const seenNumbers = new Set();
+  for (const episode of episodes) {
+    const number = Number(episode.episode_number);
+    if (!Number.isInteger(number) || number <= 0 || seenNumbers.has(number) ||
+        !/^https?:\\/\\//i.test(String(episode.page_url || ""))) {
+      return json({ error: "تقرير المعاينة يحتوي على حلقة مكررة أو بيانات غير صالحة." }, 409);
+    }
+    seenNumbers.add(number);
+  }
+
+  const listFile = await readBranchFile(env, "channels/series_list.json");
+  const list = listFile.data;
+  if (!Array.isArray(list)) return json({ error: "قائمة المسلسلات على الفرع المستقل غير صالحة." }, 500);
+  const matches = list.filter(item => String(item.tmdb || "").trim() === tmdb);
+  if (matches.length > 1) return json({ error: "يوجد أكثر من سجل للمسلسل نفسه؛ أوقفنا الحفظ الآمن." }, 409);
+
+  if (report.is_new_series) {
+    if (matches.length) return json({ error: "أُضيف هذا المسلسل منذ المعاينة. أعد المعاينة قبل الاعتماد." }, 409);
+    list.push({
+      series_id: tmdb,
+      title: report.title,
+      tmdb: Number(tmdb),
+      type: "tv",
+      series_page_url: report.source_url,
+      seasons: [{
+        season_number: Number(report.season_number) || 1,
+        episodes: episodes
+      }]
+    });
+  } else {
+    if (!matches.length) return json({ error: "لم يعد سجل المسلسل الموجود في المعاينة متاحاً؛ أعد المعاينة." }, 409);
+    const series = matches[0];
+    if (series.type !== "tv" || !Array.isArray(series.seasons)) {
+      return json({ error: "سجل TMDB المحدد ليس مسلسلاً صالحاً للحفظ." }, 409);
+    }
+    const seasonNumber = Number(report.season_number);
+    const seasons = series.seasons.filter(season => Number(season.season_number) === seasonNumber);
+    if (seasons.length !== 1 || !Array.isArray(seasons[0].episodes)) {
+      return json({ error: "الموسم المحدد تغير منذ المعاينة؛ أعد المعاينة." }, 409);
+    }
+    const existing = seasons[0].episodes;
+    const existingNumbers = new Set(existing.map(ep => Number(ep.episode_number)));
+    if (episodes.some(ep => existingNumbers.has(Number(ep.episode_number)))) {
+      return json({ error: "تغيرت بيانات الحلقات منذ المعاينة وظهرت أرقام مكررة؛ أعد المعاينة." }, 409);
+    }
+    existing.push(...episodes);
+    existing.sort((a, b) => Number(a.episode_number) - Number(b.episode_number));
+  }
+
+  const commit = await writeBranchJson(
+    env,
+    "channels/series_list.json",
+    list,
+    listFile.sha,
+    "Approve " + episodes.length + " manual episodes for TMDB " + tmdb
+  );
   return json({
     ok: true,
     tmdb,
-    requestedAt,
-    phase: "save",
+    episodesAdded: episodes.length,
+    commit,
     branch: WORKFLOW_BRANCH,
-    message: "تم إرسال طلب الاعتماد والحفظ إلى الفرع المستقل فقط."
+    message: "تم اعتماد الحلقات وحفظها على الفرع المستقل فقط."
   });
 }
 
