@@ -204,7 +204,7 @@ $("#approveBtn").onclick=async()=>{
  if(!manualPreview||!manualPreview.runId)return;
  $("#approveBtn").disabled=true;status($("#approveStatus"),"جارٍ التحقق من المعاينة وإرسال طلب الحفظ...");
  try{
-  const r=await api("manual-extract",{method:"POST",body:JSON.stringify({action:"approve",tmdb:manualPreview.report.tmdb_id,runId:manualPreview.runId})});
+  const r=await api("manual-extract",{method:"POST",body:JSON.stringify({action:"approve",tmdb:manualPreview.report.tmdb_id,runId:manualPreview.runId,item:previewItem})});
   status($("#approveStatus"),r.message+"\nعدد الحلقات: "+r.episodesAdded+"\nCommit: "+r.commit,"ok");
   status($("#saveStatus"),"اكتمل الحفظ على الفرع المستقل. لم يتم تعديل التطبيق أو قسم الأفلام.","ok");
   manualPreview=null;
