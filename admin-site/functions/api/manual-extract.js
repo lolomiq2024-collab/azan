@@ -306,7 +306,6 @@ async function approve(env, input) {
   if (matches.length > 1) return json({ error: "يوجد أكثر من سجل للمسلسل نفسه؛ أوقفنا الحفظ الآمن." }, 409);
 
   if (!matches.length) {
-    if (matches.length) return json({ error: "أُضيف هذا المسلسل منذ المعاينة. أعد المعاينة قبل الاعتماد." }, 409);
     const grouped = new Map(
       Object.keys(report.season_map).map(key => [Number(key), []])
     );
