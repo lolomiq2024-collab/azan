@@ -28,28 +28,36 @@ async function previewFromTmdb(env,x){
  const watch=String(x.watchUrl||"").trim(),tmdbUrl=String(x.tmdbUrl||"").trim();
  let u;try{u=new URL(tmdbUrl)}catch{throw new Error("رابط TMDB غير صالح.");}
  if(!["www.themoviedb.org","themoviedb.org"].includes(u.hostname))throw new Error("يجب أن يكون الرابط من موقع themoviedb.org.");
- const match=u.pathname.match(/^\/(movie|tv)\/(\d+)(?:-|$)/);
+ const match=u.pathname.match(/^\\/(movie|tv)\\/(\\d+)(?:-|$)/);
  if(!match||match[1]!==x.kind)throw new Error("رابط TMDB لا يطابق نوع المحتوى المختار.");
- if(!/^https?:\/\//i.test(watch))throw new Error("رابط المشاهدة غير صالح.");
+ if(!/^https?:\\/\\//i.test(watch))throw new Error("رابط المشاهدة غير صالح.");
  const tmdb=Number(match[2]);if(!Number.isSafeInteger(tmdb)||tmdb<=0)throw new Error("رقم TMDB غير صالح.");
- const response=await fetch("https://www.themoviedb.org"+u.pathname,{headers:{"User-Agent":"Mozilla/5.0 (compatible; AzanAdmin/1.0)","Accept":"text/html,application/xhtml+xml"}});
- if(!response.ok)throw new Error("تعذر جلب صفحة TMDB (HTTP "+response.status+"). تحقق من الرابط وحاول مجدداً.");
- const html=await response.text();const ld=findJsonLd(html);
- const ogTitle=metaTag(html,"og:title"),title=htmlText(ld.name||ogTitle).replace(/\s*[|—-]\s*The Movie Database.*$/i,"").replace(/\s*\(TMDB\).*$/i,"").trim();
- const poster=(typeof ld.image==="string"?ld.image:(ld.image&&ld.image.url)||metaTag(html,"og:image"));
- const overview=htmlText(ld.description||metaTag(html,"og:description"));
- const date=String(ld.datePublished||ld.dateCreated||"").slice(0,4)||((title.match(/\((\d{4})\)/)||[])[1]||"");
- const genres=Array.isArray(ld.genre)?ld.genre.join(", "):(ld.genre||"");
- const rating=ld.aggregateRating?.ratingValue||"";
- const runtime=isoMinutes(ld.duration);
+ const fetchPage=async(language)=>{
+  const pageUrl=new URL("https://www.themoviedb.org"+u.pathname);
+  pageUrl.searchParams.set("language",language);
+  const response=await fetch(pageUrl.toString(),{headers:{"User-Agent":"Mozilla/5.0 (compatible; AzanAdmin/1.0)","Accept":"text/html,application/xhtml+xml","Accept-Language":language+",en;q=0.7"}});
+  if(!response.ok)throw new Error("تعذر جلب صفحة TMDB (HTTP "+response.status+"). تحقق من الرابط وحاول مجدداً.");
+  const html=await response.text(),ld=findJsonLd(html);
+  const cleanTitle=htmlText(ld.name||metaTag(html,"og:title")).replace(/\\s*[|—-]\\s*The Movie Database.*$/i,"").replace(/\\s*\\(TMDB\\).*$/i,"").trim();
+  return {title:cleanTitle,poster:(typeof ld.image==="string"?ld.image:(ld.image&&ld.image.url)||metaTag(html,"og:image")),overview:htmlText(ld.description||metaTag(html,"og:description")),year:String(ld.datePublished||ld.dateCreated||"").slice(0,4),genres:Array.isArray(ld.genre)?ld.genre.join(", "):(ld.genre||""),rating:ld.aggregateRating?.ratingValue||"",runtime:isoMinutes(ld.duration),seasonCount:Number(ld.numberOfSeasons)||1,ld};
+ };
+ let localized={};
+ try{localized=await fetchPage("ar-SA")}catch(e){console.warn("Arabic TMDB page unavailable; using English fallback",e.message)}
+ let english={};
+ if(!localized.title||!localized.overview||!localized.genres||!localized.poster||!localized.year||!localized.rating||!localized.runtime){
+  try{english=await fetchPage("en-US")}catch(e){if(!localized.title||!localized.poster)throw e;console.warn("English TMDB fallback unavailable",e.message)}
+ }
+ const pick=(key)=>localized[key]||english[key]||"";
+ const title=pick("title"),poster=pick("poster"),overview=pick("overview"),year=pick("year"),genres=pick("genres"),rating=pick("rating"),runtime=localized.runtime||english.runtime||0;
+ const ld=localized.ld||english.ld||{};
  const sections=await readFile(env,FILES[x.kind][2]);
- const lang=(html.match(/original_language[^a-z]{0,20}["']([a-z]{2})["']/i)||[])[1]||"";
+ const lang=(String(ld.inLanguage||"").match(/^[a-z]{2}/i)||[])[0]||"";
  let section=sections.default;
  const genreText=String(genres).toLowerCase();
- if(genreText.includes("animation")||genreText.includes("family")||genreText.includes("kids")||genreText.includes("children"))section="kids";
+ if(genreText.includes("animation")||genreText.includes("family")||genreText.includes("kids")||genreText.includes("children")||genreText.includes("رسوم")||genreText.includes("عائلي")||genreText.includes("عائلية")||genreText.includes("أنيميشن"))section="kids";
  else if(x.kind==="tv"&&lang==="tr"&&sections.sections.some(s=>s.id==="turkish"))section="turkish";
  if(!title||!poster)throw new Error("لم نتمكن من استخراج اسم العمل والبوستر من صفحة TMDB. لم يتم حفظ أي شيء.");
- return {kind:x.kind,title,tmdb,url:watch,poster,section,year:date,genres,rating:String(rating),runtime,overview,seasonCount:Number(ld.numberOfSeasons)||1,seasons:x.kind==="tv"?[{season_number:1,episodes:[]}]:[],syncEpisodes:false};
+ return {kind:x.kind,title,tmdb,url:watch,poster,section,year,genres,rating:String(rating),runtime,overview,seasonCount:Number(ld.numberOfSeasons)||1,seasons:x.kind==="tv"?[{season_number:1,episodes:[]}]:[],syncEpisodes:false};
 }
 
 function json(data,status=200){return new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}})}
