@@ -105,8 +105,10 @@ $("#approveBtn").onclick=async()=>{
  $("#approveBtn").disabled=true;status($("#approveStatus"),"جارٍ التحقق من المعاينة وإرسال طلب الحفظ...");
  try{
   const r=await api("manual-extract",{method:"POST",body:JSON.stringify({action:"approve",tmdb:manualPreview.report.tmdb_id,runId:manualPreview.runId})});
-  status($("#approveStatus"),r.message+"\nالفرع: "+r.branch,"ok");
-  pollManual(r.tmdb,r.requestedAt,"save");
+  status($("#approveStatus"),r.message+"\nعدد الحلقات: "+r.episodesAdded+"\nCommit: "+r.commit,"ok");
+  status($("#saveStatus"),"اكتمل الحفظ على الفرع المستقل. لم يتم تعديل التطبيق أو قسم الأفلام.","ok");
+  manualPreview=null;
+  $("#approveBtn").classList.add("hidden");
  }catch(e){status($("#approveStatus"),e.message,"err");$("#approveBtn").disabled=false;}
 };
 $("#saveBtn").onclick=async()=>{if(!previewItem)return;$("#saveBtn").disabled=true;status($("#saveStatus"),"جارٍ التحقق والحفظ على فرع cloudflare-preview...");try{const r=await api("save",{method:"POST",body:JSON.stringify(previewItem)});const baseMessage=r.updated?"تم تحديث رابط المشاهدة بنجاح دون تغيير بيانات العمل الأخرى.":"تم الحفظ بنجاح.";const syncMessage=r.syncRequired?(r.syncQueued?"\\nتم إرسال طلب استخراج الحلقات حسب خيار المزامنة إلى GitHub Actions.":"\\nتم الحفظ، لكن تعذر إرسال طلب استخراج الحلقات: "+(r.syncError||"تحقق من صلاحية Actions في GitHub Token.")):"";status($("#saveStatus"),baseMessage+syncMessage+"\\nCommit: "+r.commit,r.syncRequired&&!r.syncQueued?"err":"ok");$("#watchUrl").value="";$("#tmdbUrl").value="";$("#movieSection").value="";previewItem=null;$("#previewCard").classList.add("hidden");$("#saveBtn").disabled=true;}catch(e){status($("#saveStatus"),e.message,"err");$("#saveBtn").disabled=false;}};
