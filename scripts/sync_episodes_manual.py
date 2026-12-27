@@ -76,7 +76,7 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
         return hits[0] if len(set(hits)) == 1 else None
 
     def season_number(text):
-        m = re.search(r"(?:الموسم|season|س|م)\s*[-_:：#]?\s*(\d{1,2})", clean(text), re.I)
+        m = re.search(r"(?:الموسم|season|س|م)\s*[-_/：:#]?\s*(\d{1,2})", clean(text), re.I)
         return int(m.group(1)) if m else None
 
     # ابحث أولاً عن حاويات موسم معلنة دلالياً؛ لا تخلط مواسم متعددة.
