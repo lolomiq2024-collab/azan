@@ -1,6 +1,5 @@
 const OWNER="lolomiq2024-collab", REPO="azan", BRANCH="cloudflare-preview";
 const FILES={movie:["channels/extract_list.json","channels/vod_meta.json","channels/vod_sections.json"],tv:["channels/series_list.json","channels/series_meta.json","channels/series_sections.json"]};
-const SYNC_APPROVED_IDS=new Set(["302063","300388","322280","309328","330784","309165","307825","336153","299984","76456","340693","340591","337372","344149","278272","311859","303324"]);
 const headers=env=>({"Authorization":"Bearer "+env.GITHUB_TOKEN,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"azan-admin-panel/1.0","Content-Type":"application/json"});
 class GitHubApiError extends Error{constructor(status,endpoint,message,details={}){super(message||"GitHub API error "+status);this.name="GitHubApiError";this.status=status;this.endpoint=endpoint;this.details=details;}}
 function githubErrorDetails(r,body,rawText){return {documentationUrl:body.documentation_url||null,errors:Array.isArray(body.errors)?body.errors.slice(0,5).map(e=>typeof e==="string"?e:{resource:e.resource||null,field:e.field||null,code:e.code||null,message:e.message||null}):null,requestId:r.headers.get("X-GitHub-Request-Id"),date:r.headers.get("Date"),retryAfter:r.headers.get("Retry-After"),contentType:r.headers.get("Content-Type"),server:r.headers.get("Server"),via:r.headers.get("Via"),cfRay:r.headers.get("CF-Ray"),xCache:r.headers.get("X-Cache"),bodyPreview:rawText&&!Object.keys(body).length?rawText.slice(0,1200):null,rateLimit:{limit:r.headers.get("X-RateLimit-Limit"),remaining:r.headers.get("X-RateLimit-Remaining"),used:r.headers.get("X-RateLimit-Used"),reset:r.headers.get("X-RateLimit-Reset"),resource:r.headers.get("X-RateLimit-Resource")}};}
@@ -84,7 +83,7 @@ export async function onRequest({request,env}){
    const x=await request.json();let u;try{u=new URL(String(x.tmdbUrl||""))}catch{return json({error:"أدخل رابط TMDB صالحاً للمسلسل."},400)}
    if(!["www.themoviedb.org","themoviedb.org"].includes(u.hostname))return json({error:"يجب أن يكون الرابط من موقع themoviedb.org."},400);
    const match=u.pathname.match(/^\/tv\/(\d+)(?:-|$)/);if(!match)return json({error:"الرابط يجب أن يكون صفحة مسلسل TMDB بصيغة /tv/رقم. روابط الأفلام غير مقبولة."},400);
-   const tmdb=match[1];const endpoint="/repos/"+OWNER+"/"+REPO+"/actions/workflows/sync-episodes-preview.yml/dispatches";
+   const tmdb=match[1];const endpoint="/repos/"+OWNER+"/"+REPO+"/actions/workflows/sync-episodes-on-demand-preview.yml/dispatches";
    const r=await fetch("https://api.github.com"+endpoint,{method:"POST",headers:headers(env),body:JSON.stringify({ref:BRANCH,inputs:{tmdb_id:tmdb,sync_to_main:Boolean(x.syncToMain)}})});
    await readGitHubResponse(r,endpoint);return json({ok:true,tmdb,syncToMain:Boolean(x.syncToMain)});
   }
@@ -116,7 +115,7 @@ export async function onRequest({request,env}){
     const syncMode=["continuous","once"].includes(x.syncMode)?x.syncMode:null;
     if(!syncMode)return json({error:"اختر مزامنة تلقائية أو مزامنة مرة واحدة للمسلسل."},400);
     syncModeForDispatch=syncMode;
-    if(!SYNC_APPROVED_IDS.has(String(tmdb)))return json({error:"استخراج الحلقات متاح حالياً للمسلسلات التي يدعمها مستخرج الحلقات فقط."},400);
+    
     if(!Array.isArray(x.seasons))return json({error:"صيغة المواسم غير صالحة."},400);
     for(const season of x.seasons){if(!Number.isInteger(Number(season.season_number))||!Array.isArray(season.episodes))return json({error:"كل موسم يجب أن يحتوي رقماً ومصفوفة حلقات."},400);for(const ep of season.episodes){if(!Number.isInteger(Number(ep.episode_number))||!/^https?:\/\//i.test(ep.page_url||""))return json({error:"يوجد رقم حلقة أو رابط غير صالح."},400)}}
     if(existingIndex<0){list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:false,sync_mode:syncMode,sync_done:false,seasons:x.seasons});meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};sections.items[String(tmdb)]=x.section;}
@@ -125,7 +124,7 @@ export async function onRequest({request,env}){
    let syncRequired=false,syncQueued=null,syncError=null;
    if(kind==="tv"&&existingSeriesNeedsSync){
     syncRequired=true;
-    const endpoint="/repos/"+OWNER+"/"+REPO+"/actions/workflows/sync-episodes-preview.yml/dispatches";
+    const endpoint="/repos/"+OWNER+"/"+REPO+"/actions/workflows/sync-episodes-on-demand-preview.yml/dispatches";
     try{
      const response=await fetch("https://api.github.com"+endpoint,{method:"POST",headers:headers(env),body:JSON.stringify({ref:BRANCH,inputs:{tmdb_id:String(tmdb),sync_to_main:syncModeForDispatch==="continuous"}})});
      await readGitHubResponse(response,endpoint);
