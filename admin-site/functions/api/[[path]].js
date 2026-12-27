@@ -60,7 +60,7 @@ async function previewFromTmdb(env,x){
  }else if(genreText.includes("animation")||genreText.includes("family")||genreText.includes("kids")||genreText.includes("children")||genreText.includes("رسوم")||genreText.includes("عائلي")||genreText.includes("عائلية")||genreText.includes("أنيميشن"))section="kids";
  else if(x.kind==="tv"&&lang==="tr"&&sections.sections.some(s=>s.id==="turkish"))section="turkish";
  if(!title||!poster)throw new Error("لم نتمكن من استخراج اسم العمل والبوستر من صفحة TMDB. لم يتم حفظ أي شيء.");
- return {kind:x.kind,title,tmdb,url:watch,poster,section,year,genres,rating:String(rating),runtime,overview,seasonCount:Number(ld.numberOfSeasons)||1,seasons:x.kind==="tv"?[{season_number:1,episodes:[]}]:[],syncEpisodes:false};
+ return {kind:x.kind,title,tmdb,url:watch,poster,section,year,genres,rating:String(rating),runtime,overview,seasonCount:Number(ld.numberOfSeasons)||1,seasons:x.kind==="tv"?[{season_number:1,episodes:[]}]:[],syncMode:x.kind==="tv"?(x.syncMode||"continuous"):"off",syncEpisodes:x.kind==="tv"&&(x.syncMode||"continuous")!=="off"};
 }
 
 function json(data,status=200){return new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}})}
@@ -103,10 +103,11 @@ export async function onRequest({request,env}){
     const existingIndex=list.findIndex(v=>Number(v.tmdb)===tmdb);
     if(existingIndex>=0){if(x.updateExisting!==true)return json({error:"هذا المسلسل موجود مسبقاً. اختر تحديث رابط المشاهدة بدلاً من إضافته مرة أخرى."},409);list[existingIndex].series_page_url=x.url;}
     else if(!sections.sections.some(s=>s.id===x.section))return json({error:"القسم المختار غير موجود."},400);
-    if(Boolean(x.syncEpisodes)&&!SYNC_APPROVED_IDS.has(String(tmdb)))return json({error:"المزامنة التلقائية متاحة حالياً للمسلسلات التي يدعمها مستخرج الحلقات فقط. أوقف خيار المزامنة لحفظ المسلسل دون مزامنة، أو أضف دعمه للمستخرج أولاً."},400);
+    const syncMode=["continuous","once","off"].includes(x.syncMode)?x.syncMode:(x.syncEpisodes?"continuous":"off");
+    if(syncMode!=="off"&&!SYNC_APPROVED_IDS.has(String(tmdb)))return json({error:"المزامنة التلقائية متاحة حالياً للمسلسلات التي يدعمها مستخرج الحلقات فقط. اختر بدون مزامنة أو أضف دعم المصدر أولاً."},400);
     if(!Array.isArray(x.seasons))return json({error:"صيغة المواسم غير صالحة."},400);
     for(const season of x.seasons){if(!Number.isInteger(Number(season.season_number))||!Array.isArray(season.episodes))return json({error:"كل موسم يجب أن يحتوي رقماً ومصفوفة حلقات."},400);for(const ep of season.episodes){if(!Number.isInteger(Number(ep.episode_number))||!/^https?:\/\//i.test(ep.page_url||""))return json({error:"يوجد رقم حلقة أو رابط غير صالح."},400)}}
-    if(existingIndex<0){list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:Boolean(x.syncEpisodes),seasons:x.seasons});meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};sections.items[String(tmdb)]=x.section;}
+    if(existingIndex<0){list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:syncMode!=="off",sync_mode:syncMode,sync_done:false,seasons:x.seasons});meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};sections.items[String(tmdb)]=x.section;}
    }
    const commit=await writeAtomic(env,{[FILES[kind][0]]:list,[FILES[kind][1]]:meta,[FILES[kind][2]]:sections});
    return json({ok:true,commit,updated:Boolean(x.updateExisting)});
