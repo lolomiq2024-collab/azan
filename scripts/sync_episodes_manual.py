@@ -357,18 +357,16 @@ def main() -> None:
                 "لم يتم إنشاء معاينة قابلة للاعتماد."
             )
         source_season = source_ep.get("season_number")
+        target_season = None
+        local_number = None
         if source_season is not None:
-            target_season = int(source_season)
-            local_number = global_number
-            if target_season not in season_map or local_number > season_map[target_season]:
-                raise SystemExit(
-                    f"توقف آمن: المصدر يحدد الموسم {target_season} والحلقة {local_number}، "
-                    "لكنها لا تطابق خريطة مواسم TMDB."
-                )
-        else:
+            hinted_season = int(source_season)
+            if hinted_season in season_map and global_number <= season_map[hinted_season]:
+                target_season = hinted_season
+                local_number = global_number
+        # إن تجاوز الرقم عدد حلقات الموسم، فهو غالباً ترقيم إجمالي متصل عبر المواسم.
+        if target_season is None:
             offset = 0
-            target_season = None
-            local_number = None
             for season_number, episode_count in season_map.items():
                 if global_number <= offset + episode_count:
                     target_season = season_number
