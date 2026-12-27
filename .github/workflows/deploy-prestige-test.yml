@@ -1,6 +1,11 @@
 name: Deploy isolated Prestige extractor test
 
 on:
+  push:
+    branches: [ prestige-extractor-test ]
+    paths:
+      - 'cloudflare-worker/**'
+      - '.github/workflows/deploy-prestige-test.yml'
   workflow_dispatch:
 
 permissions:
