@@ -109,7 +109,7 @@ async function findRun(env, tmdb, since, phase) {
     const title = String(run.display_title || "").toLowerCase();
     // بعض إصدارات GitHub لا تعرض run-name في display_title؛ نستخدمه إن توفر،
     // وإلا نعتمد على الفرع ووقت الطلب ثم نتحقق من تقرير TMDB ذي run ID.
-    const hasNumericTmdbTag = /tmdb\\s+\\d+/i.test(title);
+    const hasNumericTmdbTag = /tmdb\s+\d+/i.test(title);
     return !hasNumericTmdbTag || (title.includes("tmdb " + tmdb) && title.includes(phaseWord));
   }).sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
   return candidates[0] || null;
