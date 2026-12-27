@@ -1,0 +1,460 @@
+{
+  "tmdb_id": "309165",
+  "title": "بيت بابا",
+  "is_new_series": false,
+  "season_map": {
+    "1": 45,
+    "2": 21
+  },
+  "season_reports": [
+    {
+      "season_number": 1,
+      "tmdb_episode_count": 45,
+      "found_episode_count": 26,
+      "existing_episode_count": 26,
+      "new_episode_count": 0,
+      "new_episode_numbers": []
+    },
+    {
+      "season_number": 2,
+      "tmdb_episode_count": 21,
+      "found_episode_count": 21,
+      "existing_episode_count": 21,
+      "new_episode_count": 0,
+      "new_episode_numbers": []
+    }
+  ],
+  "season_number": null,
+  "source_url": "https://ahwaktv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a8%d9%8a%d8%aa-%d8%a8%d8%a7%d8%a8%d8%a7",
+  "existing_episode_count": 47,
+  "found_episode_count": 47,
+  "new_episode_count": 0,
+  "new_episode_numbers": [],
+  "found_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "بيت بابا - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=Fed25c7fe",
+      "source_episode_number": 1,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "بيت بابا - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=Df1b6dce7",
+      "source_episode_number": 2,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "بيت بابا - الموسم 1 - الحلقة 3",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=E0e8e1c68",
+      "source_episode_number": 3,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "بيت بابا - الموسم 1 - الحلقة 4",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=5Df641b9e",
+      "source_episode_number": 4,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "بيت بابا - الموسم 1 - الحلقة 5",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=4Fe32e21e",
+      "source_episode_number": 5,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "بيت بابا - الموسم 1 - الحلقة 6",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=F9a7bcc04",
+      "source_episode_number": 6,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "بيت بابا - الموسم 1 - الحلقة 7",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=0F50ffb19",
+      "source_episode_number": 7,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 8,
+      "title": "بيت بابا - الموسم 1 - الحلقة 8",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=80Ceb75dd",
+      "source_episode_number": 8,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 9,
+      "title": "بيت بابا - الموسم 1 - الحلقة 9",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=C1ef3c13c",
+      "source_episode_number": 9,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 10,
+      "title": "بيت بابا - الموسم 1 - الحلقة 10",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=D1c6cd139",
+      "source_episode_number": 10,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 11,
+      "title": "بيت بابا - الموسم 1 - الحلقة 11",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=A8fa8d7d0",
+      "source_episode_number": 11,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 12,
+      "title": "بيت بابا - الموسم 1 - الحلقة 12",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=169Db9237",
+      "source_episode_number": 12,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 13,
+      "title": "بيت بابا - الموسم 1 - الحلقة 13",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=184Fc5787",
+      "source_episode_number": 13,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 14,
+      "title": "بيت بابا - الموسم 1 - الحلقة 14",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=Fa1ec89ca",
+      "source_episode_number": 14,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 15,
+      "title": "بيت بابا - الموسم 1 - الحلقة 15",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=77B3c93ed",
+      "source_episode_number": 15,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 16,
+      "title": "بيت بابا - الموسم 1 - الحلقة 16",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=Bad9caadd",
+      "source_episode_number": 16,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 17,
+      "title": "بيت بابا - الموسم 1 - الحلقة 17",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=Bac1df3f7",
+      "source_episode_number": 17,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 18,
+      "title": "بيت بابا - الموسم 1 - الحلقة 18",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=5E251e85f",
+      "source_episode_number": 18,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 19,
+      "title": "بيت بابا - الموسم 1 - الحلقة 19",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=E481e85b2",
+      "source_episode_number": 19,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 20,
+      "title": "بيت بابا - الموسم 1 - الحلقة 20",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=832E96a1b",
+      "source_episode_number": 20,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 21,
+      "title": "بيت بابا - الموسم 1 - الحلقة 21",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=B39193ddc",
+      "source_episode_number": 21,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 22,
+      "title": "بيت بابا - الموسم 1 - الحلقة 22",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=0A6df7a5a",
+      "source_episode_number": 22,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 23,
+      "title": "بيت بابا - الموسم 1 - الحلقة 23",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=A36ea7996",
+      "source_episode_number": 23,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 24,
+      "title": "بيت بابا - الموسم 1 - الحلقة 24",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=2135A5f8d",
+      "source_episode_number": 24,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 25,
+      "title": "بيت بابا - الموسم 1 - الحلقة 25",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=F2f19c9c1",
+      "source_episode_number": 25,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 1,
+      "title": "بيت بابا - الموسم 2 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=Cd8dc7d69",
+      "source_episode_number": 1,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 2,
+      "title": "بيت بابا - الموسم 2 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=05D1ca09a",
+      "source_episode_number": 2,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 3,
+      "title": "بيت بابا - الموسم 2 - الحلقة 3",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=25B3ee0cc",
+      "source_episode_number": 3,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 4,
+      "title": "بيت بابا - الموسم 2 - الحلقة 4",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=C4eabcdac",
+      "source_episode_number": 4,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 5,
+      "title": "بيت بابا - الموسم 2 - الحلقة 5",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=e641157b5",
+      "source_episode_number": 5,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 6,
+      "title": "بيت بابا - الموسم 2 - الحلقة 6",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=2848a2476",
+      "source_episode_number": 6,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 7,
+      "title": "بيت بابا - الموسم 2 - الحلقة 7",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=df96fed86",
+      "source_episode_number": 7,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 8,
+      "title": "بيت بابا - الموسم 2 - الحلقة 8",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=963Ace8c9",
+      "source_episode_number": 8,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 9,
+      "title": "بيت بابا - الموسم 2 - الحلقة 9",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=0cdce20f3",
+      "source_episode_number": 9,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 10,
+      "title": "بيت بابا - الموسم 2 - الحلقة 10",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=B9a8dbc50",
+      "source_episode_number": 10,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 11,
+      "title": "بيت بابا - الموسم 2 - الحلقة 11",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=9E6a8a5a8",
+      "source_episode_number": 11,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 12,
+      "title": "بيت بابا - الموسم 2 - الحلقة 12",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=F1c6ab35f",
+      "source_episode_number": 12,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 13,
+      "title": "بيت بابا - الموسم 2 - الحلقة 13",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=2c54fc8d1",
+      "source_episode_number": 13,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 14,
+      "title": "بيت بابا - الموسم 2 - الحلقة 14",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=1e7221f82",
+      "source_episode_number": 14,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 15,
+      "title": "بيت بابا - الموسم 2 - الحلقة 15",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=20415E455",
+      "source_episode_number": 15,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 16,
+      "title": "بيت بابا - الموسم 2 - الحلقة 16",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=06754253D",
+      "source_episode_number": 16,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 17,
+      "title": "بيت بابا - الموسم 2 - الحلقة 17",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=f55fcc05e",
+      "source_episode_number": 17,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 18,
+      "title": "بيت بابا - الموسم 2 - الحلقة 18",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=0a75036a0",
+      "source_episode_number": 18,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 19,
+      "title": "بيت بابا - الموسم 2 - الحلقة 19",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=B1eabbcff",
+      "source_episode_number": 19,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 20,
+      "title": "بيت بابا - الموسم 2 - الحلقة 20",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=7D9d857a8",
+      "source_episode_number": 20,
+      "is_existing": true
+    },
+    {
+      "season_number": 2,
+      "episode_number": 21,
+      "title": "بيت بابا - الموسم 2 - الحلقة 21",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=c46dc796c",
+      "source_episode_number": 21,
+      "is_existing": true
+    },
+    {
+      "season_number": 1,
+      "episode_number": 22,
+      "title": "بيت بابا - الموسم 1 - الحلقة 22",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=981a016c4",
+      "source_episode_number": 22,
+      "is_existing": true
+    }
+  ],
+  "new_episodes": [],
+  "write_changes": false
+}
