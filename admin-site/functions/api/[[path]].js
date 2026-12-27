@@ -79,7 +79,7 @@ export async function onRequest({request,env}){
 
   if(request.method==="POST"&&url.pathname.endsWith("/preview")){
    const x=await request.json();if(!["movie","tv"].includes(x.kind))return json({error:"نوع المحتوى غير صالح."},400);
-   const item=await previewFromTmdb(env,x);return json({item});
+   const item=await previewFromTmdb(env,x);const existingList=await readFile(env,FILES[x.kind][0]);const existing=(existingList||[]).some(v=>Number(v.tmdb)===Number(item.tmdb));return json({item,existing});
   }
   if(request.method==="GET"&&url.pathname.endsWith("/data")){
    const kind=url.searchParams.get("type");if(!FILES[kind])return json({error:"نوع محتوى غير صالح."},400);
@@ -91,23 +91,22 @@ export async function onRequest({request,env}){
    const tmdb=Number(x.tmdb);if(!Number.isSafeInteger(tmdb)||tmdb<=0||!x.title||!x.poster||!x.url)return json({error:"أكمل الاسم ورقم TMDB والروابط المطلوبة."},400);
    const [list,meta,sections]=await Promise.all(FILES[kind].map(p=>readFile(env,p)));
    if(kind==="movie"){
-    if(!Array.isArray(list)||list.some(v=>Number(v.tmdb)===tmdb))return json({error:"هذا الفيلم موجود مسبقاً في قائمة الأفلام."},409);
-    const id=String(tmdb);if(!sections.sections.some(s=>s.id===x.section))return json({error:"القسم المختار غير موجود."},400);
-    list.push({title:x.title,tmdb,type:"movie",url:x.url});
-    meta["movie:"+id]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:Number(x.runtime)||0,seasons:0,title:x.title,year:String(x.year||"")};
-    sections.items[id]=x.section;
+    if(!Array.isArray(list))return json({error:"قائمة الأفلام غير صالحة."},500);
+    const existingIndex=list.findIndex(v=>Number(v.tmdb)===tmdb);
+    if(existingIndex>=0){if(x.updateExisting!==true)return json({error:"هذا الفيلم موجود مسبقاً. اختر تحديث رابط المشاهدة بدلاً من إضافته مرة أخرى."},409);list[existingIndex].url=x.url;}
+    else{const id=String(tmdb);if(!sections.sections.some(s=>s.id===x.section))return json({error:"القسم المختار غير موجود."},400);list.push({title:x.title,tmdb,type:"movie",url:x.url});meta["movie:"+id]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:Number(x.runtime)||0,seasons:0,title:x.title,year:String(x.year||"")};sections.items[id]=x.section;}
    }else{
-    if(!Array.isArray(list)||list.some(v=>Number(v.tmdb)===tmdb))return json({error:"هذا المسلسل موجود مسبقاً في قائمة المسلسلات."},409);
-    if(!sections.sections.some(s=>s.id===x.section))return json({error:"القسم المختار غير موجود."},400);
+    if(!Array.isArray(list))return json({error:"قائمة المسلسلات غير صالحة."},500);
+    const existingIndex=list.findIndex(v=>Number(v.tmdb)===tmdb);
+    if(existingIndex>=0){if(x.updateExisting!==true)return json({error:"هذا المسلسل موجود مسبقاً. اختر تحديث رابط المشاهدة بدلاً من إضافته مرة أخرى."},409);list[existingIndex].series_page_url=x.url;}
+    else if(!sections.sections.some(s=>s.id===x.section))return json({error:"القسم المختار غير موجود."},400);
     if(Boolean(x.syncEpisodes)&&!SYNC_APPROVED_IDS.has(String(tmdb)))return json({error:"المزامنة التلقائية متاحة حالياً للمسلسلات التي يدعمها مستخرج الحلقات فقط. أوقف خيار المزامنة لحفظ المسلسل دون مزامنة، أو أضف دعمه للمستخرج أولاً."},400);
     if(!Array.isArray(x.seasons))return json({error:"صيغة المواسم غير صالحة."},400);
     for(const season of x.seasons){if(!Number.isInteger(Number(season.season_number))||!Array.isArray(season.episodes))return json({error:"كل موسم يجب أن يحتوي رقماً ومصفوفة حلقات."},400);for(const ep of season.episodes){if(!Number.isInteger(Number(ep.episode_number))||!/^https?:\/\//i.test(ep.page_url||""))return json({error:"يوجد رقم حلقة أو رابط غير صالح."},400)}}
-    list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:Boolean(x.syncEpisodes),seasons:x.seasons});
-    meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};
-    sections.items[String(tmdb)]=x.section;
+    if(existingIndex<0){list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:Boolean(x.syncEpisodes),seasons:x.seasons});meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};sections.items[String(tmdb)]=x.section;}
    }
    const commit=await writeAtomic(env,{[FILES[kind][0]]:list,[FILES[kind][1]]:meta,[FILES[kind][2]]:sections});
-   return json({ok:true,commit});
+   return json({ok:true,commit,updated:Boolean(x.updateExisting)});
   }
   return json({error:"المسار غير موجود."},404);
  }catch(e){if(e instanceof GitHubApiError)return json({error:"فشل طلب GitHub API.",github:{status:e.status,endpoint:e.endpoint,message:e.message,details:e.details||null}},502);return json({error:e.message||"حدث خطأ غير متوقع."},500)}
