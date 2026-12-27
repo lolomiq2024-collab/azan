@@ -28,9 +28,9 @@ async function previewFromTmdb(env,x){
  const watch=String(x.watchUrl||"").trim(),tmdbUrl=String(x.tmdbUrl||"").trim();
  let u;try{u=new URL(tmdbUrl)}catch{throw new Error("رابط TMDB غير صالح.");}
  if(!["www.themoviedb.org","themoviedb.org"].includes(u.hostname))throw new Error("يجب أن يكون الرابط من موقع themoviedb.org.");
- const match=u.pathname.match(/^\\/(movie|tv)\\/(\\d+)(?:-|$)/);
+ const match=u.pathname.match(/^\/(movie|tv)\/(\d+)(?:-|$)/);
  if(!match||match[1]!==x.kind)throw new Error("رابط TMDB لا يطابق نوع المحتوى المختار.");
- if(!/^https?:\\/\\//i.test(watch))throw new Error("رابط المشاهدة غير صالح.");
+ if(!/^https?:\/\//i.test(watch))throw new Error("رابط المشاهدة غير صالح.");
  const tmdb=Number(match[2]);if(!Number.isSafeInteger(tmdb)||tmdb<=0)throw new Error("رقم TMDB غير صالح.");
  const fetchPage=async(language)=>{
   const pageUrl=new URL("https://www.themoviedb.org"+u.pathname);
@@ -38,7 +38,7 @@ async function previewFromTmdb(env,x){
   const response=await fetch(pageUrl.toString(),{headers:{"User-Agent":"Mozilla/5.0 (compatible; AzanAdmin/1.0)","Accept":"text/html,application/xhtml+xml","Accept-Language":language+",en;q=0.7"}});
   if(!response.ok)throw new Error("تعذر جلب صفحة TMDB (HTTP "+response.status+"). تحقق من الرابط وحاول مجدداً.");
   const html=await response.text(),ld=findJsonLd(html);
-  const cleanTitle=htmlText(ld.name||metaTag(html,"og:title")).replace(/\\s*[|—-]\\s*The Movie Database.*$/i,"").replace(/\\s*\\(TMDB\\).*$/i,"").trim();
+  const cleanTitle=htmlText(ld.name||metaTag(html,"og:title")).replace(/\s*[|—-]\s*The Movie Database.*$/i,"").replace(/\s*\(TMDB\).*$/i,"").trim();
   return {title:cleanTitle,poster:(typeof ld.image==="string"?ld.image:(ld.image&&ld.image.url)||metaTag(html,"og:image")),overview:htmlText(ld.description||metaTag(html,"og:description")),year:String(ld.datePublished||ld.dateCreated||"").slice(0,4),genres:Array.isArray(ld.genre)?ld.genre.join(", "):(ld.genre||""),rating:ld.aggregateRating?.ratingValue||"",runtime:isoMinutes(ld.duration),seasonCount:Number(ld.numberOfSeasons)||1,ld};
  };
  let localized={};
