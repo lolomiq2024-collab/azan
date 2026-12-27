@@ -82,7 +82,7 @@ async function findRun(env, tmdb, since, phase) {
     const title = String(run.display_title || "").toLowerCase();
     // بعض إصدارات GitHub لا تعرض run-name في display_title؛ نستخدمه إن توفر،
     // وإلا نعتمد على الفرع ووقت الطلب ثم نتحقق من تقرير TMDB ذي run ID.
-    return !title || (title.includes("tmdb " + tmdb) && title.includes(phaseWord));
+    return !title.includes("tmdb ") || (title.includes("tmdb " + tmdb) && title.includes(phaseWord));
   }).sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
   return candidates[0] || null;
 }
@@ -122,8 +122,7 @@ async function approve(env, input) {
   const run = await github(env, "/repos/" + OWNER + "/" + REPO + "/actions/runs/" + runId);
   if (run.path !== WORKFLOW_PATH || run.event !== "workflow_dispatch" ||
       run.head_branch !== WORKFLOW_BRANCH || run.status !== "completed" ||
-      run.conclusion !== "success" ||
-      false) {
+      run.conclusion !== "success") {
     return json({ error: "المعاينة غير مكتملة أو لا تخص هذا المسلسل على الفرع المستقل." }, 409);
   }
   const report = await readBranchJson(env, ".manual-previews/" + tmdb + "-" + runId + ".json");
