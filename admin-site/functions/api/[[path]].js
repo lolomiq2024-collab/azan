@@ -24,6 +24,13 @@ export async function onRequest({request,env}){
  if(auth!=="Bearer "+env.ADMIN_PASSWORD)return json({error:"كلمة المرور غير صحيحة أو انتهت الجلسة."},401);
  try{
   const url=new URL(request.url);
+  if(request.method==="GET"&&url.pathname.endsWith("/diagnostics")){
+   const checks=[];
+   const runCheck=async(label,path)=>{try{const result=await gh(env,path);checks.push({label,ok:true,detail:result.full_name||result.ref||result.object?.sha||result.sha||"تمت الاستجابة بنجاح"});}catch(e){checks.push({label,ok:false,status:e.status||null,endpoint:e.endpoint||path,message:e.message||"فشل غير معروف"});}};
+   await runCheck("قراءة بيانات المستودع","");
+   await runCheck("قراءة مرجع الفرع","/git/ref/heads/"+BRANCH);
+   return json({checks});
+  }
   if(request.method==="GET"&&url.pathname.endsWith("/data")){
    const kind=url.searchParams.get("type");if(!FILES[kind])return json({error:"نوع محتوى غير صالح."},400);
    const [list,meta,sections]=await Promise.all(FILES[kind].map(p=>readFile(env,p)));
