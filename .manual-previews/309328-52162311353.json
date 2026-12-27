@@ -1,0 +1,127 @@
+{
+  "tmdb_id": "309328",
+  "title": "في الظل",
+  "is_new_series": false,
+  "season_number": 2,
+  "source_url": "https://www.qrmzi.tv/series/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6/",
+  "existing_episode_count": 12,
+  "found_episode_count": 28,
+  "new_episode_count": 16,
+  "new_episode_numbers": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "new_episodes": [
+    {
+      "episode_number": 13,
+      "title": "حلقة 13 مسلسل تحت الأرض الحلقة 13 مسلسل تحت الأرض الحلقة 13 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-13/"
+    },
+    {
+      "episode_number": 14,
+      "title": "حلقة 14 مسلسل تحت الأرض الحلقة 14 مسلسل تحت الأرض الحلقة 14 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-14/"
+    },
+    {
+      "episode_number": 15,
+      "title": "حلقة 15 مسلسل تحت الأرض الحلقة 15 مسلسل تحت الأرض الحلقة 15 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-15/"
+    },
+    {
+      "episode_number": 16,
+      "title": "نهاية الموسم حلقة 16 مسلسل تحت الأرض الحلقة 16 مسلسل تحت الأرض الحلقة 16 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-16/"
+    },
+    {
+      "episode_number": 17,
+      "title": "حلقة 17 مسلسل تحت الأرض الحلقة 17 مسلسل تحت الأرض الحلقة 17 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-17/"
+    },
+    {
+      "episode_number": 18,
+      "title": "حلقة 18 مسلسل تحت الأرض الحلقة 18 مسلسل تحت الأرض الحلقة 18 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-18/"
+    },
+    {
+      "episode_number": 19,
+      "title": "حلقة 19 مسلسل تحت الأرض الحلقة 19 مسلسل تحت الأرض الحلقة 19 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-19/"
+    },
+    {
+      "episode_number": 20,
+      "title": "حلقة 20 مسلسل تحت الأرض الحلقة 20 مسلسل تحت الأرض الحلقة 20 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-20/"
+    },
+    {
+      "episode_number": 21,
+      "title": "حلقة 21 مسلسل تحت الأرض الحلقة 21 مسلسل تحت الأرض الحلقة 21 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-21/"
+    },
+    {
+      "episode_number": 22,
+      "title": "حلقة 22 مسلسل تحت الأرض الحلقة 22 مسلسل تحت الأرض الحلقة 22 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-22/"
+    },
+    {
+      "episode_number": 23,
+      "title": "حلقة 23 مسلسل تحت الأرض الحلقة 23 مسلسل تحت الأرض الحلقة 23 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-23/"
+    },
+    {
+      "episode_number": 24,
+      "title": "حلقة 24 مسلسل تحت الأرض الحلقة 24 مسلسل تحت الأرض الحلقة 24 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-24/"
+    },
+    {
+      "episode_number": 25,
+      "title": "حلقة 25 مسلسل تحت الأرض الحلقة 25 مسلسل تحت الأرض الحلقة 25 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-25/"
+    },
+    {
+      "episode_number": 26,
+      "title": "حلقة 26 مسلسل تحت الأرض الحلقة 26 مسلسل تحت الأرض الحلقة 26 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-26/"
+    },
+    {
+      "episode_number": 27,
+      "title": "حلقة 27 مسلسل تحت الأرض الحلقة 27 مسلسل تحت الأرض الحلقة 27 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-27/"
+    },
+    {
+      "episode_number": 28,
+      "title": "حلقة 28 مسلسل تحت الأرض الحلقة 28 مسلسل تحت الأرض الحلقة 28 قرمزي",
+      "duration": "134:00",
+      "page_url": "https://www.qrmzi.tv/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%b6-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-28/"
+    }
+  ],
+  "write_changes": false
+}
