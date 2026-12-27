@@ -77,6 +77,56 @@ async function writeBranchJson(env, path, value, sha, message) {
   return result.commit && result.commit.sha;
 }
 
+async function fetchTmdbSeasonMap(tmdb) {
+  const headers = {
+    "User-Agent": "Mozilla/5.0 (compatible; AzanAdmin/1.0)",
+    "Accept": "text/html,application/xhtml+xml",
+    "Accept-Language": "en-US,en;q=0.8"
+  };
+  const base = "https://www.themoviedb.org/tv/" + encodeURIComponent(tmdb);
+  const mainResponse = await fetch(base + "?language=en-US", { headers });
+  if (!mainResponse.ok) throw new Error("تعذر قراءة مواسم TMDB (HTTP " + mainResponse.status + ").");
+  const mainHtml = await mainResponse.text();
+  const seasonPattern = new RegExp("/tv/" + tmdb + "/season/(\\d+)", "g");
+  const seasonNumbers = new Set();
+  let match;
+  while ((match = seasonPattern.exec(mainHtml))) {
+    const n = Number(match[1]);
+    if (Number.isInteger(n) && n > 0) seasonNumbers.add(n);
+  }
+  const ldMatch = mainHtml.match(/"numberOfSeasons"\\s*:\\s*(\\d+)/i);
+  if (!seasonNumbers.size && ldMatch) {
+    for (let n = 1; n <= Number(ldMatch[1]); n++) seasonNumbers.add(n);
+  }
+  if (!seasonNumbers.size) throw new Error("لم نتمكن من تحديد مواسم هذا المسلسل من TMDB.");
+  const result = {};
+  for (const seasonNumber of [...seasonNumbers].sort((a, b) => a - b)) {
+    const url = base + "/season/" + seasonNumber + "?language=en-US";
+    const response = await fetch(url, { headers });
+    if (!response.ok) throw new Error("تعذر قراءة الموسم " + seasonNumber + " من TMDB (HTTP " + response.status + ").");
+    const html = await response.text();
+    const episodePattern = new RegExp("/tv/" + tmdb + "/season/" + seasonNumber + "/episode/(\\d+)", "g");
+    const episodes = new Set();
+    let episodeMatch;
+    while ((episodeMatch = episodePattern.exec(html))) {
+      const n = Number(episodeMatch[1]);
+      if (Number.isInteger(n) && n > 0) episodes.add(n);
+    }
+    if (!episodes.size) {
+      const jsonEpisodePattern = /"episode_number"\\s*:\\s*(\\d+)/g;
+      while ((episodeMatch = jsonEpisodePattern.exec(html))) {
+        const n = Number(episodeMatch[1]);
+        if (Number.isInteger(n) && n > 0) episodes.add(n);
+      }
+    }
+    if (!episodes.size) {
+      throw new Error("لم نتمكن من التحقق من عدد حلقات الموسم " + seasonNumber + " على TMDB؛ أوقفنا المعاينة لتجنب ترقيم خاطئ.");
+    }
+    result[String(seasonNumber)] = Math.max(...episodes);
+  }
+  return result;
+}
+
 async function dispatch(env, input) {
   const endpoint = "/repos/" + OWNER + "/" + REPO + "/actions/workflows/" + WORKFLOW + "/dispatches";
   const requestedAt = new Date().toISOString();
@@ -88,7 +138,7 @@ async function dispatch(env, input) {
         tmdb_id: String(input.tmdb_id),
         series_url: String(input.series_url || ""),
         series_title: String(input.series_title || ""),
-        season_number: String(input.season_number || ""),
+        season_map: JSON.stringify(input.season_map || {}),
         write_changes: input.write_changes ? "true" : "false"
       }
     })
@@ -157,7 +207,8 @@ async function approve(env, input) {
   const report = await readBranchJson(env, ".manual-previews/" + tmdb + "-" + runId + ".json");
   const episodes = report.new_episodes;
   if (String(report.tmdb_id) !== tmdb || report.write_changes !== false ||
-      !report.title || !report.source_url || !Array.isArray(episodes) ||
+      !report.title || !report.source_url || !report.season_map ||
+      typeof report.season_map !== "object" || !Array.isArray(episodes) ||
       episodes.length === 0 || Number(report.new_episode_count) !== episodes.length) {
     return json({ error: "تعذر التحقق من تقرير المعاينة أو لا توجد حلقات جديدة للاعتماد." }, 409);
   }
@@ -165,11 +216,14 @@ async function approve(env, input) {
   const seenNumbers = new Set();
   for (const episode of episodes) {
     const number = Number(episode.episode_number);
-    if (!Number.isInteger(number) || number <= 0 || seenNumbers.has(number) ||
+    const seasonNumber = Number(episode.season_number);
+    const key = seasonNumber + ":" + number;
+    if (!Number.isInteger(seasonNumber) || seasonNumber <= 0 ||
+        !Number.isInteger(number) || number <= 0 || seenNumbers.has(key) ||
         !/^https?:\/\//i.test(String(episode.page_url || ""))) {
       return json({ error: "تقرير المعاينة يحتوي على حلقة مكررة أو بيانات غير صالحة." }, 409);
     }
-    seenNumbers.add(number);
+    seenNumbers.add(key);
   }
 
   const listFile = await readBranchFile(env, "channels/series_list.json");
@@ -181,16 +235,25 @@ async function approve(env, input) {
 
   if (report.is_new_series) {
     if (matches.length) return json({ error: "أُضيف هذا المسلسل منذ المعاينة. أعد المعاينة قبل الاعتماد." }, 409);
+    const grouped = new Map();
+    for (const episode of episodes) {
+      const seasonNumber = Number(episode.season_number);
+      if (!grouped.has(seasonNumber)) grouped.set(seasonNumber, []);
+      const cleanEpisode = { ...episode };
+      delete cleanEpisode.season_number;
+      delete cleanEpisode.source_episode_number;
+      grouped.get(seasonNumber).push(cleanEpisode);
+    }
     list.push({
       series_id: tmdb,
       title: report.title,
       tmdb: Number(tmdb),
       type: "tv",
       series_page_url: report.source_url,
-      seasons: [{
-        season_number: Number(report.season_number) || 1,
-        episodes: episodes
-      }]
+      seasons: [...grouped.entries()].sort((a,b)=>a[0]-b[0]).map(([season_number, seasonEpisodes]) => ({
+        season_number,
+        episodes: seasonEpisodes.sort((a,b)=>a.episode_number-b.episode_number)
+      }))
     });
   } else {
     if (!matches.length) return json({ error: "لم يعد سجل المسلسل الموجود في المعاينة متاحاً؛ أعد المعاينة." }, 409);
@@ -198,18 +261,34 @@ async function approve(env, input) {
     if (series.type !== "tv" || !Array.isArray(series.seasons)) {
       return json({ error: "سجل TMDB المحدد ليس مسلسلاً صالحاً للحفظ." }, 409);
     }
-    const seasonNumber = Number(report.season_number);
-    const seasons = series.seasons.filter(season => Number(season.season_number) === seasonNumber);
-    if (seasons.length !== 1 || !Array.isArray(seasons[0].episodes)) {
-      return json({ error: "الموسم المحدد تغير منذ المعاينة؛ أعد المعاينة." }, 409);
+    const grouped = new Map();
+    for (const episode of episodes) {
+      const seasonNumber = Number(episode.season_number);
+      if (!grouped.has(seasonNumber)) grouped.set(seasonNumber, []);
+      grouped.get(seasonNumber).push(episode);
     }
-    const existing = seasons[0].episodes;
-    const existingNumbers = new Set(existing.map(ep => Number(ep.episode_number)));
-    if (episodes.some(ep => existingNumbers.has(Number(ep.episode_number)))) {
-      return json({ error: "تغيرت بيانات الحلقات منذ المعاينة وظهرت أرقام مكررة؛ أعد المعاينة." }, 409);
+    for (const [seasonNumber, seasonEpisodes] of grouped) {
+      let season = series.seasons.find(item => Number(item.season_number) === seasonNumber);
+      if (!season) {
+        season = { season_number: seasonNumber, episodes: [] };
+        series.seasons.push(season);
+      }
+      if (!Array.isArray(season.episodes)) {
+        return json({ error: "قائمة حلقات الموسم " + seasonNumber + " غير صالحة." }, 409);
+      }
+      const existingNumbers = new Set(season.episodes.map(ep => Number(ep.episode_number)));
+      if (seasonEpisodes.some(ep => existingNumbers.has(Number(ep.episode_number)))) {
+        return json({ error: "تغيرت بيانات الموسم " + seasonNumber + " منذ المعاينة وظهرت أرقام مكررة؛ أعد المعاينة." }, 409);
+      }
+      season.episodes.push(...seasonEpisodes.map(ep => {
+        const clean = { ...ep };
+        delete clean.season_number;
+        delete clean.source_episode_number;
+        return clean;
+      }));
+      season.episodes.sort((a, b) => Number(a.episode_number) - Number(b.episode_number));
     }
-    existing.push(...episodes);
-    existing.sort((a, b) => Number(a.episode_number) - Number(b.episode_number));
+    series.seasons.sort((a,b)=>Number(a.season_number)-Number(b.season_number));
   }
 
   // مطابق لفحص schema الذي يستخدمه المستخرج قبل حفظ series_list.json.
@@ -279,10 +358,12 @@ export async function onRequest({ request, env }) {
     if (!/^https?:\/\//i.test(seriesUrl) || !seriesTitle) {
       return json({ error: "رابط المصدر واسم المسلسل مطلوبان." }, 400);
     }
+    const seasonMap = await fetchTmdbSeasonMap(match[1]);
     const requestedAt = await dispatch(env, {
       tmdb_id: match[1],
       series_url: seriesUrl,
       series_title: seriesTitle,
+      season_map: seasonMap,
       write_changes: false
     });
     return json({
