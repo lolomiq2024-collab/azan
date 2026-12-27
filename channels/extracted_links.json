@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T09:37:02Z",
-  "total": 2,
+  "updated_at": "2026-12-27T09:46:03Z",
+  "total": 3,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -31,6 +31,18 @@
       "referer": "https://akwam.ss/watch/179837/11177/%D8%B3%D9%86%D8%AF%D8%B3-%D9%81%D9%8A-%D8%B9%D8%A7%D9%84%D9%85-%D9%82%D9%86%D8%AF%D8%B3-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
       "extractor": "http-worker",
       "updated_at": "2026-12-27T09:37:02Z"
+    },
+    "movie_277834": {
+      "key": "movie_277834",
+      "type": "movie",
+      "tmdb": 277834,
+      "title": "موانا",
+      "page_url": "https://akwam.ss/watch/112789/6538/%D9%85%D9%88%D8%A7%D9%86%D8%A7-%D9%85%D8%AF%D8%A8%D9%84%D8%AC-%D9%85%D8%B5%D8%B1%D9%8A-2",
+      "direct_url": "https://s302d3.dl365s.com/download/1798451137/6b30de4102c55/Moana.2016.EG.1080P.WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/watch/112789/6538/%D9%85%D9%88%D8%A7%D9%86%D8%A7-%D9%85%D8%AF%D8%A8%D9%84%D8%AC-%D9%85%D8%B5%D8%B1%D9%8A-2",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-27T09:46:03Z"
     }
   }
 }
