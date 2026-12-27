@@ -1165,6 +1165,21 @@ export default {
       });
     }
 
+    if (urlObj.pathname === "/extract-prestige-test") {
+      if (!checkAuth(request, env, urlObj)) {
+        return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+      }
+      const targetUrl = "https://brstejj.mom/play.php?vid=cfda6a479";
+      const result = await extractPage(targetUrl, env);
+      // Isolated test route: deliberately skips cache and GitHub publication.
+      return jsonResponse({
+        ...result,
+        test_mode: true,
+        publication: "disabled",
+        cache: "bypassed"
+      }, result.ok ? 200 : 422, { "Cache-Control": "no-store" });
+    }
+
     if (urlObj.pathname === "/diagnose") {
       if (!checkAuth(request, env, urlObj)) {
         return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
