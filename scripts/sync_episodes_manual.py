@@ -22,7 +22,10 @@ def main() -> None:
     tmdb_id = os.environ.get("TMDB_ID", "").strip()
     if not tmdb_id.isdigit() or int(tmdb_id) <= 0:
         raise SystemExit("خطأ: أدخل TMDB ID رقميًا وصحيحًا.")
+
     requested_season = os.environ.get("SEASON_NUMBER", "").strip()
+    series_url_input = os.environ.get("SERIES_URL", "").strip()
+    series_title_input = os.environ.get("SERIES_TITLE", "").strip()
     dry_run = os.environ.get("WRITE_CHANGES", "false").strip().lower() not in {
         "1", "true", "yes", "on"
     }
@@ -38,19 +41,44 @@ def main() -> None:
         item for item in data
         if str(item.get("tmdb", "")).strip() == tmdb_id
     ]
-    if len(matches) != 1:
+    if len(matches) > 1:
         raise SystemExit(
-            f"إيقاف آمن: TMDB {tmdb_id} له {len(matches)} سجلًا في القائمة؛ "
-            "المطلوب سجل واحد فقط. لم تُعدّل البيانات."
+            f"إيقاف آمن: TMDB {tmdb_id} له أكثر من سجل في القائمة؛ "
+            "لم تُعدّل البيانات."
         )
 
-    item = matches[0]
-    if item.get("type") != "tv":
-        raise SystemExit("إيقاف آمن: رقم TMDB المحدد ليس لمسلسل.")
+    is_new_series = len(matches) == 0
+    if is_new_series:
+        if not series_url_input or not series_title_input:
+            raise SystemExit(
+                "المسلسل غير مسجل بعد. أرسل SERIES_URL وSERIES_TITLE مع رقم TMDB."
+            )
+        item = {
+            "series_id": tmdb_id,
+            "title": series_title_input,
+            "tmdb": int(tmdb_id),
+            "type": "tv",
+            "series_page_url": series_url_input,
+            "seasons": [{"season_number": 1, "episodes": []}],
+        }
+    else:
+        item = matches[0]
+        if item.get("type") != "tv":
+            raise SystemExit("إيقاف آمن: رقم TMDB المحدد ليس لمسلسل.")
+        if series_url_input:
+            item["series_page_url"] = series_url_input
+        if series_title_input:
+            item["title"] = series_title_input
+
     series_url = item.get("series_page_url")
     seasons = item.get("seasons")
-    if not series_url or not isinstance(seasons, list) or not seasons:
-        raise SystemExit("إيقاف آمن: المسلسل لا يحتوي رابط مصدر أو مواسم مسجلة.")
+    if not series_url:
+        raise SystemExit("أدخل رابط صفحة المسلسل.")
+    if not isinstance(seasons, list):
+        seasons = []
+        item["seasons"] = seasons
+    if not seasons:
+        seasons.append({"season_number": 1, "episodes": []})
 
     ordered = ordered_seasons(seasons)
     if requested_season:
@@ -64,7 +92,10 @@ def main() -> None:
             raise SystemExit(f"لم يُعثر على موسم واحد برقم {requested_season}.")
         target_season = chosen[0]
     else:
-        target_season = ordered[-1]
+        target_season = {"season_number": 1, "episodes": []} if is_new_series else ordered[-1]
+        if is_new_series:
+            ordered.append(target_season)
+            seasons.append(target_season)
 
     season_num = int(target_season.get("season_number", 1))
     episodes = target_season.setdefault("episodes", [])
@@ -75,7 +106,6 @@ def main() -> None:
     existing_urls = {ep.get("page_url") for ep in episodes}
     episode_offset = previous_season_global_max(ordered)
 
-    # استخدام قارئ المصدر الموجود دون تعديل ملفه، مع تمرير TMDB المستهدف فقط.
     scrape_url = (
         series_url if tmdb_id == "336153"
         else (target_season.get("season_page_url") or series_url)
@@ -96,6 +126,7 @@ def main() -> None:
     report = {
         "tmdb_id": tmdb_id,
         "title": item.get("title", ""),
+        "is_new_series": is_new_series,
         "season_number": season_num,
         "source_url": scrape_url,
         "existing_episode_count": len(episodes),
@@ -114,14 +145,19 @@ def main() -> None:
     if dry_run:
         print("[معاينة فقط] لم يتم تعديل channels/series_list.json.")
         return
-    if not new_items:
+    if not new_items and not is_new_series:
         print("[لا تغيير] لا توجد حلقات جديدة للحفظ.")
         return
 
     episodes.extend(new_items)
     episodes.sort(key=lambda ep: int(ep.get("episode_number", 0)))
+    if is_new_series:
+        data.append(item)
     safe_save(DATA_FILE, data, len(data))
-    print(f"[تم الحفظ] أُضيفت {len(new_items)} حلقة لمسلسل TMDB {tmdb_id} فقط.")
+    print(
+        f"[تم الحفظ] {'أُضيف المسلسل' if is_new_series else 'حُدّث المسلسل'} "
+        f"TMDB {tmdb_id} مع {len(new_items)} حلقة جديدة."
+    )
 
 
 if __name__ == "__main__":
