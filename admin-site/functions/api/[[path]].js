@@ -22,6 +22,8 @@ async function writeAtomic(env,updates){
 function htmlText(s){return String(s||"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();}
 function metaTag(html,key){const tags=html.match(/<meta\b[^>]*>/gi)||[];const tag=tags.find(t=>new RegExp("(?:property|name)=[\\\"']"+key+"[\\\"']","i").test(t));const m=tag&&tag.match(/content=["']([^"']*)["']/i);return htmlText(m&&m[1]);}
 function findJsonLd(html){const re=/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;let m;while((m=re.exec(html))){try{const v=JSON.parse(m[1]);const nodes=Array.isArray(v)?v:(v["@graph"]||[v]);const found=nodes.find(n=>n&&(["Movie","TVSeries","TVEpisode"].includes(n["@type"])||n.name));if(found)return found;}catch{}}return {};}
+function tmdbOriginalLanguage(html){const m=String(html||"").match(/["\']original_language["\']\s*:\s*["\']([a-z]{2,3})["\']/i)||String(html||"").match(/original_language.{0,30}?([a-z]{2,3})/i);return m?String(m[1]).toLowerCase():"";}
+function tmdbOriginCountry(html){const m=String(html||"").match(/["\']origin_country["\']\s*:\s*\[\s*["\']([A-Z]{2})["\']/i);return m?String(m[1]).toUpperCase():"";}
 function isoMinutes(v){const m=String(v||"").match(/PT(?:(\d+)H)?(?:(\d+)M)?/);return m?(Number(m[1]||0)*60+Number(m[2]||0)):0;}
 async function previewFromTmdb(env,x){
  const watch=String(x.watchUrl||"").trim(),tmdbUrl=String(x.tmdbUrl||"").trim();
@@ -38,7 +40,7 @@ async function previewFromTmdb(env,x){
   if(!response.ok)throw new Error("تعذر جلب صفحة TMDB (HTTP "+response.status+"). تحقق من الرابط وحاول مجدداً.");
   const html=await response.text(),ld=findJsonLd(html);
   const cleanTitle=htmlText(ld.name||metaTag(html,"og:title")).replace(/\s*[|—-]\s*The Movie Database.*$/i,"").replace(/\s*\(TMDB\).*$/i,"").trim();
-  return {title:cleanTitle,poster:(typeof ld.image==="string"?ld.image:(ld.image&&ld.image.url)||metaTag(html,"og:image")),overview:htmlText(ld.description||metaTag(html,"og:description")),year:String(ld.datePublished||ld.dateCreated||"").slice(0,4),genres:Array.isArray(ld.genre)?ld.genre.join(", "):(ld.genre||""),rating:ld.aggregateRating?.ratingValue||"",runtime:isoMinutes(ld.duration),seasonCount:Number(ld.numberOfSeasons)||1,ld};
+  return {title:cleanTitle,poster:(typeof ld.image==="string"?ld.image:(ld.image&&ld.image.url)||metaTag(html,"og:image")),overview:htmlText(ld.description||metaTag(html,"og:description")),year:String(ld.datePublished||ld.dateCreated||"").slice(0,4),genres:Array.isArray(ld.genre)?ld.genre.join(", "):(ld.genre||""),rating:ld.aggregateRating?.ratingValue||"",runtime:isoMinutes(ld.duration),seasonCount:Number(ld.numberOfSeasons)||1,originalLanguage:tmdbOriginalLanguage(html),originCountry:tmdbOriginCountry(html),ld};
  };
  let localized={};
  try{localized=await fetchPage("ar-SA")}catch(e){console.warn("Arabic TMDB page unavailable; using English fallback",e.message)}
@@ -50,14 +52,15 @@ async function previewFromTmdb(env,x){
  const title=pick("title"),poster=pick("poster"),overview=pick("overview"),year=pick("year"),genres=pick("genres"),rating=pick("rating"),runtime=localized.runtime||english.runtime||0;
  const ld=localized.ld||english.ld||{};
  const sections=await readFile(env,FILES[x.kind][2]);
- const lang=(String(ld.inLanguage||"").match(/^[a-z]{2}/i)||[])[0]||"";
+ const originalLanguage=localized.originalLanguage||english.originalLanguage||"";
+ const originCountry=localized.originCountry||english.originCountry||"";
  let section=sections.default;
  const genreText=String(genres).toLowerCase();
  if(x.kind==="movie"){
   if(!x.section||!sections.sections.some(s=>s.id===x.section))throw new Error("يجب اختيار قسم صحيح للفيلم قبل المعاينة.");
   section=x.section;
  }else if(genreText.includes("animation")||genreText.includes("family")||genreText.includes("kids")||genreText.includes("children")||genreText.includes("رسوم")||genreText.includes("عائلي")||genreText.includes("عائلية")||genreText.includes("أنيميشن"))section="kids";
- else if(x.kind==="tv"&&lang==="tr"&&sections.sections.some(s=>s.id==="turkish"))section="turkish";
+ else if(x.kind==="tv"&&(originalLanguage==="tr"||originCountry==="TR")&&sections.sections.some(s=>s.id==="turkish"))section="turkish";
  if(!title||!poster)throw new Error("لم نتمكن من استخراج اسم العمل والبوستر من صفحة TMDB. لم يتم حفظ أي شيء.");
  return {kind:x.kind,title,tmdb,url:watch,poster,section,year,genres,rating:String(rating),runtime,overview,seasonCount:Number(ld.numberOfSeasons)||1,seasons:x.kind==="tv"?[{season_number:1,episodes:[]}]:[],syncMode:x.kind==="tv"?(x.syncMode||"continuous"):"off",syncEpisodes:x.kind==="tv"&&(x.syncMode||"continuous")!=="off"};
 }
@@ -77,6 +80,16 @@ export async function onRequest({request,env}){
    await runCheck("قراءة بيانات المستودع","");
    await runCheck("قراءة مرجع الفرع","/git/ref/heads/"+BRANCH);
    return json({tokenConfigured:Boolean(env.GITHUB_TOKEN),checks});
+  }
+
+  if(request.method==="GET"&&url.pathname.endsWith("/sync-status")){
+   const commit=String(url.searchParams.get("commit")||"");
+   if(!/^[a-f0-9]{40}$/i.test(commit))return json({error:"معرّف الحفظ غير صالح."},400);
+   const path="/actions/workflows/sync-episodes-on-demand-preview.yml/runs?branch="+BRANCH+"&event=workflow_dispatch&head_sha="+encodeURIComponent(commit)+"&per_page=10";
+   const result=await gh(env,path);
+   const runs=(result.workflow_runs||[]).sort((a,b)=>Date.parse(b.created_at||0)-Date.parse(a.created_at||0));
+   const run=runs[0];
+   return json({found:Boolean(run),status:run?.status||"queued",conclusion:run?.conclusion||null,runUrl:run?.html_url||null,runId:run?.id||null});
   }
 
   if(request.method==="POST"&&url.pathname.endsWith("/sync-episodes")){
@@ -111,14 +124,14 @@ export async function onRequest({request,env}){
     const existingIndex=list.findIndex(v=>Number(v.tmdb)===tmdb);
     if(existingIndex>=0){if(x.updateExisting!==true)return json({error:"هذا المسلسل موجود مسبقاً. اختر تحديث رابط المشاهدة بدلاً من إضافته مرة أخرى."},409);list[existingIndex].series_page_url=x.url;}
     else if(!sections.sections.some(s=>s.id===x.section))return json({error:"القسم المختار غير موجود."},400);
-    existingSeriesNeedsSync=existingIndex<0;
+    existingSeriesNeedsSync=true;
     const syncMode=["continuous","once"].includes(x.syncMode)?x.syncMode:null;
     if(!syncMode)return json({error:"اختر مزامنة تلقائية أو مزامنة مرة واحدة للمسلسل."},400);
     syncModeForDispatch=syncMode;
     
     if(!Array.isArray(x.seasons))return json({error:"صيغة المواسم غير صالحة."},400);
     for(const season of x.seasons){if(!Number.isInteger(Number(season.season_number))||!Array.isArray(season.episodes))return json({error:"كل موسم يجب أن يحتوي رقماً ومصفوفة حلقات."},400);for(const ep of season.episodes){if(!Number.isInteger(Number(ep.episode_number))||!/^https?:\/\//i.test(ep.page_url||""))return json({error:"يوجد رقم حلقة أو رابط غير صالح."},400)}}
-    if(existingIndex<0){list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:false,sync_mode:syncMode,sync_done:false,seasons:x.seasons});meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};sections.items[String(tmdb)]=x.section;}
+    if(existingIndex<0){list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:false,sync_mode:syncMode,sync_done:false,seasons:x.seasons});meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};sections.items[String(tmdb)]=x.section;}else{sections.items[String(tmdb)]=x.section;}
    }
    const commit=await writeAtomic(env,{[FILES[kind][0]]:list,[FILES[kind][1]]:meta,[FILES[kind][2]]:sections});
    let syncRequired=false,syncQueued=null,syncError=null;
