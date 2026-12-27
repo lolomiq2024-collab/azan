@@ -175,6 +175,7 @@ async function approve(env, input) {
   const listFile = await readBranchFile(env, "channels/series_list.json");
   const list = listFile.data;
   if (!Array.isArray(list)) return json({ error: "قائمة المسلسلات على الفرع المستقل غير صالحة." }, 500);
+  const originalCount = list.length;
   const matches = list.filter(item => String(item.tmdb || "").trim() === tmdb);
   if (matches.length > 1) return json({ error: "يوجد أكثر من سجل للمسلسل نفسه؛ أوقفنا الحفظ الآمن." }, 409);
 
@@ -212,7 +213,7 @@ async function approve(env, input) {
   }
 
   // مطابق لفحص schema الذي يستخدمه المستخرج قبل حفظ series_list.json.
-  if (list.length < listFile.data.length) return json({ error: "فشل فحص سلامة القائمة؛ أوقفنا الحفظ." }, 409);
+  if (list.length < originalCount) return json({ error: "فشل فحص سلامة القائمة؛ أوقفنا الحفظ." }, 409);
   for (const item of list) {
     if (!item || typeof item !== "object" || !item.title) {
       return json({ error: "يوجد سجل مسلسل تالف؛ أوقفنا الحفظ الآمن." }, 409);
