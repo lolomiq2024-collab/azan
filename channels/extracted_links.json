@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T15:17:22Z",
+  "updated_at": "2026-12-27T15:36:21Z",
   "total": 8,
   "items": {
     "tv_336153_s1_e25": {
@@ -106,13 +106,13 @@
       "tmdb": 10191,
       "title": "كيف تروض تنينك",
       "page_url": "https://laroza0.lat/play.php?vid=3a60ef0d2",
-      "direct_url": "https://ml4dlwxfw0yjgml4dlwxfw0yjgml4dlwxfw0yjgml4dlwxfw0yjgml4dlwx.okprimeone.site/hls2/02/00015/65cftf4vaa3n_n/master.m3u8?t=HZTgwdwt3i-wgVpjAl1IxRtvwjwOPnqvVNwVEVf_qp4&s=1798384628&e=7200&v=1026803&i=0.0&sp=350",
+      "direct_url": "https://ml4dlwxfw0yjgml4dlwxfw0yjgml4dlwxfw0yjgml4dlwxfw0yjgml4dlwx.okprimeone.site/hls2/02/00015/65cftf4vaa3n_n/master.m3u8?t=Ula2H-4_N-qrb8HOgW4htG9J0GVqgC60JBGyLK-po-8&s=1798385764&e=7200&v=1026803&i=0.0&sp=350",
       "format": "m3u8",
       "referer": "https://mp5.okhd.site/embed-65cftf4vaa3n.html",
       "extractor": "http-worker",
-      "updated_at": "2026-12-27T15:17:22Z",
-      "expires_at": 1798391828,
-      "ttl_seconds": 7197
+      "updated_at": "2026-12-27T15:36:21Z",
+      "expires_at": 1798392964,
+      "ttl_seconds": 7196
     }
   }
 }
