@@ -1137,6 +1137,60 @@ async function publishExtractedLink(env, pageUrl, result) {
   return true;
 }
 
+async function inspectHlsMasterPlaylist(playlistUrl, referer) {
+  try {
+    const parsed = new URL(playlistUrl);
+    if (parsed.protocol !== "https:" || !/\\.m3u8(?:$|\\?)/i.test(parsed.href)) {
+      return { ok: false, error: "Extracted URL is not a valid HTTPS HLS playlist." };
+    }
+    const response = await fetch(parsed.href, {
+      headers: {
+        "Accept": "application/vnd.apple.mpegurl, application/x-mpegURL, */*",
+        "Referer": referer || parsed.origin + "/",
+        "User-Agent": "Mozilla/5.0",
+      },
+      redirect: "follow",
+    });
+    const body = await response.text();
+    if (!response.ok) {
+      return { ok: false, status: response.status, error: "Playlist request failed." };
+    }
+    if (!body.includes("#EXTM3U")) {
+      return { ok: false, status: response.status, error: "Response is not an HLS playlist.", response_excerpt: body.slice(0, 240) };
+    }
+    const lines = body.split(/\\r?\\n/).map((line) => line.trim()).filter(Boolean);
+    const variants = [];
+    for (let i = 0; i < lines.length; i++) {
+      if (!lines[i].startsWith("#EXT-X-STREAM-INF:")) continue;
+      const attrs = lines[i].slice("#EXT-X-STREAM-INF:".length);
+      const next = lines.slice(i + 1).find((line) => !line.startsWith("#"));
+      if (!next) continue;
+      const resolution = (attrs.match(/(?:^|,)RESOLUTION=(\\d+x\\d+)/i) || [])[1] || null;
+      const bandwidth = Number((attrs.match(/(?:^|,)BANDWIDTH=(\\d+)/i) || [])[1] || 0) || null;
+      const averageBandwidth = Number((attrs.match(/(?:^|,)AVERAGE-BANDWIDTH=(\\d+)/i) || [])[1] || 0) || null;
+      variants.push({
+        resolution,
+        width: resolution ? Number(resolution.split("x")[0]) : null,
+        height: resolution ? Number(resolution.split("x")[1]) : null,
+        bandwidth,
+        average_bandwidth: averageBandwidth,
+        playlist_url: new URL(next, response.url || parsed.href).href,
+      });
+    }
+    return {
+      ok: true,
+      status: response.status,
+      playlist_type: variants.length ? "master" : "media",
+      variant_count: variants.length,
+      variants,
+      has_480p: variants.some((item) => item.height === 480),
+      content_type: response.headers.get("content-type") || null,
+    };
+  } catch (error) {
+    return { ok: false, error: String(error && error.message || error).slice(0, 240) };
+  }
+}
+
 function scheduleLinkPublish(ctx, env, pageUrl, result) {
   if (!ctx || typeof ctx.waitUntil !== "function") return;
   ctx.waitUntil(
@@ -1171,9 +1225,14 @@ export default {
       }
       const targetUrl = "https://brstejj.mom/play.php?vid=cfda6a479";
       const result = await extractPage(targetUrl, env);
+      // Read the freshly extracted HLS master playlist only in this isolated test route.
+      const playlistInspection = result.ok && result.direct_url && result.format === "m3u8"
+        ? await inspectHlsMasterPlaylist(result.direct_url, result.referer)
+        : { ok: false, skipped: true, reason: "No extracted HLS master playlist was returned." };
       // Isolated test route: deliberately skips cache and GitHub publication.
       return jsonResponse({
         ...result,
+        playlist_inspection: playlistInspection,
         test_mode: true,
         publication: "disabled",
         cache: "bypassed"
