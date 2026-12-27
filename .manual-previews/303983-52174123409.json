@@ -1,0 +1,331 @@
+{
+  "tmdb_id": "303983",
+  "title": "بابا وماما جيران",
+  "is_new_series": true,
+  "season_map": {
+    "1": 15
+  },
+  "season_reports": [
+    {
+      "season_number": 1,
+      "tmdb_episode_count": 15,
+      "found_episode_count": 15,
+      "existing_episode_count": 0,
+      "new_episode_count": 15,
+      "new_episode_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "season_number": null,
+  "source_url": "https://brstejj.mom/search.php?keywords=%D8%A8%D8%A7%D8%A8%D8%A7+%D9%88%D9%85%D8%A7%D9%85%D8%A7+%D8%AC%D9%8A%D8%B1%D8%A7%D9%86&video-id=",
+  "existing_episode_count": 0,
+  "found_episode_count": 15,
+  "new_episode_count": 15,
+  "new_episode_numbers": [
+    "S01E01",
+    "S01E02",
+    "S01E03",
+    "S01E04",
+    "S01E05",
+    "S01E06",
+    "S01E07",
+    "S01E08",
+    "S01E09",
+    "S01E10",
+    "S01E11",
+    "S01E12",
+    "S01E13",
+    "S01E14",
+    "S01E15"
+  ],
+  "found_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=cfda6a479",
+      "source_episode_number": 1,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=bcca94258",
+      "source_episode_number": 2,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 3",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=3549e60d1",
+      "source_episode_number": 3,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 4",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=1558b1dfa",
+      "source_episode_number": 4,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 5",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=1774b69be",
+      "source_episode_number": 5,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 6",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=4bbb11a8d",
+      "source_episode_number": 6,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 7",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e95d15abd",
+      "source_episode_number": 7,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 8,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 8",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e64dae252",
+      "source_episode_number": 8,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 9,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 9",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e127520aa",
+      "source_episode_number": 9,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 10,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 10",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=78338e3ea",
+      "source_episode_number": 10,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 11,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 11",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=2e96fe12d",
+      "source_episode_number": 11,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 12,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 12",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e8c6b0f8a",
+      "source_episode_number": 12,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 13,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 13",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=2769c6ec6",
+      "source_episode_number": 13,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 14,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 14",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=4f5a1fccc",
+      "source_episode_number": 14,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 15,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 15",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e9d559f0f",
+      "source_episode_number": 15,
+      "is_existing": false
+    }
+  ],
+  "new_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=cfda6a479",
+      "source_episode_number": 1,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=bcca94258",
+      "source_episode_number": 2,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 3",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=3549e60d1",
+      "source_episode_number": 3,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 4",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=1558b1dfa",
+      "source_episode_number": 4,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 5",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=1774b69be",
+      "source_episode_number": 5,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 6",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=4bbb11a8d",
+      "source_episode_number": 6,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 7",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e95d15abd",
+      "source_episode_number": 7,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 8,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 8",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e64dae252",
+      "source_episode_number": 8,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 9,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 9",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e127520aa",
+      "source_episode_number": 9,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 10,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 10",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=78338e3ea",
+      "source_episode_number": 10,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 11,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 11",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=2e96fe12d",
+      "source_episode_number": 11,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 12,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 12",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e8c6b0f8a",
+      "source_episode_number": 12,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 13,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 13",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=2769c6ec6",
+      "source_episode_number": 13,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 14,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 14",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=4f5a1fccc",
+      "source_episode_number": 14,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 15,
+      "title": "بابا وماما جيران - الموسم 1 - الحلقة 15",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e9d559f0f",
+      "source_episode_number": 15,
+      "is_existing": false
+    }
+  ],
+  "write_changes": false
+}
