@@ -109,8 +109,14 @@ async function fetchTmdbSeasonMap(tmdb) {
       if (Number.isInteger(n) && n > 0) seasonNumbers.add(n);
     }
   }
-  if (!seasonNumbers.size && ldMatch) {
-    for (let n = 1; n <= Number(ldMatch[1]); n++) seasonNumbers.add(n);
+  // Season links may be partially rendered by TMDB (for example, only the
+  // currently selected season). Use the page's declared season count to fill
+  // missing regular season numbers instead of treating a partial link set as complete.
+  if (ldMatch) {
+    const declaredSeasonCount = Number(ldMatch[1]);
+    if (Number.isInteger(declaredSeasonCount) && declaredSeasonCount > 0 && declaredSeasonCount <= 100) {
+      for (let n = 1; n <= declaredSeasonCount; n++) seasonNumbers.add(n);
+    }
   }
   if (!seasonNumbers.size) throw new Error("لم نتمكن من تحديد مواسم هذا المسلسل من TMDB.");
   const result = {};
