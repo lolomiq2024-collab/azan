@@ -33,7 +33,7 @@ jobs:
       - name: Verify isolated Worker health
         run: |
           node --input-type=module <<'NODE'
-          const endpoint = "https://azan-prestige-extractor-test.<account-subdomain>.workers.dev/health";
+          const endpoint = "https://azan-prestige-extractor-test.salati-little.workers.dev/health";
           const response = await fetch(endpoint, { headers: { "Accept": "application/json", "Cache-Control": "no-cache" } });
           const body = await response.json();
           console.log(JSON.stringify({ status: response.status, body }));
