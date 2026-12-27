@@ -18,10 +18,10 @@ on:
         required: false
         default: ""
         type: string
-      season_number:
-        description: "رقم الموسم (اتركه فارغاً لاختيار الموسم الأخير)"
-        required: false
-        default: ""
+      season_map:
+        description: "خريطة مواسم TMDB بصيغة JSON: رقم الموسم وعدد حلقاته"
+        required: true
+        default: "{}"
         type: string
       write_changes:
         description: "حفظ الحلقات الجديدة في series_list.json على هذا الفرع (افتراضياً معاينة فقط)"
@@ -58,7 +58,7 @@ jobs:
       - name: Run extraction for the requested TMDB only
         env:
           TMDB_ID: ${{ inputs.tmdb_id }}
-          SEASON_NUMBER: ${{ inputs.season_number }}
+          SEASON_MAP: ${{ inputs.season_map }}
           SERIES_URL: ${{ inputs.series_url }}
           SERIES_TITLE: ${{ inputs.series_title }}
           WRITE_CHANGES: ${{ inputs.write_changes }}
