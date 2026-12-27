@@ -86,7 +86,8 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
         marker = " ".join(str(node.get(k, "")) for k in
                           ("data-season", "data-season-number", "id", "class", "aria-label"))
         sn = season_number(marker) or season_number(node.get_text(" ", strip=True)[:300])
-        if (season_num is None or sn == season_num) and node not in season_containers:
+        if ((season_num is None and sn is not None) or
+                (season_num is not None and sn == season_num)) and node not in season_containers:
             season_containers.append(node)
 
     # اجمع الروابط المرشحة ثم قيّم أقرب حاوية مشتركة لتجنب روابط المقترحات.
