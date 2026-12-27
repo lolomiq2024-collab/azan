@@ -130,8 +130,8 @@ export async function onRequest({request,env}){
       const href=attr(lm[1],"href");if(!href||!/watch\.php\?vid=/i.test(href))continue;
       let pageUrl;try{pageUrl=new URL(href, response.url||source.toString()).toString()}catch{continue}
       if(episodeSeen.has(pageUrl))continue;episodeSeen.add(pageUrl);
-      const titleTag=region.match(/<h[2-6]\\b[^>]*>([\\s\\S]*?)<\\/h[2-6]\\s*>/i);
-      const imageTag=region.match(/<img\\b([^>]*)>/i);
+      const titleTag=region.match(/<h[2-6]\b[^>]*>([\s\S]*?)<\/h[2-6]\s*>/i);
+      const imageTag=region.match(/<img\b([^>]*)>/i);
       const titleCandidates={anchor_title:attr(lm[1],"title"),anchor_text:decode(lm[2]),image_alt:attr(imageTag&&imageTag[1],"alt"),card_heading:decode(titleTag&&titleTag[1])};
       const title=decode(titleTag?titleTag[1]:titleCandidates.anchor_title||titleCandidates.image_alt||titleCandidates.anchor_text);
       const episode={title:title||("الحلقة "+(episodes.length+1)),page_url:pageUrl};
