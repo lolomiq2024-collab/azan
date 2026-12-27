@@ -6,6 +6,11 @@ on:
     paths:
       - 'cloudflare-worker/**'
       - '.github/workflows/deploy-ahwak-test.yml'
+  pull_request:
+    branches: [ cloudflare-preview ]
+    paths:
+      - 'cloudflare-worker/**'
+      - '.github/workflows/deploy-ahwak-test.yml'
   workflow_dispatch:
 
 permissions:
@@ -17,7 +22,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/ahwak-extractor-test'
+    if: github.ref == 'refs/heads/ahwak-extractor-test' || github.event.pull_request.head.ref == 'ahwak-extractor-test'
     name: Deploy isolated Ahwak test Worker
     runs-on: ubuntu-latest
     steps:
