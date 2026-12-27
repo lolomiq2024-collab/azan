@@ -114,7 +114,7 @@ function renderEpisodeReport(report,runId){
    const missing=[];
    for(let n=1;n<=tmdbCount;n++)if(!counts.has(n))missing.push(n);
    if(missing.length){
-    warnings.push("الموسم "+number+": TMDB يسجل "+tmdbCount+" حلقة، بينما المصدر أعاد "+items.length+" سجلًا فريدًا ("+present.length+" رقمًا مختلفًا). أرقام غير موجودة ضمن نطاق TMDB: "+formatRanges(missing)+". قد تكون حلقات لم تُنشر بعد أو لم يلتقطها المصدر.");
+    warnings.push("الموسم "+number+": TMDB يسجل "+tmdbCount+" حلقة، بينما المصدر أعاد "+items.length+" سجلًا ("+present.length+" رقمًا مختلفًا). أرقام غير موجودة ضمن نطاق TMDB: "+formatRanges(missing)+". قد تكون حلقات لم تُنشر بعد أو لم يلتقطها المصدر.");
    }
   }
   return {
