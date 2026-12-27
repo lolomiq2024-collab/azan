@@ -87,14 +87,28 @@ async function fetchTmdbSeasonMap(tmdb) {
   const mainResponse = await fetch(base + "?language=en-US", { headers });
   if (!mainResponse.ok) throw new Error("تعذر قراءة مواسم TMDB (HTTP " + mainResponse.status + ").");
   const mainHtml = await mainResponse.text();
-  const seasonPattern = new RegExp("/tv/" + tmdb + "/season/(\\d+)", "g");
+  // TMDB may include the title slug between the numeric ID and /season/.
+  // Normalize escaped separators before extracting season links.
+  const normalizedHtml = mainHtml
+    .replace(/\\\\\//g, "/")
+    .replace(/&#x2f;|&#47;|&sol;/gi, "/")
+    .replace(/%2f/gi, "/");
+  const seasonPattern = new RegExp("/tv/" + tmdb + "(?:-[^/\\\"'?# ]*)?/season/(\\d+)", "gi");
   const seasonNumbers = new Set();
   let match;
-  while ((match = seasonPattern.exec(mainHtml))) {
+  while ((match = seasonPattern.exec(normalizedHtml))) {
     const n = Number(match[1]);
     if (Number.isInteger(n) && n > 0) seasonNumbers.add(n);
   }
-  const ldMatch = mainHtml.match(/"numberOfSeasons"\s*:\s*(\d+)/i);
+  const ldMatch = normalizedHtml.match(/["']?(?:numberOfSeasons|number_of_seasons)["']?\s*:\s*(\d+)/i);
+  if (!seasonNumbers.size) {
+    const seasonNumberPattern = /["']?season_number["']?\s*:\s*(\d+)/gi;
+    let seasonMatch;
+    while ((seasonMatch = seasonNumberPattern.exec(normalizedHtml))) {
+      const n = Number(seasonMatch[1]);
+      if (Number.isInteger(n) && n > 0) seasonNumbers.add(n);
+    }
+  }
   if (!seasonNumbers.size && ldMatch) {
     for (let n = 1; n <= Number(ldMatch[1]); n++) seasonNumbers.add(n);
   }
