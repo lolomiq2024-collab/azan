@@ -33,7 +33,7 @@ MYCIMA_SERIES_IDS = {"311859"}
 ALLOWED_SYNC_SERIES_IDS = {
     "302063", "300388", "322280", "309328", "330784", "309165",
     "307825", "336153", "299984", "76456", "340693", "340591",
-    "337372", "344149", "278272", "311859",
+    "337372", "344149", "278272", "311859", "303324",
 }
 
 # صفحات محددة لا تحتوي على أقسام مواسم، لكن صفحتها مخصصة لمسلسل واحد.
@@ -561,8 +561,61 @@ def scrape_3sk_trainee(series_title, season_num, default_duration):
     print(f"     [3sk] المتدرب الموسم 2: تم التحقق من الحلقات {numbers[0]}–{numbers[-1]}.")
     return [found[number] for number in numbers]
 
+def scrape_ahwak_king(series_url, series_title, season_num, default_duration):
+    """قارئ حلقات مخصص للكينج فقط؛ يقبل روابط watch.php?vid من صفحة الفهرس المعتمدة."""
+    parsed = urlparse(series_url)
+    query = parse_qs(parsed.query)
+    if (
+        (parsed.hostname or "").lower() != "ahwaktv.net"
+        or parsed.path.lower() != "/view-serie.php"
+        or "الكينج" not in normalize_digits(unquote(query.get("name", [""])[0]))
+    ):
+        raise EpisodeListingUnavailableError("رابط مصدر الكينج غير مطابق للصفحة المعتمدة.")
+
+    response = safe_get(series_url, headers=HEADERS, timeout=25)
+    response.raise_for_status()
+    response.encoding = response.apparent_encoding or "utf-8"
+    page_url = response.url or series_url
+    soup = BeautifulSoup(response.text, "html.parser")
+    found = {}
+    for anchor in soup.find_all("a", href=True):
+        label = normalize_digits(" ".join(anchor.get_text(" ", strip=True).split()))
+        target = urljoin(page_url, anchor.get("href", "").strip())
+        parsed_target = urlparse(target)
+        vids = parse_qs(parsed_target.query).get("vid", [])
+        match = re.search(r"(?:الحلقة|حلقة)\s*[-_:：]?\s*(\d+)", label)
+        if not match:
+            match = re.search(r"(\d+)\s*حلقة", label)
+        if (
+            (parsed_target.hostname or "").lower() != "ahwaktv.net"
+            or parsed_target.path.lower() != "/watch.php"
+            or len(vids) != 1
+            or not re.fullmatch(r"[A-Za-z0-9_-]{5,32}", vids[0])
+            or "الكينج" not in label
+            or not match
+        ):
+            continue
+        number = int(match.group(1))
+        if number > 0:
+            found.setdefault(number, {
+                "episode_number": number,
+                "title": f"{series_title} - الموسم {season_num} - الحلقة {number}",
+                "duration": default_duration,
+                "page_url": target,
+            })
+    numbers = sorted(found)
+    if numbers != list(range(1, len(numbers) + 1)) or len(numbers) < 10:
+        raise EpisodeListingUnavailableError(
+            f"قائمة الكينج غير مكتملة أو غير متصلة؛ الحلقات المكتشفة: {numbers}"
+        )
+    print(f"     [اهواك] الكينج الموسم {season_num}: تم التحقق من {len(numbers)} حلقة متصلة.")
+    return [found[number] for number in numbers]
+
+
 def scrape_episodes(series_url, series_title, season_num, default_duration,
                     series_id="", episode_offset=0):
+    if str(series_id) == "303324":
+        return scrape_ahwak_king(series_url, series_title, season_num, default_duration)
     if str(series_id) == "278272" and int(season_num) == 2:
         return scrape_3sk_trainee(series_title, season_num, default_duration)
     if str(series_id) == "344149":
