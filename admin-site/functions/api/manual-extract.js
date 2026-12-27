@@ -109,14 +109,18 @@ async function fetchTmdbSeasonMap(tmdb) {
       if (Number.isInteger(n) && n > 0) seasonNumbers.add(n);
     }
   }
-  // Season links may be partially rendered by TMDB (for example, only the
-  // currently selected season). Use the page's declared season count to fill
-  // missing regular season numbers instead of treating a partial link set as complete.
-  if (ldMatch) {
-    const declaredSeasonCount = Number(ldMatch[1]);
-    if (Number.isInteger(declaredSeasonCount) && declaredSeasonCount > 0 && declaredSeasonCount <= 100) {
-      for (let n = 1; n <= declaredSeasonCount; n++) seasonNumbers.add(n);
-    }
+  // TMDB may render only the currently selected season and omit its
+  // declared season count from the HTML. Treat the highest verified regular
+  // season number as a lower bound, then fetch every regular season from 1..N.
+  // This keeps the season map complete without hardcoding a show or source site.
+  const declaredSeasonCount = ldMatch ? Number(ldMatch[1]) : 0;
+  const highestObservedSeason = seasonNumbers.size ? Math.max(...seasonNumbers) : 0;
+  const seasonCountUpperBound = Math.max(
+    Number.isInteger(declaredSeasonCount) && declaredSeasonCount > 0 && declaredSeasonCount <= 100 ? declaredSeasonCount : 0,
+    highestObservedSeason
+  );
+  if (seasonCountUpperBound > 0 && seasonCountUpperBound <= 100) {
+    for (let n = 1; n <= seasonCountUpperBound; n++) seasonNumbers.add(n);
   }
   if (!seasonNumbers.size) throw new Error("لم نتمكن من تحديد مواسم هذا المسلسل من TMDB.");
   const result = {};
