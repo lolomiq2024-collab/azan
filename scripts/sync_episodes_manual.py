@@ -92,10 +92,7 @@ def main() -> None:
             raise SystemExit(f"لم يُعثر على موسم واحد برقم {requested_season}.")
         target_season = chosen[0]
     else:
-        target_season = {"season_number": 1, "episodes": []} if is_new_series else ordered[-1]
-        if is_new_series:
-            ordered.append(target_season)
-            seasons.append(target_season)
+        target_season = ordered[-1]
 
     season_num = int(target_season.get("season_number", 1))
     episodes = target_season.setdefault("episodes", [])
