@@ -56,14 +56,15 @@ async function previewFromTmdb(env,x){
  const originCountry=localized.originCountry||english.originCountry||"";
  let section=sections.default;
  const genreText=String(genres).toLowerCase();
+ const explicitKidsGenre=["animation","kids","children","cartoon","رسوم","أطفال","انيميشن","أنيميشن"].some(term=>genreText.includes(term));
+ const arabicCountries=new Set(["EG","JO","SA","AE","KW","QA","BH","OM","YE","IQ","SY","LB","PS","DZ","MA","TN","LY","SD","MR","SO","DJ","KM"]);
  if(x.kind==="movie"){
-  if(!x.section||!sections.sections.some(s=>s.id===x.section))throw new Error("يجب اختيار قسم صحيح للفيلم قبل المعاينة.");
-  section=x.section;
+  // تصنيف الفيلم تلقائياً من بيانات TMDB؛ لا نطلب من المستخدم حقلاً إضافياً.
+  if(explicitKidsGenre&&sections.sections.some(s=>s.id==="kids"))section="kids";
+  else if((originalLanguage==="ar"||arabicCountries.has(originCountry))&&sections.sections.some(s=>s.id==="arabic"))section="arabic";
+  else section=sections.default||"foreign";
  }else{
   // لا يعني النوع Family أن العمل موجّه للأطفال؛ كثير من المسلسلات العائلية للكبار.
-  // لا يُختار قسم الأطفال إلا عند وجود دلالة صريحة على رسوم/أطفال/أنيميشن.
-  const explicitKidsGenre=["animation","kids","children","cartoon","رسوم","أطفال","انيميشن","أنيميشن"].some(term=>genreText.includes(term));
-  const arabicCountries=new Set(["EG","JO","SA","AE","KW","QA","BH","OM","YE","IQ","SY","LB","PS","DZ","MA","TN","LY","SD","MR","SO","DJ","KM"]);
   if(explicitKidsGenre&&sections.sections.some(s=>s.id==="kids"))section="kids";
   else if((tmdb===337982||originalLanguage==="tr"||originCountry==="TR")&&sections.sections.some(s=>s.id==="turkish"))section="turkish";
   else if((originalLanguage==="ar"||arabicCountries.has(originCountry))&&sections.sections.some(s=>s.id==="arabic"))section="arabic";
@@ -171,14 +172,11 @@ export async function onRequest({request,env}){
     if(existingIndex>=0){if(x.updateExisting!==true)return json({error:"هذا المسلسل موجود مسبقاً. اختر تحديث رابط المشاهدة بدلاً من إضافته مرة أخرى."},409);list[existingIndex].series_page_url=x.url;}
     else if(!sections.sections.some(s=>s.id===x.section))return json({error:"القسم المختار غير موجود."},400);
     existingSeriesNeedsSync=true;
-    const syncMode=["continuous","once"].includes(x.syncMode)?x.syncMode:null;
-    if(!syncMode)return json({error:"اختر مزامنة تلقائية أو مزامنة مرة واحدة للمسلسل."},400);
+    // الإضافة العادية تشغّل استخراجاً لمرة واحدة؛ لا نطلب اختيار المواسم.
+    const syncMode="once";
     syncModeForDispatch=syncMode;
-    
-    if(!Array.isArray(x.seasons))return json({error:"صيغة المواسم غير صالحة."},400);
-    selectedSeasonNumbers=x.seasons.map(s=>Number(s.season_number));
-    if(!selectedSeasonNumbers.length||selectedSeasonNumbers.some(n=>!Number.isInteger(n)||n<1)||new Set(selectedSeasonNumbers).size!==selectedSeasonNumbers.length)return json({error:"حدد مواسماً صحيحة دون تكرار."},400);
-    for(const season of x.seasons){if(!Number.isInteger(Number(season.season_number))||!Array.isArray(season.episodes))return json({error:"كل موسم يجب أن يحتوي رقماً ومصفوفة حلقات."},400);for(const ep of season.episodes){if(!Number.isInteger(Number(ep.episode_number))||!/^https?:\/\//i.test(ep.page_url||""))return json({error:"يوجد رقم حلقة أو رابط غير صالح."},400)}}
+    if(!Array.isArray(x.seasons)||!x.seasons.length)return json({error:"بيانات مواسم المسلسل غير صالحة."},400);
+    for(const season of x.seasons){if(!Number.isInteger(Number(season.season_number))||!Array.isArray(season.episodes))return json({error:"بيانات الموسم غير صالحة."},400);for(const ep of season.episodes){if(!Number.isInteger(Number(ep.episode_number))||!/^https?:\/\//i.test(ep.page_url||""))return json({error:"يوجد رقم حلقة أو رابط غير صالح."},400)}}
     if(existingIndex<0){list.push({series_id:String(tmdb),title:x.title,tmdb,type:"tv",series_page_url:x.url,poster:x.poster,description:x.overview||"",sync_episodes:false,sync_mode:syncMode,sync_done:false,seasons:x.seasons});meta["tv:"+tmdb]={genres:x.genres||"",overview:x.overview||"",poster:x.poster,rating:x.rating||"",runtime:0,seasons:Number(x.seasonCount)||x.seasons.length||1,title:x.title,year:String(x.year||"")};sections.items[String(tmdb)]=x.section;}else{list[existingIndex].sync_mode=syncMode;list[existingIndex].sync_done=false;const existingSeasons=list[existingIndex].seasons||[];for(const selected of x.seasons){if(!existingSeasons.some(s=>Number(s.season_number)===Number(selected.season_number)))existingSeasons.push(selected);}list[existingIndex].seasons=existingSeasons;sections.items[String(tmdb)]=x.section;}
    }
    const commit=await writeAtomic(env,{[FILES[kind][0]]:list,[FILES[kind][1]]:meta,[FILES[kind][2]]:sections});
@@ -187,7 +185,7 @@ export async function onRequest({request,env}){
     syncRequired=true;
     const endpoint="/repos/"+OWNER+"/"+REPO+"/actions/workflows/sync-episodes-on-demand-preview.yml/dispatches";
     try{
-     const response=await fetch("https://api.github.com"+endpoint,{method:"POST",headers:headers(env),body:JSON.stringify({ref:BRANCH,inputs:{tmdb_id:String(tmdb),sync_to_main:syncModeForDispatch==="continuous",season_numbers:selectedSeasonNumbers.join(",")}})});
+     const response=await fetch("https://api.github.com"+endpoint,{method:"POST",headers:headers(env),body:JSON.stringify({ref:BRANCH,inputs:{tmdb_id:String(tmdb),sync_to_main:false}})});
      await readGitHubResponse(response,endpoint);
      syncQueued=true;
     }catch(e){syncQueued=false;syncError=e.message||"تعذر إرسال طلب استخراج الحلقات إلى GitHub Actions."}
