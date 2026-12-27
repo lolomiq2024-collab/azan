@@ -22,7 +22,7 @@ async function writeAtomic(env,updates){
 function htmlText(s){return String(s||"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();}
 function metaTag(html,key){const tags=html.match(/<meta\b[^>]*>/gi)||[];const tag=tags.find(t=>new RegExp("(?:property|name)=[\\\"']"+key+"[\\\"']","i").test(t));const m=tag&&tag.match(/content=["']([^"']*)["']/i);return htmlText(m&&m[1]);}
 function findJsonLd(html){const re=/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;let m;while((m=re.exec(html))){try{const v=JSON.parse(m[1]);const nodes=Array.isArray(v)?v:(v["@graph"]||[v]);const found=nodes.find(n=>n&&(["Movie","TVSeries","TVEpisode"].includes(n["@type"])||n.name));if(found)return found;}catch{}}return {};}
-function tmdbOriginalLanguage(html){const m=String(html||"").match(/["\']original_language["\']\s*:\s*["\']([a-z]{2,3})["\']/i)||String(html||"").match(/original_language.{0,30}?([a-z]{2,3})/i);return m?String(m[1]).toLowerCase():"";}
+function tmdbOriginalLanguage(html){const m=String(html||"").match(/original_language(?:\\?["\'])?\s*:\s*(?:\\?["\'])?([a-z]{2,3})/i);return m?String(m[1]).toLowerCase():"";}
 function tmdbOriginCountry(html){const m=String(html||"").match(/["\']origin_country["\']\s*:\s*\[\s*["\']([A-Z]{2})["\']/i);return m?String(m[1]).toUpperCase():"";}
 function isoMinutes(v){const m=String(v||"").match(/PT(?:(\d+)H)?(?:(\d+)M)?/);return m?(Number(m[1]||0)*60+Number(m[2]||0)):0;}
 async function previewFromTmdb(env,x){
