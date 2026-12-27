@@ -1,0 +1,331 @@
+{
+  "tmdb_id": "302982",
+  "title": "الست موناليزا",
+  "is_new_series": true,
+  "season_map": {
+    "1": 15
+  },
+  "season_reports": [
+    {
+      "season_number": 1,
+      "tmdb_episode_count": 15,
+      "found_episode_count": 15,
+      "existing_episode_count": 0,
+      "new_episode_count": 15,
+      "new_episode_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "season_number": null,
+  "source_url": "https://brstejj.mom/series2.php?id=d24b38931",
+  "existing_episode_count": 0,
+  "found_episode_count": 15,
+  "new_episode_count": 15,
+  "new_episode_numbers": [
+    "S01E01",
+    "S01E02",
+    "S01E03",
+    "S01E04",
+    "S01E05",
+    "S01E06",
+    "S01E07",
+    "S01E08",
+    "S01E09",
+    "S01E10",
+    "S01E11",
+    "S01E12",
+    "S01E13",
+    "S01E14",
+    "S01E15"
+  ],
+  "found_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=9d2f055d0",
+      "source_episode_number": 1,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=542ab528b",
+      "source_episode_number": 2,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 3",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=3021d05c7",
+      "source_episode_number": 3,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 4",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=365662d0e",
+      "source_episode_number": 4,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 5",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=180c2a98e",
+      "source_episode_number": 5,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 6",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e6dd52148",
+      "source_episode_number": 6,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 7",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=b2844aef7",
+      "source_episode_number": 7,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 8,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 8",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=be4df33cc",
+      "source_episode_number": 8,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 9,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 9",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=98db1c135",
+      "source_episode_number": 9,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 10,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 10",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=edbf962f1",
+      "source_episode_number": 10,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 11,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 11",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=47baaaaaf",
+      "source_episode_number": 11,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 12,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 12",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=56e335f3b",
+      "source_episode_number": 12,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 13,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 13",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e970f202d",
+      "source_episode_number": 13,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 14,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 14",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=56d362f36",
+      "source_episode_number": 14,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 15,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 15",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=732385566",
+      "source_episode_number": 15,
+      "is_existing": false
+    }
+  ],
+  "new_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=9d2f055d0",
+      "source_episode_number": 1,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=542ab528b",
+      "source_episode_number": 2,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 3",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=3021d05c7",
+      "source_episode_number": 3,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 4",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=365662d0e",
+      "source_episode_number": 4,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 5",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=180c2a98e",
+      "source_episode_number": 5,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 6",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e6dd52148",
+      "source_episode_number": 6,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 7",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=b2844aef7",
+      "source_episode_number": 7,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 8,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 8",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=be4df33cc",
+      "source_episode_number": 8,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 9,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 9",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=98db1c135",
+      "source_episode_number": 9,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 10,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 10",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=edbf962f1",
+      "source_episode_number": 10,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 11,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 11",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=47baaaaaf",
+      "source_episode_number": 11,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 12,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 12",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=56e335f3b",
+      "source_episode_number": 12,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 13,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 13",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e970f202d",
+      "source_episode_number": 13,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 14,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 14",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=56d362f36",
+      "source_episode_number": 14,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 15,
+      "title": "الست موناليزا - الموسم 1 - الحلقة 15",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=732385566",
+      "source_episode_number": 15,
+      "is_existing": false
+    }
+  ],
+  "write_changes": false
+}
