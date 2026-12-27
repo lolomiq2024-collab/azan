@@ -126,7 +126,12 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
         numbers = {row[2] for row in rows}
         continuity = len(numbers & set(range(min(numbers), max(numbers) + 1))) if numbers else 0
         promo = any(x in text for x in ("اعلانات", "إعلانات", "مقترح", "قد يعجبك", "related"))
-        return (len(numbers), int(heading_match), overlap, continuity, -int(promo))
+        semantic = " ".join(str(node.get(k, "")) for k in ("id", "class", "role")).casefold()
+        semantic_bonus = int(any(word in semantic for word in
+                                  ("episode", "episodes", "الحلق", "season", "tab", "list")))
+        # فضّل الحاوية الأقرب لقائمة الحلقات؛ body لا يفوز لمجرد أنه يحتوي روابط أكثر.
+        return (int(heading_match), overlap, semantic_bonus, continuity,
+                len(numbers), -len(text), -int(promo))
 
     scopes = []
     if season_containers:
