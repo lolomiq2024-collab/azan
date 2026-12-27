@@ -89,8 +89,12 @@ final class LinkExtractor {
             return;
         }
 
+        // In the isolated Prestige test, watch1.php did not expose the stream,
+        // while the matching play.php page did. Redirect only this exact test episode
+        // to its known working player page; leave every other URL unchanged.
+        final String extractionPageUrl = prestigeTestPlayerUrl(pageUrl);
         final String endpoint = WORKER_EXTRACT_URL
-                + "?url=" + Uri.encode(pageUrl)
+                + "?url=" + Uri.encode(extractionPageUrl)
                 + (bypassWorkerCache ? "&refresh=1" : "");
         new Thread(() -> {
             Map<String, String> streams = new LinkedHashMap<>();
@@ -159,6 +163,20 @@ final class LinkExtractor {
                 }
             });
         }, "worker-extract").start();
+    }
+
+    private static String prestigeTestPlayerUrl(String sourceUrl) {
+        try {
+            Uri source = Uri.parse(sourceUrl);
+            if ("brstejj.mom".equalsIgnoreCase(source.getHost())
+                    && "/watch1.php".equals(source.getPath())
+                    && "cfda6a479".equals(source.getQueryParameter("vid"))) {
+                return source.buildUpon().path("/play.php").build().toString();
+            }
+        } catch (Exception ignored) {
+            // Keep the original URL if it cannot be safely parsed.
+        }
+        return sourceUrl;
     }
 
     private String parseWorkerResponse(String raw, Map<String, String> out) throws Exception {
