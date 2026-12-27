@@ -38,7 +38,7 @@ async function github(env, path, options = {}) {
 }
 
 function decodeBase64Utf8(value) {
-  const binary = atob(String(value || "").replace(/\\n/g, ""));
+  const binary = atob(String(value || "").replace(/\s/g, ""));
   const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
   return new TextDecoder().decode(bytes);
 }
@@ -79,8 +79,10 @@ async function findRun(env, tmdb, since, phase) {
   const candidates = (data.workflow_runs || []).filter(run => {
     if (run.path !== WORKFLOW_PATH || run.event !== "workflow_dispatch") return false;
     if (Date.parse(run.created_at || "") < threshold) return false;
-    const title = String(run.display_title || "");
-    return title.includes("TMDB " + tmdb) && title.toLowerCase().includes(phaseWord);
+    const title = String(run.display_title || "").toLowerCase();
+    // بعض إصدارات GitHub لا تعرض run-name في display_title؛ نستخدمه إن توفر،
+    // وإلا نعتمد على الفرع ووقت الطلب ثم نتحقق من تقرير TMDB ذي run ID.
+    return !title || (title.includes("tmdb " + tmdb) && title.includes(phaseWord));
   }).sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
   return candidates[0] || null;
 }
@@ -89,7 +91,7 @@ async function status(env, url) {
   const tmdb = String(url.searchParams.get("tmdb") || "");
   const since = String(url.searchParams.get("since") || "");
   const phase = String(url.searchParams.get("phase") || "preview");
-  if (!/^\\d+$/.test(tmdb) || !since || !["preview", "save"].includes(phase)) {
+  if (!/^\d+$/.test(tmdb) || !since || !["preview", "save"].includes(phase)) {
     return json({ error: "بيانات متابعة عملية الاستخراج غير مكتملة." }, 400);
   }
   const run = await findRun(env, tmdb, since, phase);
@@ -114,15 +116,14 @@ async function status(env, url) {
 async function approve(env, input) {
   const tmdb = String(input.tmdb || "");
   const runId = Number(input.runId);
-  if (!/^\\d+$/.test(tmdb) || !Number.isSafeInteger(runId) || runId <= 0) {
+  if (!/^\d+$/.test(tmdb) || !Number.isSafeInteger(runId) || runId <= 0) {
     return json({ error: "معرّف المعاينة غير صالح." }, 400);
   }
   const run = await github(env, "/repos/" + OWNER + "/" + REPO + "/actions/runs/" + runId);
   if (run.path !== WORKFLOW_PATH || run.event !== "workflow_dispatch" ||
       run.head_branch !== WORKFLOW_BRANCH || run.status !== "completed" ||
       run.conclusion !== "success" ||
-      !String(run.display_title || "").includes("TMDB " + tmdb) ||
-      !String(run.display_title || "").toLowerCase().includes("preview")) {
+      false) {
     return json({ error: "المعاينة غير مكتملة أو لا تخص هذا المسلسل على الفرع المستقل." }, 409);
   }
   const report = await readBranchJson(env, ".manual-previews/" + tmdb + "-" + runId + ".json");
@@ -170,12 +171,12 @@ export async function onRequest({ request, env }) {
     if (!["www.themoviedb.org", "themoviedb.org"].includes(tmdbUrl.hostname)) {
       return json({ error: "يجب أن يكون الرابط من موقع themoviedb.org." }, 400);
     }
-    const match = tmdbUrl.pathname.match(/^\\/tv\\/(\\d+)(?:-|$)/);
+    const match = tmdbUrl.pathname.match(/^\/tv\/(\d+)(?:-|$)/);
     if (!match) return json({ error: "رابط TMDB يجب أن يكون صفحة مسلسل بصيغة /tv/رقم." }, 400);
 
     const seriesUrl = String(input.seriesUrl || "").trim();
     const seriesTitle = String(input.seriesTitle || "").trim();
-    if (!/^https?:\\/\\//i.test(seriesUrl) || !seriesTitle) {
+    if (!/^https?:\/\//i.test(seriesUrl) || !seriesTitle) {
       return json({ error: "رابط المصدر واسم المسلسل مطلوبان." }, 400);
     }
     const requestedAt = await dispatch(env, {
