@@ -71,7 +71,9 @@ async function previewFromTmdb(env,x){
   else if(sections.sections.some(s=>s.id==="arabic"))section="arabic";
  }
  if(!title||!poster)throw new Error("لم نتمكن من استخراج اسم العمل والبوستر من صفحة TMDB. لم يتم حفظ أي شيء.");
- return {kind:x.kind,title,tmdb,url:watch,poster,section,year,genres,rating:String(rating),runtime,overview,seasonCount:Number(ld.numberOfSeasons)||1,seasons:x.kind==="tv"?[{season_number:1,episodes:[]}]:[],syncMode:x.kind==="tv"?(x.syncMode||"continuous"):"off",syncEpisodes:x.kind==="tv"&&(x.syncMode||"continuous")!=="off"};
+ const seasonCount=Math.min(30,Math.max(1,Number(ld.numberOfSeasons)||1));
+ const seasons=x.kind==="tv"?Array.from({length:seasonCount},(_,index)=>({season_number:index+1,episodes:[]})):[];
+ return {kind:x.kind,title,tmdb,url:watch,poster,section,year,genres,rating:String(rating),runtime,overview,seasonCount,seasons,syncMode:x.kind==="tv"?"once":"off",syncEpisodes:x.kind==="tv"};
 }
 
 function json(data,status=200){return new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}})}
