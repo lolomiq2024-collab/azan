@@ -1230,7 +1230,7 @@ export default {
       }
       // Isolated test allowlist: only the 15 known episode IDs for بابا وماما جيران.
       // Keep the host, scheme, paths, and query shape restricted; never accept arbitrary URLs.
-      const approvedEpisodeIds = new Set(["cfda6a479","bcca94258","3549e60d1","1558b1dfa","1774b69be","4bbb11a8d","e95d15abd","e64dae252","e127520aa","78338e3ea","2e96fe12d","e8c6b0f8a","2769c6ec6","4f5a1fccc","e9d559f0f"]);
+      const approvedEpisodeIds = new Set(["cfda6a479","bcca94258","3549e60d1","1558b1dfa","1774b69be","4bbb11a8d","e95d15abd","e64dae252","e127520aa","78338e3ea","2e96fe12d","e8c6b0f8a","2769c6ec6","4f5a1fccc","e9d559f0f","9d2f055d0"]);
       const requestedUrl = urlObj.searchParams.get("url")
         || "https://brstejj.mom/watch1.php?vid=cfda6a479";
       let target;
