@@ -239,7 +239,9 @@ async function approve(env, input) {
 
   if (report.is_new_series) {
     if (matches.length) return json({ error: "أُضيف هذا المسلسل منذ المعاينة. أعد المعاينة قبل الاعتماد." }, 409);
-    const grouped = new Map();
+    const grouped = new Map(
+      Object.keys(report.season_map).map(key => [Number(key), []])
+    );
     for (const episode of episodes) {
       const seasonNumber = Number(episode.season_number);
       if (!grouped.has(seasonNumber)) grouped.set(seasonNumber, []);
