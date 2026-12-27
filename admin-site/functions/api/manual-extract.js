@@ -1,6 +1,7 @@
 const OWNER = "lolomiq2024-collab";
 const REPO = "azan";
 const WORKFLOW_BRANCH = "manual-tmdb-episode-extractor-preview";
+const APP_BRANCH = "cloudflare-preview";
 const WORKFLOW = "sync-episodes-manual-tmdb.yml";
 const WORKFLOW_PATH = ".github/workflows/" + WORKFLOW;
 
@@ -43,8 +44,8 @@ function decodeBase64Utf8(value) {
   return new TextDecoder().decode(bytes);
 }
 
-async function readBranchFile(env, path) {
-  const query = "?ref=" + encodeURIComponent(WORKFLOW_BRANCH);
+async function readBranchFile(env, path, branch = WORKFLOW_BRANCH) {
+  const query = "?ref=" + encodeURIComponent(branch);
   const file = await github(env, "/repos/" + OWNER + "/" + REPO + "/contents/" + path.split("/").map(encodeURIComponent).join("/") + query);
   if (file.encoding !== "base64" || !file.content || !file.sha) throw new Error("الملف المطلوب غير متاح على الفرع المستقل.");
   return { sha: file.sha, data: JSON.parse(decodeBase64Utf8(file.content)) };
@@ -63,7 +64,7 @@ function encodeBase64Utf8(value) {
   return btoa(binary);
 }
 
-async function writeBranchJson(env, path, value, sha, message) {
+async function writeBranchJson(env, path, value, sha, message, branch = WORKFLOW_BRANCH) {
   const endpoint = "/repos/" + OWNER + "/" + REPO + "/contents/" + path.split("/").map(encodeURIComponent).join("/");
   const result = await github(env, endpoint, {
     method: "PUT",
@@ -71,10 +72,37 @@ async function writeBranchJson(env, path, value, sha, message) {
       message,
       content: encodeBase64Utf8(JSON.stringify(value, null, 2) + "\n"),
       sha,
-      branch: WORKFLOW_BRANCH
+      branch
     })
   });
   return result.commit && result.commit.sha;
+}
+
+async function writeAppFilesAtomic(env, updates, message) {
+  const ref = await github(env, "/repos/" + OWNER + "/" + REPO + "/git/ref/heads/" + APP_BRANCH);
+  const parentSha = ref.object.sha;
+  const parent = await github(env, "/repos/" + OWNER + "/" + REPO + "/git/commits/" + parentSha);
+  const entries = [];
+  for (const [path, value] of Object.entries(updates)) {
+    const blob = await github(env, "/repos/" + OWNER + "/" + REPO + "/git/blobs", {
+      method: "POST",
+      body: JSON.stringify({ content: JSON.stringify(value, null, 2) + "\n", encoding: "utf-8" })
+    });
+    entries.push({ path, mode: "100644", type: "blob", sha: blob.sha });
+  }
+  const tree = await github(env, "/repos/" + OWNER + "/" + REPO + "/git/trees", {
+    method: "POST",
+    body: JSON.stringify({ base_tree: parent.tree.sha, tree: entries })
+  });
+  const commit = await github(env, "/repos/" + OWNER + "/" + REPO + "/git/commits", {
+    method: "POST",
+    body: JSON.stringify({ message, tree: tree.sha, parents: [parentSha] })
+  });
+  await github(env, "/repos/" + OWNER + "/" + REPO + "/git/refs/heads/" + APP_BRANCH, {
+    method: "PATCH",
+    body: JSON.stringify({ sha: commit.sha, force: false })
+  });
+  return commit.sha;
 }
 
 async function fetchTmdbSeasonMap(tmdb) {
@@ -260,8 +288,18 @@ async function approve(env, input) {
     seenNumbers.add(key);
   }
 
-  const listFile = await readBranchFile(env, "channels/series_list.json");
+  const item = input.item || {};
+  if (String(item.tmdb) !== tmdb || !item.title || !item.poster || !item.url || !item.section || !["continuous", "once"].includes(item.syncMode)) {
+    return json({ error: "بيانات العمل والقسم وخيار المزامنة غير مكتملة؛ أعد المعاينة." }, 400);
+  }
+  const [listFile, metaFile, sectionsFile] = await Promise.all([
+    readBranchFile(env, "channels/series_list.json", APP_BRANCH),
+    readBranchFile(env, "channels/series_meta.json", APP_BRANCH),
+    readBranchFile(env, "channels/series_sections.json", APP_BRANCH)
+  ]);
   const list = listFile.data;
+  const meta = metaFile.data;
+  const sections = sectionsFile.data;
   if (!Array.isArray(list)) return json({ error: "قائمة المسلسلات على الفرع المستقل غير صالحة." }, 500);
   const originalCount = list.length;
   const matches = list.filter(item => String(item.tmdb || "").trim() === tmdb);
@@ -287,11 +325,19 @@ async function approve(env, input) {
       tmdb: Number(tmdb),
       type: "tv",
       series_page_url: report.source_url,
+      poster: item.poster,
+      description: item.overview || "",
+      sync_episodes: false,
+      sync_mode: item.syncMode,
+      sync_done: false,
       seasons: [...grouped.entries()].sort((a,b)=>a[0]-b[0]).map(([season_number, seasonEpisodes]) => ({
         season_number,
         episodes: seasonEpisodes.sort((a,b)=>a.episode_number-b.episode_number)
       }))
     });
+    meta["tv:" + tmdb] = { genres: item.genres || "", overview: item.overview || "", poster: item.poster, rating: item.rating || "", runtime: 0, seasons: Number(item.seasonCount) || Object.keys(report.season_map).length || 1, title: item.title, year: String(item.year || "") };
+    if (!sections || !Array.isArray(sections.sections) || !sections.items || !sections.sections.some(section => section.id === item.section)) return json({ error: "ملف أقسام المسلسلات غير صالح أو القسم المختار غير موجود." }, 409);
+    sections.items[tmdb] = item.section;
   } else {
     if (!matches.length) return json({ error: "لم يعد سجل المسلسل الموجود في المعاينة متاحاً؛ أعد المعاينة." }, 409);
     const series = matches[0];
@@ -348,20 +394,19 @@ async function approve(env, input) {
     }
   }
 
-  const commit = await writeBranchJson(
-    env,
-    "channels/series_list.json",
-    list,
-    listFile.sha,
-    "Approve " + episodes.length + " manual episodes for TMDB " + tmdb
-  );
+  if (!meta || typeof meta !== "object" || !sections || !Array.isArray(sections.sections) || !sections.items) return json({ error: "ملفات بيانات المسلسلات أو الأقسام غير صالحة؛ أوقفنا الحفظ." }, 409);
+  const commit = await writeAppFilesAtomic(env, {
+    "channels/series_list.json": list,
+    "channels/series_meta.json": meta,
+    "channels/series_sections.json": sections
+  }, "Add approved manual episodes for TMDB " + tmdb + " from admin panel");
   return json({
     ok: true,
     tmdb,
     episodesAdded: episodes.length,
     commit,
-    branch: WORKFLOW_BRANCH,
-    message: "تم اعتماد الحلقات وحفظها على الفرع المستقل فقط."
+    branch: APP_BRANCH,
+    message: "تم اعتماد الحلقات وإضافتها إلى بيانات التطبيق على cloudflare-preview."
   });
 }
 
