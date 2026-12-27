@@ -4,8 +4,18 @@ on:
   workflow_dispatch:
     inputs:
       tmdb_id:
-        description: "TMDB ID لمسلسل موجود مسبقاً في series_list.json"
+        description: "رقم TMDB للمسلسل"
         required: true
+        type: string
+      series_url:
+        description: "رابط صفحة المسلسل في موقع المشاهدة"
+        required: false
+        default: ""
+        type: string
+      series_title:
+        description: "اسم المسلسل الظاهر في TMDB"
+        required: false
+        default: ""
         type: string
       season_number:
         description: "رقم الموسم (اتركه فارغاً لاختيار الموسم الأخير)"
@@ -48,6 +58,8 @@ jobs:
         env:
           TMDB_ID: ${{ inputs.tmdb_id }}
           SEASON_NUMBER: ${{ inputs.season_number }}
+          SERIES_URL: ${{ inputs.series_url }}
+          SERIES_TITLE: ${{ inputs.series_title }}
           WRITE_CHANGES: ${{ inputs.write_changes }}
         run: python scripts/sync_episodes_manual.py
 
