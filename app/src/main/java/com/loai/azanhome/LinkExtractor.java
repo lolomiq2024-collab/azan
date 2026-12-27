@@ -88,7 +88,13 @@ final class LinkExtractor {
             return;
         }
 
-        final String endpoint = WORKER_EXTRACT_URL
+        // Isolated integration test: route only this one registered episode to the
+        // Prestige test Worker. Every other movie/series keeps using the production preview Worker.
+        final boolean prestigeEpisodeTest =
+                "https://brstejj.mom/watch1.php?vid=cfda6a479".equals(pageUrl);
+        final String endpoint = (prestigeEpisodeTest
+                ? "https://azan-prestige-extractor-test.salati-little.workers.dev/extract-prestige-test"
+                : WORKER_EXTRACT_URL)
                 + "?url=" + Uri.encode(pageUrl)
                 + (bypassWorkerCache ? "&refresh=1" : "");
         new Thread(() -> {
