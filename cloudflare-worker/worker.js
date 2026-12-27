@@ -1239,9 +1239,10 @@ export default {
         return jsonResponse({ ok: false, error: "Invalid test URL" }, 400);
       }
       if (target.protocol !== "https:" || target.hostname.toLowerCase() !== "brstejj.mom"
-          || target.pathname !== "/watch1.php"
-          || target.searchParams.get("vid") !== "cfda6a479") {
-        return jsonResponse({ ok: false, error: "This test route is restricted to بابا وماما جيران episode 1." }, 403);
+          || !["/watch1.php", "/play.php"].includes(target.pathname)
+          || target.searchParams.get("vid") !== "cfda6a479"
+          || [...target.searchParams.keys()].some((key) => key !== "vid")) {
+        return jsonResponse({ ok: false, error: "This test route is restricted to the approved بابا وماما جيران episode 1 watch/play pages." }, 403);
       }
       const targetUrl = target.toString();
       const result = await extractPage(targetUrl, env);
