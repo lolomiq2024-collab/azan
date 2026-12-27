@@ -5803,5 +5803,114 @@
         ]
       }
     ]
+  },
+  {
+    "series_id": "302982",
+    "title": "الست موناليزا",
+    "tmdb": 302982,
+    "type": "tv",
+    "series_page_url": "https://brstejj.mom/series2.php?id=d24b38931",
+    "poster": "https://image.tmdb.org/t/p/w500/3jlWlBsqgf5tqwvmoatzBA9fFIS.jpg",
+    "description": "عندما ترتدي موناليزا فستانها الأبيض، تظن أنها اختارت الحب الصحيح. لكن في عش الزوجية في القاهرة، يتبدد الوهم سريعا: زوج يبحث عن مصلحته وعائلة لا ترى فيها سوى غنيمة… وزواج بشروط خفية.",
+    "sync_episodes": false,
+    "sync_mode": "once",
+    "sync_done": false,
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 1",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=9d2f055d0"
+          },
+          {
+            "episode_number": 2,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=542ab528b"
+          },
+          {
+            "episode_number": 3,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 3",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=3021d05c7"
+          },
+          {
+            "episode_number": 4,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=365662d0e"
+          },
+          {
+            "episode_number": 5,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 5",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=180c2a98e"
+          },
+          {
+            "episode_number": 6,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 6",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=e6dd52148"
+          },
+          {
+            "episode_number": 7,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 7",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=b2844aef7"
+          },
+          {
+            "episode_number": 8,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 8",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=be4df33cc"
+          },
+          {
+            "episode_number": 9,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 9",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=98db1c135"
+          },
+          {
+            "episode_number": 10,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 10",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=edbf962f1"
+          },
+          {
+            "episode_number": 11,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 11",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=47baaaaaf"
+          },
+          {
+            "episode_number": 12,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 12",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=56e335f3b"
+          },
+          {
+            "episode_number": 13,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 13",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=e970f202d"
+          },
+          {
+            "episode_number": 14,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 14",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=56d362f36"
+          },
+          {
+            "episode_number": 15,
+            "title": "الست موناليزا - الموسم 1 - الحلقة 15",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=732385566"
+          }
+        ]
+      }
+    ]
   }
 ]
