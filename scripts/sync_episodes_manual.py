@@ -353,8 +353,12 @@ def main() -> None:
             "page_url": source_ep["page_url"],
             "source_episode_number": global_number,
         }
+        is_existing = (
+            local_number in existing_numbers[target_season] or mapped["page_url"] in existing_urls
+        )
+        mapped["is_existing"] = is_existing
         mapped_items.append(mapped)
-        if local_number not in existing_numbers[target_season] and mapped["page_url"] not in existing_urls:
+        if not is_existing:
             new_items.append(mapped)
             existing_numbers[target_season].add(local_number)
             existing_urls.add(mapped["page_url"])
@@ -389,6 +393,7 @@ def main() -> None:
         "new_episode_numbers": [
             f"S{ep['season_number']:02d}E{ep['episode_number']:02d}" for ep in new_items
         ],
+        "found_episodes": mapped_items,
         "new_episodes": new_items,
         "write_changes": not dry_run,
     }
@@ -408,7 +413,7 @@ def main() -> None:
     for episode in new_items:
         target = by_season[episode["season_number"]]
         clean_episode = {k: v for k, v in episode.items()
-                         if k not in ("season_number", "source_episode_number")}
+                         if k not in ("season_number", "source_episode_number", "is_existing")}
         target.setdefault("episodes", []).append(clean_episode)
     for season in seasons:
         season.setdefault("episodes", []).sort(
