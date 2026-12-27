@@ -242,6 +242,7 @@ async function approve(env, input) {
       const cleanEpisode = { ...episode };
       delete cleanEpisode.season_number;
       delete cleanEpisode.source_episode_number;
+      delete cleanEpisode.is_existing;
       grouped.get(seasonNumber).push(cleanEpisode);
     }
     list.push({
@@ -284,6 +285,7 @@ async function approve(env, input) {
         const clean = { ...ep };
         delete clean.season_number;
         delete clean.source_episode_number;
+        delete clean.is_existing;
         return clean;
       }));
       season.episodes.sort((a, b) => Number(a.episode_number) - Number(b.episode_number));
