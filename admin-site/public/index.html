@@ -14,7 +14,7 @@ input,select{width:100%;background:#0b1422;border:1px solid #30445f;color:var(--
 .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}.status{padding:11px 13px;border-radius:10px;background:#17263a;color:var(--muted);margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}.status.ok{color:var(--ok)}.status.err{color:var(--bad)}
 .hidden{display:none!important}#logout{font-size:13px;padding:8px 12px}.note{border-right:3px solid var(--accent);padding:9px 12px;background:#17263a;border-radius:7px;color:#c6d9f1;font-size:13px;margin-top:14px}
 .preview{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:start;margin-top:16px;padding:13px;background:#0d1929;border:1px solid var(--line);border-radius:12px}.preview img{width:112px;border-radius:8px;min-height:150px;object-fit:cover;background:#17263a}.preview h3{margin:0 0 8px;font-size:18px}.preview p{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.6}.preview .meta{color:#dce7f5}
-.episode-panel{margin-top:16px;padding:14px;background:#0d1929;border:1px solid var(--line);border-radius:12px}.episode-panel h3{margin:0 0 10px;font-size:17px}.episode-summary{color:var(--muted);font-size:13px;margin-bottom:10px}.episode-list{margin:0;padding:0 22px 0 0;max-height:360px;overflow:auto}.episode-list li{padding:7px 3px;border-bottom:1px solid #26364d;line-height:1.5}.episode-list strong{color:#dce7f5}.episode-list span{color:var(--muted);font-size:13px}.episode-actions{margin-top:14px}
+.episode-panel{margin-top:16px;padding:14px;background:#0d1929;border:1px solid var(--line);border-radius:12px}.episode-panel h3{margin:0 0 10px;font-size:17px}.episode-summary{color:var(--muted);font-size:13px;margin-bottom:10px}.episode-warnings{display:none;margin:10px 0;padding:11px 13px;border:1px solid #8a6425;border-radius:9px;background:#332814;color:#ffe0a0;font-size:13px;line-height:1.7;white-space:pre-line}.episode-warnings.show{display:block}.episode-warnings strong{display:block;margin-bottom:5px}.episode-list{margin:0;padding:0 22px 0 0;max-height:360px;overflow:auto}.episode-list li{padding:7px 3px;border-bottom:1px solid #26364d;line-height:1.5}.episode-list strong{color:#dce7f5}.episode-list span{color:var(--muted);font-size:13px}.episode-actions{margin-top:14px}
 @media(max-width:480px){.preview{grid-template-columns:82px 1fr}.preview img{width:82px;min-height:120px}h1{font-size:21px}}
 </style></head>
 <body><main>
@@ -37,6 +37,7 @@ input,select{width:100%;background:#0b1422;border:1px solid #30445f;color:var(--
 <section id="episodePanel" class="episode-panel hidden">
 <h3>الحلقات المكتشفة — مراجعة قبل الاعتماد</h3>
 <div id="episodeSummary" class="episode-summary"></div>
+<div id="episodeWarnings" class="episode-warnings" role="status" aria-live="polite"></div>
 <ol id="episodeList" class="episode-list"></ol>
 <div class="actions episode-actions"><button class="primary" id="approveBtn" type="button" disabled>اعتماد وإضافة الحلقات</button></div>
 <div id="approveStatus" class="status">لن يتم الحفظ قبل الضغط على اعتماد وإضافة الحلقات.</div>
@@ -75,6 +76,19 @@ function renderEpisodeReport(report,runId){
   ...episodes.map(ep=>Number(ep&&ep.season_number)),
   Number(report.season_number)
  ].filter(n=>Number.isInteger(n)&&n>0))].sort((a,b)=>a-b);
+ const warnings=[];
+ let hasDuplicates=false;
+ const formatRanges=numbers=>{
+  const sorted=[...new Set(numbers)].sort((a,b)=>a-b);
+  if(!sorted.length)return "لا يوجد";
+  const ranges=[];let first=sorted[0],last=first;
+  for(let i=1;i<sorted.length;i++){
+   if(sorted[i]===last+1){last=sorted[i];continue;}
+   ranges.push(first===last?String(first):first+"–"+last);first=last=sorted[i];
+  }
+  ranges.push(first===last?String(first):first+"–"+last);
+  return ranges.join("، ");
+ };
  const seasons=seasonNumbers.map(number=>{
   const saved=reportedSeasons.find(s=>Number(s&&s.season_number)===number)||{};
   const items=foundEpisodes.filter(ep=>Number(ep&&ep.season_number)===number);
@@ -84,6 +98,25 @@ function renderEpisodeReport(report,runId){
   const existingValue=Number(saved.existing_episode_count);
   const found=Number.isFinite(foundValue)&&foundValue>=0?foundValue:items.length;
   const fresh=Number.isFinite(freshValue)&&freshValue>=0?freshValue:newItems.length;
+  const counts=new Map();
+  items.forEach(ep=>{
+   const n=Number(ep&&ep.episode_number);
+   if(Number.isInteger(n)&&n>0)counts.set(n,(counts.get(n)||0)+1);
+  });
+  const duplicateNumbers=[...counts.entries()].filter(([,count])=>count>1).map(([n])=>n);
+  if(duplicateNumbers.length){
+   hasDuplicates=true;
+   warnings.push("الموسم "+number+": أرقام حلقات مكررة ("+duplicateNumbers.map(n=>n+" × "+counts.get(n)).join("، ")+"). راجع الروابط قبل الاعتماد.");
+  }
+  const tmdbCount=Number(saved.tmdb_episode_count);
+  if(Number.isInteger(tmdbCount)&&tmdbCount>0){
+   const present=[...counts.keys()];
+   const missing=[];
+   for(let n=1;n<=tmdbCount;n++)if(!counts.has(n))missing.push(n);
+   if(missing.length){
+    warnings.push("الموسم "+number+": TMDB يسجل "+tmdbCount+" حلقة، بينما المصدر أعاد "+items.length+" سجلًا فريدًا ("+present.length+" رقمًا مختلفًا). أرقام غير موجودة ضمن نطاق TMDB: "+formatRanges(missing)+". قد تكون حلقات لم تُنشر بعد أو لم يلتقطها المصدر.");
+   }
+  }
   return {
    season_number:number,
    found_episode_count:found,
@@ -97,6 +130,18 @@ function renderEpisodeReport(report,runId){
  const totalExisting=Number.isFinite(totalExistingValue)&&totalExistingValue>=0?totalExistingValue:seasons.reduce((sum,s)=>sum+s.existing_episode_count,0);
  const seasonLabel=seasonNumbers.length?("المواسم: "+seasonNumbers.join("، ")):"المواسم: غير محددة";
  $("#episodeSummary").textContent="المسلسل: "+report.title+" • TMDB: "+report.tmdb_id+" • "+seasonLabel+" • الحلقات المكتشفة: "+totalFound+" • الموجودة مسبقاً: "+totalExisting+" • الجديدة: "+episodes.length;
+ const warningBox=$("#episodeWarnings");
+ warningBox.replaceChildren();
+ if(warnings.length){
+  const heading=document.createElement("strong");
+  heading.textContent=hasDuplicates?"تحذير: توجد مشكلات في نتيجة الاستخراج":"ملاحظات على اكتمال الاستخراج";
+  const details=document.createElement("div");
+  details.textContent=warnings.join("\n");
+  warningBox.append(heading,details);
+  warningBox.classList.add("show");
+ }else{
+  warningBox.classList.remove("show");
+ }
  const list=$("#episodeList");list.replaceChildren();
  seasons.forEach(season=>{
   const li=document.createElement("li");
@@ -120,8 +165,9 @@ function renderEpisodeReport(report,runId){
  });
  $("#episodePanel").classList.remove("hidden");
  $("#approveBtn").classList.remove("hidden");
- $("#approveBtn").disabled=episodes.length===0;
- if(!episodes.length)status($("#approveStatus"),"لا توجد حلقات جديدة لإضافتها. لم يتم إرسال طلب الحفظ.");
+ $("#approveBtn").disabled=episodes.length===0||hasDuplicates;
+ if(hasDuplicates)status($("#approveStatus"),"تم إيقاف الاعتماد مؤقتًا لوجود أرقام حلقات مكررة. صحّح نتيجة الاستخراج ثم أعد المعاينة؛ لم يتم حفظ أي بيانات.","err");
+ else if(!episodes.length)status($("#approveStatus"),"لا توجد حلقات جديدة لإضافتها. لم يتم إرسال طلب الحفظ.");
  else status($("#approveStatus"),"راجع توزيع جميع الحلقات على المواسم. الحلقات الموجودة مسبقاً لن تضاف مرة أخرى.");
 }
 async function pollManual(tmdb,since,phase){
