@@ -107,7 +107,21 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
         number = episode_number(label, target, attrs)
         if number is None:
             continue
-        candidates.append((a, target, number, label, attrs))
+        season_hint = season_number(" ".join((label, attrs, target)))
+        if season_hint is None:
+            for parent in list(a.parents)[:8]:
+                marker = " ".join(
+                    str(parent.get(k, "")) for k in
+                    ("data-season", "data-season-number", "id", "class", "aria-label")
+                )
+                headings = " ".join(
+                    h.get_text(" ", strip=True)
+                    for h in parent.find_all(["h2", "h3", "h4"], limit=2)
+                )
+                season_hint = season_number(marker + " " + headings)
+                if season_hint is not None:
+                    break
+        candidates.append((a, target, number, label, attrs, season_hint))
 
     if not candidates:
         raise EpisodeListingUnavailableError(
@@ -188,23 +202,30 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
             )
 
     found = {}
-    for a, target, number, label, attrs in best_rows:
-        if number in found:
+    for a, target, number, label, attrs, season_hint in best_rows:
+        key = (season_hint, number) if season_hint is not None else (None, number)
+        if key in found:
             continue
-        found[number] = {
+        episode = {
             "episode_number": number,
-            "title": label or f"{series_title} - الموسم {season_num} - الحلقة {number}",
+            "title": label or f"{series_title} - الحلقة {number}",
             "duration": default_duration,
             "page_url": target,
         }
-    result = [found[n] for n in sorted(found)]
+        if season_hint is not None:
+            episode["season_number"] = season_hint
+        found[key] = episode
+    result = sorted(
+        found.values(),
+        key=lambda ep: (int(ep.get("season_number", 0)), int(ep["episode_number"]))
+    )
     # الثقة تعتمد على تجمع روابط مرقمة ضمن حاوية واحدة؛ الفجوات تعرض في التقرير ولا تُملأ.
     if len(result) < 3:
         raise EpisodeListingUnavailableError("تعذر التحقق من قائمة حلقات متماسكة.")
     print(
-        f"     [المستخرج العام] الموسم {season_num}: "
-        f"{len(result)} رابط حلقة مرشح، النطاق {result[0]['episode_number']}–"
-        f"{result[-1]['episode_number']}."
+        f"     [المستخرج العام] "
+        f"{'جميع المواسم' if season_num is None else 'الموسم ' + str(season_num)}: "
+        f"{len(result)} رابط حلقة مرشح."
     )
     return result
 
@@ -334,15 +355,25 @@ def main() -> None:
                 f"بينما خريطة TMDB الحالية تضم {total_tmdb_episodes} حلقة فقط. "
                 "لم يتم إنشاء معاينة قابلة للاعتماد."
             )
-        offset = 0
-        target_season = None
-        local_number = None
-        for season_number, episode_count in season_map.items():
-            if global_number <= offset + episode_count:
-                target_season = season_number
-                local_number = global_number - offset
-                break
-            offset += episode_count
+        source_season = source_ep.get("season_number")
+        if source_season is not None:
+            target_season = int(source_season)
+            local_number = global_number
+            if target_season not in season_map or local_number > season_map[target_season]:
+                raise SystemExit(
+                    f"توقف آمن: المصدر يحدد الموسم {target_season} والحلقة {local_number}، "
+                    "لكنها لا تطابق خريطة مواسم TMDB."
+                )
+        else:
+            offset = 0
+            target_season = None
+            local_number = None
+            for season_number, episode_count in season_map.items():
+                if global_number <= offset + episode_count:
+                    target_season = season_number
+                    local_number = global_number - offset
+                    break
+                offset += episode_count
         if target_season is None or local_number is None:
             raise SystemExit("تعذر إسناد حلقة إلى موسم موثوق؛ أوقفنا العملية.")
         mapped = {
