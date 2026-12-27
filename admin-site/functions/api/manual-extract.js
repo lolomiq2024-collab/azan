@@ -122,10 +122,10 @@ async function fetchTmdbSeasonMap(tmdb) {
     // TMDB episode links can also contain the title slug after the numeric ID.
     // Normalize encoded/escaped separators just as on the series page.
     const normalizedSeasonHtml = html
-      .replace(/\\\\\\//g, "/")
+      .replace(/\\\\\//g, "/")
       .replace(/&#x2f;|&#47;|&sol;/gi, "/")
       .replace(/%2f/gi, "/");
-    const episodePattern = new RegExp("/tv/" + tmdb + "(?:-[^/\\\"'?# ]*)?/season/" + seasonNumber + "/episode/(\\\\d+)", "gi");
+    const episodePattern = new RegExp("/tv/" + tmdb + "(?:-[^/\\\"'?# ]*)?/season/" + seasonNumber + "/episode/(\\d+)", "gi");
     const episodes = new Set();
     let episodeMatch;
     while ((episodeMatch = episodePattern.exec(normalizedSeasonHtml))) {
