@@ -37,6 +37,7 @@ final class LinkExtractor {
 
     private static final String TAG = "AzanExtract";
     private static final String WORKER_EXTRACT_URL =
+            // This branch is an isolated app test; the main cloudflare-preview app keeps its original worker.
             "https://azan-prestige-extractor-test.salati-little.workers.dev/extract-prestige-test";
     private static final String WORKER_USER_AGENT =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
