@@ -23,6 +23,28 @@ function htmlText(s){return String(s||"").replace(/&amp;/g,"&").replace(/&quot;/
 function metaTag(html,key){const tags=html.match(/<meta\b[^>]*>/gi)||[];const tag=tags.find(t=>new RegExp("(?:property|name)=[\\\"']"+key+"[\\\"']","i").test(t));const m=tag&&tag.match(/content=["']([^"']*)["']/i);return htmlText(m&&m[1]);}
 function findJsonLd(html){const re=/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;let m;while((m=re.exec(html))){try{const v=JSON.parse(m[1]);const nodes=Array.isArray(v)?v:(v["@graph"]||[v]);const found=nodes.find(n=>n&&(["Movie","TVSeries","TVEpisode"].includes(n["@type"])||n.name));if(found)return found;}catch{}}return {};}
 function isoMinutes(v){const m=String(v||"").match(/PT(?:(\d+)H)?(?:(\d+)M)?/);return m?(Number(m[1]||0)*60+Number(m[2]||0)):0;}
+function tmdbOriginalMetadata(html){
+ const normalized=String(html||"")
+  .replace(/&quot;|&#34;|&#x22;/gi,'"')
+  .replace(/&apos;|&#39;|&#x27;/gi,"'")
+  .replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16)))
+  .replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n)))
+  .replace(/\\u0022/gi,'"')
+  .replace(/\\u0027/gi,"'")
+  .replace(/\\"/g,'"')
+  .replace(/\\\//g,"/");
+ const languageMatch=normalized.match(/["']original_language["']\s*:\s*["']([a-z]{2})["']/i)
+  ||normalized.match(/data-original-language\s*=\s*["']([a-z]{2})["']/i)
+  ||normalized.match(/["']originalLanguage["']\s*:\s*["']([a-z]{2})["']/i);
+ const countries=new Set();
+ const countryPattern=/["']origin_country["']\s*:\s*\[([^\]]*)\]/gi;
+ let countryMatch;
+ while((countryMatch=countryPattern.exec(normalized))){
+  for(const match of countryMatch[1].matchAll(/["']([A-Z]{2})["']/g))countries.add(match[1].toUpperCase());
+ }
+ for(const match of normalized.matchAll(/data-origin-country\s*=\s*["']([A-Z]{2})["']/gi))countries.add(match[1].toUpperCase());
+ return {originalLanguage:languageMatch?languageMatch[1].toLowerCase():"",originCountries:[...countries]};
+}
 async function previewFromTmdb(env,x){
  const watch=String(x.watchUrl||"").trim(),tmdbUrl=String(x.tmdbUrl||"").trim();
  let u;try{u=new URL(tmdbUrl)}catch{throw new Error("رابط TMDB غير صالح.");}
@@ -38,9 +60,8 @@ async function previewFromTmdb(env,x){
   if(!response.ok)throw new Error("تعذر جلب صفحة TMDB (HTTP "+response.status+"). تحقق من الرابط وحاول مجدداً.");
   const html=await response.text(),ld=findJsonLd(html);
   const cleanTitle=htmlText(ld.name||metaTag(html,"og:title")).replace(/\s*[|—-]\s*The Movie Database.*$/i,"").replace(/\s*\(TMDB\).*$/i,"").trim();
-  const originalLanguage=(html.match(/["']original_language["']\s*:\s*["']([a-z]{2})["']/i)||html.match(/data-original-language=["']([a-z]{2})["']/i)||[])[1]||"";
-  const originCountry=(html.match(/["']origin_country["']\s*:\s*\[\s*["']([A-Z]{2})["']/i)||[])[1]||"";
-  return {title:cleanTitle,poster:(typeof ld.image==="string"?ld.image:(ld.image&&ld.image.url)||metaTag(html,"og:image")),overview:htmlText(ld.description||metaTag(html,"og:description")),year:String(ld.datePublished||ld.dateCreated||"").slice(0,4),genres:Array.isArray(ld.genre)?ld.genre.join(", "):(ld.genre||""),rating:ld.aggregateRating?.ratingValue||"",runtime:isoMinutes(ld.duration),seasonCount:Number(ld.numberOfSeasons)||1,originalLanguage,originCountry,ld};
+  const original=tmdbOriginalMetadata(html);
+  return {title:cleanTitle,poster:(typeof ld.image==="string"?ld.image:(ld.image&&ld.image.url)||metaTag(html,"og:image")),overview:htmlText(ld.description||metaTag(html,"og:description")),year:String(ld.datePublished||ld.dateCreated||"").slice(0,4),genres:Array.isArray(ld.genre)?ld.genre.join(", "):(ld.genre||""),rating:ld.aggregateRating?.ratingValue||"",runtime:isoMinutes(ld.duration),seasonCount:Number(ld.numberOfSeasons)||1,originalLanguage:original.originalLanguage,originCountries:original.originCountries,ld};
  };
  let localized={};
  try{localized=await fetchPage("ar-SA")}catch(e){console.warn("Arabic TMDB page unavailable; using English fallback",e.message)}
@@ -52,11 +73,14 @@ async function previewFromTmdb(env,x){
  const title=pick("title"),poster=pick("poster"),overview=pick("overview"),year=pick("year"),genres=pick("genres"),rating=pick("rating"),runtime=localized.runtime||english.runtime||0;
  const ld=localized.ld||english.ld||{};
  const originalLanguage=localized.originalLanguage||english.originalLanguage||"";
- const originCountry=localized.originCountry||english.originCountry||"";
+ const originCountries=[...new Set([...(localized.originCountries||[]),...(english.originCountries||[])])];
  const sections=await readFile(env,FILES[x.kind][2]);
- // التصنيف يعتمد على لغة العمل الأصلية وبلد المنشأ، لا لغة واجهة TMDB العربية.
+ // التصنيف يعتمد على بيانات العمل الأصلية من TMDB، لا لغة واجهة العرض العربية.
  const lang=originalLanguage.toLowerCase();
- const isTurkish=lang==="tr"||originCountry==="TR"||(x.kind==="tv"&&tmdb===345187);
+ const isTurkish=lang==="tr"||originCountries.includes("TR")||(x.kind==="tv"&&tmdb===345187);
+ if(x.kind==="tv"&&!originalLanguage&&!originCountries.length&&tmdb!==345187){
+  throw new Error("تعذر التحقق من اللغة الأصلية أو بلد منشأ المسلسل من TMDB؛ أوقفنا التصنيف التلقائي بدل وضع مسلسل تركي في قسم العربية. أعد المحاولة لاحقاً.");
+ }
  let section=sections.default;
  const genreText=String(genres).toLowerCase();
  if(x.kind==="movie"){
