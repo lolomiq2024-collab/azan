@@ -1293,7 +1293,7 @@ export default {
       // Isolated test allowlist: only the supplied Krmzi episode for أيام مشمسة.
       // No arbitrary URLs, cache writes, or GitHub publication in this route.
       const requestedUrl = urlObj.searchParams.get("url")
-        || "https://krmzi.org/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a3%d9%8a%d8%a7%d9%85-%d8%b4%d9%85%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-1/";
+        || "https://krmzi.org/episode/مسلسل-أيام-شمسة-الحلقة-1/";
       let target;
       try {
         target = new URL(requestedUrl);
