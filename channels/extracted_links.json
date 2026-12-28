@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T16:29:41Z",
-  "total": 16,
+  "updated_at": "2026-12-28T19:28:17Z",
+  "total": 17,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -241,6 +241,24 @@
       "updated_at": "2026-12-28T16:29:41Z",
       "expires_at": 1798496967,
       "ttl_seconds": 21599
+    },
+    "tv_300388_s2_e15": {
+      "key": "tv_300388_s2_e15",
+      "type": "tv",
+      "tmdb": 300388,
+      "series_id": "69391",
+      "series_title": "مسلسل ورود و ذنوب",
+      "season": 2,
+      "episode": 15,
+      "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 15",
+      "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-47/",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/h5xrn84mnny6_,l,n,h,.urlset/master.m3u8?t=HLjZaGBjvvdVItpEN4Uyr39C-HMZGoeSW-nwlXcxpcg&s=1798486070&e=43200&v=65452656&srv=trkarb-enc1&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://arabhd.onl/embed-h5xrn84mnny6.html",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-28T19:28:17Z",
+      "expires_at": 1798529270,
+      "ttl_seconds": 43193
     }
   }
 }
