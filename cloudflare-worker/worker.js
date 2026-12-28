@@ -404,6 +404,32 @@ function extractScriptSources(html, baseUrl) {
   return out.slice(0, 8);
 }
 
+function extractArabHdEmbeds(html, baseUrl) {
+  const decoded = decodeEmbeddedText(cleanText(html || ""));
+  const found = new Set();
+  // Arab HD may be exposed as an iframe, lazy attribute, anchor, or serialized player URL.
+  const urlRe = /(?:https?:)?\\/\\/[^"'\\s<>\\\\]+/gi;
+  let match;
+  while ((match = urlRe.exec(decoded)) !== null) {
+    const raw = match[0].replace(/[),;]+$/, "");
+    try {
+      const full = normalizeUrl(new URL(raw.startsWith("//") ? "https:" + raw : raw, baseUrl).toString());
+      if (!full) continue;
+      const parsed = new URL(full);
+      if (!/(^|\\.)arabhd\\./i.test(parsed.hostname)) continue;
+      if (!/\\/(?:embed|player|watch)(?:[-/.?]|$)/i.test(parsed.pathname + parsed.search)) continue;
+      found.add(full);
+    } catch { /* ignore malformed embedded URL */ }
+  }
+  // Also inspect iframe attributes through the existing, stricter URL resolver.
+  for (const iframe of extractIframes(html || "", baseUrl)) {
+    try {
+      if (/(^|\\.)arabhd\\./i.test(new URL(iframe).hostname)) found.add(iframe);
+    } catch { /* ignore malformed iframe URL */ }
+  }
+  return [...found];
+}
+
 function sortEmbeds(list) {
   const score = (u) => {
     const low = u.toLowerCase();
@@ -641,6 +667,14 @@ async function extractGeneric(pageUrl, map) {
   // Generic sites may load their player configuration from external JS on the top-level page.
   await inspectExternalPlayerScripts(res.html, res.url, map, 8);
   if (map.size > 0) return;
+
+  // Krmzi can wrap the playable episode inside an Arab HD player URL without
+  // exposing it as a conventional iframe. Reuse the existing embed extractor.
+  const arabHdEmbeds = extractArabHdEmbeds(res.html, res.url);
+  for (const ifr of arabHdEmbeds) {
+    await extractEmbedUrl(ifr, originRef, map, 0);
+    if (map.size > 0) return;
+  }
 
   // Some providers expose player configuration on an intermediate page or nested iframe.
   const embeds = sortEmbeds(extractIframes(res.html, res.url)).slice(0, 8);
