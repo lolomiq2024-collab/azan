@@ -202,6 +202,56 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
         scopes.append((soup, candidates))
 
     if not scopes:
+        # تشخيص محدود لمعاينة بن 10 على كرتوني فقط؛ لا يغيّر بيانات التطبيق.
+        parsed_source = urlparse(page_url)
+        is_ben10_kartoney = (
+            (parsed_source.hostname or "").lower() in {"kartoney.com", "www.kartoney.com"}
+            and parsed_source.path.rstrip("/").lower() == "/cartoon/ben-10"
+            and os.environ.get("TMDB_ID", "").strip() == "68295"
+        )
+        if is_ben10_kartoney:
+            candidate_report = []
+            for a, target, number, label, attrs, season_hint in candidates:
+                ancestry = []
+                for parent in list(a.parents)[:7]:
+                    if getattr(parent, "name", None) in ("body", "html"):
+                        break
+                    ancestry.append({
+                        "tag": parent.name,
+                        "id": str(parent.get("id", ""))[:160],
+                        "class": " ".join(parent.get("class", []))[:240]
+                            if isinstance(parent.get("class", []), list)
+                            else str(parent.get("class", ""))[:240],
+                        "data_season": str(parent.get("data-season", ""))[:80],
+                        "data_season_number": str(parent.get("data-season-number", ""))[:80],
+                        "heading": clean(" ".join(
+                            h.get_text(" ", strip=True)
+                            for h in parent.find_all(["h2", "h3", "h4"], limit=2)
+                        ))[:180],
+                    })
+                candidate_report.append({
+                    "episode_number": number,
+                    "label": label[:240],
+                    "url": target,
+                    "anchor_attributes": attrs[:240],
+                    "season_hint": season_hint,
+                    "parents": ancestry,
+                })
+            diagnostic = {
+                "diagnostic_only": True,
+                "tmdb_id": "68295",
+                "title": series_title,
+                "source_url": page_url,
+                "candidate_count": len(candidate_report),
+                "candidate_links": candidate_report,
+                "write_changes": False,
+                "note": "تشخيص DOM فقط؛ لم تُنشأ حلقات ولم تُعدّل بيانات التطبيق.",
+            }
+            PREVIEW_FILE.write_text(
+                json.dumps(diagnostic, ensure_ascii=False, indent=2) + "\\n",
+                encoding="utf-8",
+            )
+            print("[تشخيص بن 10] " + json.dumps(diagnostic, ensure_ascii=False))
         raise EpisodeListingUnavailableError(
             f"تم العثور على {len(candidates)} رابطاً مرشحاً، لكن لم تظهر مجموعة حلقات موثوقة."
         )
