@@ -1,0 +1,331 @@
+{
+  "tmdb_id": "293991",
+  "title": "خمسين خمسين",
+  "is_new_series": true,
+  "season_map": {
+    "1": 15
+  },
+  "season_reports": [
+    {
+      "season_number": 1,
+      "tmdb_episode_count": 15,
+      "found_episode_count": 15,
+      "existing_episode_count": 0,
+      "new_episode_count": 15,
+      "new_episode_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "season_number": null,
+  "source_url": "https://ahwaktv.net/view-serie.php?name=khamsin-khamsin-series",
+  "existing_episode_count": 0,
+  "found_episode_count": 15,
+  "new_episode_count": 15,
+  "new_episode_numbers": [
+    "S01E01",
+    "S01E02",
+    "S01E03",
+    "S01E04",
+    "S01E05",
+    "S01E06",
+    "S01E07",
+    "S01E08",
+    "S01E09",
+    "S01E10",
+    "S01E11",
+    "S01E12",
+    "S01E13",
+    "S01E14",
+    "S01E15"
+  ],
+  "found_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=E63299b16",
+      "source_episode_number": 1,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=13Cb21348",
+      "source_episode_number": 2,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 3",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=Abbe83e94",
+      "source_episode_number": 3,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 4",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=D4395d1fe",
+      "source_episode_number": 4,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 5",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=Ed4f93e32",
+      "source_episode_number": 5,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 6",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=08Cc73d27",
+      "source_episode_number": 6,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 7",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=B052ce43f",
+      "source_episode_number": 7,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 8,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 8",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=57B58f130",
+      "source_episode_number": 8,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 9,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 9",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=6F85564fe",
+      "source_episode_number": 9,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 10,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 10",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=Fbf423524",
+      "source_episode_number": 10,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 11,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 11",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=E2f12205a",
+      "source_episode_number": 11,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 12,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 12",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=E9d8e497e",
+      "source_episode_number": 12,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 13,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 13",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=Bdeb21193",
+      "source_episode_number": 13,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 14,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 14",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=E51d94b39",
+      "source_episode_number": 14,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 15,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 15",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=C732fe2ea",
+      "source_episode_number": 15,
+      "is_existing": false
+    }
+  ],
+  "new_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=E63299b16",
+      "source_episode_number": 1,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=13Cb21348",
+      "source_episode_number": 2,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 3",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=Abbe83e94",
+      "source_episode_number": 3,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 4",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=D4395d1fe",
+      "source_episode_number": 4,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 5",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=Ed4f93e32",
+      "source_episode_number": 5,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 6",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=08Cc73d27",
+      "source_episode_number": 6,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 7",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=B052ce43f",
+      "source_episode_number": 7,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 8,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 8",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=57B58f130",
+      "source_episode_number": 8,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 9,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 9",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=6F85564fe",
+      "source_episode_number": 9,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 10,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 10",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=Fbf423524",
+      "source_episode_number": 10,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 11,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 11",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=E2f12205a",
+      "source_episode_number": 11,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 12,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 12",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=E9d8e497e",
+      "source_episode_number": 12,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 13,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 13",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=Bdeb21193",
+      "source_episode_number": 13,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 14,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 14",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=E51d94b39",
+      "source_episode_number": 14,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 15,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 15",
+      "duration": "42:00",
+      "page_url": "https://ahwaktv.net/watch.php?vid=C732fe2ea",
+      "source_episode_number": 15,
+      "is_existing": false
+    }
+  ],
+  "write_changes": false
+}
