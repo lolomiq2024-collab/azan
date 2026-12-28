@@ -5926,26 +5926,6 @@
     "sync_done": false,
     "seasons": [
       {
-        "season_number": 1,
-        "episodes": []
-      },
-      {
-        "season_number": 2,
-        "episodes": []
-      },
-      {
-        "season_number": 3,
-        "episodes": []
-      },
-      {
-        "season_number": 4,
-        "episodes": []
-      },
-      {
-        "season_number": 5,
-        "episodes": []
-      },
-      {
         "season_number": 6,
         "episodes": [
           {
