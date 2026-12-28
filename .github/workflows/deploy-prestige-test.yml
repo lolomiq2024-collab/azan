@@ -1,4 +1,4 @@
-name: Deploy isolated Prestige extractor test
+name: Deploy isolated Qesen extractor test
 
 on:
   push:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: Deploy isolated Prestige test Worker
+    name: Deploy isolated Qesen test Worker
     runs-on: ubuntu-latest
     steps:
       - name: Checkout isolated test branch
@@ -36,7 +36,7 @@ jobs:
       - name: Verify isolated Worker health
         run: |
           node --input-type=module <<'NODE'
-          const endpoint = "https://azan-prestige-extractor-test.salati-little.workers.dev/health";
+          const endpoint = "https://azan-krmzi-qesen-test.salati-little.workers.dev/health";
           const response = await fetch(endpoint, { headers: { "Accept": "application/json", "Cache-Control": "no-cache" } });
           const body = await response.json();
           console.log(JSON.stringify({ status: response.status, body }));
