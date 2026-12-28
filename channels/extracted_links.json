@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T22:17:17Z",
-  "total": 23,
+  "updated_at": "2026-12-28T22:40:59Z",
+  "total": 24,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -363,6 +363,22 @@
       "referer": "https://kartoney.com/",
       "extractor": "http-worker",
       "updated_at": "2026-12-28T22:17:17Z"
+    },
+    "tv_65733_s1_e1": {
+      "key": "tv_65733_s1_e1",
+      "type": "tv",
+      "tmdb": 65733,
+      "series_id": "65733",
+      "series_title": "دورايمون",
+      "season": 1,
+      "episode": 1,
+      "title": "دورايمون - الموسم 1 - الحلقة 1",
+      "page_url": "https://kartoney.com/watch/doraemon/1-1/",
+      "direct_url": "https://site.word.tn/videos/doraemon/doraemon-1.mp4",
+      "format": "mp4",
+      "referer": "https://kartoney.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-28T22:40:59Z"
     }
   }
 }
