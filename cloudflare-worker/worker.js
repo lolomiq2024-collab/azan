@@ -989,6 +989,64 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
       report.server_attempts.push(attempt);
     }
 
+    // Krmzi may keep its stream behind a player overlay and start media
+    // requests only after a user-like play activation. Try common player
+    // controls on the main document and same-origin frames, then inspect media.
+    if (map.size === 0 && new URL(rawUrl).hostname.toLowerCase().endsWith("krmzi.org")) {
+      const playSelectors = [
+        ".vjs-big-play-button", ".jw-display", ".jw-icon-playback",
+        ".plyr__control--overlaid", ".mejs__overlay-button",
+        ".playerjs__play", ".play-button", ".play-btn",
+        "[data-action='play']", "[aria-label*='play' i]",
+        "[aria-label*='تشغيل' i]", "[title*='play' i]",
+        "[title*='تشغيل' i]", "[class*='play-button' i]",
+        "[class*='playbtn' i]", "[id*='play' i]"
+      ];
+      for (const source of [page, ...page.frames().slice(1, 7)]) {
+        if (map.size > 0) break;
+        for (const selector of playSelectors) {
+          if (map.size > 0) break;
+          try {
+            const clicked = await source.evaluate((sel) => {
+              const el = Array.from(document.querySelectorAll(sel)).find((node) => {
+                const rect = node.getBoundingClientRect();
+                const style = getComputedStyle(node);
+                return rect.width > 0 && rect.height > 0 &&
+                  style.visibility !== "hidden" && style.display !== "none";
+              });
+              if (!el) return false;
+              el.click();
+              return true;
+            }, selector);
+            if (!clicked) continue;
+            await waitBriefly();
+            const snapshot = await takeSnapshot(source);
+            if (snapshot.html) collectVideos(snapshot.html, source.url(), source.url(), map);
+            const resources = await source.evaluate(() => performance.getEntriesByType("resource")
+              .map((entry) => entry.name)
+              .filter((name) => /\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name)
+              .slice(0, 80));
+            for (const resourceUrl of resources || []) {
+              addVideoCandidate(resourceUrl, source.url(), "krmzi-player-activation-resource", map);
+            }
+            for (const frame of page.frames().slice(1, 9)) {
+              try {
+                const frameHtml = await frame.content();
+                if (frameHtml) collectVideos(frameHtml, frame.url(), frame.url(), map);
+                const frameResources = await frame.evaluate(() => performance.getEntriesByType("resource")
+                  .map((entry) => entry.name)
+                  .filter((name) => /\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name)
+                  .slice(0, 50));
+                for (const resourceUrl of frameResources || []) {
+                  addVideoCandidate(resourceUrl, frame.url(), "krmzi-player-frame-resource", map);
+                }
+              } catch { /* detached or cross-origin player frame */ }
+            }
+          } catch { /* try another known player overlay */ }
+        }
+      }
+    }
+
     if (map.size === 0) {
       await waitBriefly();
       await takeSnapshot(page);
@@ -1027,7 +1085,11 @@ async function extractPage(rawUrl, env) {
   }
 
   const map = new Map();
-  if (host.includes("laroza") || host.includes("mycima")) {
+  if (host.endsWith("krmzi.org")) {
+    // Krmzi gets normal HTML/iframe/script extraction first; the browser
+    // fallback above then activates its player overlay and records media.
+    await extractGeneric(norm, map);
+  } else if (host.includes("laroza") || host.includes("mycima")) {
     await extractLarozaOrMycima(norm, map);
   } else if (host.endsWith("qeseh.net") || host.endsWith("qesen.net")) {
     await extractQeseh(norm, map, env);
