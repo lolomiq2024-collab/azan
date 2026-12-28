@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T19:28:17Z",
-  "total": 17,
+  "updated_at": "2026-12-28T19:31:57Z",
+  "total": 18,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -259,6 +259,24 @@
       "updated_at": "2026-12-28T19:28:17Z",
       "expires_at": 1798529270,
       "ttl_seconds": 43193
+    },
+    "tv_300388_s2_e14": {
+      "key": "tv_300388_s2_e14",
+      "type": "tv",
+      "tmdb": 300388,
+      "series_id": "69391",
+      "series_title": "مسلسل ورود و ذنوب",
+      "season": 2,
+      "episode": 14,
+      "title": "مسلسل ورود و ذنوب - الموسم 2 - الحلقة 14",
+      "page_url": "https://qeseh.net/clarus/guller-ve-gunahlar-episode-46/",
+      "direct_url": "https://trkarb-plus1-lij.artrk.online/hls2/01/00001/sn5ewyqu0lm1_,l,n,h,.urlset/master.m3u8?t=s-2mI936CbD5p6i0s5VdNcB89FpccjYhY5YJNqy-uxo&s=1798486299&e=43200&v=65793302&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://arabhd.onl/embed-sn5ewyqu0lm1.html",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-28T19:31:57Z",
+      "expires_at": 1798529499,
+      "ttl_seconds": 43195
     }
   }
 }
