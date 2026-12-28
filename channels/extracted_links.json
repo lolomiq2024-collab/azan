@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T21:36:07Z",
-  "total": 21,
+  "updated_at": "2026-12-28T21:48:23Z",
+  "total": 22,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -331,6 +331,22 @@
       "updated_at": "2026-12-28T21:36:07Z",
       "expires_at": 1798536941,
       "ttl_seconds": 43197
+    },
+    "tv_52270_s1_e1": {
+      "key": "tv_52270_s1_e1",
+      "type": "tv",
+      "tmdb": 52270,
+      "series_id": "52270",
+      "series_title": "لوز وسكر - بندق الدب الأسمر",
+      "season": 1,
+      "episode": 1,
+      "title": "لوز وسكر - بندق الدب الأسمر - الموسم 1 - الحلقة 1",
+      "page_url": "https://kartoney.com/watch/loz-w-sukar/1-2/",
+      "direct_url": "https://site.word.tn/videos/almonds-and-sugar/almonds-and-sugar-1.mp4",
+      "format": "mp4",
+      "referer": "https://kartoney.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-28T21:48:23Z"
     }
   }
 }
