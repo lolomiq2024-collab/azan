@@ -45,6 +45,18 @@ function tmdbOriginalMetadata(html){
  for(const match of normalized.matchAll(/data-origin-country\s*=\s*["']([A-Z]{2})["']/gi))countries.add(match[1].toUpperCase());
  return {originalLanguage:languageMatch?languageMatch[1].toLowerCase():"",originCountries:[...countries]};
 }
+async function fetchTmdbOriginalMetadata(env,kind,tmdb){
+ const token=String(env.TMDB_API_READ_ACCESS_TOKEN||"").trim();
+ if(!token)return null;
+ const endpoint="https://api.themoviedb.org/3/"+(kind==="tv"?"tv":"movie")+"/"+tmdb;
+ const response=await fetch(endpoint,{headers:{Authorization:"Bearer "+token,Accept:"application/json"}});
+ if(!response.ok)throw new Error("تعذر جلب بيانات التصنيف الأصلية من واجهة TMDB الرسمية (HTTP "+response.status+").");
+ const data=await response.json();
+ const countries=kind==="tv"
+  ?(Array.isArray(data.origin_country)?data.origin_country:[])
+  :(Array.isArray(data.production_countries)?data.production_countries.map(v=>v.iso_3166_1).filter(Boolean):[]);
+ return {originalLanguage:String(data.original_language||"").toLowerCase(),originCountries:[...new Set(countries.map(v=>String(v).toUpperCase()))]};
+}
 async function previewFromTmdb(env,x){
  const watch=String(x.watchUrl||"").trim(),tmdbUrl=String(x.tmdbUrl||"").trim();
  let u;try{u=new URL(tmdbUrl)}catch{throw new Error("رابط TMDB غير صالح.");}
@@ -72,8 +84,9 @@ async function previewFromTmdb(env,x){
  const pick=(key)=>localized[key]||english[key]||"";
  const title=pick("title"),poster=pick("poster"),overview=pick("overview"),year=pick("year"),genres=pick("genres"),rating=pick("rating"),runtime=localized.runtime||english.runtime||0;
  const ld=localized.ld||english.ld||{};
- const originalLanguage=localized.originalLanguage||english.originalLanguage||"";
- const originCountries=[...new Set([...(localized.originCountries||[]),...(english.originCountries||[])])];
+ const apiOriginal=await fetchTmdbOriginalMetadata(env,x.kind,tmdb);
+ const originalLanguage=apiOriginal?.originalLanguage||localized.originalLanguage||english.originalLanguage||"";
+ const originCountries=apiOriginal?.originCountries?.length?apiOriginal.originCountries:[...new Set([...(localized.originCountries||[]),...(english.originCountries||[])])];
  const sections=await readFile(env,FILES[x.kind][2]);
  // التصنيف يعتمد على بيانات العمل الأصلية من TMDB، لا لغة واجهة العرض العربية.
  const lang=originalLanguage.toLowerCase();
