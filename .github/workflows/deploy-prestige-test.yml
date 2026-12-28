@@ -53,7 +53,7 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           const endpoint = "https://azan-prestige-extractor-test.salati-little.workers.dev/extract-prestige-test";
-          const target = "https://krmzi.org/episode/مسلسل-أيام-شمسة-الحلقة-1/";
+          const target = "https://krmzi.org/episode/مسلسل-أيام-مشمسة-الحلقة-1/";
           const response = await fetch(endpoint + "?url=" + encodeURIComponent(target), {
             headers: { "Accept": "application/json", "Cache-Control": "no-cache" },
             signal: AbortSignal.timeout(180000)
@@ -62,6 +62,7 @@ jobs:
           const safe = {
             status: response.status,
             ok: body.ok === true,
+            test_build: body.test_build || null,
             error: body.error || null,
             extractor: body.extractor || null,
             format: body.format || null,
