@@ -767,6 +767,31 @@ async function diagnosePage(rawUrl) {
 
   // Diagnostic-only inventory of Arab HD references and player-related markup.
   const decodedPage = decodeEmbeddedText(top.html);
+  // Diagnostic: expose the exact Qesen gateway URL and its ordered server
+  // descriptors found in the episode HTML, without exposing cookies/session data.
+  const qesenDiagnostics = [];
+  const qesenMatches = decodedPage.match(/https?:\\/\\/qesen\\.net\\/[^"'<>\\s]+/gi) || [];
+  for (const rawLink of [...new Set(qesenMatches)].slice(0, 5)) {
+    const cleanLink = rawLink.replace(/&amp;/gi, "&").replace(/[),;]+$/, "");
+    const item = { url: cleanLink.slice(0, 1200), servers: [] };
+    try {
+      const parsed = new URL(cleanLink);
+      const encoded = parsed.searchParams.get("post") || "";
+      if (encoded) {
+        const padded = encoded.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (encoded.length % 4)) % 4);
+        const bytes = Uint8Array.from(atob(padded), (ch) => ch.charCodeAt(0));
+        const config = JSON.parse(new TextDecoder().decode(bytes));
+        item.servers = (config.servers || []).slice(0, 8).map((server) => ({
+          name: String(server.name || "").slice(0, 60),
+          id: String(server.id || "").slice(0, 240)
+        }));
+      }
+    } catch (error) {
+      item.decode_error = String(error && error.message ? error.message : error).slice(0, 160);
+    }
+    qesenDiagnostics.push(item);
+  }
+  report.player_markup_hints.push({ term: "qesen_gateway_diagnostic", snippet: JSON.stringify(qesenDiagnostics).slice(0, 4500) });
   const arabRefs = [];
   const arabRe = /https?:\\?\\?\\?\/\\?\\?\\?\/[^"'\\s<>]+/gi;
   let arabMatch;
