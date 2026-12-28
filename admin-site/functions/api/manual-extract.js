@@ -301,6 +301,9 @@ async function approve(env, input) {
   const meta = metaFile.data;
   const sections = sectionsFile.data;
   if (!Array.isArray(list)) return json({ error: "قائمة المسلسلات على الفرع المستقل غير صالحة." }, 500);
+  if (!sections || !Array.isArray(sections.sections) || !sections.sections.some(section => section.id === item.section)) {
+    return json({ error: "اختر قسماً صحيحاً للمسلسل قبل اعتماد الحلقات." }, 400);
+  }
   const originalCount = list.length;
   const matches = list.filter(item => String(item.tmdb || "").trim() === tmdb);
   if (matches.length > 1) return json({ error: "يوجد أكثر من سجل للمسلسل نفسه؛ أوقفنا الحفظ الآمن." }, 409);
@@ -338,6 +341,7 @@ async function approve(env, input) {
     if (!sections || !Array.isArray(sections.sections) || !sections.items || !sections.sections.some(section => section.id === item.section)) return json({ error: "ملف أقسام المسلسلات غير صالح أو القسم المختار غير موجود." }, 409);
     sections.items[tmdb] = item.section;
   } else {
+    sections.items[tmdb] = item.section;
     if (!matches.length) return json({ error: "لم يعد سجل المسلسل الموجود في المعاينة متاحاً؛ أعد المعاينة." }, 409);
     const series = matches[0];
     if (series.type !== "tv" || !Array.isArray(series.seasons)) {
