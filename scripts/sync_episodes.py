@@ -17,6 +17,11 @@ BACKUP_FILE = Path("channels/series_list.backup.json")
 # ثم اجعلها False لتفعيل الكتابة الفعلية في channels/series_list.json
 DRY_RUN = os.environ.get("EPISODE_SYNC_DRY_RUN", "false").strip().lower() in ("1", "true", "yes", "on")
 
+# عند طلب الإدارة، احصر التشغيل في رقم TMDB واحد فقط؛ لا تمر على بقية المسلسلات.
+TARGET_TMDB_ID = os.environ.get("TARGET_TMDB_ID", "").strip()
+if TARGET_TMDB_ID and (not TARGET_TMDB_ID.isdigit() or int(TARGET_TMDB_ID) <= 0):
+    raise ValueError("TARGET_TMDB_ID must be a positive numeric TMDB id.")
+
 # أسماء slug التي تستعملها صفحات حلقات qeseh.net وتختلف عن slug صفحة المسلسل.
 QESSEH_EPISODE_SLUGS = {
     "302063": ("tasak-bu-deniz", "tasacak-bu-deniz"),
@@ -287,7 +292,9 @@ def resolve_video_url(watch_url: str) -> str | None:
 
 
 def should_sync_series(item: dict) -> bool:
-    """يسمح بالمزامنة للمسلسلات المعتمدة فقط ما لم يوقفها المستخدم صراحةً."""
+    """في الطلب اليدوي نفحص TMDB المحدد وحده؛ وفي الجدولة نحترم إعدادات المزامنة."""
+    if TARGET_TMDB_ID:
+        return item.get("type") == "tv" and str(item.get("tmdb", "")) == TARGET_TMDB_ID
     return (
         item.get("type") == "tv"
         and item.get("sync_episodes", True) is not False
@@ -891,6 +898,11 @@ def main() -> None:
         raise FileNotFoundError(f"لم يتم العثور على الملف: {DATA_FILE}")
     series_list = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     original_count = len(series_list)
+    if TARGET_TMDB_ID:
+        matches = [item for item in series_list if item.get("type") == "tv" and str(item.get("tmdb", "")) == TARGET_TMDB_ID]
+        if len(matches) != 1:
+            raise SystemExit(f"Targeted sync requires exactly one TV record for TMDB {TARGET_TMDB_ID}; found {len(matches)}. No data was changed.")
+        print(f"[تشغيل مقيّد] سيتم فحص مسلسل TMDB {TARGET_TMDB_ID} وحده.")
     has_changes = False
     new_task_keys: list[str] = []
     write_new_episode_keys([])
