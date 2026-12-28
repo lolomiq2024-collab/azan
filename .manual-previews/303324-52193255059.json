@@ -1,0 +1,631 @@
+{
+  "tmdb_id": "303324",
+  "title": "الكينج",
+  "is_new_series": true,
+  "season_map": {
+    "1": 30
+  },
+  "season_reports": [
+    {
+      "season_number": 1,
+      "tmdb_episode_count": 30,
+      "found_episode_count": 30,
+      "existing_episode_count": 0,
+      "new_episode_count": 30,
+      "new_episode_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    }
+  ],
+  "season_number": null,
+  "source_url": "https://brstejj.mom/series2.php?id=c7bb733bc",
+  "existing_episode_count": 0,
+  "found_episode_count": 30,
+  "new_episode_count": 30,
+  "new_episode_numbers": [
+    "S01E01",
+    "S01E02",
+    "S01E03",
+    "S01E04",
+    "S01E05",
+    "S01E06",
+    "S01E07",
+    "S01E08",
+    "S01E09",
+    "S01E10",
+    "S01E11",
+    "S01E12",
+    "S01E13",
+    "S01E14",
+    "S01E15",
+    "S01E16",
+    "S01E17",
+    "S01E18",
+    "S01E19",
+    "S01E20",
+    "S01E21",
+    "S01E22",
+    "S01E23",
+    "S01E24",
+    "S01E25",
+    "S01E26",
+    "S01E27",
+    "S01E28",
+    "S01E29",
+    "S01E30"
+  ],
+  "found_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "الكينج - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=4f5b788ac",
+      "source_episode_number": 1,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "الكينج - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=b26b4b380",
+      "source_episode_number": 2,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "الكينج - الموسم 1 - الحلقة 3",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=4ec96b850",
+      "source_episode_number": 3,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "الكينج - الموسم 1 - الحلقة 4",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=a7e829a47",
+      "source_episode_number": 4,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "الكينج - الموسم 1 - الحلقة 5",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=da29b1514",
+      "source_episode_number": 5,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "الكينج - الموسم 1 - الحلقة 6",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=5c19e7163",
+      "source_episode_number": 6,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "الكينج - الموسم 1 - الحلقة 7",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=a44599633",
+      "source_episode_number": 7,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 8,
+      "title": "الكينج - الموسم 1 - الحلقة 8",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=52995ecb0",
+      "source_episode_number": 8,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 9,
+      "title": "الكينج - الموسم 1 - الحلقة 9",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=1528c0aa8",
+      "source_episode_number": 9,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 10,
+      "title": "الكينج - الموسم 1 - الحلقة 10",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=348571365",
+      "source_episode_number": 10,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 11,
+      "title": "الكينج - الموسم 1 - الحلقة 11",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=f54a0402a",
+      "source_episode_number": 11,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 12,
+      "title": "الكينج - الموسم 1 - الحلقة 12",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=91a3daa3a",
+      "source_episode_number": 12,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 13,
+      "title": "الكينج - الموسم 1 - الحلقة 13",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=c8684b4a1",
+      "source_episode_number": 13,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 14,
+      "title": "الكينج - الموسم 1 - الحلقة 14",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=bdee3d2c8",
+      "source_episode_number": 14,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 15,
+      "title": "الكينج - الموسم 1 - الحلقة 15",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=514a19869",
+      "source_episode_number": 15,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 16,
+      "title": "الكينج - الموسم 1 - الحلقة 16",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=b35616844",
+      "source_episode_number": 16,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 17,
+      "title": "الكينج - الموسم 1 - الحلقة 17",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=ba4bd58d4",
+      "source_episode_number": 17,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 18,
+      "title": "الكينج - الموسم 1 - الحلقة 18",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=f75f1a4ed",
+      "source_episode_number": 18,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 19,
+      "title": "الكينج - الموسم 1 - الحلقة 19",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=2edec3d42",
+      "source_episode_number": 19,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 20,
+      "title": "الكينج - الموسم 1 - الحلقة 20",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=9d07cffed",
+      "source_episode_number": 20,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 21,
+      "title": "الكينج - الموسم 1 - الحلقة 21",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=3bb253854",
+      "source_episode_number": 21,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 22,
+      "title": "الكينج - الموسم 1 - الحلقة 22",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=8336e37e9",
+      "source_episode_number": 22,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 23,
+      "title": "الكينج - الموسم 1 - الحلقة 23",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e910615a7",
+      "source_episode_number": 23,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 24,
+      "title": "الكينج - الموسم 1 - الحلقة 24",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=50a7b2703",
+      "source_episode_number": 24,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 25,
+      "title": "الكينج - الموسم 1 - الحلقة 25",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=5b57053e8",
+      "source_episode_number": 25,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 26,
+      "title": "الكينج - الموسم 1 - الحلقة 26",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=1c68d8802",
+      "source_episode_number": 26,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 27,
+      "title": "الكينج - الموسم 1 - الحلقة 27",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=08831cd04",
+      "source_episode_number": 27,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 28,
+      "title": "الكينج - الموسم 1 - الحلقة 28",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=c4b3cd900",
+      "source_episode_number": 28,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 29,
+      "title": "الكينج - الموسم 1 - الحلقة 29",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=07e6698f2",
+      "source_episode_number": 29,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 30,
+      "title": "الكينج - الموسم 1 - الحلقة 30",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=2980c38fc",
+      "source_episode_number": 30,
+      "is_existing": false
+    }
+  ],
+  "new_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "الكينج - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=4f5b788ac",
+      "source_episode_number": 1,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "الكينج - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=b26b4b380",
+      "source_episode_number": 2,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "الكينج - الموسم 1 - الحلقة 3",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=4ec96b850",
+      "source_episode_number": 3,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "الكينج - الموسم 1 - الحلقة 4",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=a7e829a47",
+      "source_episode_number": 4,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "الكينج - الموسم 1 - الحلقة 5",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=da29b1514",
+      "source_episode_number": 5,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "الكينج - الموسم 1 - الحلقة 6",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=5c19e7163",
+      "source_episode_number": 6,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "الكينج - الموسم 1 - الحلقة 7",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=a44599633",
+      "source_episode_number": 7,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 8,
+      "title": "الكينج - الموسم 1 - الحلقة 8",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=52995ecb0",
+      "source_episode_number": 8,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 9,
+      "title": "الكينج - الموسم 1 - الحلقة 9",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=1528c0aa8",
+      "source_episode_number": 9,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 10,
+      "title": "الكينج - الموسم 1 - الحلقة 10",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=348571365",
+      "source_episode_number": 10,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 11,
+      "title": "الكينج - الموسم 1 - الحلقة 11",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=f54a0402a",
+      "source_episode_number": 11,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 12,
+      "title": "الكينج - الموسم 1 - الحلقة 12",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=91a3daa3a",
+      "source_episode_number": 12,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 13,
+      "title": "الكينج - الموسم 1 - الحلقة 13",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=c8684b4a1",
+      "source_episode_number": 13,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 14,
+      "title": "الكينج - الموسم 1 - الحلقة 14",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=bdee3d2c8",
+      "source_episode_number": 14,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 15,
+      "title": "الكينج - الموسم 1 - الحلقة 15",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=514a19869",
+      "source_episode_number": 15,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 16,
+      "title": "الكينج - الموسم 1 - الحلقة 16",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=b35616844",
+      "source_episode_number": 16,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 17,
+      "title": "الكينج - الموسم 1 - الحلقة 17",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=ba4bd58d4",
+      "source_episode_number": 17,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 18,
+      "title": "الكينج - الموسم 1 - الحلقة 18",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=f75f1a4ed",
+      "source_episode_number": 18,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 19,
+      "title": "الكينج - الموسم 1 - الحلقة 19",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=2edec3d42",
+      "source_episode_number": 19,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 20,
+      "title": "الكينج - الموسم 1 - الحلقة 20",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=9d07cffed",
+      "source_episode_number": 20,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 21,
+      "title": "الكينج - الموسم 1 - الحلقة 21",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=3bb253854",
+      "source_episode_number": 21,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 22,
+      "title": "الكينج - الموسم 1 - الحلقة 22",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=8336e37e9",
+      "source_episode_number": 22,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 23,
+      "title": "الكينج - الموسم 1 - الحلقة 23",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=e910615a7",
+      "source_episode_number": 23,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 24,
+      "title": "الكينج - الموسم 1 - الحلقة 24",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=50a7b2703",
+      "source_episode_number": 24,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 25,
+      "title": "الكينج - الموسم 1 - الحلقة 25",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=5b57053e8",
+      "source_episode_number": 25,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 26,
+      "title": "الكينج - الموسم 1 - الحلقة 26",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=1c68d8802",
+      "source_episode_number": 26,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 27,
+      "title": "الكينج - الموسم 1 - الحلقة 27",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=08831cd04",
+      "source_episode_number": 27,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 28,
+      "title": "الكينج - الموسم 1 - الحلقة 28",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=c4b3cd900",
+      "source_episode_number": 28,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 29,
+      "title": "الكينج - الموسم 1 - الحلقة 29",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=07e6698f2",
+      "source_episode_number": 29,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 30,
+      "title": "الكينج - الموسم 1 - الحلقة 30",
+      "duration": "42:00",
+      "page_url": "https://brstejj.mom/watch1.php?vid=2980c38fc",
+      "source_episode_number": 30,
+      "is_existing": false
+    }
+  ],
+  "write_changes": false
+}
