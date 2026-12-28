@@ -1307,7 +1307,7 @@ export default {
         return jsonResponse({ ok: false, error: "This isolated test route only accepts the approved أيام مشمسة episode 1 page on krmzi.org." }, 403);
       }
       const targetUrl = target.toString();
-      // The isolated Krmzi test deliberately uses HTTP-only extraction. Do not
+      // The isolated Krmzi test deliberately uses HTTP-only extraction. Keep this path independent of Browser quota. Do not
       // consume Cloudflare Browser sessions while its account is rate-limited.
       const httpOnlyEnv = env ? { ...env, BROWSER: null } : env;
       const result = await extractPage(targetUrl, httpOnlyEnv);
