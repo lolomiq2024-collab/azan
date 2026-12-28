@@ -29,7 +29,7 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Identify isolated Arab HD probe revision
-        run: echo "ARAB_HD_KRMZI_PROBE=a78de3b22a3120c905153c994caa72ba17353eef"
+        run: echo "ARAB_HD_KRMZI_PROBE=b9032362009fcc895da06eeca982b782c62b4c5d"
 
       - name: Deploy isolated test Worker
         working-directory: cloudflare-worker
@@ -84,7 +84,8 @@ jobs:
               iframes: body.page_diagnosis.iframes,
               arabhd_references: body.page_diagnosis.arabhd_references,
               player_markup_hints: body.page_diagnosis.player_markup_hints,
-              inline_scripts: body.page_diagnosis.inline_scripts
+              inline_scripts: body.page_diagnosis.inline_scripts,
+              player_html_snippet: body.page_diagnosis.player_html_snippet
             } : null,
             playlist_inspection: body.playlist_inspection || null,
             test_mode: body.test_mode === true,
