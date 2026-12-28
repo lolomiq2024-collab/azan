@@ -1290,24 +1290,21 @@ export default {
       if (!checkAuth(request, env, urlObj)) {
         return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
       }
-      // Isolated test allowlist: only the 15 known episode IDs for بابا وماما جيران.
-      // Keep the host, scheme, paths, and query shape restricted; never accept arbitrary URLs.
-      const approvedEpisodeIds = new Set(["cfda6a479","bcca94258","3549e60d1","1558b1dfa","1774b69be","4bbb11a8d","e95d15abd","e64dae252","e127520aa","78338e3ea","2e96fe12d","e8c6b0f8a","2769c6ec6","4f5a1fccc","e9d559f0f","9d2f055d0"]);
+      // Isolated test allowlist: only the supplied Krmzi episode for أيام مشمسة.
+      // No arbitrary URLs, cache writes, or GitHub publication in this route.
       const requestedUrl = urlObj.searchParams.get("url")
-        || "https://brstejj.mom/watch1.php?vid=cfda6a479";
+        || "https://krmzi.org/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a3%d9%8a%d8%a7%d9%85-%d8%b4%d9%85%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-1/";
       let target;
       try {
         target = new URL(requestedUrl);
       } catch {
         return jsonResponse({ ok: false, error: "Invalid test URL" }, 400);
       }
-      const requestedVid = target.searchParams.get("vid") || "";
-      if (target.protocol !== "https:" || target.hostname.toLowerCase() !== "brstejj.mom"
-          || !["/watch1.php", "/play.php"].includes(target.pathname)
-          || !approvedEpisodeIds.has(requestedVid)
-          || [...target.searchParams.keys()].some((key) => key !== "vid")
-          || [...target.searchParams.values()].length !== 1) {
-        return jsonResponse({ ok: false, error: "This test route is restricted to the 15 approved بابا وماما جيران episode watch/play pages." }, 403);
+      const approvedPath = "/episode/مسلسل-أيام-شمسة-الحلقة-1/";
+      if (target.protocol !== "https:" || target.hostname.toLowerCase() !== "krmzi.org"
+          || decodeURIComponent(target.pathname) !== approvedPath
+          || target.search || target.hash) {
+        return jsonResponse({ ok: false, error: "This isolated test route only accepts the approved أيام مشمسة episode 1 page on krmzi.org." }, 403);
       }
       const targetUrl = target.toString();
       const result = await extractPage(targetUrl, env);
