@@ -667,8 +667,22 @@ async function extractGeneric(pageUrl, map) {
   await inspectExternalPlayerScripts(res.html, res.url, map, 8);
   if (map.size > 0) return;
 
-  // Krmzi can wrap the playable episode inside an Arab HD player URL without
-  // exposing it as a conventional iframe. Reuse the existing embed extractor.
+  // Krmzi stores its ordered player list in a Qesen gateway URL inside the
+  // episode markup. Route that URL through the existing Qesen provider handler.
+  const decodedPlayerHtml = decodeEmbeddedText(res.html).replace(/\\\\\//g, "/");
+  const qesenLinks = [...new Set(
+    decodedPlayerHtml.match(/https?:\\/\\/qesen\\.net\\/[^"'<>\\s]+/gi) || []
+  )];
+  for (const link of qesenLinks) {
+    try {
+      const parsed = new URL(link);
+      if (parsed.hostname.toLowerCase() !== "qesen.net" || !parsed.searchParams.has("post")) continue;
+      await extractQeseh(parsed.toString(), map);
+      if (map.size > 0) return;
+    } catch { /* ignore malformed gateway URLs */ }
+  }
+
+  // Krmzi can also expose a standalone Arab HD player URL. Reuse the existing embed extractor.
   const arabHdEmbeds = extractArabHdEmbeds(res.html, res.url);
   for (const ifr of arabHdEmbeds) {
     await extractEmbedUrl(ifr, originRef, map, 0);
