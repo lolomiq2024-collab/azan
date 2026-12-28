@@ -38,7 +38,9 @@ async function previewFromTmdb(env,x){
   if(!response.ok)throw new Error("تعذر جلب صفحة TMDB (HTTP "+response.status+"). تحقق من الرابط وحاول مجدداً.");
   const html=await response.text(),ld=findJsonLd(html);
   const cleanTitle=htmlText(ld.name||metaTag(html,"og:title")).replace(/\s*[|—-]\s*The Movie Database.*$/i,"").replace(/\s*\(TMDB\).*$/i,"").trim();
-  return {title:cleanTitle,poster:(typeof ld.image==="string"?ld.image:(ld.image&&ld.image.url)||metaTag(html,"og:image")),overview:htmlText(ld.description||metaTag(html,"og:description")),year:String(ld.datePublished||ld.dateCreated||"").slice(0,4),genres:Array.isArray(ld.genre)?ld.genre.join(", "):(ld.genre||""),rating:ld.aggregateRating?.ratingValue||"",runtime:isoMinutes(ld.duration),seasonCount:Number(ld.numberOfSeasons)||1,ld};
+  const originalLanguage=(html.match(/["']original_language["']\\s*:\\s*["']([a-z]{2})["']/i)||html.match(/data-original-language=["']([a-z]{2})["']/i)||[])[1]||"";
+  const originCountry=(html.match(/["']origin_country["']\\s*:\\s*\\[\\s*["']([A-Z]{2})["']/i)||[])[1]||"";
+  return {title:cleanTitle,poster:(typeof ld.image==="string"?ld.image:(ld.image&&ld.image.url)||metaTag(html,"og:image")),overview:htmlText(ld.description||metaTag(html,"og:description")),year:String(ld.datePublished||ld.dateCreated||"").slice(0,4),genres:Array.isArray(ld.genre)?ld.genre.join(", "):(ld.genre||""),rating:ld.aggregateRating?.ratingValue||"",runtime:isoMinutes(ld.duration),seasonCount:Number(ld.numberOfSeasons)||1,originalLanguage,originCountry,ld};
  };
  let localized={};
  try{localized=await fetchPage("ar-SA")}catch(e){console.warn("Arabic TMDB page unavailable; using English fallback",e.message)}
@@ -49,16 +51,20 @@ async function previewFromTmdb(env,x){
  const pick=(key)=>localized[key]||english[key]||"";
  const title=pick("title"),poster=pick("poster"),overview=pick("overview"),year=pick("year"),genres=pick("genres"),rating=pick("rating"),runtime=localized.runtime||english.runtime||0;
  const ld=localized.ld||english.ld||{};
+ const originalLanguage=localized.originalLanguage||english.originalLanguage||"";
+ const originCountry=localized.originCountry||english.originCountry||"";
  const sections=await readFile(env,FILES[x.kind][2]);
- const lang=(String(ld.inLanguage||"").match(/^[a-z]{2}/i)||[])[0]||"";
+ // التصنيف يعتمد على لغة العمل الأصلية وبلد المنشأ، لا لغة واجهة TMDB العربية.
+ const lang=originalLanguage.toLowerCase();
+ const isTurkish=lang==="tr"||originCountry==="TR";
  let section=sections.default;
  const genreText=String(genres).toLowerCase();
  if(x.kind==="movie"){
   if(!x.section||!sections.sections.some(s=>s.id===x.section))throw new Error("يجب اختيار قسم صحيح للفيلم قبل المعاينة.");
   section=x.section;
  }else if(x.kind==="tv"&&(genreText.includes("kids")||genreText.includes("children")||genreText.includes("childrens")||genreText.includes("رسوم أطفال")||genreText.includes("أطفال"))&&sections.sections.some(s=>s.id==="kids"))section="kids";
+ else if(x.kind==="tv"&&isTurkish&&sections.sections.some(s=>s.id==="turkish"))section="turkish";
  else if(x.kind==="tv"&&lang==="ar"&&sections.sections.some(s=>s.id==="arabic"))section="arabic";
- else if(x.kind==="tv"&&lang==="tr"&&sections.sections.some(s=>s.id==="turkish"))section="turkish";
  if(!title||!poster)throw new Error("لم نتمكن من استخراج اسم العمل والبوستر من صفحة TMDB. لم يتم حفظ أي شيء.");
  return {kind:x.kind,title,tmdb,url:watch,poster,section,year,genres,rating:String(rating),runtime,overview,seasonCount:Number(ld.numberOfSeasons)||1,seasons:x.kind==="tv"?[{season_number:1,episodes:[]}]:[],syncMode:x.kind==="tv"?(x.syncMode||"continuous"):"off",syncEpisodes:x.kind==="tv"&&(x.syncMode||"continuous")!=="off"};
 }
