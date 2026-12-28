@@ -763,6 +763,13 @@ async function diagnosePage(rawUrl) {
   report.arabhd_references = [...new Set(arabRefs)];
   const playerTerms = /arabhd|player|iframe|embed|video|stream|server|watch|ajax|wp-json|admin-ajax|m3u8/ig;
   report.player_markup_hints = [];
+  report.player_markup_hints.push(...["modern-player-container", "vo_postID", "vo_dir", "play-button", "player-data", "data-player", "data-embed", "arabhd"].map((term) => {
+    const at = decodedPage.toLowerCase().indexOf(term.toLowerCase());
+    return at >= 0 ? { term, snippet: decodedPage.slice(Math.max(0, at - 350), Math.min(decodedPage.length, at + 1400)).replace(/\\s+/g, " ").slice(0, 1500) } : null;
+  }).filter(Boolean));
+  report.inline_scripts = [...decodedPage.matchAll(/<script\\b(?![^>]*\\bsrc\\s*=)[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+    .map((m) => m[1].trim()).filter((s) => s.length > 20)
+    .map((s) => s.slice(0, 2500)).slice(0, 12);
   let hint;
   while ((hint = playerTerms.exec(decodedPage)) !== null && report.player_markup_hints.length < 30) {
     const from = Math.max(0, hint.index - 100);
@@ -1371,7 +1378,7 @@ export default {
       // Isolated test route: deliberately skips cache and GitHub publication.
       return jsonResponse({
         ...result,
-        test_build: "krmzi-arabhd-markup-diagnostic-v4",
+        test_build: "krmzi-arabhd-player-config-diagnostic-v5",
         page_diagnosis: pageDiagnosis,
         browser_fallback: "disabled-for-isolated-http-test",
         playlist_inspection: playlistInspection,
