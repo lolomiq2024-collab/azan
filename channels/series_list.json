@@ -8113,5 +8113,272 @@
         ]
       }
     ]
+  },
+  {
+    "series_id": "4686",
+    "title": "بن 10",
+    "tmdb": 4686,
+    "type": "tv",
+    "series_page_url": "https://kartoney.com/cartoon/ben-10/",
+    "poster": "https://image.tmdb.org/t/p/w500/uN0Bp64u5THGuZ5cIUeuO3Uxw1J.jpg",
+    "description": "يحصل الشاب المشاكس \"بن تينيسون\" على القدرة على التحول إلى عدد من الأبطال الفضائيين الخارقين بفضل جهاز غامض يُعرف باسم الـ\"أومنيتريكس\".",
+    "sync_episodes": false,
+    "sync_mode": "once",
+    "sync_done": false,
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "بن 10 - الموسم 1 - الحلقة 1",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/1-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "بن 10 - الموسم 1 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/1-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "بن 10 - الموسم 1 - الحلقة 3",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/1-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "بن 10 - الموسم 1 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/1-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "بن 10 - الموسم 1 - الحلقة 5",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/1-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "بن 10 - الموسم 1 - الحلقة 6",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/1-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "بن 10 - الموسم 1 - الحلقة 7",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/1-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "بن 10 - الموسم 1 - الحلقة 8",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/1-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "بن 10 - الموسم 1 - الحلقة 9",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/1-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "بن 10 - الموسم 1 - الحلقة 10",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/1-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "بن 10 - الموسم 1 - الحلقة 11",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/1-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "بن 10 - الموسم 1 - الحلقة 12",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/1-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "بن 10 - الموسم 1 - الحلقة 13",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/1-13/"
+          }
+        ]
+      },
+      {
+        "season_number": 2,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "بن 10 - الموسم 2 - الحلقة 1",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/2-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "بن 10 - الموسم 2 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/2-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "بن 10 - الموسم 2 - الحلقة 3",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/2-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "بن 10 - الموسم 2 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/2-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "بن 10 - الموسم 2 - الحلقة 5",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/2-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "بن 10 - الموسم 2 - الحلقة 6",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/2-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "بن 10 - الموسم 2 - الحلقة 7",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/2-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "بن 10 - الموسم 2 - الحلقة 8",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/2-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "بن 10 - الموسم 2 - الحلقة 9",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/2-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "بن 10 - الموسم 2 - الحلقة 10",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/2-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "بن 10 - الموسم 2 - الحلقة 11",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/2-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "بن 10 - الموسم 2 - الحلقة 12",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/2-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "بن 10 - الموسم 2 - الحلقة 13",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/2-13/"
+          }
+        ]
+      },
+      {
+        "season_number": 3,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "بن 10 - الموسم 3 - الحلقة 1",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/3-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "بن 10 - الموسم 3 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/3-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "بن 10 - الموسم 3 - الحلقة 3",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/3-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "بن 10 - الموسم 3 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/3-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "بن 10 - الموسم 3 - الحلقة 5",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/3-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "بن 10 - الموسم 3 - الحلقة 6",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/3-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "بن 10 - الموسم 3 - الحلقة 7",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/3-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "بن 10 - الموسم 3 - الحلقة 8",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/3-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "بن 10 - الموسم 3 - الحلقة 9",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/3-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "بن 10 - الموسم 3 - الحلقة 10",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/3-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "بن 10 - الموسم 3 - الحلقة 11",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/3-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "بن 10 - الموسم 3 - الحلقة 12",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/3-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "بن 10 - الموسم 3 - الحلقة 13",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/ben-10/3-13/"
+          }
+        ]
+      },
+      {
+        "season_number": 4,
+        "episodes": []
+      }
+    ]
   }
 ]
