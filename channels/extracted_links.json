@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T20:52:07Z",
-  "total": 19,
+  "updated_at": "2026-12-28T20:52:20Z",
+  "total": 20,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -295,6 +295,24 @@
       "updated_at": "2026-12-28T20:52:07Z",
       "expires_at": 1798534306,
       "ttl_seconds": 43196
+    },
+    "tv_345187_s1_e2": {
+      "key": "tv_345187_s1_e2",
+      "type": "tv",
+      "tmdb": 345187,
+      "series_id": "345187",
+      "series_title": "أيام مشمسة",
+      "season": 1,
+      "episode": 2,
+      "title": "أيام مشمسة - الموسم 1 - الحلقة 2",
+      "page_url": "https://krmzi.org/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a3%d9%8a%d8%a7%d9%85-%d9%85%d8%b4%d9%85%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-2/",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/s0arc013kape_,l,n,h,.urlset/master.m3u8?t=KxHAd6iryPxWjUN9ZhhywpCKkLhQRz3xVyUNUe2PbsY&s=1798491119&e=43200&v=63614011&srv=trkarb-enc1&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://arabhd.onl/embed-s0arc013kape.html",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-28T20:52:20Z",
+      "expires_at": 1798534319,
+      "ttl_seconds": 43198
     }
   }
 }
