@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T15:24:52Z",
-  "total": 15,
+  "updated_at": "2026-12-28T16:29:41Z",
+  "total": 16,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -227,6 +227,20 @@
       "updated_at": "2026-12-28T15:24:52Z",
       "expires_at": 1798514675,
       "ttl_seconds": 43199
+    },
+    "movie_46195": {
+      "key": "movie_46195",
+      "type": "movie",
+      "tmdb": 46195,
+      "title": "فيلم ريو الجزء 1",
+      "page_url": "https://www.dimakids.com/rio-31148-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/rio_s1.mp4?tkn=c6ca8def1c20aeeccfe0c05699f61913&tms=1798496967&ua=f51bb482c660d0eeadd1f058058a2b35&ips=cb1f9bc531f13689637a4776ffabb884&v=1798475367",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-28T16:29:41Z",
+      "expires_at": 1798496967,
+      "ttl_seconds": 21599
     }
   }
 }
