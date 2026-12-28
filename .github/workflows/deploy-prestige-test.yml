@@ -46,3 +46,39 @@ jobs:
           }
           console.log("ISOLATED_WORKER_HEALTH=PASS");
           NODE
+
+      - name: Test Qesen episode extraction and 480p playlist
+        run: |
+          node --input-type=module <<'NODE'
+          const base = "https://azan-prestige-extractor-test.salati-little.workers.dev";
+          const episode = "https://krmzi.org/episode/مسلسل-أيام-مشمسة-الحلقة-1/";
+          const endpoint = new URL("/extract", base);
+          endpoint.searchParams.set("url", episode);
+          endpoint.searchParams.set("refresh", "1");
+          const response = await fetch(endpoint, { headers: { "Accept": "application/json", "Cache-Control": "no-cache" } });
+          const body = await response.json();
+          console.log("EXTRACTION_STATUS=" + response.status);
+          console.log(JSON.stringify({ ok: body.ok, error: body.error, browser: body.browser, extractor: body.extractor, formats: (body.videos || []).map(v => v.format), candidates: (body.videos || []).length }));
+          if (!response.ok || body.ok !== true || !Array.isArray(body.videos) || body.videos.length === 0) {
+            console.error("QESEH_EXTRACTION=FAIL");
+            process.exit(1);
+          }
+          const playlists = body.videos.filter(v => v.format === "m3u8");
+          let found480 = false;
+          for (const item of playlists) {
+            const playlist = await fetch(item.url, { headers: { "User-Agent": "Mozilla/5.0", "Referer": item.referer || episode } });
+            const content = await playlist.text();
+            console.log(JSON.stringify({ playlist_status: playlist.status, playlist_url: item.url, bytes: content.length }));
+            if (!playlist.ok) continue;
+            const lines = content.split(/\r?\n/);
+            for (let i = 0; i < lines.length; i++) {
+              if (lines[i].includes("#EXT-X-STREAM-INF")) {
+                const info = lines[i] + " " + (lines[i + 1] || "");
+                if (/RESOLUTION=\d+x480\b/i.test(info) || /(?:^|\D)480p(?:\D|$)/i.test(info)) found480 = true;
+              }
+            }
+          }
+          console.log("QESEH_480P=" + (found480 ? "PASS" : "NOT_FOUND"));
+          if (!found480) process.exit(1);
+          console.log("QESEH_EXTRACTION_AND_480P=PASS");
+          NODE
