@@ -767,7 +767,7 @@ async function diagnosePage(rawUrl) {
     const at = decodedPage.toLowerCase().indexOf(term.toLowerCase());
     return at >= 0 ? { term, snippet: decodedPage.slice(Math.max(0, at - 350), Math.min(decodedPage.length, at + 1400)).replace(/\\s+/g, " ").slice(0, 1500) } : null;
   }).filter(Boolean));
-  report.inline_scripts = [...decodedPage.matchAll(/<script\\b(?![^>]*\\bsrc\\s*=)[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  report.inline_scripts = [...decodedPage.matchAll(/<script\b(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)]
     .map((m) => m[1].trim()).filter((s) => s.length > 20)
     .map((s) => s.slice(0, 2500)).slice(0, 12);
   let hint;
