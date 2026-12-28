@@ -718,8 +718,8 @@ async function diagnosePage(rawUrl) {
   collectVideos(top.html, top.url, top.url, topMap);
   report.direct_candidates = topMap.size;
 
-  for (const scriptUrl of extractScriptSources(top.html, top.url).slice(0, 8)) {
-    const s = await fetchHtml(scriptUrl, top.url, 5000, 5);
+  for (const scriptUrl of extractScriptSources(top.html, top.url).slice(0, 4)) {
+    const s = await fetchHtml(scriptUrl, top.url, 2500, 3);
     const found = new Map();
     if (s.status === 200 && s.html) collectVideos(s.html, top.url, s.url, found);
     report.scripts.push({
@@ -731,8 +731,8 @@ async function diagnosePage(rawUrl) {
     });
   }
 
-  for (const iframeUrl of extractIframes(top.html, top.url).slice(0, 8)) {
-    const frame = await fetchHtml(iframeUrl, top.url, 7000, 8);
+  for (const iframeUrl of extractIframes(top.html, top.url).slice(0, 4)) {
+    const frame = await fetchHtml(iframeUrl, top.url, 3500, 4);
     const found = new Map();
     if (frame.status === 200 && frame.html) collectVideos(frame.html, frame.url, frame.url, found);
     report.iframes.push({
