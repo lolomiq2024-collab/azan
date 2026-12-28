@@ -37,6 +37,94 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
+      - name: Verify deployed Worker health
+        run: |
+          node --input-type=module <<'NODE'
+          const endpoint = "https://azan-extractor-preview.salati-little.workers.dev/health";
+          let lastError = "";
+          for (let attempt = 1; attempt <= 8; attempt++) {
+            try {
+              const response = await fetch(endpoint, { headers: { "Accept": "application/json", "Cache-Control": "no-cache" } });
+              const body = await response.json();
+              console.log(JSON.stringify({ attempt, status: response.status, body }));
+              if (response.ok && body.ok === true) {
+                console.log("WORKER_HEALTH_CHECK=PASS");
+                process.exit(0);
+              }
+              lastError = `HTTP ${response.status}: ${JSON.stringify(body)}`;
+            } catch (error) {
+              lastError = String(error);
+              console.log(`Attempt ${attempt}: ${lastError}`);
+            }
+            await new Promise(resolve => setTimeout(resolve, 5000));
+          }
+          console.error("WORKER_HEALTH_CHECK=FAIL", lastError);
+          process.exit(1);
+          NODE
+      - name: Inspect Ahwak HTTP page and player resources without browser
+        continue-on-error: true
+        run: |
+          node --input-type=module <<'NODE'
+          const endpoint = "https://azan-extractor-preview.salati-little.workers.dev/diagnose";
+          const source = "https://ahwaktv.net/watch.php?vid=51fd55164";
+          const target = endpoint + "?url=" + encodeURIComponent(source);
+          const response = await fetch(target, { headers: { "Accept": "application/json", "Cache-Control": "no-cache" } });
+          const body = await response.json();
+          console.log(JSON.stringify({
+            status: response.status,
+            ok: body.ok === true,
+            page_status: body.page_status,
+            page_bytes: body.page_bytes,
+            final_url: body.final_url,
+            diagnosis: body.diagnosis,
+            response_headers: body.response_headers || {},
+            direct_candidates: body.direct_candidates,
+            scripts: body.scripts || [],
+            iframes: body.iframes || [],
+            player_pages: body.player_pages || []
+          }));
+          if (!response.ok || body.ok !== true) {
+            console.error("AHWAK_HTTP_DIAGNOSIS=FAIL");
+            process.exit(1);
+          }
+          console.log("AHWAK_HTTP_DIAGNOSIS=PASS");
+          NODE
+      - name: Diagnose Ahwak episode extraction
+        run: |
+          node --input-type=module <<'NODE'
+          const endpoint = "https://azan-extractor-preview.salati-little.workers.dev/extract";
+          const source = "https://ahwaktv.net/watch.php?vid=51fd55164";
+          const target = endpoint + "?url=" + encodeURIComponent(source) + "&refresh=1";
+          const response = await fetch(target, { headers: { "Accept": "application/json", "Cache-Control": "no-cache" } });
+          const body = await response.json();
+          const browser = body.browser || {};
+          console.log(JSON.stringify({
+            status: response.status,
+            ok: body.ok === true,
+            extractor: body.extractor || null,
+            format: body.format || null,
+            video_count: Array.isArray(body.videos) ? body.videos.length : 0,
+            error: body.error || null,
+            browser: {
+              attempted: browser.attempted === true,
+              status: browser.status || 0,
+              title: browser.title || "",
+              error: browser.error || "",
+              server_candidates: browser.server_candidates || 0,
+              servers_tried: browser.servers_tried || 0,
+              media_requests: browser.post_requests || [],
+              media_responses: browser.post_responses || [],
+              popups_observed: browser.popups_observed || [],
+              server_attempts: (browser.server_attempts || []).map(x => ({
+                label: x.label, outcome: x.outcome, page_url_after_click: x.page_url_after_click,
+                dom_iframes_after_click: x.dom_iframes_after_click || [],
+                dom_media_after_click: x.dom_media_after_click || [],
+                frame_urls: x.frame_urls || []
+              }))
+            }
+          }));
+          console.log(body.ok === true ? "AHWAK_EXTRACTION=PASS" : "AHWAK_EXTRACTION=NOT_YET");
+          NODE
       - name: Test real episode extraction and app response schema
         run: |
           node --input-type=module <<'NODE'
@@ -65,29 +153,4 @@ jobs:
             process.exit(1);
           }
           console.log("REAL_EPISODE_EXTRACTION=PASS");
-          NODE
-
-      - name: Verify deployed Worker health
-        run: |
-          node --input-type=module <<'NODE'
-          const endpoint = "https://azan-extractor-preview.salati-little.workers.dev/health";
-          let lastError = "";
-          for (let attempt = 1; attempt <= 8; attempt++) {
-            try {
-              const response = await fetch(endpoint, { headers: { "Accept": "application/json", "Cache-Control": "no-cache" } });
-              const body = await response.json();
-              console.log(JSON.stringify({ attempt, status: response.status, body }));
-              if (response.ok && body.ok === true) {
-                console.log("WORKER_HEALTH_CHECK=PASS");
-                process.exit(0);
-              }
-              lastError = `HTTP ${response.status}: ${JSON.stringify(body)}`;
-            } catch (error) {
-              lastError = String(error);
-              console.log(`Attempt ${attempt}: ${lastError}`);
-            }
-            await new Promise(resolve => setTimeout(resolve, 5000));
-          }
-          console.error("WORKER_HEALTH_CHECK=FAIL", lastError);
-          process.exit(1);
           NODE
