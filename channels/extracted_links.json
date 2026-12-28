@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T20:52:20Z",
-  "total": 20,
+  "updated_at": "2026-12-28T21:36:07Z",
+  "total": 21,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -313,6 +313,24 @@
       "updated_at": "2026-12-28T20:52:20Z",
       "expires_at": 1798534319,
       "ttl_seconds": 43198
+    },
+    "tv_333438_s1_e1": {
+      "key": "tv_333438_s1_e1",
+      "type": "tv",
+      "tmdb": 333438,
+      "series_id": "333438",
+      "series_title": "حيث تشرق الشمس",
+      "season": 1,
+      "episode": 1,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 1",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-1/",
+      "direct_url": "https://trkarb-plus3-nvi.artrk.online/hls2/01/00001/qj6k8q1zxdzk_,l,n,h,.urlset/master.m3u8?t=cOU3yBfvj7WBltNxiZLFKvzkFY80t9UMOch3OqTFyEY&s=1798493741&e=43200&v=63688166&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://arabhd.onl/embed-qj6k8q1zxdzk.html",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-28T21:36:07Z",
+      "expires_at": 1798536941,
+      "ttl_seconds": 43197
     }
   }
 }
