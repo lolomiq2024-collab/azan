@@ -671,7 +671,7 @@ async function extractGeneric(pageUrl, map) {
   // episode markup. Route that URL through the existing Qesen provider handler.
   const decodedPlayerHtml = decodeEmbeddedText(res.html).replace(/\\\\\//g, "/");
   const qesenLinks = [...new Set(
-    decodedPlayerHtml.match(/https?:\\/\\/qesen\\.net\\/[^"'<>\\s]+/gi) || []
+    decodedPlayerHtml.match(/https?:\/\/qesen\.net\/[^"'<>\s]+/gi) || []
   )];
   for (const link of qesenLinks) {
     try {
