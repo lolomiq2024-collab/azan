@@ -1024,7 +1024,7 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
             if (snapshot.html) collectVideos(snapshot.html, source.url(), source.url(), map);
             const resources = await source.evaluate(() => performance.getEntriesByType("resource")
               .map((entry) => entry.name)
-              .filter((name) => /\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name)
+              .filter((name) => /\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name))
               .slice(0, 80));
             for (const resourceUrl of resources || []) {
               addVideoCandidate(resourceUrl, source.url(), "krmzi-player-activation-resource", map);
