@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T14:36:45Z",
-  "total": 14,
+  "updated_at": "2026-12-28T15:24:52Z",
+  "total": 15,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -209,6 +209,24 @@
       "referer": "https://akwam.ss/watch/167574/10421/%D8%A7%D9%84%D8%B4%D8%A7%D8%B7%D8%B1",
       "extractor": "http-worker",
       "updated_at": "2026-12-28T14:36:45Z"
+    },
+    "tv_340693_s1_e1": {
+      "key": "tv_340693_s1_e1",
+      "type": "tv",
+      "tmdb": 340693,
+      "series_id": "340693",
+      "series_title": "البئر المظلم",
+      "season": 1,
+      "episode": 1,
+      "title": "البئر المظلم - الموسم 1 - الحلقة 1",
+      "page_url": "https://v2.kirmizi.cyou/episode/karakuyu-1/",
+      "direct_url": "https://store2-czx.brqz.online/hls2/02/00009/kkawzzrnhzv7_,l,n,h,x,.urlset/master.m3u8?t=2VjhyqgSZESXZlRpufvsLRYfcGxoGrgEgrDApT1wRUg&s=1798471475&e=43200&v=1035294&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://cdnplus.sbs/embed-kkawzzrnhzv7.html",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-28T15:24:52Z",
+      "expires_at": 1798514675,
+      "ttl_seconds": 43199
     }
   }
 }
