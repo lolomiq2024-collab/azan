@@ -1,0 +1,67 @@
+name: On-demand single-series episode sync (preview)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tmdb_id:
+        description: "رقم TMDB للمسلسل المطلوب فقط"
+        required: true
+        type: string
+      sync_to_main:
+        description: "حقل توافق قديم؛ لا يغيّر الفرع المستهدف"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: azan-admin-single-series-${{ inputs.tmdb_id }}
+  cancel-in-progress: false
+
+jobs:
+  sync-one:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EPISODE_SYNC_DRY_RUN: "false"
+      TARGET_TMDB_ID: ${{ inputs.tmdb_id }}
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-preview
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Extract episodes for the requested TMDB only
+        run: python scripts/sync_episodes.py
+
+      - name: Commit only the targeted series data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add channels/series_list.json
+          if git diff --cached --quiet; then
+            echo "لا توجد حلقات جديدة للمسلسل المحدد؛ لم يتغير الملف."
+            exit 0
+          fi
+          git commit -m "Sync episodes for TMDB ${{ inputs.tmdb_id }}"
+          for i in 1 2 3; do
+            if git pull --rebase origin cloudflare-preview && git push origin HEAD:cloudflare-preview; then
+              echo "تم نشر تحديث المسلسل المحدد فقط."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 3))
+          done
+          echo "فشل نشر التحديث بعد 3 محاولات."
+          exit 1

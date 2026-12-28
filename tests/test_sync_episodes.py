@@ -65,6 +65,23 @@ class SyncEpisodeTests(unittest.TestCase):
         self.assertTrue(sync_episodes.should_sync_series({**approved, "sync_episodes": True}))
         self.assertFalse(sync_episodes.should_sync_series({**approved, "sync_episodes": False}))
 
+    def test_targeted_admin_sync_ignores_other_series_and_once_flag_only_for_target(self):
+        original_target = sync_episodes.TARGET_TMDB_ID
+        try:
+            sync_episodes.TARGET_TMDB_ID = "345187"
+            self.assertTrue(sync_episodes.should_sync_series({
+                "type": "tv", "tmdb": "345187", "sync_episodes": False,
+                "sync_mode": "once",
+            }))
+            self.assertFalse(sync_episodes.should_sync_series({
+                "type": "tv", "tmdb": "302063", "sync_episodes": True,
+            }))
+            self.assertFalse(sync_episodes.should_sync_series({
+                "type": "movie", "tmdb": "345187", "sync_episodes": True,
+            }))
+        finally:
+            sync_episodes.TARGET_TMDB_ID = original_target
+
     def test_explicitly_enabled_new_series_is_added_to_periodic_sync(self):
         self.assertTrue(sync_episodes.should_sync_series({
             "type": "tv", "tmdb": "345187", "sync_episodes": True,
