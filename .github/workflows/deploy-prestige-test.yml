@@ -81,7 +81,9 @@ jobs:
               diagnosis: body.page_diagnosis.diagnosis,
               direct_candidates: body.page_diagnosis.direct_candidates,
               scripts: body.page_diagnosis.scripts,
-              iframes: body.page_diagnosis.iframes
+              iframes: body.page_diagnosis.iframes,
+              arabhd_references: body.page_diagnosis.arabhd_references,
+              player_markup_hints: body.page_diagnosis.player_markup_hints
             } : null,
             playlist_inspection: body.playlist_inspection || null,
             test_mode: body.test_mode === true,
