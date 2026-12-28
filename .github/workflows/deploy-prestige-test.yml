@@ -28,6 +28,9 @@ jobs:
         working-directory: cloudflare-worker
         run: npm install --no-audit --no-fund
 
+      - name: Identify isolated Arab HD probe revision
+        run: echo "ARAB_HD_KRMZI_PROBE=1260d2616448b97c06c612896963551e855dc89e"
+
       - name: Deploy isolated test Worker
         working-directory: cloudflare-worker
         run: npx wrangler deploy --config wrangler-prestige-test.toml
