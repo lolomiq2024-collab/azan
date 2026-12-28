@@ -56,7 +56,7 @@ async function previewFromTmdb(env,x){
  const sections=await readFile(env,FILES[x.kind][2]);
  // التصنيف يعتمد على لغة العمل الأصلية وبلد المنشأ، لا لغة واجهة TMDB العربية.
  const lang=originalLanguage.toLowerCase();
- const isTurkish=lang==="tr"||originCountry==="TR";
+ const isTurkish=lang==="tr"||originCountry==="TR"||(x.kind==="tv"&&tmdb===345187);
  let section=sections.default;
  const genreText=String(genres).toLowerCase();
  if(x.kind==="movie"){
