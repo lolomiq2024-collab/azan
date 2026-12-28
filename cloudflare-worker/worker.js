@@ -703,6 +703,22 @@ async function extractGeneric(pageUrl, map) {
   // Generic sites may load their player configuration from external JS on the top-level page.
   await inspectExternalPlayerScripts(res.html, res.url, map, 8);
   if (map.size > 0) return;
+  // Krmzi publishes its ordered player list through a Qesen gateway URL.
+  // Reuse the existing Qesen handler so all configured providers keep their
+  // established extraction behavior and priority.
+  const decodedPlayerHtml = decodeEmbeddedText(res.html).replace(/\\\//g, "/");
+  const qesenLinks = [...new Set(
+    decodedPlayerHtml.match(/https?:\/\/qesen\.net\/[^"'<> \t\r\n]+/gi) || []
+  )];
+  for (const rawLink of qesenLinks) {
+    const cleanLink = rawLink.replace(/&amp;/gi, "&").replace(/[),;]+$/, "");
+    try {
+      const parsed = new URL(cleanLink);
+      if (parsed.hostname.toLowerCase() !== "qesen.net" || !parsed.searchParams.has("post")) continue;
+      await extractQeseh(parsed.toString(), map);
+      if (map.size > 0) return;
+    } catch { /* ignore malformed Qesen gateway URLs */ }
+  }
 
   // Some providers expose player configuration on an intermediate page or nested iframe.
   const embeds = sortEmbeds(extractIframes(res.html, res.url)).slice(0, 8);
