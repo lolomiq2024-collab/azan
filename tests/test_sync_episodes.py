@@ -65,6 +65,19 @@ class SyncEpisodeTests(unittest.TestCase):
         self.assertTrue(sync_episodes.should_sync_series({**approved, "sync_episodes": True}))
         self.assertFalse(sync_episodes.should_sync_series({**approved, "sync_episodes": False}))
 
+    def test_explicitly_enabled_new_series_is_added_to_periodic_sync(self):
+        self.assertTrue(sync_episodes.should_sync_series({
+            "type": "tv", "tmdb": "345187", "sync_episodes": True,
+            "sync_mode": "continuous",
+        }))
+        self.assertFalse(sync_episodes.should_sync_series({
+            "type": "tv", "tmdb": "345188", "sync_episodes": False,
+            "sync_mode": "once",
+        }))
+        self.assertFalse(sync_episodes.should_sync_series({
+            "type": "movie", "tmdb": "345187", "sync_episodes": True,
+        }))
+
     def test_sync_scope_keeps_only_approved_arabic_turkish_and_arabic_programs(self):
         approved_ids = (
             "302063", "300388", "322280", "309328", "330784", "309165",
