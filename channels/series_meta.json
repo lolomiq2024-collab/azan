@@ -248,5 +248,15 @@
     "seasons": 1,
     "title": "الست موناليزا",
     "year": "2025"
+  },
+  "tv:52698": {
+    "genres": "كوميديا, عائلي, دراما",
+    "overview": "بعد وفاة الكبير آوي تدور أحداث المسلسل حول مواقف كوميدية بين أبنائه واختلاف ثقافتهم وعاداتهم وتقاليدهم",
+    "poster": "https://image.tmdb.org/t/p/w500/vZ6mCFQazwMxZ1uOm2OmGX9tA5e.jpg",
+    "rating": "7",
+    "runtime": 0,
+    "seasons": 1,
+    "title": "الكبير أوي",
+    "year": "2013"
   }
 }

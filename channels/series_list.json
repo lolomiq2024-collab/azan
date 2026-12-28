@@ -5912,5 +5912,594 @@
         ]
       }
     ]
+  },
+  {
+    "series_id": "52698",
+    "title": "الكبير أوي",
+    "tmdb": 52698,
+    "type": "tv",
+    "series_page_url": "https://brstejj.mom/series2.php?id=f00c59bd9",
+    "poster": "https://image.tmdb.org/t/p/w500/vZ6mCFQazwMxZ1uOm2OmGX9tA5e.jpg",
+    "description": "بعد وفاة الكبير آوي تدور أحداث المسلسل حول مواقف كوميدية بين أبنائه واختلاف ثقافتهم وعاداتهم وتقاليدهم",
+    "sync_episodes": false,
+    "sync_mode": "once",
+    "sync_done": false,
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": []
+      },
+      {
+        "season_number": 2,
+        "episodes": []
+      },
+      {
+        "season_number": 3,
+        "episodes": []
+      },
+      {
+        "season_number": 4,
+        "episodes": []
+      },
+      {
+        "season_number": 5,
+        "episodes": []
+      },
+      {
+        "season_number": 6,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 1",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=37499b16e"
+          },
+          {
+            "episode_number": 2,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=c0d1ee90f"
+          },
+          {
+            "episode_number": 3,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 3",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=6c001ebee"
+          },
+          {
+            "episode_number": 4,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=f698ce0aa"
+          },
+          {
+            "episode_number": 5,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 5",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=a6f4046b9"
+          },
+          {
+            "episode_number": 6,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 6",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=25e0a8478"
+          },
+          {
+            "episode_number": 7,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 7",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=b2c967ecf"
+          },
+          {
+            "episode_number": 8,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 8",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=9520f2557"
+          },
+          {
+            "episode_number": 9,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 9",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=4c828c76b"
+          },
+          {
+            "episode_number": 10,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 10",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=a5675f467"
+          },
+          {
+            "episode_number": 11,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 11",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=82de8e93e"
+          },
+          {
+            "episode_number": 12,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 12",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=257c0e53e"
+          },
+          {
+            "episode_number": 13,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 13",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=cfaa2e5f5"
+          },
+          {
+            "episode_number": 14,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 14",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=f9f93db6d"
+          },
+          {
+            "episode_number": 15,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 15",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=30c42ef2d"
+          },
+          {
+            "episode_number": 16,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 16",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=d4d243cea"
+          },
+          {
+            "episode_number": 17,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 17",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=8cd3b890d"
+          },
+          {
+            "episode_number": 18,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 18",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=8e774bb5b"
+          },
+          {
+            "episode_number": 19,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 19",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=208227808"
+          },
+          {
+            "episode_number": 20,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 20",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=dc910a0fd"
+          },
+          {
+            "episode_number": 21,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 21",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=9d4b57c9d"
+          },
+          {
+            "episode_number": 22,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 22",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=f0b74147e"
+          },
+          {
+            "episode_number": 23,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 23",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=7f8bc0501"
+          },
+          {
+            "episode_number": 24,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 24",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=36e7b65bd"
+          },
+          {
+            "episode_number": 25,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 25",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=16c528301"
+          },
+          {
+            "episode_number": 26,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 26",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=1cfc03cce"
+          },
+          {
+            "episode_number": 27,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 27",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=f53fe3316"
+          },
+          {
+            "episode_number": 28,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 28",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=9b98d8d2f"
+          },
+          {
+            "episode_number": 29,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 29",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=5608c357f"
+          },
+          {
+            "episode_number": 30,
+            "title": "الكبير أوي - الموسم 6 - الحلقة 30",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=923e51f9c"
+          }
+        ]
+      },
+      {
+        "season_number": 7,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 1",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=99733cc2b"
+          },
+          {
+            "episode_number": 2,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=6a60ac5d9"
+          },
+          {
+            "episode_number": 3,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 3",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=0c9ba7d2e"
+          },
+          {
+            "episode_number": 4,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=9c0ead5d4"
+          },
+          {
+            "episode_number": 5,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 5",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=5d2bc9a90"
+          },
+          {
+            "episode_number": 6,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 6",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=00d9c4a76"
+          },
+          {
+            "episode_number": 7,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 7",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=bbd9c4a1f"
+          },
+          {
+            "episode_number": 8,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 8",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=da7f57425"
+          },
+          {
+            "episode_number": 9,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 9",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=4c46dd0d1"
+          },
+          {
+            "episode_number": 10,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 10",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=a0a9cbf3a"
+          },
+          {
+            "episode_number": 11,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 11",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=b6858e13b"
+          },
+          {
+            "episode_number": 12,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 12",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=1fff0d0c6"
+          },
+          {
+            "episode_number": 13,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 13",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=f7e67a7ff"
+          },
+          {
+            "episode_number": 14,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 14",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=4a7621e1e"
+          },
+          {
+            "episode_number": 15,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 15",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=2c8ef4b82"
+          },
+          {
+            "episode_number": 16,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 16",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=08a747819"
+          },
+          {
+            "episode_number": 17,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 17",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=169380606"
+          },
+          {
+            "episode_number": 18,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 18",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=77bcd6557"
+          },
+          {
+            "episode_number": 19,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 19",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=f8271aee7"
+          },
+          {
+            "episode_number": 20,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 20",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=66df7b0de"
+          },
+          {
+            "episode_number": 21,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 21",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=a7dab0680"
+          },
+          {
+            "episode_number": 22,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 22",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=44eef7ff2"
+          },
+          {
+            "episode_number": 23,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 23",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=cb5d5cfce"
+          },
+          {
+            "episode_number": 24,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 24",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=fa836b852"
+          },
+          {
+            "episode_number": 25,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 25",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=25aa22511"
+          },
+          {
+            "episode_number": 26,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 26",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=c818b9819"
+          },
+          {
+            "episode_number": 27,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 27",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=8c457c054"
+          },
+          {
+            "episode_number": 28,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 28",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=91dc66ceb"
+          },
+          {
+            "episode_number": 29,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 29",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=3c9ed0b7e"
+          },
+          {
+            "episode_number": 30,
+            "title": "الكبير أوي - الموسم 7 - الحلقة 30",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=cc9532f41"
+          }
+        ]
+      },
+      {
+        "season_number": 8,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 1",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=262dac546"
+          },
+          {
+            "episode_number": 2,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=ae6ab63e0"
+          },
+          {
+            "episode_number": 3,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 3",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=e8b5f0f21"
+          },
+          {
+            "episode_number": 4,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=31a050c76"
+          },
+          {
+            "episode_number": 5,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 5",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=321864539"
+          },
+          {
+            "episode_number": 6,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 6",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=e56afb9d4"
+          },
+          {
+            "episode_number": 7,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 7",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=27aa8ef96"
+          },
+          {
+            "episode_number": 8,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 8",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=cc16feec8"
+          },
+          {
+            "episode_number": 9,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 9",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=bbf79da12"
+          },
+          {
+            "episode_number": 10,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 10",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=dc0ce12cd"
+          },
+          {
+            "episode_number": 11,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 11",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=d65ea9ddc"
+          },
+          {
+            "episode_number": 12,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 12",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=fe158fb4f"
+          },
+          {
+            "episode_number": 13,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 13",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=6fb6802f4"
+          },
+          {
+            "episode_number": 14,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 14",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=527afbb75"
+          },
+          {
+            "episode_number": 15,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 15",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=30c214570"
+          },
+          {
+            "episode_number": 16,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 16",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=e4cd61361"
+          },
+          {
+            "episode_number": 17,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 17",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=9ebef2db6"
+          },
+          {
+            "episode_number": 18,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 18",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=3d0574740"
+          },
+          {
+            "episode_number": 19,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 19",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=962b4839d"
+          },
+          {
+            "episode_number": 20,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 20",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=b83d1c433"
+          },
+          {
+            "episode_number": 21,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 21",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=91674da5e"
+          },
+          {
+            "episode_number": 22,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 22",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=8af9c2248"
+          },
+          {
+            "episode_number": 23,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 23",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=045121309"
+          },
+          {
+            "episode_number": 24,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 24",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=bbaf92243"
+          },
+          {
+            "episode_number": 25,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 25",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=1fc71514e"
+          },
+          {
+            "episode_number": 26,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 26",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=21469be10"
+          },
+          {
+            "episode_number": 27,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 27",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=03010b697"
+          },
+          {
+            "episode_number": 28,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 28",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=337a55be7"
+          },
+          {
+            "episode_number": 29,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 29",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=016714303"
+          },
+          {
+            "episode_number": 30,
+            "title": "الكبير أوي - الموسم 8 - الحلقة 30",
+            "duration": "42:00",
+            "page_url": "https://brstejj.mom/watch1.php?vid=450ba9832"
+          }
+        ]
+      }
+    ]
   }
 ]
