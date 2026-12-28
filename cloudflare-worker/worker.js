@@ -1293,14 +1293,14 @@ export default {
       // Isolated test allowlist: only the supplied Krmzi episode for أيام مشمسة.
       // No arbitrary URLs, cache writes, or GitHub publication in this route.
       const requestedUrl = urlObj.searchParams.get("url")
-        || "https://krmzi.org/episode/مسلسل-أيام-شمسة-الحلقة-1/";
+        || "https://krmzi.org/episode/مسلسل-أيام-مشمسة-الحلقة-1/";
       let target;
       try {
         target = new URL(requestedUrl);
       } catch {
         return jsonResponse({ ok: false, error: "Invalid test URL" }, 400);
       }
-      const approvedPath = "/episode/مسلسل-أيام-شمسة-الحلقة-1/";
+      const approvedPath = "/episode/مسلسل-أيام-مشمسة-الحلقة-1/";
       if (target.protocol !== "https:" || target.hostname.toLowerCase() !== "krmzi.org"
           || decodeURIComponent(target.pathname) !== approvedPath
           || target.search || target.hash) {
