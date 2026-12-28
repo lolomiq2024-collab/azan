@@ -408,7 +408,7 @@ function extractArabHdEmbeds(html, baseUrl) {
   const decoded = decodeEmbeddedText(cleanText(html || ""));
   const found = new Set();
   // Arab HD may be exposed as an iframe, lazy attribute, anchor, or serialized player URL.
-  const urlRe = /(?:https?:)?\\/\\/[^"'\\s<>\\\\]+/gi;
+  const urlRe = /(?:https?:)?\/\/[^"'\s<>\\]+/gi;
   let match;
   while ((match = urlRe.exec(decoded)) !== null) {
     const raw = match[0].replace(/[),;]+$/, "");
@@ -416,15 +416,14 @@ function extractArabHdEmbeds(html, baseUrl) {
       const full = normalizeUrl(new URL(raw.startsWith("//") ? "https:" + raw : raw, baseUrl).toString());
       if (!full) continue;
       const parsed = new URL(full);
-      if (!/(^|\\.)arabhd\\./i.test(parsed.hostname)) continue;
-      if (!/\\/(?:embed|player|watch)(?:[-/.?]|$)/i.test(parsed.pathname + parsed.search)) continue;
+      if (!/(^|\.)arabhd\./i.test(parsed.hostname)) continue;
+      if (!/(?:^|\/)(?:embed|player|watch)(?:[-/.?]|$)/i.test(parsed.pathname + parsed.search)) continue;
       found.add(full);
     } catch { /* ignore malformed embedded URL */ }
   }
-  // Also inspect iframe attributes through the existing, stricter URL resolver.
   for (const iframe of extractIframes(html || "", baseUrl)) {
     try {
-      if (/(^|\\.)arabhd\\./i.test(new URL(iframe).hostname)) found.add(iframe);
+      if (/(^|\.)arabhd\./i.test(new URL(iframe).hostname)) found.add(iframe);
     } catch { /* ignore malformed iframe URL */ }
   }
   return [...found];
