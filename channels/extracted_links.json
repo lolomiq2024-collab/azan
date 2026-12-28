@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T21:05:04Z",
-  "total": 10,
+  "updated_at": "2026-12-28T07:58:12Z",
+  "total": 11,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -143,6 +143,24 @@
       "updated_at": "2026-12-27T21:05:04Z",
       "expires_at": 1798448684,
       "ttl_seconds": 43194
+    },
+    "tv_293991_s1_e1": {
+      "key": "tv_293991_s1_e1",
+      "type": "tv",
+      "tmdb": 293991,
+      "series_id": "293991",
+      "series_title": "خمسين خمسين",
+      "season": 1,
+      "episode": 1,
+      "title": "خمسين خمسين - الموسم 1 - الحلقة 1",
+      "page_url": "https://ahwaktv.net/watch.php?vid=E63299b16",
+      "direct_url": "https://encode1.1vid.online/hls2/01/00019/ok7dyh9zunti_n/master.m3u8?t=oBuzXP6NThHHizy5VuGWN23cxAT5nhog0rOb5qDd-50&s=1798444674&e=7200&f=96694&i=0.0&sp=2048",
+      "format": "m3u8",
+      "referer": "https://ahwaktv.net/see.php?vid=E63299b16",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-28T07:58:12Z",
+      "expires_at": 1798451874,
+      "ttl_seconds": 7195
     }
   }
 }
