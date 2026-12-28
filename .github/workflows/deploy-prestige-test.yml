@@ -48,3 +48,39 @@ jobs:
           }
           console.log("ISOLATED_WORKER_HEALTH=PASS");
           NODE
+
+      - name: Run isolated Krmzi أيام مشمسة episode extraction test
+        run: |
+          node --input-type=module <<'NODE'
+          const endpoint = "https://azan-prestige-extractor-test.salati-little.workers.dev/extract-prestige-test";
+          const target = "https://krmzi.org/episode/مسلسل-أيام-شمسة-الحلقة-1/";
+          const response = await fetch(endpoint + "?url=" + encodeURIComponent(target), {
+            headers: { "Accept": "application/json", "Cache-Control": "no-cache" },
+            signal: AbortSignal.timeout(180000)
+          });
+          const body = await response.json();
+          const safe = {
+            status: response.status,
+            ok: body.ok === true,
+            error: body.error || null,
+            extractor: body.extractor || null,
+            format: body.format || null,
+            video_candidates: Array.isArray(body.videos) ? body.videos.length : 0,
+            browser_attempted: body.browser?.attempted ?? null,
+            browser_error: body.browser?.error || null,
+            playlist_inspection: body.playlist_inspection || null,
+            test_mode: body.test_mode === true,
+            publication: body.publication || null,
+            cache: body.cache || null
+          };
+          console.log("KR MZI_EXTRACTION_RESULT=" + JSON.stringify(safe));
+          if (body.test_mode !== true || body.publication !== "disabled" || body.cache !== "bypassed") {
+            console.error("ISOLATION_GUARD=FAIL");
+            process.exit(1);
+          }
+          if (!response.ok || body.ok !== true || !body.direct_url) {
+            console.error("KRMZI_EXTRACTION=FAIL");
+            process.exit(1);
+          }
+          console.log("KRMZI_EXTRACTION=PASS");
+          NODE
