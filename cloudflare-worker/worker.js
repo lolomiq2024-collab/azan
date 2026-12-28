@@ -751,6 +751,25 @@ async function diagnosePage(rawUrl) {
   collectVideos(top.html, top.url, top.url, topMap);
   report.direct_candidates = topMap.size;
 
+  // Diagnostic-only inventory of Arab HD references and player-related markup.
+  const decodedPage = decodeEmbeddedText(top.html);
+  const arabRefs = [];
+  const arabRe = /https?:\\?\\?\\?\/\\?\\?\\?\/[^"'\\s<>]+/gi;
+  let arabMatch;
+  while ((arabMatch = arabRe.exec(decodedPage)) !== null) {
+    const raw = arabMatch[0].replace(/\\\\\//g, "/").replace(/[),;]+$/, "");
+    if (/arabhd\\./i.test(raw) && arabRefs.length < 20) arabRefs.push(raw.slice(0, 500));
+  }
+  report.arabhd_references = [...new Set(arabRefs)];
+  const playerTerms = /arabhd|player|iframe|embed|video|stream|server|watch|ajax|wp-json|admin-ajax|m3u8/ig;
+  report.player_markup_hints = [];
+  let hint;
+  while ((hint = playerTerms.exec(decodedPage)) !== null && report.player_markup_hints.length < 30) {
+    const from = Math.max(0, hint.index - 100);
+    const to = Math.min(decodedPage.length, hint.index + hint[0].length + 180);
+    report.player_markup_hints.push(decodedPage.slice(from, to).replace(/\\s+/g, " ").slice(0, 320));
+  }
+
   for (const scriptUrl of extractScriptSources(top.html, top.url).slice(0, 8)) {
     const s = await fetchHtml(scriptUrl, top.url, 5000, 5);
     const found = new Map();
@@ -1352,7 +1371,7 @@ export default {
       // Isolated test route: deliberately skips cache and GitHub publication.
       return jsonResponse({
         ...result,
-        test_build: "krmzi-http-only-diagnostic-v2",
+        test_build: "krmzi-arabhd-markup-diagnostic-v3",
         page_diagnosis: pageDiagnosis,
         browser_fallback: "disabled-for-isolated-http-test",
         playlist_inspection: playlistInspection,
