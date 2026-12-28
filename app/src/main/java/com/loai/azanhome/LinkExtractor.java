@@ -1,11 +1,23 @@
 package com.loai.azanhome;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Log;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -48,6 +60,8 @@ final class LinkExtractor {
 
     // أبقينا توقيعات المنشئات متوافقة مع MainActivity والإصدارات السابقة.
     private final Context appContext;
+    private final Activity activity;
+    private final ViewGroup host;
     private final String pageUrl;
     private final Callback callback;
     private final int maxHeight;
@@ -56,6 +70,16 @@ final class LinkExtractor {
     private volatile Call workerCall;
     private volatile boolean finished;
     private volatile boolean cancelled;
+    private WebView web;
+    private String userAgent = "";
+    private final Map<String,String> found = new LinkedHashMap<>();
+    private final List<String> embeds = new ArrayList<>();
+    private final List<String> visited = new ArrayList<>();
+    private String currentPage;
+    private long foundAt;
+    private int embedsOpened;
+    private static final long WEB_TIMEOUT_MS = 65000L;
+    private final Runnable webTimeout = () -> finishWeb("انتهت مهلة WebView دون رابط بث");
 
     LinkExtractor(Activity activity, android.view.ViewGroup host, String pageUrl, Callback callback) {
         this(activity, host, pageUrl, 0, false, callback);
@@ -67,6 +91,8 @@ final class LinkExtractor {
 
     LinkExtractor(Activity activity, android.view.ViewGroup host, String pageUrl, int maxHeight,
             boolean bypassWorkerCache, Callback callback) {
+        this.activity = activity;
+        this.host = host;
         this.appContext = activity.getApplicationContext();
         this.pageUrl = pageUrl;
         this.maxHeight = maxHeight;
@@ -155,12 +181,63 @@ final class LinkExtractor {
                 if (!entries.isEmpty()) {
                     Log.i(TAG, "HTTP worker extracted " + entries.size() + " stream(s)");
                     complete(entries, null);
+                } else if (isAhwakPage()) {
+                    Log.i(TAG, "Worker failed; trying on-device Ahwak WebView");
+                    startWebExtraction();
                 } else {
                     complete(entries, resultError == null
                             ? "لم يعثر خادم الاستخراج على رابط بث مباشر" : resultError);
                 }
             });
         }, "worker-extract").start();
+    }
+
+    private boolean isAhwakPage() {
+        try { String h = Uri.parse(pageUrl).getHost(); return h != null && (h.equalsIgnoreCase("ahwaktv.net") || h.toLowerCase(Locale.ROOT).endsWith(".ahwaktv.net")); }
+        catch (Exception e) { return false; }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private void startWebExtraction() {
+        if (finished || cancelled || !isAhwakPage() || activity.isFinishing()) return;
+        try {
+            web = new WebView(activity); web.setBackgroundColor(Color.BLACK); web.setFocusable(false); web.setFocusableInTouchMode(false); web.setAlpha(0f);
+            WebSettings st = web.getSettings(); st.setJavaScriptEnabled(true); st.setDomStorageEnabled(true); st.setMediaPlaybackRequiresUserGesture(false);
+            if (android.os.Build.VERSION.SDK_INT >= 21) st.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
+            st.setJavaScriptCanOpenWindowsAutomatically(false); st.setSupportMultipleWindows(false); userAgent = st.getUserAgentString();
+            web.setWebChromeClient(new WebChromeClient() { @Override public boolean onCreateWindow(WebView v, boolean d, boolean g, android.os.Message m) { return false; } });
+            web.setWebViewClient(new WebViewClient() {
+                @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                    try { String u=r.getUrl().toString(); if(isVideoUrl(u)) { Map<String,String> h=r.getRequestHeaders(); recordWeb(u,h==null?null:h.get("Referer")); } } catch(Throwable ignored) {}
+                    return null;
+                }
+                @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return r.isForMainFrame(); }
+                @Override public void onPageFinished(WebView v, String u) { playAndInspect(u); }
+            });
+            host.addView(web,0,new FrameLayout.LayoutParams(1280,720)); visited.add(pageUrl); ui.postDelayed(webTimeout,WEB_TIMEOUT_MS);
+            currentPage=pageUrl; web.loadUrl(pageUrl);
+        } catch(Throwable e) { finishWeb("تعذّر تشغيل WebView: "+e.getMessage()); }
+    }
+
+    private static final String INSPECT_JS = "(function(){try{var r=[],v=document.querySelectorAll('video,video source');for(var i=0;i<v.length;i++){var u=v[i].currentSrc||v[i].src;if(u&&r.indexOf(u)<0)r.push(u);}var f=document.querySelectorAll('iframe[src]');for(var j=0;j<f.length;j++){if(f[j].src&&r.indexOf(f[j].src)<0)r.push(f[j].src);}var b=document.querySelector('.jw-icon-display,.vjs-big-play-button,.plyr__control--overlaid,.play-button,.play-btn,.play');if(b){try{b.click();}catch(x){}}try{var p=performance.getEntriesByType('resource');for(var k=0;k<p.length;k++){var z=p[k].name;if(/\\.(m3u8|mp4|mkv|m3u)(?:[?#]|$)/i.test(z)&&r.indexOf(z)<0)r.push(z);}}catch(x){}return JSON.stringify(r);}catch(e){return '[]';}})();";
+    private void playAndInspect(final String page) {
+        for(int i=1;i<=4;i++){ final int n=i; ui.postDelayed(() -> { if(finished||web==null||!page.equals(currentPage))return; web.evaluateJavascript(INSPECT_JS,v -> collectWeb(v)); if(n==1)tapWeb(); },i*1200L); }
+        ui.postDelayed(() -> nextEmbed(page),9000L);
+    }
+    private void tapWeb() {
+        if(web==null)return; long t=SystemClock.uptimeMillis(); try { MotionEvent d=MotionEvent.obtain(t,t,MotionEvent.ACTION_DOWN,640,360,0); MotionEvent u=MotionEvent.obtain(t,t+60,MotionEvent.ACTION_UP,640,360,0); web.dispatchTouchEvent(d);web.dispatchTouchEvent(u);d.recycle();u.recycle(); } catch(Throwable ignored) {}
+    }
+    private void collectWeb(String value) {
+        if(value==null||finished)return; try { String raw=new JSONArray("["+value+"]").getString(0); JSONArray a=new JSONArray(raw); for(int i=0;i<a.length();i++){String u=a.optString(i,"");if(!u.startsWith("http"))continue;if(isVideoUrl(u))recordWeb(u,currentPage);else if(!visited.contains(u)&&!embeds.contains(u)&&embeds.size()<8)embeds.add(u);} } catch(Exception ignored) {}
+    }
+    private void nextEmbed(String page) {
+        if(finished||foundAt!=0||!page.equals(currentPage))return; if(embeds.isEmpty()||embedsOpened>=8){finishWeb("لم يتم العثور على رابط فيديو في صفحة أهواك");return;} String u=embeds.remove(0);visited.add(u);embedsOpened++;currentPage=u;web.loadUrl(u,java.util.Collections.singletonMap("Referer",pageUrl));
+    }
+    private void recordWeb(String u,String ref) {
+        ui.post(() -> {if(finished||cancelled||isLikelyAdUrl(u)||found.containsKey(u))return;found.put(u,ref==null||ref.isEmpty()?currentPage:ref);if(foundAt==0){foundAt=SystemClock.uptimeMillis();ui.postDelayed(() -> finishWeb(null),12000L);}});
+    }
+    private void finishWeb(String error) {
+        if(finished||cancelled)return;ui.removeCallbacks(webTimeout);List<String> out=buildEntries(found);if(web!=null){try{host.removeView(web);web.stopLoading();web.destroy();}catch(Throwable ignored){}web=null;}complete(out,error);
     }
 
     private static String prestigePlayerUrl(String sourceUrl) {
@@ -218,14 +295,15 @@ final class LinkExtractor {
     }
 
     void cancel() {
-        cancelled = true;
-        Call call = workerCall;
-        if (call != null) call.cancel();
+        cancelled = true; Call call = workerCall; if (call != null) call.cancel();
+        ui.post(() -> { ui.removeCallbacks(webTimeout); if(web!=null){try{host.removeView(web);web.stopLoading();web.destroy();}catch(Throwable ignored){}web=null;} });
     }
 
     private void complete(List<String> entries, String error) {
         if (finished || cancelled) return;
         finished = true;
+        ui.removeCallbacks(webTimeout);
+        if (web != null) { try { host.removeView(web); web.stopLoading(); web.destroy(); } catch(Throwable ignored) {} web = null; }
         callback.onDone(entries, entries.isEmpty()
                 ? (error == null ? "لا توجد روابط بث" : error) : null);
     }
@@ -248,7 +326,7 @@ final class LinkExtractor {
         for (String url : sorted) {
             String referer = found.get(url);
             entries.add(url + "|hdr:ref=" + Uri.encode(referer == null ? pageUrl : referer)
-                    + "&ua=" + Uri.encode(WORKER_USER_AGENT));
+                    + "&ua=" + Uri.encode(userAgent == null || userAgent.isEmpty() ? WORKER_USER_AGENT : userAgent));
         }
         return entries;
     }
