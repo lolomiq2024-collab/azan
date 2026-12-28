@@ -47,6 +47,15 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
     response.raise_for_status()
     response.encoding = response.apparent_encoding or "utf-8"
     page_url = response.url or series_url
+    page_parsed = urlparse(page_url)
+    page_host = (page_parsed.hostname or "").lower()
+    page_parts = [part for part in page_parsed.path.split("/") if part]
+    is_krmzi_flat = (
+        page_host == "krmzi.org"
+        and len(page_parts) == 2
+        and page_parts[0].lower() == "series"
+    )
+    krmzi_slug = unquote(page_parts[1]).lower() if is_krmzi_flat else ""
     soup = BeautifulSoup(response.text, "html.parser")
     page_title = soup.title.get_text(" ", strip=True) if soup.title else ""
     normalized_title = re.sub(r"\s+", " ", series_title).strip().casefold()
@@ -105,7 +114,18 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
                                 a.get("aria-label", ""))))
         attrs = " ".join(str(a.get(k, "")) for k in
                          ("data-episode", "data-number", "data-title", "class", "id"))
-        number = episode_number(label, target, attrs)
+        if is_krmzi_flat:
+            target_parsed = urlparse(target)
+            decoded_target_path = unquote(target_parsed.path).lower()
+            krmzi_match = re.fullmatch(
+                rf"/episode/{re.escape(krmzi_slug)}-الحلقة-(\\d+)/?",
+                decoded_target_path,
+            )
+            if (target_parsed.hostname or "").lower() != page_host or not krmzi_match:
+                continue
+            number = int(krmzi_match.group(1))
+        else:
+            number = episode_number(label, target, attrs)
         if number is None:
             continue
         season_hint = season_number(" ".join((label, attrs, target)))
@@ -175,6 +195,12 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
             if len(unique) >= 3:
                 scopes.append((node, rows))
 
+    minimum_episodes = 2 if is_krmzi_flat else 3
+    if is_krmzi_flat and candidates:
+        # krmzi.org يدرج حلقات المسلسل مباشرةً تحت /episode/{series-slug}-الحلقة-N.
+        # نقبل حلقتين فقط لهذا النمط الدقيق؛ لا نخفّض حد الثقة لبقية المواقع.
+        scopes.append((soup, candidates))
+
     if not scopes:
         raise EpisodeListingUnavailableError(
             f"تم العثور على {len(candidates)} رابطاً مرشحاً، لكن لم تظهر مجموعة حلقات موثوقة."
@@ -184,7 +210,7 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
     ranked = []
     for node, rows in scopes:
         unique = {r[2] for r in rows}
-        if len(unique) < 3:
+        if len(unique) < minimum_episodes:
             continue
         ranked.append((container_score(node, rows), node, rows))
     if not ranked:
@@ -192,7 +218,7 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
     ranked.sort(key=lambda item: item[0], reverse=True)
     best_score, best_node, best_rows = ranked[0]
     best_numbers = sorted({r[2] for r in best_rows})
-    if len(best_numbers) < 3:
+    if len(best_numbers) < minimum_episodes:
         raise EpisodeListingUnavailableError("لم تتأكد مجموعة حلقات كافية.")
     # إذا كانت الصفحة تعرض مواسم متعددة ولا يوجد حاوية للموسم المطلوب، لا نخلطها.
     if not season_containers and season_num is not None:
@@ -221,7 +247,7 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
         key=lambda ep: (int(ep.get("season_number", 0)), int(ep["episode_number"]))
     )
     # الثقة تعتمد على تجمع روابط مرقمة ضمن حاوية واحدة؛ الفجوات تعرض في التقرير ولا تُملأ.
-    if len(result) < 3:
+    if len(result) < minimum_episodes:
         raise EpisodeListingUnavailableError("تعذر التحقق من قائمة حلقات متماسكة.")
     print(
         f"     [المستخرج العام] "
