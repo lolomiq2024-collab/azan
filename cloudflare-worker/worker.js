@@ -1319,6 +1319,7 @@ export default {
       // Isolated test route: deliberately skips cache and GitHub publication.
       return jsonResponse({
         ...result,
+        test_build: "krmzi-http-only-diagnostic-v2",
         page_diagnosis: pageDiagnosis,
         browser_fallback: "disabled-for-isolated-http-test",
         playlist_inspection: playlistInspection,
