@@ -118,7 +118,7 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
             target_parsed = urlparse(target)
             decoded_target_path = unquote(target_parsed.path).lower()
             krmzi_match = re.fullmatch(
-                rf"/episode/{re.escape(krmzi_slug)}-الحلقة-(\\d+)/?",
+                rf"/episode/{re.escape(krmzi_slug)}-الحلقة-(\d+)/?",
                 decoded_target_path,
             )
             if (target_parsed.hostname or "").lower() != page_host or not krmzi_match:
