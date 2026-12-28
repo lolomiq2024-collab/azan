@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T23:01:10Z",
-  "total": 27,
+  "updated_at": "2026-12-28T23:01:23Z",
+  "total": 28,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -427,6 +427,22 @@
       "referer": "https://kartoney.com/",
       "extractor": "http-worker",
       "updated_at": "2026-12-28T23:01:10Z"
+    },
+    "tv_45318_s1_e2": {
+      "key": "tv_45318_s1_e2",
+      "type": "tv",
+      "tmdb": 45318,
+      "series_id": "45318",
+      "series_title": "مغامرات سبانك",
+      "season": 1,
+      "episode": 2,
+      "title": "مغامرات سبانك - الموسم 1 - الحلقة 2",
+      "page_url": "https://kartoney.com/watch/spank/1-2/",
+      "direct_url": "https://site.word.tn/videos/spank-adventures/spank-adventures-2.mp4",
+      "format": "mp4",
+      "referer": "https://kartoney.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-28T23:01:23Z"
     }
   }
 }
