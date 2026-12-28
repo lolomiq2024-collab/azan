@@ -187,7 +187,7 @@ function unpackDeanEdwards(html) {
   return results;
 }
 
-async function fetchHtml(url, referer = "", timeoutMs = 12000, maxRedirects = 15) {
+async function fetchHtml(url, referer = "", timeoutMs = 12000, maxRedirects = 15, extraHeaders = {}) {
   let curUrl = normalizeUrl(url);
   if (!curUrl) return { status: 0, url: "", html: "" };
   const baseHeaders = {
@@ -205,7 +205,7 @@ async function fetchHtml(url, referer = "", timeoutMs = 12000, maxRedirects = 15
     for (let hop = 0; hop <= maxRedirects; hop++) {
       if (seen.has(curUrl)) return { status: 0, url: curUrl, html: "" };
       seen.add(curUrl);
-      const headers = curRef ? { ...baseHeaders, Referer: curRef } : baseHeaders;
+      const headers = { ...baseHeaders, ...extraHeaders, ...(curRef ? { Referer: curRef } : {}) };
       const resp = await fetch(curUrl, {
         headers,
         redirect: "manual",
@@ -240,12 +240,12 @@ async function fetchHtml(url, referer = "", timeoutMs = 12000, maxRedirects = 15
   }
 }
 
-async function followMetaRefresh(url, referer = "", maxHops = 3) {
+async function followMetaRefresh(url, referer = "", maxHops = 3, extraHeaders = {}) {
   let curUrl = url;
   let curRef = referer;
   let res = { status: 0, url: curUrl, html: "" };
   for (let i = 0; i <= maxHops; i++) {
-    res = await fetchHtml(curUrl, curRef);
+    res = await fetchHtml(curUrl, curRef, 12000, 15, extraHeaders);
     if (!res.html) break;
     if (res.html.length < 4096) {
       const m = res.html.match(META_REFRESH_RE);
@@ -633,6 +633,68 @@ async function extractAlooy(pageUrl, map) {
   }
 }
 
+async function extractAhwak(pageUrl, map, env) {
+  const ahwakNavigationHeaders = {
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "same-origin",
+    "Upgrade-Insecure-Requests": "1",
+  };
+  const page = await followMetaRefresh(pageUrl, originReferer(pageUrl), 3, ahwakNavigationHeaders);
+  if (page.status !== 200 || !page.html) return;
+
+  collectVideos(page.html, page.url, page.url, map);
+  await inspectExternalPlayerScripts(page.html, page.url, map, 8);
+  if (map.size > 0) return;
+
+  // Ahwak episode pages hand off playback to see.php; inspect that page
+  // directly instead of treating its navigation link as a playable server.
+  const playerUrls = new Set();
+  const addPlayerUrl = (raw) => {
+    try {
+      const target = normalizeUrl(new URL(decodeEmbeddedText(raw), page.url).toString());
+      if (!target) return;
+      const parsed = new URL(target);
+      if (parsed.hostname.toLowerCase().endsWith("ahwaktv.net") &&
+          /\/(?:see|watch)\.php$/i.test(parsed.pathname)) {
+        playerUrls.add(target);
+      }
+    } catch { /* ignore malformed player routes */ }
+  };
+
+    const linkRe = /(?:href|data-src|data-url|data-embed)\s*=\s*["']([^"']*(?:see|watch)\.php\?[^"']*)["']/gi;
+  let link;
+  while ((link = linkRe.exec(page.html)) !== null) addPlayerUrl(link[1]);
+
+  const sourceUrl = new URL(page.url);
+  if (/\/watch\.php$/i.test(sourceUrl.pathname)) {
+    const seeUrl = new URL("/see.php", sourceUrl.origin);
+    seeUrl.search = sourceUrl.search;
+    addPlayerUrl(seeUrl.toString());
+  }
+
+  for (const playerUrl of [...playerUrls].slice(0, 4)) {
+    const player = await followMetaRefresh(playerUrl, page.url, 3, ahwakNavigationHeaders);
+    if (player.status !== 200 || !player.html) continue;
+    collectVideos(player.html, player.url, player.url, map);
+    await inspectExternalPlayerScripts(player.html, player.url, map, 8);
+
+    const embeds = sortEmbeds(extractIframes(player.html, player.url)).slice(0, 8);
+    for (const embed of embeds) {
+      await extractEmbedUrl(embed, player.url, map, 0);
+      if (map.size > 0) return;
+    }
+    if (map.size > 0) return;
+
+    // Ahwak sometimes builds its player only after the see.php page runs in a real browser.
+    // Navigate to that player route directly so its JavaScript and media network requests execute.
+    if (env && env.BROWSER) {
+      await extractWithCloudBrowser(player.url || playerUrl, env, map);
+      if (map.size > 0) return;
+    }
+  }
+}
+
 async function extractGeneric(pageUrl, map) {
   const res = await followMetaRefresh(pageUrl);
   if (res.status !== 200 || !res.html) return;
@@ -699,7 +761,14 @@ function classifyPageResponse(status, html, headers = {}) {
 async function diagnosePage(rawUrl) {
   const norm = normalizeUrl(rawUrl);
   if (!norm) return { ok: false, error: "Invalid or disallowed URL" };
-  const top = await followMetaRefresh(norm);
+  const isAhwak = new URL(norm).hostname.toLowerCase().endsWith("ahwaktv.net");
+  const navigationHeaders = isAhwak ? {
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "same-origin",
+    "Upgrade-Insecure-Requests": "1",
+  } : {};
+  const top = await followMetaRefresh(norm, originReferer(norm), 3, navigationHeaders);
   const report = {
     ok: top.status === 200 && Boolean(top.html),
     page_url: norm,
@@ -711,6 +780,7 @@ async function diagnosePage(rawUrl) {
     direct_candidates: 0,
     scripts: [],
     iframes: [],
+    player_pages: [],
   };
   if (!top.html) return report;
 
@@ -718,36 +788,63 @@ async function diagnosePage(rawUrl) {
   collectVideos(top.html, top.url, top.url, topMap);
   report.direct_candidates = topMap.size;
 
-  for (const scriptUrl of extractScriptSources(top.html, top.url).slice(0, 8)) {
-    const s = await fetchHtml(scriptUrl, top.url, 5000, 5);
+  for (const scriptUrl of extractScriptSources(top.html, top.url).slice(0, 6)) {
+    const s = await fetchHtml(scriptUrl, top.url, 3500, 4, navigationHeaders);
     const found = new Map();
     if (s.status === 200 && s.html) collectVideos(s.html, top.url, s.url, found);
     report.scripts.push({
-      url: scriptUrl,
-      status: s.status,
-      final_url: s.url,
-      bytes: s.html.length,
-      media_candidates: found.size,
+      url: scriptUrl, status: s.status, final_url: s.url,
+      bytes: s.html.length, media_candidates: found.size,
     });
   }
 
-  for (const iframeUrl of extractIframes(top.html, top.url).slice(0, 8)) {
-    const frame = await fetchHtml(iframeUrl, top.url, 7000, 8);
+  const iframeUrls = extractIframes(top.html, top.url).slice(0, 6);
+  for (const iframeUrl of iframeUrls) {
+    const frame = await fetchHtml(iframeUrl, top.url, 4500, 5, navigationHeaders);
     const found = new Map();
     if (frame.status === 200 && frame.html) collectVideos(frame.html, frame.url, frame.url, found);
     report.iframes.push({
-      url: iframeUrl,
-      status: frame.status,
-      final_url: frame.url,
-      bytes: frame.html.length,
-      media_candidates: found.size,
+      url: iframeUrl, status: frame.status, final_url: frame.url,
+      bytes: frame.html.length, media_candidates: found.size,
       nested_iframes: frame.html ? extractIframes(frame.html, frame.url).slice(0, 5) : [],
-      scripts: frame.html ? extractScriptSources(frame.html, frame.url).slice(0, 5) : [],
+      scripts: frame.html ? extractScriptSources(frame.html, frame.url).slice(0, 6) : [],
     });
+  }
+
+  if (isAhwak) {
+    const playerUrls = new Set();
+    const linkRe = /(?:href|data-src|data-url|data-embed)\s*=\s*["']([^"']*(?:see|watch)\.php\?[^"']*)["']/gi;
+    let match;
+    while ((match = linkRe.exec(top.html)) !== null) {
+      try {
+        const candidate = normalizeUrl(new URL(decodeEmbeddedText(match[1]), top.url).toString());
+        if (candidate && new URL(candidate).hostname.toLowerCase().endsWith("ahwaktv.net")) playerUrls.add(candidate);
+      } catch { /* ignore malformed player links */ }
+    }
+    const parsedTop = new URL(top.url);
+    if (/\/watch\.php$/i.test(parsedTop.pathname)) {
+      const see = new URL("/see.php", parsedTop.origin);
+      see.search = parsedTop.search;
+      playerUrls.add(see.toString());
+    }
+    for (const playerUrl of [...playerUrls].slice(0, 4)) {
+      const player = await followMetaRefresh(playerUrl, top.url, 3, navigationHeaders);
+      const found = new Map();
+      if (player.status === 200 && player.html) {
+        collectVideos(player.html, player.url, player.url, found);
+        await inspectExternalPlayerScripts(player.html, player.url, found, 6);
+      }
+      report.player_pages.push({
+        url: playerUrl, status: player.status, final_url: player.url,
+        bytes: player.html.length, diagnosis: classifyPageResponse(player.status, player.html, player.headers || {}),
+        media_candidates: found.size,
+        scripts: player.html ? extractScriptSources(player.html, player.url).slice(0, 8) : [],
+        iframes: player.html ? extractIframes(player.html, player.url).slice(0, 8) : [],
+      });
+    }
   }
   return report;
 }
-
 async function extractWithCloudBrowser(rawUrl, env, map) {
   if (!env || !env.BROWSER) return { attempted: false };
 
@@ -859,9 +956,19 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
           el.getAttribute("data-url"), el.getAttribute("class")
         ].filter(Boolean).join(" ");
         const combined = (text + " " + attrs).trim();
-        if (!combined || adWords.test(combined) || !serverWords.test(combined)) continue;
+        if (!combined || adWords.test(combined) || /watch[\s_-]*later|watch-later-remove/i.test(combined) || !serverWords.test(combined)) continue;
         const href = el.tagName.toLowerCase() === "a" ? (el.href || "") : "";
         if (href && !/^https?:\/\//i.test(href)) continue;
+        // Ahwak watch pages contain unrelated navigation links with words such as "play".
+        // Keep only the actual episode/player routes as server candidates.
+        if (location.hostname.toLowerCase().endsWith("ahwaktv.net") && el.tagName.toLowerCase() === "a") {
+          try {
+            const target = new URL(href, location.href);
+            if (!/\/(?:see|watch)\.php$/i.test(target.pathname)) continue;
+          } catch { continue; }
+        }
+        // Ignore duplicate controls that lead to the same Ahwak player page.
+        if (location.hostname.toLowerCase().endsWith("ahwaktv.net") && href && out.some((item) => item.href === href)) continue;
         const index = out.length;
         el.setAttribute("data-azan-server-candidate", String(index));
         const form = el.closest("form");
@@ -902,8 +1009,14 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
             const text = (el.innerText || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 120);
             const attrs = [el.getAttribute("title"), el.getAttribute("aria-label"), el.getAttribute("data-server"), el.getAttribute("data-embed"), el.getAttribute("data-url"), el.getAttribute("class")].filter(Boolean).join(" ");
             const combined = (text + " " + attrs).trim();
-            if (!combined || adWords.test(combined) || !serverWords.test(combined)) continue;
+            if (!combined || adWords.test(combined) || /watch[\s_-]*later|watch-later-remove/i.test(combined) || !serverWords.test(combined)) continue;
             if (el.tagName.toLowerCase() === "a" && el.href && !/^https?:\/\//i.test(el.href)) continue;
+            if (location.hostname.toLowerCase().endsWith("ahwaktv.net") && el.tagName.toLowerCase() === "a") {
+              try {
+                const target = new URL(el.href, location.href);
+                if (!/\/(?:see|watch)\.php$/i.test(target.pathname)) continue;
+              } catch { continue; }
+            }
             matches.push(el);
             if (matches.length >= 8) break;
           }
@@ -989,6 +1102,46 @@ async function extractWithCloudBrowser(rawUrl, env, map) {
       report.server_attempts.push(attempt);
     }
 
+    // Ahwak's see.php can render its player shell without exposing an iframe or
+    // media element until the in-player play control is activated.
+    if (map.size === 0 && new URL(rawUrl).hostname.toLowerCase().endsWith("ahwaktv.net")) {
+      const playSelectors = [
+        ".vjs-big-play-button", ".jw-display", ".jw-icon-playback",
+        ".plyr__control--overlaid", ".mejs__overlay-button",
+        "[aria-label*='play' i]", "[title*='play' i]",
+        "[class*='play-button' i]", "[id*='play' i]"
+      ];
+      for (const selector of playSelectors) {
+        if (map.size > 0) break;
+        try {
+          const clicked = await page.evaluate((sel) => {
+            const nodes = Array.from(document.querySelectorAll(sel));
+            const el = nodes.find((node) => {
+              const rect = node.getBoundingClientRect();
+              const style = getComputedStyle(node);
+              return rect.width > 0 && rect.height > 0 && style.visibility !== "hidden" && style.display !== "none";
+            });
+            if (!el) return false;
+            el.click();
+            return true;
+          }, selector);
+          if (clicked) {
+            await waitBriefly();
+            await takeSnapshot(page);
+            for (const frame of page.frames().slice(1, 9)) {
+              try {
+                const frameHtml = await frame.content();
+                if (frameHtml) collectVideos(frameHtml, frame.url(), frame.url(), map);
+                const resources = await frame.evaluate(() => performance.getEntriesByType("resource").map((entry) => entry.name)
+                  .filter((name) => /\.(m3u8|mp4|mpd|webm|mkv|mov|m3u)(?:[?#]|$)/i.test(name)).slice(0, 50));
+                for (const resourceUrl of resources || []) addVideoCandidate(resourceUrl, frame.url(), "cloud-browser-frame-resource", map);
+              } catch { /* ignore detached or cross-origin frames */ }
+            }
+          }
+        } catch { /* try the next known player control */ }
+      }
+    }
+
     if (map.size === 0) {
       await waitBriefly();
       await takeSnapshot(page);
@@ -1027,7 +1180,9 @@ async function extractPage(rawUrl, env) {
   }
 
   const map = new Map();
-  if (host.includes("laroza") || host.includes("mycima")) {
+  if (host.endsWith("ahwaktv.net")) {
+    await extractAhwak(norm, map, env);
+  } else if (host.includes("laroza") || host.includes("mycima")) {
     await extractLarozaOrMycima(norm, map);
   } else if (host.endsWith("qeseh.net") || host.endsWith("qesen.net")) {
     await extractQeseh(norm, map, env);
