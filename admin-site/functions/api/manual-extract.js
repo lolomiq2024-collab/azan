@@ -326,7 +326,7 @@ async function approve(env, input) {
       series_page_url: report.source_url,
       poster: item.poster,
       description: item.overview || "",
-      sync_episodes: false,
+      sync_episodes: item.syncMode === "continuous",
       sync_mode: item.syncMode,
       sync_done: false,
       seasons: [...grouped.entries()].sort((a,b)=>a[0]-b[0]).map(([season_number, seasonEpisodes]) => ({
