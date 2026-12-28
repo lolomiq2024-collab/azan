@@ -695,7 +695,7 @@ async function extractAhwak(pageUrl, map, env) {
   }
 }
 
-async function extractGeneric(pageUrl, map) {
+async function extractGeneric(pageUrl, map, env) {
   const res = await followMetaRefresh(pageUrl);
   if (res.status !== 200 || !res.html) return;
   const originRef = originReferer(res.url);
@@ -715,7 +715,7 @@ async function extractGeneric(pageUrl, map) {
     try {
       const parsed = new URL(cleanLink);
       if (parsed.hostname.toLowerCase() !== "qesen.net" || !parsed.searchParams.has("post")) continue;
-      await extractQeseh(parsed.toString(), map);
+      await extractQeseh(parsed.toString(), map, env);
       if (map.size > 0) return;
     } catch { /* ignore malformed Qesen gateway URLs */ }
   }
@@ -1207,7 +1207,7 @@ async function extractPage(rawUrl, env) {
   } else if (host.endsWith("alooy.skin")) {
     await extractAlooy(norm, map);
   } else {
-    await extractGeneric(norm, map);
+    await extractGeneric(norm, map, env);
   }
 
   if (map.size === 0 && env && env.BROWSER) {
