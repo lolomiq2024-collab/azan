@@ -1,0 +1,311 @@
+{
+  "tmdb_id": "333438",
+  "title": "حيث تشرق الشمس",
+  "is_new_series": true,
+  "season_map": {
+    "1": 15
+  },
+  "season_reports": [
+    {
+      "season_number": 1,
+      "tmdb_episode_count": 15,
+      "found_episode_count": 14,
+      "existing_episode_count": 0,
+      "new_episode_count": 14,
+      "new_episode_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    }
+  ],
+  "season_number": null,
+  "source_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-12/",
+  "existing_episode_count": 0,
+  "found_episode_count": 14,
+  "new_episode_count": 14,
+  "new_episode_numbers": [
+    "S01E01",
+    "S01E02",
+    "S01E03",
+    "S01E04",
+    "S01E05",
+    "S01E06",
+    "S01E07",
+    "S01E08",
+    "S01E09",
+    "S01E10",
+    "S01E11",
+    "S01E12",
+    "S01E13",
+    "S01E14"
+  ],
+  "found_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-1/",
+      "source_episode_number": 1,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-2/",
+      "source_episode_number": 2,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 3",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-3/",
+      "source_episode_number": 3,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 4",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-4/",
+      "source_episode_number": 4,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 5",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-5/",
+      "source_episode_number": 5,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 6",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-6/",
+      "source_episode_number": 6,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 7",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-7/",
+      "source_episode_number": 7,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 8,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 8",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-8/",
+      "source_episode_number": 8,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 9,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 9",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-9/",
+      "source_episode_number": 9,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 10,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 10",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-10/",
+      "source_episode_number": 10,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 11,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 11",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-11/",
+      "source_episode_number": 11,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 12,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 12",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-12/",
+      "source_episode_number": 12,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 13,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 13",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-13/",
+      "source_episode_number": 13,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 14,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 14",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-14/",
+      "source_episode_number": 14,
+      "is_existing": false
+    }
+  ],
+  "new_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-1/",
+      "source_episode_number": 1,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-2/",
+      "source_episode_number": 2,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 3",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-3/",
+      "source_episode_number": 3,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 4",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-4/",
+      "source_episode_number": 4,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 5",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-5/",
+      "source_episode_number": 5,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 6",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-6/",
+      "source_episode_number": 6,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 7",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-7/",
+      "source_episode_number": 7,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 8,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 8",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-8/",
+      "source_episode_number": 8,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 9,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 9",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-9/",
+      "source_episode_number": 9,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 10,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 10",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-10/",
+      "source_episode_number": 10,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 11,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 11",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-11/",
+      "source_episode_number": 11,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 12,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 12",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-12/",
+      "source_episode_number": 12,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 13,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 13",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-13/",
+      "source_episode_number": 13,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 14,
+      "title": "حيث تشرق الشمس - الموسم 1 - الحلقة 14",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d8%ad%d9%8a%d8%ab-%d8%aa%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-14/",
+      "source_episode_number": 14,
+      "is_existing": false
+    }
+  ],
+  "write_changes": false
+}
