@@ -38,8 +38,8 @@ async function previewFromTmdb(env,x){
   if(!response.ok)throw new Error("تعذر جلب صفحة TMDB (HTTP "+response.status+"). تحقق من الرابط وحاول مجدداً.");
   const html=await response.text(),ld=findJsonLd(html);
   const cleanTitle=htmlText(ld.name||metaTag(html,"og:title")).replace(/\s*[|—-]\s*The Movie Database.*$/i,"").replace(/\s*\(TMDB\).*$/i,"").trim();
-  const originalLanguage=(html.match(/["']original_language["']\\s*:\\s*["']([a-z]{2})["']/i)||html.match(/data-original-language=["']([a-z]{2})["']/i)||[])[1]||"";
-  const originCountry=(html.match(/["']origin_country["']\\s*:\\s*\\[\\s*["']([A-Z]{2})["']/i)||[])[1]||"";
+  const originalLanguage=(html.match(/["']original_language["']\s*:\s*["']([a-z]{2})["']/i)||html.match(/data-original-language=["']([a-z]{2})["']/i)||[])[1]||"";
+  const originCountry=(html.match(/["']origin_country["']\s*:\s*\\[\s*["']([A-Z]{2})["']/i)||[])[1]||"";
   return {title:cleanTitle,poster:(typeof ld.image==="string"?ld.image:(ld.image&&ld.image.url)||metaTag(html,"og:image")),overview:htmlText(ld.description||metaTag(html,"og:description")),year:String(ld.datePublished||ld.dateCreated||"").slice(0,4),genres:Array.isArray(ld.genre)?ld.genre.join(", "):(ld.genre||""),rating:ld.aggregateRating?.ratingValue||"",runtime:isoMinutes(ld.duration),seasonCount:Number(ld.numberOfSeasons)||1,originalLanguage,originCountry,ld};
  };
  let localized={};
