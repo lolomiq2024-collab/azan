@@ -291,7 +291,10 @@ def should_sync_series(item: dict) -> bool:
     return (
         item.get("type") == "tv"
         and item.get("sync_episodes", True) is not False
-        and str(item.get("tmdb", "")) in ALLOWED_SYNC_SERIES_IDS
+        and (
+            str(item.get("tmdb", "")) in ALLOWED_SYNC_SERIES_IDS
+            or item.get("sync_episodes") is True
+        )
     )
 
 
