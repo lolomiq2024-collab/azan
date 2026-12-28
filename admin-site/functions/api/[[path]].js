@@ -88,20 +88,11 @@ async function previewFromTmdb(env,x){
  const originalLanguage=apiOriginal?.originalLanguage||localized.originalLanguage||english.originalLanguage||"";
  const originCountries=apiOriginal?.originCountries?.length?apiOriginal.originCountries:[...new Set([...(localized.originCountries||[]),...(english.originCountries||[])])];
  const sections=await readFile(env,FILES[x.kind][2]);
- // التصنيف يعتمد على بيانات العمل الأصلية من TMDB، لا لغة واجهة العرض العربية.
- const lang=originalLanguage.toLowerCase();
- const isTurkish=lang==="tr"||originCountries.includes("TR")||(x.kind==="tv"&&tmdb===345187);
- if(x.kind==="tv"&&!originalLanguage&&!originCountries.length&&tmdb!==345187){
-  throw new Error("تعذر التحقق من اللغة الأصلية أو بلد منشأ المسلسل من TMDB؛ أوقفنا التصنيف التلقائي بدل وضع مسلسل تركي في قسم العربية. أعد المحاولة لاحقاً.");
+ // يختار المشرف قسم المسلسل يدوياً مثل اختيار قسم الفيلم.
+ const section=String(x.section||"");
+ if(!section||!Array.isArray(sections.sections)||!sections.sections.some(s=>s.id===section)){
+  throw new Error(x.kind==="tv"?"يجب اختيار قسم المسلسل قبل المعاينة.":"يجب اختيار قسم صحيح للفيلم قبل المعاينة.");
  }
- let section=sections.default;
- const genreText=String(genres).toLowerCase();
- if(x.kind==="movie"){
-  if(!x.section||!sections.sections.some(s=>s.id===x.section))throw new Error("يجب اختيار قسم صحيح للفيلم قبل المعاينة.");
-  section=x.section;
- }else if(x.kind==="tv"&&(genreText.includes("kids")||genreText.includes("children")||genreText.includes("childrens")||genreText.includes("رسوم أطفال")||genreText.includes("أطفال"))&&sections.sections.some(s=>s.id==="kids"))section="kids";
- else if(x.kind==="tv"&&isTurkish&&sections.sections.some(s=>s.id==="turkish"))section="turkish";
- else if(x.kind==="tv"&&lang==="ar"&&sections.sections.some(s=>s.id==="arabic"))section="arabic";
  if(!title||!poster)throw new Error("لم نتمكن من استخراج اسم العمل والبوستر من صفحة TMDB. لم يتم حفظ أي شيء.");
  return {kind:x.kind,title,tmdb,url:watch,poster,section,year,genres,rating:String(rating),runtime,overview,seasonCount:Number(ld.numberOfSeasons)||1,seasons:x.kind==="tv"?[{season_number:1,episodes:[]}]:[],syncMode:x.kind==="tv"?(x.syncMode||"continuous"):"off",syncEpisodes:x.kind==="tv"&&(x.syncMode||"continuous")!=="off"};
 }
