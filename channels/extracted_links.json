@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T22:40:59Z",
-  "total": 24,
+  "updated_at": "2026-12-28T22:41:38Z",
+  "total": 25,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -379,6 +379,22 @@
       "referer": "https://kartoney.com/",
       "extractor": "http-worker",
       "updated_at": "2026-12-28T22:40:59Z"
+    },
+    "tv_62715_s1_e1": {
+      "key": "tv_62715_s1_e1",
+      "type": "tv",
+      "tmdb": 62715,
+      "series_id": "62715",
+      "series_title": "دراغون بول سوبر",
+      "season": 1,
+      "episode": 1,
+      "title": "دراغون بول سوبر - الموسم 1 - الحلقة 1",
+      "page_url": "https://kartoney.com/watch/dragon-ball-super/1-1/",
+      "direct_url": "https://site.word.tn/videos/dragon-ball-super/dragon-ball-super-1.mp4",
+      "format": "mp4",
+      "referer": "https://kartoney.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-28T22:41:38Z"
     }
   }
 }
