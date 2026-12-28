@@ -6879,5 +6879,114 @@
         ]
       }
     ]
+  },
+  {
+    "series_id": "293991",
+    "title": "خمسين خمسين",
+    "tmdb": 293991,
+    "type": "tv",
+    "series_page_url": "https://ahwaktv.net/view-serie.php?name=khamsin-khamsin-series",
+    "poster": "https://image.tmdb.org/t/p/w500/jal1qi1CyqhtnMnBMdd1xZvHiLG.jpg",
+    "description": "تدور الأحداث حول (رانيا)، المحامية المتفانية التي تنقلب حياتها رأسًا على عقب بعد اختفاء زوجها فجأةً، لتتحول إلى امرأة قوية تسعى للانتقام واستعادة حياتها بطرقها الخاصة بالتعاون مع ابنها.",
+    "sync_episodes": false,
+    "sync_mode": "once",
+    "sync_done": false,
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 1",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=E63299b16"
+          },
+          {
+            "episode_number": 2,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=13Cb21348"
+          },
+          {
+            "episode_number": 3,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 3",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=Abbe83e94"
+          },
+          {
+            "episode_number": 4,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=D4395d1fe"
+          },
+          {
+            "episode_number": 5,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 5",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=Ed4f93e32"
+          },
+          {
+            "episode_number": 6,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 6",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=08Cc73d27"
+          },
+          {
+            "episode_number": 7,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 7",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=B052ce43f"
+          },
+          {
+            "episode_number": 8,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 8",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=57B58f130"
+          },
+          {
+            "episode_number": 9,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 9",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=6F85564fe"
+          },
+          {
+            "episode_number": 10,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 10",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=Fbf423524"
+          },
+          {
+            "episode_number": 11,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 11",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=E2f12205a"
+          },
+          {
+            "episode_number": 12,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 12",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=E9d8e497e"
+          },
+          {
+            "episode_number": 13,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 13",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=Bdeb21193"
+          },
+          {
+            "episode_number": 14,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 14",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=E51d94b39"
+          },
+          {
+            "episode_number": 15,
+            "title": "خمسين خمسين - الموسم 1 - الحلقة 15",
+            "duration": "42:00",
+            "page_url": "https://ahwaktv.net/watch.php?vid=C732fe2ea"
+          }
+        ]
+      }
+    ]
   }
 ]
