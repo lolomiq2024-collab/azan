@@ -99,6 +99,14 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
                 (season_num is not None and sn == season_num)) and node not in season_containers:
             season_containers.append(node)
 
+    # استثناء محصور بصفحة بن 10 الكلاسيكي على كرتوني ورقم TMDB 4686.
+    # روابط المصدر تحمل الجزء والحلقة في المسار: /watch/ben-10/{part}-{episode}/.
+    is_ben10_classic_kartoney = (
+        page_host in {"kartoney.com", "www.kartoney.com"}
+        and page_parsed.path.rstrip("/").lower() == "/cartoon/ben-10"
+        and os.environ.get("TMDB_ID", "").strip() == "4686"
+    )
+
     # اجمع الروابط المرشحة ثم قيّم أقرب حاوية مشتركة لتجنب روابط المقترحات.
     anchors = soup.select("a[href]")
     candidates = []
@@ -114,7 +122,19 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
                                 a.get("aria-label", ""))))
         attrs = " ".join(str(a.get(k, "")) for k in
                          ("data-episode", "data-number", "data-title", "class", "id"))
-        if is_krmzi_flat:
+        if is_ben10_classic_kartoney:
+            target_parsed = urlparse(target)
+            ben10_match = re.fullmatch(
+                r"/watch/ben-10/([1-3])-(\d+)/?",
+                unquote(target_parsed.path).lower(),
+            )
+            if (target_parsed.hostname or "").lower() not in {"kartoney.com", "www.kartoney.com"} or not ben10_match:
+                continue
+            season_hint = int(ben10_match.group(1))
+            number = int(ben10_match.group(2))
+            if not 1 <= number <= 13:
+                continue
+        elif is_krmzi_flat:
             target_parsed = urlparse(target)
             decoded_target_path = unquote(target_parsed.path).lower()
             krmzi_match = re.fullmatch(
@@ -124,11 +144,12 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
             if (target_parsed.hostname or "").lower() != page_host or not krmzi_match:
                 continue
             number = int(krmzi_match.group(1))
+            season_hint = None
         else:
             number = episode_number(label, target, attrs)
-        if number is None:
-            continue
-        season_hint = season_number(" ".join((label, attrs, target)))
+            if number is None:
+                continue
+            season_hint = season_number(" ".join((label, attrs, target)))
         if season_hint is None:
             for parent in list(a.parents)[:8]:
                 marker = " ".join(
@@ -169,7 +190,19 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
                 len(numbers), -len(text), -int(promo))
 
     scopes = []
-    if season_containers:
+    if is_ben10_classic_kartoney:
+        by_part = {}
+        for row in candidates:
+            part = row[5]
+            by_part.setdefault(part, set()).add(row[2])
+        if set(by_part) != {1, 2, 3} or any(
+            numbers != set(range(1, 14)) for numbers in by_part.values()
+        ):
+            raise EpisodeListingUnavailableError(
+                "قوائم بن 10 على كرتوني لا تطابق الأجزاء الثلاثة المكتملة؛ أوقفنا المعاينة."
+            )
+        scopes.append((soup, candidates))
+    elif season_containers:
         if season_num is None:
             rows = [row for row in candidates
                     if any(panel in row[0].parents for panel in season_containers)]
