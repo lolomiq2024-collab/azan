@@ -770,7 +770,7 @@ async function diagnosePage(rawUrl) {
   // Diagnostic: expose the exact Qesen gateway URL and its ordered server
   // descriptors found in the episode HTML, without exposing cookies/session data.
   const qesenDiagnostics = [];
-  const qesenMatches = decodedPage.match(/https?:\\/\\/qesen\\.net\\/[^"'<>\\s]+/gi) || [];
+  const qesenMatches = decodedPage.match(/https?:\/\/qesen\.net\/[^"'<>\\s]+/gi) || [];
   for (const rawLink of [...new Set(qesenMatches)].slice(0, 5)) {
     const cleanLink = rawLink.replace(/&amp;/gi, "&").replace(/[),;]+$/, "");
     const item = { url: cleanLink.slice(0, 1200), servers: [] };
