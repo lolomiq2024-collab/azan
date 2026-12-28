@@ -372,35 +372,49 @@ def main() -> None:
 
     # بعض مواقع المشاهدة تعرض ترقيمًا متصلاً عبر المواسم؛
     # نعيد تحويل الرقم الإجمالي إلى رقم الموسم والحلقة وفق خريطة TMDB.
+    # Targeted Ahwak handling: this series source lists 30 episodes while TMDB
+    # currently reports only 2. Keep source episode numbering in season 1.
+    # This exception is limited to TMDB 261379 and the exact Ahwak series page.
+    from urllib.parse import urlparse
+    parsed_series_url = urlparse(series_url)
+    is_ahwak_261379 = (
+        str(tmdb_id) == "261379"
+        and parsed_series_url.hostname in {"ahwaktv.net", "www.ahwaktv.net"}
+        and parsed_series_url.path.rstrip("/") == "/view-serie.php"
+        and parsed_series_url.query == "id=813"
+    )
     new_items = []
     mapped_items = []
     for source_ep in scraped:
         global_number = int(source_ep["episode_number"])
-        if global_number > total_tmdb_episodes:
-            raise SystemExit(
-                f"توقف آمن: المصدر يعرض الحلقة الإجمالية {global_number}، "
-                f"بينما خريطة TMDB الحالية تضم {total_tmdb_episodes} حلقة فقط. "
-                "لم يتم إنشاء معاينة قابلة للاعتماد."
-            )
-        source_season = source_ep.get("season_number")
-        target_season = None
-        local_number = None
-        if source_season is not None:
-            hinted_season = int(source_season)
-            if hinted_season in season_map and global_number <= season_map[hinted_season]:
-                target_season = hinted_season
-                local_number = global_number
-        # إن تجاوز الرقم عدد حلقات الموسم، فهو غالباً ترقيم إجمالي متصل عبر المواسم.
-        if target_season is None:
-            offset = 0
-            for season_number, episode_count in season_map.items():
-                if global_number <= offset + episode_count:
-                    target_season = season_number
-                    local_number = global_number - offset
-                    break
-                offset += episode_count
-        if target_season is None or local_number is None:
-            raise SystemExit("تعذر إسناد حلقة إلى موسم موثوق؛ أوقفنا العملية.")
+        if is_ahwak_261379:
+            target_season = 1
+            local_number = global_number
+        else:
+            if global_number > total_tmdb_episodes:
+                raise SystemExit(
+                    f"توقف آمن: المصدر يعرض الحلقة الإجمالية {global_number}، "
+                    f"بينما خريطة TMDB الحالية تضم {total_tmdb_episodes} حلقة فقط. "
+                    "لم يتم إنشاء معاينة قابلة للاعتماد."
+                )
+            source_season = source_ep.get("season_number")
+            target_season = None
+            local_number = None
+            if source_season is not None:
+                hinted_season = int(source_season)
+                if hinted_season in season_map and global_number <= season_map[hinted_season]:
+                    target_season = hinted_season
+                    local_number = global_number
+            if target_season is None:
+                offset = 0
+                for season_number, episode_count in season_map.items():
+                    if global_number <= offset + episode_count:
+                        target_season = season_number
+                        local_number = global_number - offset
+                        break
+                    offset += episode_count
+            if target_season is None or local_number is None:
+                raise SystemExit("تعذر إسناد حلقة إلى موسم موثوق؛ أوقفنا العملية.")
         mapped = {
             "season_number": target_season,
             "episode_number": local_number,
