@@ -1,0 +1,71 @@
+{
+  "tmdb_id": "345187",
+  "title": "أيام مشمسة",
+  "is_new_series": false,
+  "season_map": {
+    "1": 3
+  },
+  "season_reports": [
+    {
+      "season_number": 1,
+      "tmdb_episode_count": 3,
+      "found_episode_count": 2,
+      "existing_episode_count": 0,
+      "new_episode_count": 2,
+      "new_episode_numbers": [
+        1,
+        2
+      ]
+    }
+  ],
+  "season_number": null,
+  "source_url": "https://krmzi.org/series/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a3%d9%8a%d8%a7%d9%85-%d9%85%d8%b4%d9%85%d8%b3%d8%a9/",
+  "existing_episode_count": 0,
+  "found_episode_count": 2,
+  "new_episode_count": 2,
+  "new_episode_numbers": [
+    "S01E01",
+    "S01E02"
+  ],
+  "found_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "أيام مشمسة - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a3%d9%8a%d8%a7%d9%85-%d9%85%d8%b4%d9%85%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-1/",
+      "source_episode_number": 1,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "أيام مشمسة - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a3%d9%8a%d8%a7%d9%85-%d9%85%d8%b4%d9%85%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-2/",
+      "source_episode_number": 2,
+      "is_existing": false
+    }
+  ],
+  "new_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "أيام مشمسة - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a3%d9%8a%d8%a7%d9%85-%d9%85%d8%b4%d9%85%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-1/",
+      "source_episode_number": 1,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "أيام مشمسة - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://krmzi.org/episode/%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a3%d9%8a%d8%a7%d9%85-%d9%85%d8%b4%d9%85%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-2/",
+      "source_episode_number": 2,
+      "is_existing": false
+    }
+  ],
+  "write_changes": false
+}
