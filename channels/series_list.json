@@ -8376,5 +8376,522 @@
         ]
       }
     ]
+  },
+  {
+    "series_id": "65733",
+    "title": "دورايمون",
+    "tmdb": 65733,
+    "type": "tv",
+    "series_page_url": "https://kartoney.com/cartoon/doraemon/",
+    "poster": "https://image.tmdb.org/t/p/w500/9ZN1P32SHviL3SV51qLivxycvcx.jpg",
+    "description": "يتم إرسال القط الروبوتي دورايمون في الوقت المناسب من القرن الثاني و العشرين لحماية نوبي البالغ من العمر 10 سنوات ، وهو صبي كسول وغير منسق. يمكن ل دورايمون إنشاء أدوات سرية من جيب على بطنه ، لكنها عادة ما تسبب السوء أكثر من الخير بسبب ميل نوبي إلى إساءة استخدامها.",
+    "sync_episodes": false,
+    "sync_mode": "once",
+    "sync_done": false,
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "دورايمون - الموسم 1 - الحلقة 1",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-1/"
+          },
+          {
+            "episode_number": 2,
+            "title": "دورايمون - الموسم 1 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-2/"
+          },
+          {
+            "episode_number": 3,
+            "title": "دورايمون - الموسم 1 - الحلقة 3",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-3/"
+          },
+          {
+            "episode_number": 4,
+            "title": "دورايمون - الموسم 1 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-4/"
+          },
+          {
+            "episode_number": 5,
+            "title": "دورايمون - الموسم 1 - الحلقة 5",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-5/"
+          },
+          {
+            "episode_number": 6,
+            "title": "دورايمون - الموسم 1 - الحلقة 6",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-6/"
+          },
+          {
+            "episode_number": 7,
+            "title": "دورايمون - الموسم 1 - الحلقة 7",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-7/"
+          },
+          {
+            "episode_number": 8,
+            "title": "دورايمون - الموسم 1 - الحلقة 8",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-8/"
+          },
+          {
+            "episode_number": 9,
+            "title": "دورايمون - الموسم 1 - الحلقة 9",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-9/"
+          },
+          {
+            "episode_number": 10,
+            "title": "دورايمون - الموسم 1 - الحلقة 10",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-10/"
+          },
+          {
+            "episode_number": 11,
+            "title": "دورايمون - الموسم 1 - الحلقة 11",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-11/"
+          },
+          {
+            "episode_number": 12,
+            "title": "دورايمون - الموسم 1 - الحلقة 12",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-12/"
+          },
+          {
+            "episode_number": 13,
+            "title": "دورايمون - الموسم 1 - الحلقة 13",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-13/"
+          },
+          {
+            "episode_number": 14,
+            "title": "دورايمون - الموسم 1 - الحلقة 14",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-14/"
+          },
+          {
+            "episode_number": 15,
+            "title": "دورايمون - الموسم 1 - الحلقة 15",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-15/"
+          },
+          {
+            "episode_number": 16,
+            "title": "دورايمون - الموسم 1 - الحلقة 16",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-16/"
+          },
+          {
+            "episode_number": 17,
+            "title": "دورايمون - الموسم 1 - الحلقة 17",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-17/"
+          },
+          {
+            "episode_number": 18,
+            "title": "دورايمون - الموسم 1 - الحلقة 18",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-18/"
+          },
+          {
+            "episode_number": 19,
+            "title": "دورايمون - الموسم 1 - الحلقة 19",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-19/"
+          },
+          {
+            "episode_number": 20,
+            "title": "دورايمون - الموسم 1 - الحلقة 20",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-20/"
+          },
+          {
+            "episode_number": 21,
+            "title": "دورايمون - الموسم 1 - الحلقة 21",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-21/"
+          },
+          {
+            "episode_number": 22,
+            "title": "دورايمون - الموسم 1 - الحلقة 22",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-22/"
+          },
+          {
+            "episode_number": 23,
+            "title": "دورايمون - الموسم 1 - الحلقة 23",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-23/"
+          },
+          {
+            "episode_number": 24,
+            "title": "دورايمون - الموسم 1 - الحلقة 24",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-24/"
+          },
+          {
+            "episode_number": 25,
+            "title": "دورايمون - الموسم 1 - الحلقة 25",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-25/"
+          },
+          {
+            "episode_number": 26,
+            "title": "دورايمون - الموسم 1 - الحلقة 26",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-26/"
+          },
+          {
+            "episode_number": 27,
+            "title": "دورايمون - الموسم 1 - الحلقة 27",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-27/"
+          },
+          {
+            "episode_number": 28,
+            "title": "دورايمون - الموسم 1 - الحلقة 28",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-28/"
+          },
+          {
+            "episode_number": 29,
+            "title": "دورايمون - الموسم 1 - الحلقة 29",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-29/"
+          },
+          {
+            "episode_number": 30,
+            "title": "دورايمون - الموسم 1 - الحلقة 30",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-30/"
+          },
+          {
+            "episode_number": 31,
+            "title": "دورايمون - الموسم 1 - الحلقة 31",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-31/"
+          },
+          {
+            "episode_number": 32,
+            "title": "دورايمون - الموسم 1 - الحلقة 32",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-32/"
+          },
+          {
+            "episode_number": 33,
+            "title": "دورايمون - الموسم 1 - الحلقة 33",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-33/"
+          },
+          {
+            "episode_number": 34,
+            "title": "دورايمون - الموسم 1 - الحلقة 34",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-34/"
+          },
+          {
+            "episode_number": 35,
+            "title": "دورايمون - الموسم 1 - الحلقة 35",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-35/"
+          },
+          {
+            "episode_number": 36,
+            "title": "دورايمون - الموسم 1 - الحلقة 36",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-36/"
+          },
+          {
+            "episode_number": 37,
+            "title": "دورايمون - الموسم 1 - الحلقة 37",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-37/"
+          },
+          {
+            "episode_number": 38,
+            "title": "دورايمون - الموسم 1 - الحلقة 38",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-38/"
+          },
+          {
+            "episode_number": 39,
+            "title": "دورايمون - الموسم 1 - الحلقة 39",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-39/"
+          },
+          {
+            "episode_number": 40,
+            "title": "دورايمون - الموسم 1 - الحلقة 40",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-40/"
+          },
+          {
+            "episode_number": 41,
+            "title": "دورايمون - الموسم 1 - الحلقة 41",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-41/"
+          },
+          {
+            "episode_number": 42,
+            "title": "دورايمون - الموسم 1 - الحلقة 42",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-42/"
+          },
+          {
+            "episode_number": 43,
+            "title": "دورايمون - الموسم 1 - الحلقة 43",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-43/"
+          },
+          {
+            "episode_number": 44,
+            "title": "دورايمون - الموسم 1 - الحلقة 44",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-44/"
+          },
+          {
+            "episode_number": 45,
+            "title": "دورايمون - الموسم 1 - الحلقة 45",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-45/"
+          },
+          {
+            "episode_number": 46,
+            "title": "دورايمون - الموسم 1 - الحلقة 46",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-46/"
+          },
+          {
+            "episode_number": 47,
+            "title": "دورايمون - الموسم 1 - الحلقة 47",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-47/"
+          },
+          {
+            "episode_number": 48,
+            "title": "دورايمون - الموسم 1 - الحلقة 48",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-48/"
+          },
+          {
+            "episode_number": 49,
+            "title": "دورايمون - الموسم 1 - الحلقة 49",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-49/"
+          },
+          {
+            "episode_number": 50,
+            "title": "دورايمون - الموسم 1 - الحلقة 50",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-50/"
+          },
+          {
+            "episode_number": 51,
+            "title": "دورايمون - الموسم 1 - الحلقة 51",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-51/"
+          },
+          {
+            "episode_number": 52,
+            "title": "دورايمون - الموسم 1 - الحلقة 52",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-52/"
+          },
+          {
+            "episode_number": 53,
+            "title": "دورايمون - الموسم 1 - الحلقة 53",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-53/"
+          },
+          {
+            "episode_number": 54,
+            "title": "دورايمون - الموسم 1 - الحلقة 54",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-54/"
+          },
+          {
+            "episode_number": 55,
+            "title": "دورايمون - الموسم 1 - الحلقة 55",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-55/"
+          },
+          {
+            "episode_number": 56,
+            "title": "دورايمون - الموسم 1 - الحلقة 56",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-56/"
+          },
+          {
+            "episode_number": 57,
+            "title": "دورايمون - الموسم 1 - الحلقة 57",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-57/"
+          },
+          {
+            "episode_number": 58,
+            "title": "دورايمون - الموسم 1 - الحلقة 58",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-58/"
+          },
+          {
+            "episode_number": 59,
+            "title": "دورايمون - الموسم 1 - الحلقة 59",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-59/"
+          },
+          {
+            "episode_number": 60,
+            "title": "دورايمون - الموسم 1 - الحلقة 60",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-60/"
+          },
+          {
+            "episode_number": 61,
+            "title": "دورايمون - الموسم 1 - الحلقة 61",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-61/"
+          },
+          {
+            "episode_number": 62,
+            "title": "دورايمون - الموسم 1 - الحلقة 62",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-62/"
+          },
+          {
+            "episode_number": 63,
+            "title": "دورايمون - الموسم 1 - الحلقة 63",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-63/"
+          },
+          {
+            "episode_number": 64,
+            "title": "دورايمون - الموسم 1 - الحلقة 64",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-64/"
+          },
+          {
+            "episode_number": 65,
+            "title": "دورايمون - الموسم 1 - الحلقة 65",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-65/"
+          },
+          {
+            "episode_number": 66,
+            "title": "دورايمون - الموسم 1 - الحلقة 66",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-66/"
+          },
+          {
+            "episode_number": 67,
+            "title": "دورايمون - الموسم 1 - الحلقة 67",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-67/"
+          },
+          {
+            "episode_number": 68,
+            "title": "دورايمون - الموسم 1 - الحلقة 68",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-68/"
+          },
+          {
+            "episode_number": 69,
+            "title": "دورايمون - الموسم 1 - الحلقة 69",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-69/"
+          },
+          {
+            "episode_number": 70,
+            "title": "دورايمون - الموسم 1 - الحلقة 70",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-70/"
+          },
+          {
+            "episode_number": 71,
+            "title": "دورايمون - الموسم 1 - الحلقة 71",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-71/"
+          },
+          {
+            "episode_number": 72,
+            "title": "دورايمون - الموسم 1 - الحلقة 72",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-72/"
+          },
+          {
+            "episode_number": 73,
+            "title": "دورايمون - الموسم 1 - الحلقة 73",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-73/"
+          },
+          {
+            "episode_number": 74,
+            "title": "دورايمون - الموسم 1 - الحلقة 74",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-74/"
+          },
+          {
+            "episode_number": 75,
+            "title": "دورايمون - الموسم 1 - الحلقة 75",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-75/"
+          },
+          {
+            "episode_number": 76,
+            "title": "دورايمون - الموسم 1 - الحلقة 76",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-76/"
+          },
+          {
+            "episode_number": 77,
+            "title": "دورايمون - الموسم 1 - الحلقة 77",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-77/"
+          },
+          {
+            "episode_number": 78,
+            "title": "دورايمون - الموسم 1 - الحلقة 78",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-78/"
+          },
+          {
+            "episode_number": 79,
+            "title": "دورايمون - الموسم 1 - الحلقة 79",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-79/"
+          },
+          {
+            "episode_number": 80,
+            "title": "دورايمون - الموسم 1 - الحلقة 80",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-80/"
+          },
+          {
+            "episode_number": 81,
+            "title": "دورايمون - الموسم 1 - الحلقة 81",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-81/"
+          },
+          {
+            "episode_number": 82,
+            "title": "دورايمون - الموسم 1 - الحلقة 82",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-82/"
+          },
+          {
+            "episode_number": 83,
+            "title": "دورايمون - الموسم 1 - الحلقة 83",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/doraemon/1-83/"
+          }
+        ]
+      }
+    ]
   }
 ]
