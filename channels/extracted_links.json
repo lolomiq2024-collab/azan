@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T09:42:14Z",
+  "updated_at": "2026-12-29T09:49:45Z",
   "total": 38,
   "items": {
     "tv_336153_s1_e25": {
@@ -498,13 +498,13 @@
       "episode": 1,
       "title": "عالم افتراضي - الموسم 1 - الحلقة 1",
       "page_url": "https://z.eishq.net/video/alam-eftrady-ep-01/",
-      "direct_url": "https://s51.cdn-vids.xyz/hls2/01/00035/9i6knubinih5_n/master.m3u8?t=wjmlG7i78MiHY8KXwmvHt4mK5Rg3y8rC-HRcrMpcq8c&s=1798536857&e=43200&v=299707295&i=0.3&sp=1",
+      "direct_url": "https://s51.cdn-vids.xyz/hls2/01/00035/9i6knubinih5_n/master.m3u8?t=wNv_fUIcTr4iZD6rKtHEBbYtCGS90DeKodLyX1zm5TU&s=1798537767&e=43200&v=299715727&i=0.3&sp=1",
       "format": "m3u8",
       "referer": "https://v.vidsp.net/embed-9i6knubinih5.html",
       "extractor": "http-worker",
-      "updated_at": "2026-12-29T09:34:35Z",
-      "expires_at": 1798580057,
-      "ttl_seconds": 43195
+      "updated_at": "2026-12-29T09:49:45Z",
+      "expires_at": 1798580967,
+      "ttl_seconds": 43196
     },
     "tv_20214_s1_e1": {
       "key": "tv_20214_s1_e1",
