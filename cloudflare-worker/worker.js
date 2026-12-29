@@ -810,7 +810,7 @@ async function diagnosePage(rawUrl) {
       try {
         const href = normalizeUrl(new URL(decodeEmbeddedText(anchorMatch[1]), top.url).toString());
         if (!href || new URL(href).hostname.toLowerCase() !== new URL(top.url).hostname.toLowerCase()) continue;
-        const label = anchorMatch[2].replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/\\s+/g, " ").trim().slice(0, 140);
+        const label = anchorMatch[2].replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim().slice(0, 140);
         if (label || href) linkMap.set(href, { label, url: href });
       } catch { /* ignore malformed links */ }
     }
