@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T09:52:38Z",
-  "total": 38,
+  "updated_at": "2026-12-29T09:57:23Z",
+  "total": 39,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -607,6 +607,24 @@
       "updated_at": "2026-12-29T09:42:14Z",
       "expires_at": 1798558921,
       "ttl_seconds": 21599
+    },
+    "tv_24252_s1_e10": {
+      "key": "tv_24252_s1_e10",
+      "type": "tv",
+      "tmdb": 24252,
+      "series_id": "24252",
+      "series_title": "الحوت الابيض",
+      "season": 1,
+      "episode": 10,
+      "title": "الحوت الابيض - الموسم 1 - الحلقة 10",
+      "page_url": "https://www.dimakids.com/al7ot-alabid-1420635346-18401.html#sets",
+      "direct_url": "https://stream.foupix.com:8443/animeios_4/1420635346/al7ot_alabid_10.mp4?tkn=2665f7bddd57c9281688cd55334f96cb&tms=1798559831&ua=f51bb482c660d0eeadd1f058058a2b35&ips=cb1f9bc531f13689637a4776ffabb884&v=1798538231",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-29T09:57:23Z",
+      "expires_at": 1798559831,
+      "ttl_seconds": 21600
     }
   }
 }
