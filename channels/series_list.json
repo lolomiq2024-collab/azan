@@ -12535,5 +12535,318 @@
         ]
       }
     ]
+  },
+  {
+    "series_id": "51557",
+    "title": "كابتن رابح",
+    "tmdb": 51557,
+    "type": "tv",
+    "series_page_url": "https://www.dimakids.com/serie-1420713699-anime-streaming.html",
+    "poster": "https://image.tmdb.org/t/p/w500/tdY0p10GOwJdrB9pEVattvlXxhA.jpg",
+    "description": "المسلسل يحكي قصة شاب قدم لإيطاليا مع والده من أجل تحقيق حلمه وممارسة كرة القدم حيث تدور أحداث المسلسل بمدينة جنوة الإيطالية حيث يبدأ رابح بطل المسلسل ممارسة كرة القدم بالحي الذي يلعب به ومن تم يشاهده الدكتور روبسون لاعب سابق ويعجب بموهبته فيلعب بفريق كولمبوس ومن ثم ينتقل لفريق سامبوديستا حيث يلتقي بجوليان ومن بعد لفريق جنوى ليشكل الدكتور روبسون ومساعده ديرتيني فريق الأجنحة يضم أمهر اللاعبين بالعالم.",
+    "sync_episodes": false,
+    "sync_mode": "once",
+    "sync_done": false,
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 1",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18265.html#sets"
+          },
+          {
+            "episode_number": 2,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18266.html#sets"
+          },
+          {
+            "episode_number": 3,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 3",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18267.html#sets"
+          },
+          {
+            "episode_number": 4,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18268.html#sets"
+          },
+          {
+            "episode_number": 5,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 5",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18269.html#sets"
+          },
+          {
+            "episode_number": 6,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 6",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18270.html#sets"
+          },
+          {
+            "episode_number": 7,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 7",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18271.html#sets"
+          },
+          {
+            "episode_number": 8,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 8",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18272.html#sets"
+          },
+          {
+            "episode_number": 9,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 9",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18273.html#sets"
+          },
+          {
+            "episode_number": 10,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 10",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18274.html#sets"
+          },
+          {
+            "episode_number": 11,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 11",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18275.html#sets"
+          },
+          {
+            "episode_number": 12,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 12",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18276.html#sets"
+          },
+          {
+            "episode_number": 13,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 13",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18277.html#sets"
+          },
+          {
+            "episode_number": 14,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 14",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18278.html#sets"
+          },
+          {
+            "episode_number": 15,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 15",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18279.html#sets"
+          },
+          {
+            "episode_number": 16,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 16",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18280.html#sets"
+          },
+          {
+            "episode_number": 17,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 17",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18281.html#sets"
+          },
+          {
+            "episode_number": 18,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 18",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18282.html#sets"
+          },
+          {
+            "episode_number": 19,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 19",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18283.html#sets"
+          },
+          {
+            "episode_number": 20,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 20",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18284.html#sets"
+          },
+          {
+            "episode_number": 21,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 21",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18285.html#sets"
+          },
+          {
+            "episode_number": 22,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 22",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18286.html#sets"
+          },
+          {
+            "episode_number": 23,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 23",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18287.html#sets"
+          },
+          {
+            "episode_number": 24,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 24",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18288.html#sets"
+          },
+          {
+            "episode_number": 25,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 25",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18289.html#sets"
+          },
+          {
+            "episode_number": 26,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 26",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18290.html#sets"
+          },
+          {
+            "episode_number": 27,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 27",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18291.html#sets"
+          },
+          {
+            "episode_number": 28,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 28",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18292.html#sets"
+          },
+          {
+            "episode_number": 29,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 29",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18293.html#sets"
+          },
+          {
+            "episode_number": 30,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 30",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18294.html#sets"
+          },
+          {
+            "episode_number": 31,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 31",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18295.html#sets"
+          },
+          {
+            "episode_number": 32,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 32",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18296.html#sets"
+          },
+          {
+            "episode_number": 33,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 33",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18297.html#sets"
+          },
+          {
+            "episode_number": 34,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 34",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18298.html#sets"
+          },
+          {
+            "episode_number": 35,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 35",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18299.html#sets"
+          },
+          {
+            "episode_number": 36,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 36",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18300.html#sets"
+          },
+          {
+            "episode_number": 37,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 37",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18301.html#sets"
+          },
+          {
+            "episode_number": 38,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 38",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18302.html#sets"
+          },
+          {
+            "episode_number": 39,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 39",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18303.html#sets"
+          },
+          {
+            "episode_number": 40,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 40",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18304.html#sets"
+          },
+          {
+            "episode_number": 41,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 41",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18305.html#sets"
+          },
+          {
+            "episode_number": 42,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 42",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18306.html#sets"
+          },
+          {
+            "episode_number": 43,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 43",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18307.html#sets"
+          },
+          {
+            "episode_number": 44,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 44",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18308.html#sets"
+          },
+          {
+            "episode_number": 45,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 45",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18309.html#sets"
+          },
+          {
+            "episode_number": 46,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 46",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18310.html#sets"
+          },
+          {
+            "episode_number": 47,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 47",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18311.html#sets"
+          },
+          {
+            "episode_number": 48,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 48",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18312.html#sets"
+          },
+          {
+            "episode_number": 49,
+            "title": "كابتن رابح - الموسم 1 - الحلقة 49",
+            "duration": "42:00",
+            "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18313.html#sets"
+          }
+        ]
+      }
+    ]
   }
 ]
