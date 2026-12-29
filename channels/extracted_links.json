@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T19:40:24Z",
-  "total": 46,
+  "updated_at": "2026-12-29T19:41:16Z",
+  "total": 47,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -741,6 +741,20 @@
       "updated_at": "2026-12-29T19:39:21Z",
       "expires_at": 1798594744,
       "ttl_seconds": 21599
+    },
+    "movie_381693": {
+      "key": "movie_381693",
+      "type": "movie",
+      "tmdb": 381693,
+      "title": "كونغ فو باندا∶ أسرار المخطوطة",
+      "page_url": "https://www.dimakids.com/movie-33050-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/kung_fu_panda_secrets_scroll.mp4?tkn=11df663fb0483b5df718007bd693691c&tms=1798594850&ua=f51bb482c660d0eeadd1f058058a2b35&ips=cb1f9bc531f13689637a4776ffabb884&v=1798573250",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-29T19:41:16Z",
+      "expires_at": 1798594850,
+      "ttl_seconds": 21600
     }
   }
 }
