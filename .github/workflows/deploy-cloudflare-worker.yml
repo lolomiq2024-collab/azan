@@ -78,13 +78,13 @@ jobs:
             process.exit(1);
           }
           const links = [];
-          const anchorPattern = /<a\\b([^>]*?)href\\s*=\\s*["']([^"']+)["']([^>]*)>([\\s\\S]*?)<\\/a>/gi;
+          const anchorPattern = /<a\b([^>]*?)href\s*=\s*["']([^"']+)["']([^>]*)>([\s\S]*?)<\/a>/gi;
           let match;
           while ((match = anchorPattern.exec(body.html))) {
             const href = match[2].replace(/&amp;/g, "&");
-            const label = match[4].replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim();
-            if (/^https?:/i.test(href) && /dimakids\\.com/i.test(href) &&
-                /3dnan-wa-lena-1415526047-\\d+\\.html/i.test(href)) {
+            const label = match[4].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+            if (/^https?:/i.test(href) && /dimakids\.com/i.test(href) &&
+                /3dnan-wa-lena-1415526047-\d+\.html/i.test(href)) {
               links.push({ href, label: label.slice(0, 100) });
             }
           }
