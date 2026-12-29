@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T10:13:56Z",
-  "total": 41,
+  "updated_at": "2026-12-29T10:49:59Z",
+  "total": 42,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -661,6 +661,18 @@
       "updated_at": "2026-12-29T10:13:56Z",
       "expires_at": 1798560824,
       "ttl_seconds": 21599
+    },
+    "movie_26842": {
+      "key": "movie_26842",
+      "type": "movie",
+      "tmdb": 26842,
+      "title": "الرسالة",
+      "page_url": "https://akwam.ss/movie/1500/%D8%A7%D9%84%D8%B1%D8%B3%D8%A7%D9%84%D8%A9",
+      "direct_url": "https://s302d6.dl365s.com/download/1798627785/6b339049bfa90/El.Resala.1976.1080.WEB-DL.AKWAM.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/watch/20742/1500/%D8%A7%D9%84%D8%B1%D8%B3%D8%A7%D9%84%D8%A9",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-29T10:49:59Z"
     }
   }
 }
