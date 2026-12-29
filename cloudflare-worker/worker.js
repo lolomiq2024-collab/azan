@@ -1344,7 +1344,7 @@ export default {
       if (!norm) return jsonResponse({ ok: false, error: "Invalid url" }, 400);
       const parsed = new URL(norm);
       if (!["dimakids.com", "www.dimakids.com"].includes(parsed.hostname.toLowerCase()) ||
-          !/\\.html$/i.test(parsed.pathname)) {
+          !/\.html$/i.test(parsed.pathname)) {
         return jsonResponse({ ok: false, error: "Only DimaKids HTML pages are allowed" }, 403);
       }
       const page = await fetchHtml(norm, originReferer(norm), 18000, 8);
