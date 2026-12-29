@@ -61,6 +61,47 @@ jobs:
           console.error("WORKER_HEALTH_CHECK=FAIL", lastError);
           process.exit(1);
           NODE
+      - name: Inspect DimaKids episode links from a real listing page
+        run: |
+          node --input-type=module <<'NODE'
+          const endpoint = "https://azan-extractor-preview.salati-little.workers.dev/fetch-dimakids-listing";
+          const source = "https://www.dimakids.com/3dnan-wa-lena-1415526047-20885.html";
+          const response = await fetch(endpoint + "?url=" + encodeURIComponent(source), {
+            headers: { "Accept": "application/json", "Cache-Control": "no-cache" },
+            signal: AbortSignal.timeout(30000)
+          });
+          const body = await response.json();
+          if (!response.ok || body.ok !== true || typeof body.html !== "string") {
+            console.error("DIMAKIDS_LISTING_FETCH=FAIL", JSON.stringify({
+              status: response.status, page_status: body.status, error: body.error
+            }));
+            process.exit(1);
+          }
+          const links = [];
+          const anchorPattern = /<a\\b([^>]*?)href\\s*=\\s*["']([^"']+)["']([^>]*)>([\\s\\S]*?)<\\/a>/gi;
+          let match;
+          while ((match = anchorPattern.exec(body.html))) {
+            const href = match[2].replace(/&amp;/g, "&");
+            const label = match[4].replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim();
+            if (/^https?:/i.test(href) && /dimakids\\.com/i.test(href) &&
+                /3dnan-wa-lena-1415526047-\\d+\\.html/i.test(href)) {
+              links.push({ href, label: label.slice(0, 100) });
+            }
+          }
+          console.log(JSON.stringify({
+            DIMAKIDS_LISTING_FETCH: "PASS",
+            page_url: body.page_url,
+            html_bytes: body.html.length,
+            matching_episode_links: links.length,
+            sample: links.slice(0, 12)
+          }));
+          if (links.length < 3) {
+            console.error("DIMAKIDS_EPISODE_LINK_DISCOVERY=FAIL");
+            process.exit(1);
+          }
+          console.log("DIMAKIDS_EPISODE_LINK_DISCOVERY=PASS");
+          NODE
+
       - name: Inspect Ahwak HTTP page and player resources without browser
         continue-on-error: true
         run: |
