@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T09:08:20Z",
-  "total": 32,
+  "updated_at": "2026-12-29T09:08:59Z",
+  "total": 33,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -505,6 +505,22 @@
       "updated_at": "2026-12-29T09:08:20Z",
       "expires_at": 1798578480,
       "ttl_seconds": 43195
+    },
+    "tv_20214_s1_e1": {
+      "key": "tv_20214_s1_e1",
+      "type": "tv",
+      "tmdb": 20214,
+      "series_id": "20214",
+      "series_title": "ماوكلي فتى الأدغال",
+      "season": 1,
+      "episode": 1,
+      "title": "ماوكلي فتى الأدغال - الموسم 1 - الحلقة 1",
+      "page_url": "https://kartoney.com/watch/mowgli/1-2/",
+      "direct_url": "https://archive.org/download/Mowgli1989Arabic/%D9%85%D8%A7%D9%88%D9%83%D9%84%D9%8A%2001.mp4",
+      "format": "mp4",
+      "referer": "https://kartoney.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-29T09:08:59Z"
     }
   }
 }
