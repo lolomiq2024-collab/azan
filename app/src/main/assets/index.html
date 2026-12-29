@@ -2748,7 +2748,7 @@ function tick(){
 /* ================= الأذان ================= */
 var adhanOn=false,adhanTimer=null,adhanAudio=null;
 /* استئناف الصوت العام بعد الأذان من نفس موضعه، لأي بلاطة صوتية */
-var adhanAudioWasPlaying=false;
+var adhanAudioWasPlaying=false,adhanPausedAudio=null;
 /* قناة مشغّل WebView التي أوقفها الأذان وتُعاد بعده (المشغّل المدمج يعيده التطبيق نفسه) */
 var adhanCh=null,adhanWebWasPlaying=false;
 function triggerAdhan(name){
@@ -2761,8 +2761,9 @@ function triggerAdhan(name){
   try{if(window.HomeBridge&&window.HomeBridge.stopVideo){window.HomeBridge.stopVideo();}}catch(e){}
   $('aname').innerHTML=name;$('adhan').className='show';
   /* احفظ إن كان الصوت يعمل قبل الأذان؛ A مشترك بين القرآن والرقية والأذكار والدروس وغيرها */
-  adhanAudioWasPlaying=!!(A&&!A.paused);
-  if(adhanAudioWasPlaying){try{A.pause();}catch(e){}}
+  adhanPausedAudio=A;
+  adhanAudioWasPlaying=!!(adhanPausedAudio&&!adhanPausedAudio.paused);
+  if(adhanAudioWasPlaying){try{adhanPausedAudio.pause();}catch(e){}}
   if(V&&!V.paused){try{V.pause();}catch(e){}}
   if(S.sound){
     try{
@@ -2785,8 +2786,10 @@ function hideAdhan(){
     else if(vv===V&&!vDead){var pr=V.play();if(pr&&pr.catch){pr.catch(function(){});}vShow();vUpd();}
   }
   /* استأنف أي صوت كان يعمل قبل الأذان من موضعه الحالي، ولا تشغّل صوتاً كان متوقفاً */
-  var resumeAudio=adhanAudioWasPlaying;adhanAudioWasPlaying=false;
-  if(resumeAudio&&A){try{var ap=A.play();if(ap&&ap.catch){ap.catch(function(){});}}catch(e){}}
+  var resumeAudio=adhanAudioWasPlaying,pausedAudio=adhanPausedAudio;
+  adhanAudioWasPlaying=false;adhanPausedAudio=null;
+  /* استأنف عنصر الصوت نفسه الذي أوقفه الأذان، لا أي صوت جديد حلّ مكانه. */
+  if(resumeAudio&&pausedAudio&&A===pausedAudio){try{var ap=pausedAudio.play();if(ap&&ap.catch){ap.catch(function(){});}}catch(e){}}
 }
 $('adhan').onclick=hideAdhan;
 
