@@ -1,0 +1,37 @@
+name: One-time DimaKids preview for Adnan wa Lina
+on:
+  push:
+    branches:
+      - manual-tmdb-episode-extractor-preview
+    paths:
+      - .github/workflows/run-dimakids-19239-preview.yml
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: manual-tmdb-episode-extractor-preview
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m py_compile scripts/sync_episodes_manual.py
+      - name: Run isolated preview only
+        env:
+          TMDB_ID: "19239"
+          SEASON_MAP: '{"1":26}'
+          SERIES_URL: "https://www.dimakids.com/3dnan-wa-lena-1415526047-anime-streaming.html"
+          SERIES_TITLE: "عدنان ولينا"
+          WRITE_CHANGES: "false"
+        run: python scripts/sync_episodes_manual.py
+      - name: Upload preview result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dimakids-adnan-lina-preview
+          path: manual_episode_preview.json
+          if-no-files-found: ignore
