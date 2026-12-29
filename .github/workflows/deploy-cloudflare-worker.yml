@@ -154,3 +154,48 @@ jobs:
           }
           console.log("REAL_EPISODE_EXTRACTION=PASS");
           NODE
+      - name: Validate all 26 Adnan wa Lena episode pages without publishing links
+        continue-on-error: true
+        run: |
+          node --input-type=module <<'NODE'
+          const endpoint = "https://azan-extractor-preview.salati-little.workers.dev/validate-dimakids";
+          const base = "https://www.dimakids.com/3dnan-wa-lena-1415526047-";
+          const results = [];
+          for (let episode = 1; episode <= 26; episode++) {
+            const page = base + String(20884 + episode) + ".html";
+            let row = { episode, page, ok: false, video_count: 0, format: null, error: "not tested" };
+            try {
+              const response = await fetch(endpoint + "?url=" + encodeURIComponent(page), {
+                headers: { "Accept": "application/json", "Cache-Control": "no-cache" },
+                signal: AbortSignal.timeout(65000)
+              });
+              const body = await response.json();
+              row = {
+                episode, page, ok: response.ok && body.ok === true && Number(body.video_count) > 0,
+                video_count: Number(body.video_count || 0), format: body.format || null,
+                error: body.error || (response.ok ? null : "HTTP " + response.status)
+              };
+            } catch (error) {
+              row.error = String(error).slice(0, 180);
+            }
+            results.push(row);
+            console.log(JSON.stringify(row));
+            await new Promise(resolve => setTimeout(resolve, 1500));
+          }
+          const passed = results.filter(x => x.ok).length;
+          const failed = results.length - passed;
+          const summary = [
+            "### DimaKids — عدنان ولينا (TMDB 19239)",
+            "",
+            "- Pages tested: " + results.length,
+            "- Pages with extracted video: " + passed,
+            "- Pages failed: " + failed,
+            "- Publishing/caching: disabled by the read-only validation route",
+            "",
+            "| الحلقة | النتيجة | عدد مصادر الفيديو | الصيغة | الخطأ |",
+            "|---:|---|---:|---|---|",
+            ...results.map(x => "| " + x.episode + " | " + (x.ok ? "نجاح" : "فشل") + " | " + x.video_count + " | " + (x.format || "-") + " | " + (x.error || "-").replaceAll("|", "/") + " |")
+          ].join("\\n");
+          await import("node:fs/promises").then(fs => fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summary + "\\n"));
+          console.log("DIMAKIDS_VALIDATION=" + (failed === 0 ? "PASS" : "PARTIAL") + " (" + passed + "/26)");
+          NODE
