@@ -1,4 +1,4 @@
-name: Ahwak TMDB 261379 isolated preview
+name: DimaKids TMDB 24252 isolated preview
 on:
   push:
     branches:
@@ -23,18 +23,18 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: Compile manual extractor
         run: python -m py_compile scripts/sync_episodes_manual.py
-      - name: Run isolated read-only Ahwak preview
+      - name: Run isolated read-only DimaKids preview
         env:
-          TMDB_ID: "261379"
-          SEASON_MAP: '{"1":2}'
-          SERIES_URL: "https://ahwaktv.net/view-serie.php?id=813"
-          SERIES_TITLE: "ذباح غليص"
+          TMDB_ID: "24252"
+          SEASON_MAP: '{"1":26}'
+          SERIES_URL: "https://www.dimakids.com/serie-1420635346-anime-streaming.html"
+          SERIES_TITLE: "الحوت الأبيض"
           WRITE_CHANGES: "false"
         run: python scripts/sync_episodes_manual.py
       - name: Upload preview report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ahwak-tmdb-261379-preview
+          name: dimakids-tmdb-24252-preview
           path: manual_episode_preview.json
           if-no-files-found: ignore
