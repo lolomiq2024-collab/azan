@@ -40,6 +40,23 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
         "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
     }
     response = requests.get(series_url, headers=headers, timeout=30)
+    # Targeted retry for DimaKids / TMDB 19239 only: ordinary browser navigation headers.
+    # No proxy, CAPTCHA bypass, or changes to generic source behavior.
+    parsed_request_url = urlparse(series_url)
+    is_dima_conan = (
+        os.environ.get("TMDB_ID", "").strip() == "19239"
+        and (parsed_request_url.hostname or "").lower() in {"dimakids.com", "www.dimakids.com"}
+        and parsed_request_url.path == "/3dnan-wa-lena-1415526047-anime-streaming.html"
+    )
+    if response.status_code == 403 and is_dima_conan:
+        retry_headers = dict(headers)
+        retry_headers.update({
+            "Referer": "https://www.dimakids.com/",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+            "Cache-Control": "no-cache",
+            "Pragma": "no-cache",
+        })
+        response = requests.get(series_url, headers=retry_headers, timeout=30)
     if response.status_code == 429:
         raise EpisodeListingUnavailableError(
             "المصدر أعاد HTTP 429؛ أُوقف الطلب دون إعادة المحاولة."
