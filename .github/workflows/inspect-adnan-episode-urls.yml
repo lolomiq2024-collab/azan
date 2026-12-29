@@ -1,0 +1,28 @@
+name: Inspect Adnan wa Lina episode URLs
+on:
+  push:
+    branches:
+      - manual-tmdb-episode-extractor-preview
+    paths:
+      - ".github/workflows/inspect-adnan-episode-urls.yml"
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch episode links through preview extractor
+        shell: bash
+        run: |
+          target="https://www.dimakids.com/3dnan-wa-lena-1415526047-anime-streaming.html"
+          curl -sS -L --max-time 60 "https://azan-extractor-preview.salati-little.workers.dev/diagnose?url=$(python -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=""))' "$target")" > report.json
+          python - <<'PY'
+          import json
+          d=json.load(open("report.json"))
+          print("PAGE:",d.get("url") or d.get("final_url"))
+          print("PAGE LINKS:")
+          for x in d.get("page_links",[]):
+              print(json.dumps(x,ensure_ascii=False))
+          print("IFRAMES:",json.dumps(d.get("iframes",[]),ensure_ascii=False))
+          print("PLAYER PAGES:",json.dumps(d.get("player_pages",[]),ensure_ascii=False))
+          PY
