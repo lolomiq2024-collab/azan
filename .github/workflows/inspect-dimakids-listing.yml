@@ -1,0 +1,40 @@
+name: Inspect DimaKids listing payload
+on:
+  push:
+    branches: [cloudflare-preview]
+    paths:
+      - ".github/workflows/inspect-dimakids-listing.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect listing HTML and embedded data
+        run: |
+          node --input-type=module <<'NODE'
+          const endpoint = "https://azan-extractor-preview.salati-little.workers.dev/fetch-dimakids-listing";
+          const source = "https://www.dimakids.com/serie-1420635346-anime-streaming.html";
+          const response = await fetch(endpoint + "?url=" + encodeURIComponent(source), {
+            headers: { "Accept": "application/json", "Cache-Control": "no-cache" },
+            signal: AbortSignal.timeout(30000)
+          });
+          const body = await response.json();
+          if (!response.ok || body.ok !== true || typeof body.html !== "string") throw new Error(JSON.stringify(body));
+          const html = body.html;
+          const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)].map((m,i)=>({
+            index:i, attrs:m[1].slice(0,250), src:(m[1].match(/src\\s*=\\s*["']([^"']+)/i)||[])[1]||null,
+            bytes:m[2].length, preview:m[2].replace(/\\s+/g," ").slice(0,900)
+          }));
+          const anchors = [...html.matchAll(/<a\\b([^>]*)>([\\s\\S]*?)<\\/a>/gi)].map(m=>({
+            attrs:m[1].slice(0,400), text:m[2].replace(/<[^>]*>/g," ").replace(/\\s+/g," ").trim().slice(0,100)
+          })).filter(x=>/episode|الحلق|الحوت|serie-|sets|season|part|\\d{1,2}/i.test(x.attrs+" "+x.text)).slice(0,80);
+          const dataAttrs = [...html.matchAll(/(?:data-[\\w-]+|id|class)\\s*=\\s*["'][^"']*(?:episode|season|serie|sets|video|playlist)[^"']*["']/gi)].slice(0,100).map(x=>x[0]);
+          const clues=[];
+          for(const re of [/episode/ig,/الحلق/ig,/serie-/ig,/ajax/ig,/playlist/ig,/#sets/ig,/season/ig,/wp-json/ig,/admin-ajax/ig,/data-src/ig]){
+            let m,n=0; while((m=re.exec(html))&&n++<8) clues.push({term:re.source,context:html.slice(Math.max(0,m.index-250),Math.min(html.length,m.index+450)).replace(/\\s+/g," ")});
+          }
+          console.log(JSON.stringify({url:body.page_url,bytes:html.length,script_count:scripts.length,scripts,anchors,dataAttrs,clues},null,2));
+          console.log("DIMAKIDS_PAYLOAD_INSPECT=PASS");
+          NODE
