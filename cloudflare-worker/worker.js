@@ -1336,6 +1336,33 @@ export default {
       });
     }
 
+    // Read-only, DimaKids-only validation endpoint for a single series.
+    // Unlike /extract, this route never caches or publishes extracted stream URLs.
+    if (urlObj.pathname === "/validate-dimakids") {
+      if (!checkAuth(request, env, urlObj)) {
+        return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+      }
+      const raw = urlObj.searchParams.get("url") || "";
+      const norm = normalizeUrl(raw);
+      if (!norm) return jsonResponse({ ok: false, error: "Invalid url" }, 400);
+      const parsed = new URL(norm);
+      if (!["dimakids.com", "www.dimakids.com"].includes(parsed.hostname.toLowerCase()) ||
+          !parsed.pathname.startsWith("/3dnan-wa-lena-1415526047-")) {
+        return jsonResponse({ ok: false, error: "Only the Adnan wa Lena DimaKids episode pages are allowed" }, 403);
+      }
+      const result = await extractPage(norm, env);
+      return jsonResponse({
+        ok: result.ok === true,
+        page_url: norm,
+        extractor: result.extractor || "http-worker",
+        format: result.format || null,
+        video_count: Array.isArray(result.videos) ? result.videos.length : 0,
+        error: result.ok === true ? null : (result.error || "No direct stream found"),
+        validation_only: true,
+        published: false
+      }, result.ok === true ? 200 : 422, { "Cache-Control": "no-store" });
+    }
+
     if (urlObj.pathname === "/diagnose") {
       if (!checkAuth(request, env, urlObj)) {
         return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
