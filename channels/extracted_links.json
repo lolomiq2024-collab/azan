@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T16:14:25Z",
-  "total": 43,
+  "updated_at": "2026-12-29T16:38:02Z",
+  "total": 44,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -689,6 +689,22 @@
       "referer": "https://kartoney.com/",
       "extractor": "http-worker",
       "updated_at": "2026-12-29T16:14:25Z"
+    },
+    "tv_4686_s2_e1": {
+      "key": "tv_4686_s2_e1",
+      "type": "tv",
+      "tmdb": 4686,
+      "series_id": "4686",
+      "series_title": "بن 10",
+      "season": 2,
+      "episode": 1,
+      "title": "بن 10 - الموسم 2 - الحلقة 1",
+      "page_url": "https://kartoney.com/watch/ben-10/2-1/",
+      "direct_url": "https://site.word.tn/videos/ben-10-part-2/ben-10-part-2-1.mp4",
+      "format": "mp4",
+      "referer": "https://kartoney.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-29T16:38:02Z"
     }
   }
 }
