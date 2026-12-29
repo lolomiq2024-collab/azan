@@ -804,7 +804,7 @@ async function diagnosePage(rawUrl) {
   // DimaKids page inspection: expose same-host anchor labels/URLs only in /diagnose.
   if (new URL(norm).hostname.toLowerCase().endsWith("dimakids.com")) {
     const linkMap = new Map();
-    const anchorRe = /<a\\b[^>]*href=["']([^"'#]+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi;
+    const anchorRe = /<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>([\s\S]*?)<\\/a>/gi;
     let anchorMatch;
     while ((anchorMatch = anchorRe.exec(top.html)) !== null && linkMap.size < 250) {
       try {
