@@ -95,7 +95,8 @@ jobs:
             href_count: hrefs.length,
             matching_episode_links: [...new Set(links)].length,
             sample: [...new Set(links)].slice(0, 12),
-            slug_mentions: [...body.html.matchAll(/3dnan-wa-lena-1415526047[^"'<> ]*/gi)].slice(0, 20).map(x => x[0])
+            slug_mentions: [...body.html.matchAll(/3dnan-wa-lena-1415526047[^"'<> ]*/gi)].slice(0, 20).map(x => x[0]),
+            html_context: (() => { const n = body.html.indexOf("3dnan-wa-lena-1415526047-20886"); return n >= 0 ? body.html.slice(Math.max(0, n - 350), n + 450) : ""; })()
           }));
           if (new Set(links).size < 3) {
             console.error("DIMAKIDS_EPISODE_LINK_DISCOVERY=FAIL");
