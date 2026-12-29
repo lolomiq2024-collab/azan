@@ -774,7 +774,48 @@ function classifyPageResponse(status, html, headers = {}) {
   return { category, reason, title, response_excerpt: visibleText };
 }
 
-async function diagnosePage(rawUrl) {
+
+async function inspectDimaKidsDom(rawUrl, env) {
+  if (!env || !env.BROWSER) return { attempted: false, error: "Cloud Browser binding unavailable" };
+  let browser;
+  try {
+    browser = await puppeteer.launch(env.BROWSER);
+    const page = await browser.newPage();
+    await page.setUserAgent(USER_AGENT);
+    await page.setDefaultNavigationTimeout(20000);
+    const resources = [];
+    page.on("response", (response) => {
+      try {
+        const u = new URL(response.url());
+        if (u.hostname.endsWith("dimakids.com") || /api|ajax|episode|anime/i.test(u.pathname)) {
+          resources.push({ url: u.origin + u.pathname + u.search.slice(0, 180), status: response.status() });
+        }
+      } catch {}
+    });
+    const response = await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 20000 });
+    await new Promise(resolve => setTimeout(resolve, 5000));
+    const dom = await page.evaluate(() => ({
+      title: document.title || "",
+      text: (document.body?.innerText || "").slice(0, 10000),
+      items: Array.from(document.querySelectorAll("a,button,[onclick],[data-href],[data-url],[data-id]")).slice(0, 500).map(el => ({
+        tag: el.tagName,
+        text: (el.innerText || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 120),
+        href: el.href || el.getAttribute("href") || "",
+        onclick: (el.getAttribute("onclick") || "").slice(0, 250),
+        dataHref: el.getAttribute("data-href") || "",
+        dataUrl: el.getAttribute("data-url") || "",
+        dataId: el.getAttribute("data-id") || ""
+      })).filter(x => x.text || x.href || x.onclick || x.dataHref || x.dataUrl || x.dataId)
+    }));
+    return { attempted: true, status: response ? response.status() : 0, url: page.url(), ...dom, resources: resources.slice(0, 100) };
+  } catch (e) {
+    return { attempted: true, error: String(e?.message || e).slice(0, 400) };
+  } finally {
+    if (browser) { try { await browser.close(); } catch {} }
+  }
+}
+
+async function diagnosePage(rawUrl, env) {
   const norm = normalizeUrl(rawUrl);
   if (!norm) return { ok: false, error: "Invalid or disallowed URL" };
   const isAhwak = new URL(norm).hostname.toLowerCase().endsWith("ahwaktv.net");
@@ -799,6 +840,9 @@ async function diagnosePage(rawUrl) {
     player_pages: [],
   };
   if (!top.html) return report;
+  if (new URL(norm).hostname.toLowerCase().endsWith("dimakids.com")) {
+    report.rendered_dom = await inspectDimaKidsDom(norm, env);
+  }
 
   const topMap = new Map();
   collectVideos(top.html, top.url, top.url, topMap);
@@ -1342,7 +1386,7 @@ export default {
       }
       const diagnosticUrl = urlObj.searchParams.get("url") || "";
       if (!diagnosticUrl) return jsonResponse({ ok: false, error: "Missing url parameter" }, 400);
-      const report = await diagnosePage(diagnosticUrl);
+      const report = await diagnosePage(diagnosticUrl, env);
       return jsonResponse(report, report.ok ? 200 : 422, { "Cache-Control": "no-store" });
     }
 
