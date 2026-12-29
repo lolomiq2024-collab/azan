@@ -160,7 +160,7 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
             target_parsed = urlparse(target)
             source_path = unquote(parsed_request_url.path)
             source_prefix = re.sub(
-                r"(?:-anime-streaming)?(?:-\\d+)?\\.html$",
+                r"(?:-anime-streaming)?(?:-\d+)?\.html$",
                 "",
                 source_path,
                 flags=re.I,
@@ -170,14 +170,15 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
             # page identifier. Only links in that exact slug family are eligible.
             if (
                 (target_parsed.hostname or "").lower() not in {"dimakids.com", "www.dimakids.com"}
-                or not re.fullmatch(re.escape(source_prefix) + r"-\\d+\\.html", target_path, re.I)
+                or not re.fullmatch(re.escape(source_prefix) + r"-\d+\.html", target_path, re.I)
                 or target_path == source_path
             ):
                 continue
             number = episode_number(label, "", attrs)
             if number is None:
-                number_match = re.search(r"(?:data-episode|data-number)=[\\\"']?(\\d+)", attrs, re.I)
-                number = int(number_match.group(1)) if number_match else None
+                raw_number = a.get("data-episode") or a.get("data-number")
+                if str(raw_number or "").isdigit():
+                    number = int(raw_number)
             if number is None:
                 continue
             season_hint = season_number(" ".join((label, attrs)))
