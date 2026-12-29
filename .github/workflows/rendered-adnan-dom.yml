@@ -1,0 +1,30 @@
+name: Rendered Adnan episode DOM
+on:
+  push:
+    branches:
+      - manual-tmdb-episode-extractor-preview
+    paths:
+      - ".github/workflows/rendered-adnan-dom.yml"
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read rendered episode navigation
+        shell: bash
+        run: |
+          target="https://www.dimakids.com/3dnan-wa-lena-1415526047-anime-streaming.html"
+          curl -sS -L --max-time 90 "https://azan-extractor-preview.salati-little.workers.dev/diagnose?url=$(python -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=""))' "$target")" > report.json
+          python - <<'PY'
+          import json
+          d=json.load(open("report.json"))
+          r=d.get("rendered_dom",{})
+          print("STATUS",r.get("status"),"TITLE",r.get("title"),"ERROR",r.get("error"))
+          print("TEXT",r.get("text","")[:10000])
+          print("CLICKABLE ELEMENTS")
+          for x in r.get("items",[]):
+              print(json.dumps(x,ensure_ascii=False))
+          print("RESOURCES")
+          for x in r.get("resources",[]): print(json.dumps(x,ensure_ascii=False))
+          PY
