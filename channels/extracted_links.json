@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T16:38:02Z",
-  "total": 44,
+  "updated_at": "2026-12-29T19:38:25Z",
+  "total": 45,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -705,6 +705,24 @@
       "referer": "https://kartoney.com/",
       "extractor": "http-worker",
       "updated_at": "2026-12-29T16:38:02Z"
+    },
+    "tv_51557_s1_e1": {
+      "key": "tv_51557_s1_e1",
+      "type": "tv",
+      "tmdb": 51557,
+      "series_id": "51557",
+      "series_title": "كابتن رابح",
+      "season": 1,
+      "episode": 1,
+      "title": "كابتن رابح - الموسم 1 - الحلقة 1",
+      "page_url": "https://www.dimakids.com/captin-rabe7-1420713699-18265.html#sets",
+      "direct_url": "https://stream.foupix.com:8443/animeios_4/1420713699/captin_rabe7_01.mp4?tkn=6a1589ec2cfb0eefffa7ecdb5fba5797&tms=1798594688&ua=f51bb482c660d0eeadd1f058058a2b35&ips=cb1f9bc531f13689637a4776ffabb884&v=1798573088",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-29T19:38:25Z",
+      "expires_at": 1798594688,
+      "ttl_seconds": 21599
     }
   }
 }
