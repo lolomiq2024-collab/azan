@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T22:01:43Z",
+  "updated_at": "2026-12-29T22:13:33Z",
   "total": 49,
   "items": {
     "tv_336153_s1_e25": {
@@ -775,12 +775,12 @@
       "type": "movie",
       "tmdb": 1011985,
       "title": "كونغ فو باندا 4",
-      "page_url": "https://akwam.ss/watch/161149/9619/kung-fu-panda-4",
-      "direct_url": "https://s301d6.dl365s.com/download/1798668081/6b342db15d96d/Kung.Fu.Panda.4.2024.1080p.WEB.AKWAM.mp4",
-      "format": "mp4",
-      "referer": "https://akwam.ss/watch/161149/9619/kung-fu-panda-4",
+      "page_url": "https://e.mycima.news/play.php?vid=bea025773",
+      "direct_url": "https://strm1.uqload.vc/taunt/promo/master.m3u8",
+      "format": "m3u8",
+      "referer": "https://uqload.vc/embed-oaepwzj3kc9n.html",
       "extractor": "http-worker",
-      "updated_at": "2026-12-29T22:01:43Z"
+      "updated_at": "2026-12-29T22:13:33Z"
     }
   }
 }
