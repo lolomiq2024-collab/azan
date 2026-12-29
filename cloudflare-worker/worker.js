@@ -797,25 +797,8 @@ async function diagnosePage(rawUrl) {
     scripts: [],
     iframes: [],
     player_pages: [],
-    page_links: [],
   };
   if (!top.html) return report;
-
-  // DimaKids page inspection: expose same-host anchor labels/URLs only in /diagnose.
-  if (new URL(norm).hostname.toLowerCase().endsWith("dimakids.com")) {
-    const linkMap = new Map();
-    const anchorRe = /<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
-    let anchorMatch;
-    while ((anchorMatch = anchorRe.exec(top.html)) !== null && linkMap.size < 250) {
-      try {
-        const href = normalizeUrl(new URL(decodeEmbeddedText(anchorMatch[1]), top.url).toString());
-        if (!href || new URL(href).hostname.toLowerCase() !== new URL(top.url).hostname.toLowerCase()) continue;
-        const label = anchorMatch[2].replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim().slice(0, 140);
-        if (label || href) linkMap.set(href, { label, url: href });
-      } catch { /* ignore malformed links */ }
-    }
-    report.page_links = [...linkMap.values()];
-  }
 
   const topMap = new Map();
   collectVideos(top.html, top.url, top.url, topMap);
