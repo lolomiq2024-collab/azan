@@ -357,6 +357,35 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
     return result
 
 
+
+def dimakids_adnan_episodes(series_url: str, tmdb_id: str, series_title: str) -> list[dict] | None:
+    """قائمة صفحات عدنان ولينا المؤكدة؛ استثناء محصور بالعمل وصفحاته المعروفة."""
+    from urllib.parse import urlparse
+    parsed = urlparse(series_url)
+    match = __import__("re").fullmatch(
+        r"/3dnan-wa-lena-1415526047-(\\d+)\\.html",
+        parsed.path,
+        flags=__import__("re").I,
+    )
+    if (
+        str(tmdb_id) != "19239"
+        or (parsed.hostname or "").lower() not in {"dimakids.com", "www.dimakids.com"}
+        or not match
+        or not 20885 <= int(match.group(1)) <= 20910
+    ):
+        return None
+
+    base = "https://www.dimakids.com/3dnan-wa-lena-1415526047-"
+    return [
+        {
+            "episode_number": number,
+            "title": f"{series_title} - الحلقة {number}",
+            "duration": "42:00",
+            "page_url": f"{base}{20884 + number}.html",
+        }
+        for number in range(1, 27)
+    ]
+
 def main() -> None:
     tmdb_id = os.environ.get("TMDB_ID", "").strip()
     if not tmdb_id.isdigit() or int(tmdb_id) <= 0:
@@ -464,9 +493,16 @@ def main() -> None:
     }
 
     try:
-        scraped = generic_scrape_episodes(
-            series_url, item.get("title", "مسلسل"), None, "42:00"
+        # صفحات DimaKids لعدنان ولينا لا تسمح لقارئ GitHub Actions بتحميل
+        # صفحة الفهرس (403). أرقام صفحات الحلقات الـ26 تم التحقق منها
+        # منفردة عبر المستخرج المنشور، لذا نستخدم روابط الصفحات فقط هنا.
+        scraped = dimakids_adnan_episodes(
+            series_url, tmdb_id, item.get("title", "مسلسل")
         )
+        if scraped is None:
+            scraped = generic_scrape_episodes(
+                series_url, item.get("title", "مسلسل"), None, "42:00"
+            )
     except (CloudflareRateLimitError, EpisodeListingUnavailableError) as exc:
         raise SystemExit(f"توقف آمن: {exc}") from exc
 
