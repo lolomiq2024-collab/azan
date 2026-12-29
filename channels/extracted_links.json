@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T08:59:15Z",
-  "total": 31,
+  "updated_at": "2026-12-29T09:02:13Z",
+  "total": 32,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -487,6 +487,24 @@
       "referer": "https://kartoney.com/",
       "extractor": "http-worker",
       "updated_at": "2026-12-29T07:26:18Z"
+    },
+    "tv_344149_s1_e1": {
+      "key": "tv_344149_s1_e1",
+      "type": "tv",
+      "tmdb": 344149,
+      "series_id": "344149",
+      "series_title": "عالم افتراضي",
+      "season": 1,
+      "episode": 1,
+      "title": "عالم افتراضي - الموسم 1 - الحلقة 1",
+      "page_url": "https://z.eishq.net/video/alam-eftrady-ep-01/",
+      "direct_url": "https://s51.cdn-vids.xyz/hls2/01/00035/9i6knubinih5_n/master.m3u8?t=KA0J9zwR5LMlKzJ9lgjxa264A0xLk2eNp7fBAzVGh6I&s=1798534916&e=43200&v=299690761&i=0.3&sp=1",
+      "format": "m3u8",
+      "referer": "https://v.vidsp.net/embed-9i6knubinih5.html",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-29T09:02:13Z",
+      "expires_at": 1798578116,
+      "ttl_seconds": 43195
     }
   }
 }
