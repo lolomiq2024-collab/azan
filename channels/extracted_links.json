@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T09:09:20Z",
-  "total": 34,
+  "updated_at": "2026-12-29T09:09:34Z",
+  "total": 35,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -537,6 +537,22 @@
       "referer": "https://kartoney.com/",
       "extractor": "http-worker",
       "updated_at": "2026-12-29T09:09:20Z"
+    },
+    "tv_21174_s1_e1": {
+      "key": "tv_21174_s1_e1",
+      "type": "tv",
+      "tmdb": 21174,
+      "series_id": "21174",
+      "series_title": "مغامرات سندباد",
+      "season": 1,
+      "episode": 1,
+      "title": "مغامرات سندباد - الموسم 1 - الحلقة 1",
+      "page_url": "https://kartoney.com/watch/sindbad/1-2/",
+      "direct_url": "https://site.word.tn/videos/sindibad/sindibad-1.mp4",
+      "format": "mp4",
+      "referer": "https://kartoney.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-29T09:09:34Z"
     }
   }
 }
