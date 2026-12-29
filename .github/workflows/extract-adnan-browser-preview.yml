@@ -1,0 +1,23 @@
+name: Extract Adnan wa Lina listing with Cloud Browser
+on:
+  push:
+    branches:
+      - manual-tmdb-episode-extractor-preview
+    paths:
+      - ".github/workflows/extract-adnan-browser-preview.yml"
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extract page via preview Worker
+        shell: bash
+        run: |
+          target="https://www.dimakids.com/3dnan-wa-lena-1415526047-anime-streaming.html"
+          curl -sS -L --max-time 120 "https://azan-extractor-preview.salati-little.workers.dev/extract?url=$(python -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=""))' "$target")" > result.json
+          python - <<'PY'
+          import json
+          d=json.load(open("result.json"))
+          print(json.dumps(d,ensure_ascii=False,indent=2)[:30000])
+          PY
