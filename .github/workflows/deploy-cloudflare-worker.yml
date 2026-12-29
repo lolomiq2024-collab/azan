@@ -77,13 +77,13 @@ jobs:
             }));
             process.exit(1);
           }
-          const hrefs = [...body.html.matchAll(/href\\s*=\\s*["']([^"']+)["']/gi)].map(x => x[1]);
+          const hrefs = [...body.html.matchAll(/href\s*=\s*["']([^"']+)["']/gi)].map(x => x[1]);
           const links = [];
           for (const href of hrefs) {
             try {
               const url = new URL(href.replace(/&amp;/g, "&"), body.page_url);
               if (["dimakids.com", "www.dimakids.com"].includes(url.hostname.toLowerCase()) &&
-                  /3dnan-wa-lena-1415526047-\\d+\\.html/i.test(url.pathname)) {
+                  /3dnan-wa-lena-1415526047-\d+\.html/i.test(url.pathname)) {
                 links.push(url.toString());
               }
             } catch {}
