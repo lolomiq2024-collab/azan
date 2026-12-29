@@ -563,13 +563,11 @@ public class MainActivity extends Activity {
     private LinkExtractor extractor;
     private AlertDialog extractDialog;
 
-    /** لا تُقرأ ملفات القوائم إلا من فرع cloudflare-preview (مباشرة أو عبر CDN لنفس الفرع). */
-    private static final String[] CHANNELS_URLS = {
-            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/cloudflare-preview/channels/",
-            "https://cdn.jsdelivr.net/gh/lolomiq2024-collab/azan@cloudflare-preview/channels/"
-    };
+    /** المصدر المعتمد والوحيد لبيانات الأفلام والمسلسلات: فرع cloudflare-preview على GitHub. */
+    private static final String CHANNELS_URL =
+            "https://raw.githubusercontent.com/lolomiq2024-collab/azan/cloudflare-preview/channels/";
 
-    /** مصدر كل ملف في آخر تحميل، ويظهر في صفحة VOD كي لا يبقى فشل التحديث صامتاً. */
+    /** مصدر كل ملف في آخر تحميل، ويظهر في صفحة VOD لتشخيص أي تعذّر. */
     private final java.util.Map<String, String> loadSource =
             new java.util.concurrent.ConcurrentHashMap<>();
 
@@ -581,27 +579,49 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** يتحقق من بنية JSON ومن أن قوائم المحتوى ليست فارغة قبل اعتمادها أو حفظها. */
+    private boolean isUsableRemoteJson(String txt, String key, boolean isObject) {
+        try {
+            if (isObject) {
+                JSONObject obj = new JSONObject(txt);
+                return obj.length() > 0 || "links".equals(key);
+            }
+            return new JSONArray(txt).length() > 0;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    /** آخر نسخة سليمة محفوظة على الجهاز؛ تبقى بعد تحديث APK ما دامت بيانات التطبيق محفوظة. */
+    private String readRemoteCache(String key, boolean isObject) {
+        String cached = getSharedPreferences("content_data", MODE_PRIVATE)
+                .getString("remote_" + key, null);
+        return cached != null && isUsableRemoteJson(cached, key, isObject) ? cached : null;
+    }
+
     private String loadRemote(String file, String key, boolean isObject) {
         String error = null;
-        for (String base : CHANNELS_URLS) {
-            try {
-                String txt = new HomeBridge().httpGet(base + file);
-                if (txt != null) {
-                    // لا نقبل إلا JSON صالحاً من cloudflare-preview، ولا نحفظ نسخة محلية قديمة.
-                    if (isObject) new org.json.JSONObject(txt); else new JSONArray(txt);
-                    String from = base.contains("jsdelivr")
-                            ? "jsDelivr (cloudflare-preview)"
-                            : "GitHub (cloudflare-preview)";
-                    loadSource.put(key, error == null ? from : from + " — " + error);
-                    return txt;
-                }
-                if (error == null) error = "رد غير ناجح من الخادم";
-            } catch (Throwable t) {
-                if (error == null) error = t.getClass().getSimpleName() + ": " + t.getMessage();
+        try {
+            String txt = new HomeBridge().httpGet(CHANNELS_URL + file);
+            if (txt != null && isUsableRemoteJson(txt, key, isObject)) {
+                // لا نحدّث النسخة المحلية إلا ببيانات سليمة وغير فارغة.
+                getSharedPreferences("content_data", MODE_PRIVATE).edit()
+                        .putString("remote_" + key, txt).apply();
+                loadSource.put(key, "GitHub (cloudflare-preview)");
+                return txt;
             }
+            error = txt == null ? "لم يصل رد من GitHub" : "ملف JSON فارغ أو غير صالح";
+        } catch (Throwable t) {
+            error = t.getClass().getSimpleName() + ": " + t.getMessage();
         }
-        // لا نرجع إلى SharedPreferences أو assets أو أي فرع آخر؛ عند الفشل تظهر قائمة فارغة.
-        loadSource.put(key, "تعذر تحميل cloudflare-preview فقط — " + error);
+
+        String cached = readRemoteCache(key, isObject);
+        if (cached != null) {
+            loadSource.put(key, "نسخة محلية محفوظة — GitHub (cloudflare-preview) — " + error);
+            return cached;
+        }
+
+        loadSource.put(key, "تعذر تحميل GitHub ولا توجد نسخة محفوظة — " + error);
         return isObject ? "{}" : "[]";
     }
 
