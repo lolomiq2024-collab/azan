@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T06:01:37Z",
-  "total": 29,
+  "updated_at": "2026-12-29T07:15:41Z",
+  "total": 30,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -455,6 +455,22 @@
       "referer": "https://akwam.ss/watch/187583/11859/the-angry-birds-movie-3",
       "extractor": "http-worker",
       "updated_at": "2026-12-29T06:01:37Z"
+    },
+    "tv_67667_s1_e1": {
+      "key": "tv_67667_s1_e1",
+      "type": "tv",
+      "tmdb": 67667,
+      "series_id": "67667",
+      "series_title": "بي باتل بيرست",
+      "season": 1,
+      "episode": 1,
+      "title": "بي باتل بيرست - الموسم 1 - الحلقة 1",
+      "page_url": "https://kartoney.com/watch/beyblade/1-3/",
+      "direct_url": "https://serv2.servallvid.com/files/OldCartoon/BeBattleBrust/1/BeyBattleBurstSE1EP01_638153512730.mp4",
+      "format": "mp4",
+      "referer": "https://kartoney.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-29T07:15:41Z"
     }
   }
 }
