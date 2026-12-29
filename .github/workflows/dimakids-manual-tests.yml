@@ -1,0 +1,29 @@
+name: DimaKids manual extractor tests
+
+on:
+  push:
+    branches:
+      - manual-tmdb-episode-extractor-preview
+    paths:
+      - "scripts/sync_episodes_manual.py"
+      - "tests/test_dimakids_manual_extractor.py"
+      - ".github/workflows/dimakids-manual-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile manual extractor
+        run: python -m py_compile scripts/sync_episodes_manual.py
+      - name: Test DimaKids cross-slug matching
+        run: python -m unittest tests.test_dimakids_manual_extractor -v
