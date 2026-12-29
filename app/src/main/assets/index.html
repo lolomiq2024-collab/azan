@@ -2749,6 +2749,8 @@ function tick(){
 var adhanOn=false,adhanTimer=null,adhanAudio=null;
 /* قناة مشغّل WebView التي أوقفها الأذان وتُعاد بعده (المشغّل المدمج يعيده التطبيق نفسه) */
 var adhanCh=null,adhanWebWasPlaying=false;
+/* الصوت (القرآن والدروس والإذاعات) الذي أوقفه الأذان ويُستأنف بعده */
+var adhanAud=null;
 function triggerAdhan(name){
   adhanOn=true;
   /* احتفظ بحالة فيديو WebView؛ البث الحي يُعاد فتحه، أما الفيلم/الحلقة
@@ -2758,6 +2760,8 @@ function triggerAdhan(name){
   try{if(window.HomeBridge&&window.HomeBridge.adhanStarted){window.HomeBridge.adhanStarted();}}catch(e){}
   try{if(window.HomeBridge&&window.HomeBridge.stopVideo){window.HomeBridge.stopVideo();}}catch(e){}
   $('aname').innerHTML=name;$('adhan').className='show';
+  /* يُحفظ الصوت العامل قبل إيقافه، ولا يُستبدل إن جاء أذان ثانٍ وهو موقوف */
+  if(A&&!A.paused&&A_state!=='error'&&A_state!=='ended'){adhanAud=A;}
   if(A&&!A.paused){try{A.pause();}catch(e){}}
   if(V&&!V.paused){try{V.pause();}catch(e){}}
   if(S.sound){
@@ -2774,6 +2778,12 @@ function hideAdhan(){
   try{if(window.HomeBridge&&window.HomeBridge.adhanEnded){window.HomeBridge.adhanEnded();}}catch(e){}
   try{if(window.AndroidBridge){AndroidBridge.hideAdhanOverlay();AndroidBridge.stopAdhanAudio();} if(adhanAudio){adhanAudio.pause();}}catch(e){}
   /* يعاد تحميل البث الحي، بينما يُستأنف الفيلم/الحلقة من نفس الموضع. */
+  /* استئناف الصوت: الملف المسجل من نفس الموضع، والبث الحي بإعادة تحميله */
+  var aa=adhanAud;adhanAud=null;
+  if(aa&&A===aa&&A_t&&A_state!=='error'&&A_state!=='ended'){
+    if(isFinite(aa.duration)&&aa.duration>0){A_state='loading';A_t0=Date.now();var ap=aa.play();if(ap&&ap.catch){ap.catch(function(){loadAudio(A_t);});}updAudio();}
+    else{loadAudio(A_t);}
+  }
   var t=adhanCh,wasPlaying=adhanWebWasPlaying,vv=V;
   adhanCh=null;adhanWebWasPlaying=false;
   if(t&&scr==='video'&&vTile===t&&wasPlaying){
