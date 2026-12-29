@@ -1336,7 +1336,7 @@ export default {
       });
     }
 
-    // Read-only DimaKids listing proxy. Restricted to public HTML pages.
+    // Read-only DimaKids listing proxy (generic site support). Restricted to public HTML pages.
     // It returns source HTML only and never extracts, caches, or publishes video URLs.
     if (urlObj.pathname === "/fetch-dimakids-listing") {
       const raw = urlObj.searchParams.get("url") || "";
