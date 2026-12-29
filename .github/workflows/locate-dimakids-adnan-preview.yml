@@ -1,0 +1,21 @@
+name: Locate DimaKids Adnan series listing
+on:
+  push:
+    branches:
+      - manual-tmdb-episode-extractor-preview
+    paths:
+      - ".github/workflows/locate-dimakids-adnan-preview.yml"
+permissions:
+  contents: read
+jobs:
+  locate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect DimaKids cartoon catalogue
+        shell: bash
+        run: |
+          for target in "https://www.dimakids.com/cartoon.php" "https://www.dimakids.com/index.php"; do
+            echo "TARGET=$target"
+            curl -sS -L --max-time 60 "https://azan-extractor-preview.salati-little.workers.dev/diagnose?url=$(python -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=""))' "$target")"
+            echo
+          done
