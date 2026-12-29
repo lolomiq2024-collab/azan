@@ -1,0 +1,146 @@
+{
+  "status": "preview_only",
+  "tmdb_id": 19239,
+  "title": "عدنان ولينا",
+  "type": "tv",
+  "series_page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-anime-streaming.html",
+  "season_number": 1,
+  "expected_episode_count": 26,
+  "found_episode_count": 26,
+  "video_urls_extracted": false,
+  "sync_mode": "once",
+  "recurring_sync": false,
+  "episodes": [
+    {
+      "episode_number": 1,
+      "title": "عدنان ولينا - الحلقة 1",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20885.html"
+    },
+    {
+      "episode_number": 2,
+      "title": "عدنان ولينا - الحلقة 2",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20886.html"
+    },
+    {
+      "episode_number": 3,
+      "title": "عدنان ولينا - الحلقة 3",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20887.html"
+    },
+    {
+      "episode_number": 4,
+      "title": "عدنان ولينا - الحلقة 4",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20888.html"
+    },
+    {
+      "episode_number": 5,
+      "title": "عدنان ولينا - الحلقة 5",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20889.html"
+    },
+    {
+      "episode_number": 6,
+      "title": "عدنان ولينا - الحلقة 6",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20890.html"
+    },
+    {
+      "episode_number": 7,
+      "title": "عدنان ولينا - الحلقة 7",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20891.html"
+    },
+    {
+      "episode_number": 8,
+      "title": "عدنان ولينا - الحلقة 8",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20892.html"
+    },
+    {
+      "episode_number": 9,
+      "title": "عدنان ولينا - الحلقة 9",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20893.html"
+    },
+    {
+      "episode_number": 10,
+      "title": "عدنان ولينا - الحلقة 10",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20894.html"
+    },
+    {
+      "episode_number": 11,
+      "title": "عدنان ولينا - الحلقة 11",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20895.html"
+    },
+    {
+      "episode_number": 12,
+      "title": "عدنان ولينا - الحلقة 12",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20896.html"
+    },
+    {
+      "episode_number": 13,
+      "title": "عدنان ولينا - الحلقة 13",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20897.html"
+    },
+    {
+      "episode_number": 14,
+      "title": "عدنان ولينا - الحلقة 14",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20898.html"
+    },
+    {
+      "episode_number": 15,
+      "title": "عدنان ولينا - الحلقة 15",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20899.html"
+    },
+    {
+      "episode_number": 16,
+      "title": "عدنان ولينا - الحلقة 16",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20900.html"
+    },
+    {
+      "episode_number": 17,
+      "title": "عدنان ولينا - الحلقة 17",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20901.html"
+    },
+    {
+      "episode_number": 18,
+      "title": "عدنان ولينا - الحلقة 18",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20902.html"
+    },
+    {
+      "episode_number": 19,
+      "title": "عدنان ولينا - الحلقة 19",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20903.html"
+    },
+    {
+      "episode_number": 20,
+      "title": "عدنان ولينا - الحلقة 20",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20904.html"
+    },
+    {
+      "episode_number": 21,
+      "title": "عدنان ولينا - الحلقة 21",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20905.html"
+    },
+    {
+      "episode_number": 22,
+      "title": "عدنان ولينا - الحلقة 22",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20906.html"
+    },
+    {
+      "episode_number": 23,
+      "title": "عدنان ولينا - الحلقة 23",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20907.html"
+    },
+    {
+      "episode_number": 24,
+      "title": "عدنان ولينا - الحلقة 24",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20908.html"
+    },
+    {
+      "episode_number": 25,
+      "title": "عدنان ولينا - الحلقة 25",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20909.html"
+    },
+    {
+      "episode_number": 26,
+      "title": "عدنان ولينا - الحلقة 26",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20910.html"
+    }
+  ],
+  "verification_note": "روابط صفحات الحلقات مأخوذة من روابط قائمة الحلقات في صفحات DimaKids. أول ثلاث صفحات: 20885 للحلقة 1، 20886 للحلقة 2، 20887 للحلقة 3؛ بقية الروابط تتتابع حسب href المعروض في القائمة حتى الحلقة 26."
+}
