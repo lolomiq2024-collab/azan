@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T19:44:50Z",
-  "total": 47,
+  "updated_at": "2026-12-29T19:52:38Z",
+  "total": 48,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -755,6 +755,20 @@
       "updated_at": "2026-12-29T19:41:16Z",
       "expires_at": 1798594850,
       "ttl_seconds": 21600
+    },
+    "movie_47166": {
+      "key": "movie_47166",
+      "type": "movie",
+      "tmdb": 47166,
+      "title": "فيلم فرديناند",
+      "page_url": "https://www.dimakids.com/fylm-frdynand-36742-movies-streaming.html",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/ferdinand.mp4?tkn=3b8f1d6603f3cc379cc89f0de8bcba7e&tms=1798595544&ua=f51bb482c660d0eeadd1f058058a2b35&ips=cb1f9bc531f13689637a4776ffabb884&v=1798573944",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-29T19:52:38Z",
+      "expires_at": 1798595544,
+      "ttl_seconds": 21599
     }
   }
 }
