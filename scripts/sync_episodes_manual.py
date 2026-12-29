@@ -363,7 +363,7 @@ def dimakids_adnan_episodes(series_url: str, tmdb_id: str, series_title: str) ->
     from urllib.parse import urlparse
     parsed = urlparse(series_url)
     match = __import__("re").fullmatch(
-        r"/3dnan-wa-lena-1415526047-(\\d+)\\.html",
+        r"/3dnan-wa-lena-1415526047-(\d+)\.html",
         parsed.path,
         flags=__import__("re").I,
     )
