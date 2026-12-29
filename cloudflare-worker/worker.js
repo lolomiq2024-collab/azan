@@ -1336,6 +1336,32 @@ export default {
       });
     }
 
+    // Read-only DimaKids listing proxy. Restricted to public HTML pages.
+    // It returns source HTML only and never extracts, caches, or publishes video URLs.
+    if (urlObj.pathname === "/fetch-dimakids-listing") {
+      const raw = urlObj.searchParams.get("url") || "";
+      const norm = normalizeUrl(raw);
+      if (!norm) return jsonResponse({ ok: false, error: "Invalid url" }, 400);
+      const parsed = new URL(norm);
+      if (!["dimakids.com", "www.dimakids.com"].includes(parsed.hostname.toLowerCase()) ||
+          !/\\.html$/i.test(parsed.pathname)) {
+        return jsonResponse({ ok: false, error: "Only DimaKids HTML pages are allowed" }, 403);
+      }
+      const page = await fetchHtml(norm, originReferer(norm), 18000, 8);
+      if (page.status !== 200 || !page.html) {
+        return jsonResponse({
+          ok: false, status: page.status || 0, page_url: page.url || norm,
+          error: "DimaKids listing page could not be fetched"
+        }, 422, { "Cache-Control": "no-store" });
+      }
+      if (page.html.length > 1200000) {
+        return jsonResponse({ ok: false, error: "DimaKids page exceeds the safe size limit" }, 413);
+      }
+      return jsonResponse({
+        ok: true, status: page.status, page_url: page.url || norm, html: page.html
+      }, 200, { "Cache-Control": "no-store" });
+    }
+
     // Read-only, DimaKids-only validation endpoint for a single series.
     // Unlike /extract, this route never caches or publishes extracted stream URLs.
     if (urlObj.pathname === "/validate-dimakids") {
