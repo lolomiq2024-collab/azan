@@ -1,0 +1,551 @@
+{
+  "tmdb_id": "19239",
+  "title": "عدنان ولينا",
+  "is_new_series": true,
+  "season_map": {
+    "1": 26
+  },
+  "season_reports": [
+    {
+      "season_number": 1,
+      "tmdb_episode_count": 26,
+      "found_episode_count": 26,
+      "existing_episode_count": 0,
+      "new_episode_count": 26,
+      "new_episode_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    }
+  ],
+  "season_number": null,
+  "source_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20885.html#sets",
+  "existing_episode_count": 0,
+  "found_episode_count": 26,
+  "new_episode_count": 26,
+  "new_episode_numbers": [
+    "S01E01",
+    "S01E02",
+    "S01E03",
+    "S01E04",
+    "S01E05",
+    "S01E06",
+    "S01E07",
+    "S01E08",
+    "S01E09",
+    "S01E10",
+    "S01E11",
+    "S01E12",
+    "S01E13",
+    "S01E14",
+    "S01E15",
+    "S01E16",
+    "S01E17",
+    "S01E18",
+    "S01E19",
+    "S01E20",
+    "S01E21",
+    "S01E22",
+    "S01E23",
+    "S01E24",
+    "S01E25",
+    "S01E26"
+  ],
+  "found_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20885.html",
+      "source_episode_number": 1,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20886.html",
+      "source_episode_number": 2,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 3",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20887.html",
+      "source_episode_number": 3,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 4",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20888.html",
+      "source_episode_number": 4,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 5",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20889.html",
+      "source_episode_number": 5,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 6",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20890.html",
+      "source_episode_number": 6,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 7",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20891.html",
+      "source_episode_number": 7,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 8,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 8",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20892.html",
+      "source_episode_number": 8,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 9,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 9",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20893.html",
+      "source_episode_number": 9,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 10,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 10",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20894.html",
+      "source_episode_number": 10,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 11,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 11",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20895.html",
+      "source_episode_number": 11,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 12,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 12",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20896.html",
+      "source_episode_number": 12,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 13,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 13",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20897.html",
+      "source_episode_number": 13,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 14,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 14",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20898.html",
+      "source_episode_number": 14,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 15,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 15",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20899.html",
+      "source_episode_number": 15,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 16,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 16",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20900.html",
+      "source_episode_number": 16,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 17,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 17",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20901.html",
+      "source_episode_number": 17,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 18,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 18",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20902.html",
+      "source_episode_number": 18,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 19,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 19",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20903.html",
+      "source_episode_number": 19,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 20,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 20",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20904.html",
+      "source_episode_number": 20,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 21,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 21",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20905.html",
+      "source_episode_number": 21,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 22,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 22",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20906.html",
+      "source_episode_number": 22,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 23,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 23",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20907.html",
+      "source_episode_number": 23,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 24,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 24",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20908.html",
+      "source_episode_number": 24,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 25,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 25",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20909.html",
+      "source_episode_number": 25,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 26,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 26",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20910.html",
+      "source_episode_number": 26,
+      "is_existing": false
+    }
+  ],
+  "new_episodes": [
+    {
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 1",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20885.html",
+      "source_episode_number": 1,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 2",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20886.html",
+      "source_episode_number": 2,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 3",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20887.html",
+      "source_episode_number": 3,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 4",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20888.html",
+      "source_episode_number": 4,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 5",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20889.html",
+      "source_episode_number": 5,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 6",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20890.html",
+      "source_episode_number": 6,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 7",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20891.html",
+      "source_episode_number": 7,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 8,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 8",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20892.html",
+      "source_episode_number": 8,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 9,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 9",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20893.html",
+      "source_episode_number": 9,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 10,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 10",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20894.html",
+      "source_episode_number": 10,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 11,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 11",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20895.html",
+      "source_episode_number": 11,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 12,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 12",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20896.html",
+      "source_episode_number": 12,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 13,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 13",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20897.html",
+      "source_episode_number": 13,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 14,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 14",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20898.html",
+      "source_episode_number": 14,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 15,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 15",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20899.html",
+      "source_episode_number": 15,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 16,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 16",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20900.html",
+      "source_episode_number": 16,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 17,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 17",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20901.html",
+      "source_episode_number": 17,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 18,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 18",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20902.html",
+      "source_episode_number": 18,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 19,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 19",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20903.html",
+      "source_episode_number": 19,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 20,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 20",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20904.html",
+      "source_episode_number": 20,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 21,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 21",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20905.html",
+      "source_episode_number": 21,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 22,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 22",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20906.html",
+      "source_episode_number": 22,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 23,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 23",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20907.html",
+      "source_episode_number": 23,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 24,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 24",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20908.html",
+      "source_episode_number": 24,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 25,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 25",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20909.html",
+      "source_episode_number": 25,
+      "is_existing": false
+    },
+    {
+      "season_number": 1,
+      "episode_number": 26,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 26",
+      "duration": "42:00",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20910.html",
+      "source_episode_number": 26,
+      "is_existing": false
+    }
+  ],
+  "write_changes": false
+}
