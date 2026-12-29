@@ -1,0 +1,21 @@
+name: Read DimaKids episode links
+on:
+  push:
+    branches:
+      - manual-tmdb-episode-extractor-preview
+    paths:
+      - ".github/workflows/read-dimakids-links-preview.yml"
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read same-host page links from diagnostics
+        shell: bash
+        run: |
+          for item in adnan; do
+            target="https://www.dimakids.com/3dnan-wa-lena-1415526047-anime-streaming.html"
+            curl -sS -L --max-time 60 "https://azan-extractor-preview.salati-little.workers.dev/diagnose?url=$(python -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=""))' "$target")"
+            echo
+          done
