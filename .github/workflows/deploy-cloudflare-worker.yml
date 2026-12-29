@@ -88,20 +88,20 @@ jobs:
               }
             } catch {}
           }
-          const scripts = [...body.html.matchAll(/<script\\b[^>]*\\bsrc\\s*=\\s*["']([^"']+)["'][^>]*>/gi)].map(x => {
+          const scripts = [...body.html.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi)].map(x => {
             try { return new URL(x[1].replace(/&amp;/g, "&"), body.page_url).toString(); } catch { return x[1]; }
           });
-          const iframes = [...body.html.matchAll(/<iframe\\b[^>]*\\bsrc\\s*=\\s*["']([^"']+)["'][^>]*>/gi)].map(x => {
+          const iframes = [...body.html.matchAll(/<iframe\b[^>]*\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi)].map(x => {
             try { return new URL(x[1].replace(/&amp;/g, "&"), body.page_url).toString(); } catch { return x[1]; }
           });
-          const localAnchors = [...body.html.matchAll(/<a\\b[^>]*href\\s*=\\s*["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi)].map(x => ({
-            href: x[1], text: x[2].replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 100)
-          })).filter(x => /dimakids\\.com/i.test(x.href) || /حلقة|الحلقات|الحوت|الأبيض|episode/i.test(x.text));
+          const localAnchors = [...body.html.matchAll(/<a\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)].map(x => ({
+            href: x[1], text: x[2].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 100)
+          })).filter(x => /dimakids\.com/i.test(x.href) || /حلقة|الحلقات|الحوت|الأبيض|episode/i.test(x.text));
           const clues = [];
           for (const re of [/episode/ig, /الحلق/ig, /serie-/ig, /ajax/ig, /playlist/ig, /#sets/ig, /season/ig]) {
             let m, count = 0;
             while ((m = re.exec(body.html)) && count++ < 5) {
-              clues.push({ term: re.source, context: body.html.slice(Math.max(0, m.index - 180), Math.min(body.html.length, m.index + 260)).replace(/\\s+/g, " ") });
+              clues.push({ term: re.source, context: body.html.slice(Math.max(0, m.index - 180), Math.min(body.html.length, m.index + 260)).replace(/\s+/g, " ") });
             }
           }
           console.log(JSON.stringify({
