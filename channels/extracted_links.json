@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T09:42:02Z",
-  "total": 37,
+  "updated_at": "2026-12-29T09:42:14Z",
+  "total": 38,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -588,6 +588,24 @@
       "extractor": "http-worker",
       "updated_at": "2026-12-29T09:42:02Z",
       "expires_at": 1798558910,
+      "ttl_seconds": 21599
+    },
+    "tv_227180_s1_e11": {
+      "key": "tv_227180_s1_e11",
+      "type": "tv",
+      "tmdb": 227180,
+      "series_id": "227180",
+      "series_title": "قصص الآيات في القرآن",
+      "season": 1,
+      "episode": 11,
+      "title": "قصص الآيات في القرآن - الموسم 1 - الحلقة 11",
+      "page_url": "https://www.dimakids.com/1497515842_-1497515842-30015.html#sets",
+      "direct_url": "https://stream.foupix.com:8443/animeios2_4/1497515842/1497515842_11.mp4?tkn=1f72aa1a872f4b5995bade8dc3ec90dc&tms=1798558921&ua=f51bb482c660d0eeadd1f058058a2b35&ips=cb1f9bc531f13689637a4776ffabb884&v=1798537321",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-29T09:42:14Z",
+      "expires_at": 1798558921,
       "ttl_seconds": 21599
     }
   }
