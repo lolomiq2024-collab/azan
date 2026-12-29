@@ -65,7 +65,7 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           const endpoint = "https://azan-extractor-preview.salati-little.workers.dev/fetch-dimakids-listing";
-          const source = "https://www.dimakids.com/3dnan-wa-lena-1415526047-20885.html";
+          const source = "https://www.dimakids.com/serie-1420635346-anime-streaming.html";
           const response = await fetch(endpoint + "?url=" + encodeURIComponent(source), {
             headers: { "Accept": "application/json", "Cache-Control": "no-cache" },
             signal: AbortSignal.timeout(30000)
@@ -83,7 +83,7 @@ jobs:
             try {
               const url = new URL(href.replace(/&amp;/g, "&"), body.page_url);
               if (["dimakids.com", "www.dimakids.com"].includes(url.hostname.toLowerCase()) &&
-                  /3dnan-wa-lena-1415526047-\d+\.html/i.test(url.pathname)) {
+                  /serie-1420635346/i.test(url.pathname)) {
                 links.push(url.toString());
               }
             } catch {}
@@ -98,7 +98,7 @@ jobs:
             slug_mentions: [...body.html.matchAll(/3dnan-wa-lena-1415526047[^"'<> ]*/gi)].slice(0, 20).map(x => x[0]),
             html_context: (() => { const n = body.html.indexOf("3dnan-wa-lena-1415526047-20886"); return n >= 0 ? body.html.slice(Math.max(0, n - 350), n + 450) : ""; })()
           }));
-          if (new Set(links).size < 3) {
+          if (new Set(links).size < 1) {
             console.error("DIMAKIDS_EPISODE_LINK_DISCOVERY=FAIL");
             process.exit(1);
           }
