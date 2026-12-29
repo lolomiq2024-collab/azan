@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T09:08:59Z",
-  "total": 33,
+  "updated_at": "2026-12-29T09:09:20Z",
+  "total": 34,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -521,6 +521,22 @@
       "referer": "https://kartoney.com/",
       "extractor": "http-worker",
       "updated_at": "2026-12-29T09:08:59Z"
+    },
+    "tv_19412_s1_e1": {
+      "key": "tv_19412_s1_e1",
+      "type": "tv",
+      "tmdb": 19412,
+      "series_id": "19412",
+      "series_title": "الشجعان الثلاثة",
+      "season": 1,
+      "episode": 1,
+      "title": "الشجعان الثلاثة - الموسم 1 - الحلقة 1",
+      "page_url": "https://kartoney.com/watch/three-braves/1-2/",
+      "direct_url": "https://site.word.tn/videos/the-three-brave-ones/the-three-brave-ones-1.mp4",
+      "format": "mp4",
+      "referer": "https://kartoney.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-29T09:09:20Z"
     }
   }
 }
