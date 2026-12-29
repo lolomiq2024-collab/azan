@@ -159,19 +159,25 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
         if is_dimakids:
             target_parsed = urlparse(target)
             source_path = unquote(parsed_request_url.path)
-            source_prefix = re.sub(
-                r"(?:-anime-streaming)?(?:-\d+)?\.html$",
-                "",
-                source_path,
-                flags=re.I,
-            )
             target_path = unquote(target_parsed.path)
-            # DimaKids episode pages share a series slug and end in a numeric
-            # page identifier. Only links in that exact slug family are eligible.
+            # DimaKids may use a different slug for the series page and episode
+            # pages. Match the stable numeric series ID embedded in both paths,
+            # not the human-readable slug. Require exactly one source ID and a
+            # terminal numeric episode-page ID to avoid guessed URL families.
+            source_ids = set(re.findall(r"(?<!\d)(\d{6,})(?!\d)", source_path))
+            series_id = next(iter(source_ids)) if len(source_ids) == 1 else None
+            same_series_path = bool(
+                series_id
+                and re.fullmatch(
+                    r".*[-_]" + re.escape(series_id) + r"[-_]\d+\.html",
+                    target_path,
+                    re.I,
+                )
+            )
             if (
                 (target_parsed.hostname or "").lower() not in {"dimakids.com", "www.dimakids.com"}
-                or not re.fullmatch(re.escape(source_prefix) + r"-\d+\.html", target_path, re.I)
                 or target_path == source_path
+                or not same_series_path
             ):
                 continue
             number = episode_number(label, "", attrs)
