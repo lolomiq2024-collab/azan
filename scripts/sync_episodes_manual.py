@@ -39,24 +39,41 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
                        "Chrome/126.0.0.0 Safari/537.36"),
         "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
     }
-    response = requests.get(series_url, headers=headers, timeout=30)
-    # Targeted retry for DimaKids / TMDB 19239 only: ordinary browser navigation headers.
-    # No proxy, CAPTCHA bypass, or changes to generic source behavior.
     parsed_request_url = urlparse(series_url)
-    is_dima_conan = (
-        os.environ.get("TMDB_ID", "").strip() == "19239"
-        and (parsed_request_url.hostname or "").lower() in {"dimakids.com", "www.dimakids.com"}
-        and parsed_request_url.path == "/3dnan-wa-lena-1415526047-anime-streaming.html"
-    )
-    if response.status_code == 403 and is_dima_conan:
-        retry_headers = dict(headers)
-        retry_headers.update({
-            "Referer": "https://www.dimakids.com/",
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-            "Cache-Control": "no-cache",
-            "Pragma": "no-cache",
-        })
-        response = requests.get(series_url, headers=retry_headers, timeout=30)
+    is_dimakids = (parsed_request_url.hostname or "").lower() in {
+        "dimakids.com", "www.dimakids.com"
+    }
+    if is_dimakids:
+        # GitHub Actions cannot read DimaKids directly (HTTP 403). Fetch the
+        # public page through the read-only, DimaKids-host-restricted Worker route.
+        from urllib.parse import quote
+        proxy_url = (
+            "https://azan-extractor-preview.salati-little.workers.dev/"
+            "fetch-dimakids-listing?url=" + quote(series_url, safe="")
+        )
+        proxy_response = requests.get(proxy_url, headers=headers, timeout=45)
+        if proxy_response.status_code != 200:
+            raise EpisodeListingUnavailableError(
+                "تعذر جلب صفحة DimaKids عبر وسيط القراءة الآمن "
+                f"(HTTP {proxy_response.status_code})."
+            )
+        try:
+            proxy_data = proxy_response.json()
+        except ValueError as exc:
+            raise EpisodeListingUnavailableError(
+                "أعاد وسيط DimaKids استجابة غير مفهومة."
+            ) from exc
+        if not proxy_data.get("ok") or not isinstance(proxy_data.get("html"), str):
+            raise EpisodeListingUnavailableError(
+                "تعذر قراءة HTML من صفحة DimaKids؛ لم تُنشأ معاينة تخمينية."
+            )
+        response = requests.Response()
+        response.status_code = 200
+        response.url = proxy_data.get("page_url") or series_url
+        response._content = proxy_data["html"].encode("utf-8")
+        response.encoding = "utf-8"
+    else:
+        response = requests.get(series_url, headers=headers, timeout=30)
     if response.status_code == 429:
         raise EpisodeListingUnavailableError(
             "المصدر أعاد HTTP 429؛ أُوقف الطلب دون إعادة المحاولة."
@@ -139,7 +156,32 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
                                 a.get("aria-label", ""))))
         attrs = " ".join(str(a.get(k, "")) for k in
                          ("data-episode", "data-number", "data-title", "class", "id"))
-        if is_ben10_classic_kartoney:
+        if is_dimakids:
+            target_parsed = urlparse(target)
+            source_path = unquote(parsed_request_url.path)
+            source_prefix = re.sub(
+                r"(?:-anime-streaming)?(?:-\\d+)?\\.html$",
+                "",
+                source_path,
+                flags=re.I,
+            )
+            target_path = unquote(target_parsed.path)
+            # DimaKids episode pages share a series slug and end in a numeric
+            # page identifier. Only links in that exact slug family are eligible.
+            if (
+                (target_parsed.hostname or "").lower() not in {"dimakids.com", "www.dimakids.com"}
+                or not re.fullmatch(re.escape(source_prefix) + r"-\\d+\\.html", target_path, re.I)
+                or target_path == source_path
+            ):
+                continue
+            number = episode_number(label, "", attrs)
+            if number is None:
+                number_match = re.search(r"(?:data-episode|data-number)=[\\\"']?(\\d+)", attrs, re.I)
+                number = int(number_match.group(1)) if number_match else None
+            if number is None:
+                continue
+            season_hint = season_number(" ".join((label, attrs)))
+        elif is_ben10_classic_kartoney:
             target_parsed = urlparse(target)
             ben10_match = re.fullmatch(
                 r"/watch/ben-10/([1-3])-(\d+)/?",
@@ -358,34 +400,6 @@ def generic_scrape_episodes(series_url: str, series_title: str, season_num: int,
 
 
 
-def dimakids_adnan_episodes(series_url: str, tmdb_id: str, series_title: str) -> list[dict] | None:
-    """قائمة صفحات عدنان ولينا المؤكدة؛ استثناء محصور بالعمل وصفحاته المعروفة."""
-    from urllib.parse import urlparse
-    parsed = urlparse(series_url)
-    match = __import__("re").fullmatch(
-        r"/3dnan-wa-lena-1415526047-(\d+)\.html",
-        parsed.path,
-        flags=__import__("re").I,
-    )
-    if (
-        str(tmdb_id) != "19239"
-        or (parsed.hostname or "").lower() not in {"dimakids.com", "www.dimakids.com"}
-        or not match
-        or not 20885 <= int(match.group(1)) <= 20910
-    ):
-        return None
-
-    base = "https://www.dimakids.com/3dnan-wa-lena-1415526047-"
-    return [
-        {
-            "episode_number": number,
-            "title": f"{series_title} - الحلقة {number}",
-            "duration": "42:00",
-            "page_url": f"{base}{20884 + number}.html",
-        }
-        for number in range(1, 27)
-    ]
-
 def main() -> None:
     tmdb_id = os.environ.get("TMDB_ID", "").strip()
     if not tmdb_id.isdigit() or int(tmdb_id) <= 0:
@@ -493,16 +507,11 @@ def main() -> None:
     }
 
     try:
-        # صفحات DimaKids لعدنان ولينا لا تسمح لقارئ GitHub Actions بتحميل
-        # صفحة الفهرس (403). أرقام صفحات الحلقات الـ26 تم التحقق منها
-        # منفردة عبر المستخرج المنشور، لذا نستخدم روابط الصفحات فقط هنا.
-        scraped = dimakids_adnan_episodes(
-            series_url, tmdb_id, item.get("title", "مسلسل")
+        # DimaKids and other sources use the same semantic episode-list parser.
+        # DimaKids HTML is fetched through the read-only Worker proxy above.
+        scraped = generic_scrape_episodes(
+            series_url, item.get("title", "مسلسل"), None, "42:00"
         )
-        if scraped is None:
-            scraped = generic_scrape_episodes(
-                series_url, item.get("title", "مسلسل"), None, "42:00"
-            )
     except (CloudflareRateLimitError, EpisodeListingUnavailableError) as exc:
         raise SystemExit(f"توقف آمن: {exc}") from exc
 
