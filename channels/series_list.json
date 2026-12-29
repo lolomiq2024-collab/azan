@@ -10325,5 +10325,369 @@
         ]
       }
     ]
+  },
+  {
+    "series_id": "5687",
+    "title": "السنافر",
+    "tmdb": 5687,
+    "type": "tv",
+    "series_page_url": "https://kartoney.com/cartoon/smurfs/",
+    "poster": "https://image.tmdb.org/t/p/w500/chv6X5Vnm1KSsVV0ztNSyG1txSU.jpg",
+    "description": "السَّنافِر هي مّخلوقات زرقاء صغيرة تعيش في غابة هادئة وتَتَّخِذُ من الفِطرِبُيُوتاً . يحاولون مرارًا التَّفَوَُق على شَرشَبيل المُشَعوِذُ البَغيض وَقِطِّهِ الأَجرَب هَرهور.",
+    "sync_episodes": false,
+    "sync_mode": "once",
+    "sync_done": false,
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "السنافر - الموسم 1 - الحلقة 1",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-2/"
+          },
+          {
+            "episode_number": 2,
+            "title": "السنافر - الموسم 1 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-3/"
+          },
+          {
+            "episode_number": 3,
+            "title": "السنافر - الموسم 1 - الحلقة 3",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-4/"
+          },
+          {
+            "episode_number": 4,
+            "title": "السنافر - الموسم 1 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-5/"
+          },
+          {
+            "episode_number": 5,
+            "title": "السنافر - الموسم 1 - الحلقة 5",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-6/"
+          },
+          {
+            "episode_number": 6,
+            "title": "السنافر - الموسم 1 - الحلقة 6",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-7/"
+          },
+          {
+            "episode_number": 7,
+            "title": "السنافر - الموسم 1 - الحلقة 7",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-8/"
+          },
+          {
+            "episode_number": 8,
+            "title": "السنافر - الموسم 1 - الحلقة 8",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-9/"
+          },
+          {
+            "episode_number": 9,
+            "title": "السنافر - الموسم 1 - الحلقة 9",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-10/"
+          },
+          {
+            "episode_number": 10,
+            "title": "السنافر - الموسم 1 - الحلقة 10",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-11/"
+          },
+          {
+            "episode_number": 11,
+            "title": "السنافر - الموسم 1 - الحلقة 11",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-12/"
+          },
+          {
+            "episode_number": 12,
+            "title": "السنافر - الموسم 1 - الحلقة 12",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-13/"
+          },
+          {
+            "episode_number": 13,
+            "title": "السنافر - الموسم 1 - الحلقة 13",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-14/"
+          },
+          {
+            "episode_number": 14,
+            "title": "السنافر - الموسم 1 - الحلقة 14",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-15/"
+          },
+          {
+            "episode_number": 15,
+            "title": "السنافر - الموسم 1 - الحلقة 15",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-16/"
+          },
+          {
+            "episode_number": 16,
+            "title": "السنافر - الموسم 1 - الحلقة 16",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-17/"
+          },
+          {
+            "episode_number": 17,
+            "title": "السنافر - الموسم 1 - الحلقة 17",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-18/"
+          },
+          {
+            "episode_number": 18,
+            "title": "السنافر - الموسم 1 - الحلقة 18",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-19/"
+          },
+          {
+            "episode_number": 19,
+            "title": "السنافر - الموسم 1 - الحلقة 19",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-20/"
+          },
+          {
+            "episode_number": 20,
+            "title": "السنافر - الموسم 1 - الحلقة 20",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-21/"
+          },
+          {
+            "episode_number": 21,
+            "title": "السنافر - الموسم 1 - الحلقة 21",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-22/"
+          },
+          {
+            "episode_number": 22,
+            "title": "السنافر - الموسم 1 - الحلقة 22",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-23/"
+          },
+          {
+            "episode_number": 23,
+            "title": "السنافر - الموسم 1 - الحلقة 23",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-24/"
+          },
+          {
+            "episode_number": 24,
+            "title": "السنافر - الموسم 1 - الحلقة 24",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-25/"
+          },
+          {
+            "episode_number": 25,
+            "title": "السنافر - الموسم 1 - الحلقة 25",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-26/"
+          },
+          {
+            "episode_number": 26,
+            "title": "السنافر - الموسم 1 - الحلقة 26",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-27/"
+          },
+          {
+            "episode_number": 27,
+            "title": "السنافر - الموسم 1 - الحلقة 27",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-28/"
+          },
+          {
+            "episode_number": 28,
+            "title": "السنافر - الموسم 1 - الحلقة 28",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-29/"
+          },
+          {
+            "episode_number": 29,
+            "title": "السنافر - الموسم 1 - الحلقة 29",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-30/"
+          },
+          {
+            "episode_number": 30,
+            "title": "السنافر - الموسم 1 - الحلقة 30",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-31/"
+          },
+          {
+            "episode_number": 31,
+            "title": "السنافر - الموسم 1 - الحلقة 31",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-32/"
+          },
+          {
+            "episode_number": 32,
+            "title": "السنافر - الموسم 1 - الحلقة 32",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-33/"
+          },
+          {
+            "episode_number": 33,
+            "title": "السنافر - الموسم 1 - الحلقة 33",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-34/"
+          },
+          {
+            "episode_number": 34,
+            "title": "السنافر - الموسم 1 - الحلقة 34",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-35/"
+          },
+          {
+            "episode_number": 35,
+            "title": "السنافر - الموسم 1 - الحلقة 35",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-36/"
+          },
+          {
+            "episode_number": 36,
+            "title": "السنافر - الموسم 1 - الحلقة 36",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-37/"
+          },
+          {
+            "episode_number": 37,
+            "title": "السنافر - الموسم 1 - الحلقة 37",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-38/"
+          },
+          {
+            "episode_number": 38,
+            "title": "السنافر - الموسم 1 - الحلقة 38",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-39/"
+          },
+          {
+            "episode_number": 39,
+            "title": "السنافر - الموسم 1 - الحلقة 39",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-40/"
+          }
+        ]
+      },
+      {
+        "season_number": 2,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "السنافر - الموسم 2 - الحلقة 1",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-41/"
+          },
+          {
+            "episode_number": 2,
+            "title": "السنافر - الموسم 2 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-42/"
+          },
+          {
+            "episode_number": 3,
+            "title": "السنافر - الموسم 2 - الحلقة 3",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-43/"
+          },
+          {
+            "episode_number": 4,
+            "title": "السنافر - الموسم 2 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-44/"
+          },
+          {
+            "episode_number": 5,
+            "title": "السنافر - الموسم 2 - الحلقة 5",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-45/"
+          },
+          {
+            "episode_number": 6,
+            "title": "السنافر - الموسم 2 - الحلقة 6",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-46/"
+          },
+          {
+            "episode_number": 7,
+            "title": "السنافر - الموسم 2 - الحلقة 7",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-47/"
+          },
+          {
+            "episode_number": 8,
+            "title": "السنافر - الموسم 2 - الحلقة 8",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-48/"
+          },
+          {
+            "episode_number": 9,
+            "title": "السنافر - الموسم 2 - الحلقة 9",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-49/"
+          },
+          {
+            "episode_number": 10,
+            "title": "السنافر - الموسم 2 - الحلقة 10",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-50/"
+          },
+          {
+            "episode_number": 11,
+            "title": "السنافر - الموسم 2 - الحلقة 11",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-51/"
+          },
+          {
+            "episode_number": 12,
+            "title": "السنافر - الموسم 2 - الحلقة 12",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-52/"
+          },
+          {
+            "episode_number": 13,
+            "title": "السنافر - الموسم 2 - الحلقة 13",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/smurfs/1-53/"
+          }
+        ]
+      },
+      {
+        "season_number": 3,
+        "episodes": []
+      },
+      {
+        "season_number": 4,
+        "episodes": []
+      },
+      {
+        "season_number": 5,
+        "episodes": []
+      },
+      {
+        "season_number": 6,
+        "episodes": []
+      },
+      {
+        "season_number": 7,
+        "episodes": []
+      },
+      {
+        "season_number": 8,
+        "episodes": []
+      },
+      {
+        "season_number": 9,
+        "episodes": []
+      }
+    ]
   }
 ]
