@@ -11293,5 +11293,336 @@
         ]
       }
     ]
+  },
+  {
+    "series_id": "21174",
+    "title": "مغامرات سندباد",
+    "tmdb": 21174,
+    "type": "tv",
+    "series_page_url": "https://kartoney.com/cartoon/sindbad/",
+    "poster": "https://image.tmdb.org/t/p/w500/lgeJVpwJaGlerNlm5yyzVouGwTW.jpg",
+    "description": "في بغداد، نحو القرن الثامن الميلادي، يحلم الفتى سندباد باكتشاف العالم، متأثرًا بحكايات عمّه البحّار. يودّع أسرته وينطلق برفقة طائرته الناطقة ياسمينة في رحلة حافلة بالعجائب والأخطار. وخلال ترحاله، يلتقي بالشاب علي بابا والشيخ علاء الدين، ويواجه برفقتهما السحرة والوحوش واللصوص، متسلحًا بذكائه وشجاعته، في عالم مستوحى من حكايات «ألف ليلة وليلة».",
+    "sync_episodes": false,
+    "sync_mode": "once",
+    "sync_done": false,
+    "seasons": [
+      {
+        "season_number": 1,
+        "episodes": [
+          {
+            "episode_number": 1,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 1",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-2/"
+          },
+          {
+            "episode_number": 2,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 2",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-3/"
+          },
+          {
+            "episode_number": 3,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 3",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-4/"
+          },
+          {
+            "episode_number": 4,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 4",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-5/"
+          },
+          {
+            "episode_number": 5,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 5",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-6/"
+          },
+          {
+            "episode_number": 6,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 6",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-7/"
+          },
+          {
+            "episode_number": 7,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 7",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-8/"
+          },
+          {
+            "episode_number": 8,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 8",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-9/"
+          },
+          {
+            "episode_number": 9,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 9",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-10/"
+          },
+          {
+            "episode_number": 10,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 10",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-11/"
+          },
+          {
+            "episode_number": 11,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 11",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-12/"
+          },
+          {
+            "episode_number": 12,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 12",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-13/"
+          },
+          {
+            "episode_number": 13,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 13",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-14/"
+          },
+          {
+            "episode_number": 14,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 14",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-15/"
+          },
+          {
+            "episode_number": 15,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 15",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-16/"
+          },
+          {
+            "episode_number": 16,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 16",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-17/"
+          },
+          {
+            "episode_number": 17,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 17",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-18/"
+          },
+          {
+            "episode_number": 18,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 18",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-19/"
+          },
+          {
+            "episode_number": 19,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 19",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-20/"
+          },
+          {
+            "episode_number": 20,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 20",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-21/"
+          },
+          {
+            "episode_number": 21,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 21",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-22/"
+          },
+          {
+            "episode_number": 22,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 22",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-23/"
+          },
+          {
+            "episode_number": 23,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 23",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-24/"
+          },
+          {
+            "episode_number": 24,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 24",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-25/"
+          },
+          {
+            "episode_number": 25,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 25",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-26/"
+          },
+          {
+            "episode_number": 26,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 26",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-27/"
+          },
+          {
+            "episode_number": 27,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 27",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-28/"
+          },
+          {
+            "episode_number": 28,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 28",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-29/"
+          },
+          {
+            "episode_number": 29,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 29",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-30/"
+          },
+          {
+            "episode_number": 30,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 30",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-31/"
+          },
+          {
+            "episode_number": 31,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 31",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-32/"
+          },
+          {
+            "episode_number": 32,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 32",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-33/"
+          },
+          {
+            "episode_number": 33,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 33",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-34/"
+          },
+          {
+            "episode_number": 34,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 34",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-35/"
+          },
+          {
+            "episode_number": 35,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 35",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-36/"
+          },
+          {
+            "episode_number": 36,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 36",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-37/"
+          },
+          {
+            "episode_number": 37,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 37",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-38/"
+          },
+          {
+            "episode_number": 38,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 38",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-39/"
+          },
+          {
+            "episode_number": 39,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 39",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-40/"
+          },
+          {
+            "episode_number": 40,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 40",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-41/"
+          },
+          {
+            "episode_number": 41,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 41",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-42/"
+          },
+          {
+            "episode_number": 42,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 42",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-43/"
+          },
+          {
+            "episode_number": 43,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 43",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-44/"
+          },
+          {
+            "episode_number": 44,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 44",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-45/"
+          },
+          {
+            "episode_number": 45,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 45",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-46/"
+          },
+          {
+            "episode_number": 46,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 46",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-47/"
+          },
+          {
+            "episode_number": 47,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 47",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-48/"
+          },
+          {
+            "episode_number": 48,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 48",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-49/"
+          },
+          {
+            "episode_number": 49,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 49",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-50/"
+          },
+          {
+            "episode_number": 50,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 50",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-51/"
+          },
+          {
+            "episode_number": 51,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 51",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-52/"
+          },
+          {
+            "episode_number": 52,
+            "title": "مغامرات سندباد - الموسم 1 - الحلقة 52",
+            "duration": "42:00",
+            "page_url": "https://kartoney.com/watch/sindbad/1-53/"
+          }
+        ]
+      }
+    ]
   }
 ]
