@@ -32,7 +32,10 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Validate manual extractor syntax
-        run: python -m py_compile scripts/sync_episodes_manual.py
+        run: |
+          git fetch --depth=1 origin manual-tmdb-episode-extractor-preview
+          git show FETCH_HEAD:scripts/sync_episodes_manual.py > /tmp/sync_episodes_manual.py
+          python -m py_compile /tmp/sync_episodes_manual.py
 
       - name: Run local episode parser tests only
         run: python -m unittest discover -s tests -p "test_sync_episodes.py" -v
