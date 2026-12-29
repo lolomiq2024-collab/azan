@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T23:01:23Z",
-  "total": 28,
+  "updated_at": "2026-12-29T06:01:37Z",
+  "total": 29,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -443,6 +443,18 @@
       "referer": "https://kartoney.com/",
       "extractor": "http-worker",
       "updated_at": "2026-12-28T23:01:23Z"
+    },
+    "movie_1300926": {
+      "key": "movie_1300926",
+      "type": "movie",
+      "tmdb": 1300926,
+      "title": "الطيور الغاضبة 3",
+      "page_url": "https://akwam.ss/watch/187583/11859/the-angry-birds-movie-3",
+      "direct_url": "https://s204d1.dl365s.com/download/1798610477/6b334cad8b203/The.Angry.Birds.Movie.3.2026.CAM-Rip.720p.mp4",
+      "format": "mp4",
+      "referer": "https://akwam.ss/watch/187583/11859/the-angry-birds-movie-3",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-29T06:01:37Z"
     }
   }
 }
