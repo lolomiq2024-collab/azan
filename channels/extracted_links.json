@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T09:18:38Z",
-  "total": 35,
+  "updated_at": "2026-12-29T09:25:21Z",
+  "total": 36,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -553,6 +553,24 @@
       "referer": "https://kartoney.com/",
       "extractor": "http-worker",
       "updated_at": "2026-12-29T09:09:34Z"
+    },
+    "tv_19239_s1_e9": {
+      "key": "tv_19239_s1_e9",
+      "type": "tv",
+      "tmdb": 19239,
+      "series_id": "19239",
+      "series_title": "عدنان ولينا",
+      "season": 1,
+      "episode": 9,
+      "title": "عدنان ولينا - الموسم 1 - الحلقة 9",
+      "page_url": "https://www.dimakids.com/3dnan-wa-lena-1415526047-20893.html",
+      "direct_url": "https://stream.foupix.com:8443/animeios2_4/1415526047/3dnan_wa_lena_09.mp4?tkn=4f97b80ec7cf5fcb6807310b011566c0&tms=1798557908&ua=f51bb482c660d0eeadd1f058058a2b35&ips=cb1f9bc531f13689637a4776ffabb884&v=1798536308",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-29T09:25:21Z",
+      "expires_at": 1798557908,
+      "ttl_seconds": 21599
     }
   }
 }
