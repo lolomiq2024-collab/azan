@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T13:57:07Z",
+  "updated_at": "2026-12-30T14:57:38Z",
   "total": 54,
   "items": {
     "tv_336153_s1_e25": {
@@ -830,13 +830,13 @@
       "tmdb": 345940,
       "title": "الميق",
       "page_url": "https://ahwaktv.net/watch.php?vid=d5bdff61a",
-      "direct_url": "https://server27v9xvfrenghnmitgfbx.1vid.online/hls2/01/00002/td29ijlbc94w_,l,n,.urlset/master.m3u8?t=-nwdOQOp-XYwJqk2TWOPXJvy5w9X0v2CmjSG7OkrLjc&s=1798638907&e=7200&f=13806&i=0.0&sp=2048",
+      "direct_url": "https://server27v9xvfrenghnmitgfbx.1vid.online/hls2/01/00002/td29ijlbc94w_,l,n,.urlset/master.m3u8?t=q7ymsenNIL_moIYVD7e4qUTWXRzEbv8AK44BtdzkVbc&s=1798642638&e=7200&f=13806&i=0.0&sp=2048",
       "format": "m3u8",
       "referer": "https://ahwaktv.net/see.php?vid=d5bdff61a",
       "extractor": "http-worker",
-      "updated_at": "2026-12-30T13:55:26Z",
-      "expires_at": 1798646107,
-      "ttl_seconds": 7194
+      "updated_at": "2026-12-30T14:57:38Z",
+      "expires_at": 1798649838,
+      "ttl_seconds": 7195
     },
     "movie_9502": {
       "key": "movie_9502",
