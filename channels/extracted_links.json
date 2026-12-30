@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T13:55:26Z",
-  "total": 53,
+  "updated_at": "2026-12-30T13:57:07Z",
+  "total": 54,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -837,6 +837,20 @@
       "updated_at": "2026-12-30T13:55:26Z",
       "expires_at": 1798646107,
       "ttl_seconds": 7194
+    },
+    "movie_9502": {
+      "key": "movie_9502",
+      "type": "movie",
+      "tmdb": 9502,
+      "title": "كونغ فو باندا",
+      "page_url": "https://ahwaktv.net/watch.php?vid=998174d51",
+      "direct_url": "https://server27v9xvfrenghnmitgfbx.1vid.online/hls2/01/00004/hpcx7xd94mt1_,l,n,.urlset/master.m3u8?t=iVD_UOiNB9MCCcAKVQwoVSO4IvBwuttDXD3l66OJtF4&s=1798639008&e=7200&f=23571&i=0.0&sp=2048",
+      "format": "m3u8",
+      "referer": "https://ahwaktv.net/see.php?vid=998174d51",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-30T13:57:07Z",
+      "expires_at": 1798646208,
+      "ttl_seconds": 7195
     }
   }
 }
