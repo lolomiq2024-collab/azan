@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T22:13:33Z",
-  "total": 49,
+  "updated_at": "2026-12-30T12:32:21Z",
+  "total": 50,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -781,6 +781,20 @@
       "referer": "https://uqload.vc/embed-oaepwzj3kc9n.html",
       "extractor": "http-worker",
       "updated_at": "2026-12-29T22:13:33Z"
+    },
+    "movie_1567555": {
+      "key": "movie_1567555",
+      "type": "movie",
+      "tmdb": 1567555,
+      "title": "فاميلي بيزنس",
+      "page_url": "https://laroza-tv.space/play.php?vid=10de89da7",
+      "direct_url": "https://ncpkbtjayevn.okprimeone.site/hls2/01/00028/9z3ayp73deih_n/master.m3u8?t=CCQHX0uDfiJu_ZLEv3DQZaZYPOLxUEMTTQ7Y5UM8qcM&s=1798633924&e=7200&v=813431&i=0.0&sp=350",
+      "format": "m3u8",
+      "referer": "https://mp5.okhd.site/embed-9z3ayp73deih.html",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-30T12:32:21Z",
+      "expires_at": 1798641124,
+      "ttl_seconds": 7196
     }
   }
 }
