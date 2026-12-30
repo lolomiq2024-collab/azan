@@ -977,5 +977,15 @@
     "seasons": 0,
     "title": "الميق",
     "year": "2018"
+  },
+  "movie:823464": {
+    "genres": "حركة, مغامرة, خيال علمي",
+    "overview": "في إطار من الحركة والخيال العلمي، يجتمع مجددًا كونج وجودزيلا، خلال فصل جديد من فصول أقوى وحوش الأرض.",
+    "poster": "https://image.tmdb.org/t/p/w500/gkk9gahw3ptVLCzfcHpRhVpILFQ.jpg",
+    "rating": "7",
+    "runtime": 115,
+    "seasons": 0,
+    "title": "جودزيلا × كونج: الإمبراطورية الجديدة",
+    "year": "2024"
   }
 }
