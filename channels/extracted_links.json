@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T16:47:59Z",
-  "total": 55,
+  "updated_at": "2026-12-30T19:23:09Z",
+  "total": 56,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -865,6 +865,20 @@
       "updated_at": "2026-12-30T16:47:59Z",
       "expires_at": 1798656457,
       "ttl_seconds": 7195
+    },
+    "movie_42319": {
+      "key": "movie_42319",
+      "type": "movie",
+      "tmdb": 42319,
+      "title": "اللي بالي بالك",
+      "page_url": "https://laroza-tv.space/video.php?vid=9e3978863",
+      "direct_url": "https://y8j5xga5eky8j5xga5eky8j5xga5eky8j5xga5eky8j5xga5ek.okprimeone.site/hls2/02/00013/5uslqxtcbgpm_n/master.m3u8?t=KRtd5R92o37zI4QCAuV5vKfh2jF6Z9lCuRAXFdmhyt4&s=1798658571&e=7200&v=1372891&i=0.0&sp=350",
+      "format": "m3u8",
+      "referer": "https://mp5.okhd.site/embed-5uslqxtcbgpm.html",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-30T19:23:09Z",
+      "expires_at": 1798665771,
+      "ttl_seconds": 7196
     }
   }
 }
