@@ -857,5 +857,15 @@
     "seasons": 0,
     "title": "Matchbox the Movie",
     "year": "2026"
+  },
+  "movie:646389": {
+    "genres": "حركة, مغامرة, إثارة",
+    "overview": "في إطار من الحركة والتشويق، تدور أحداث العمل حول طيار يجد نفسه محاصرًا وسط حربًا مميتة، حينما تجبره الظروف على الهبوط بطائرة تجارية خلال عاصفة شديدة.",
+    "poster": "https://image.tmdb.org/t/p/w500/oJRsTQR47pyjSJCZYpOfbycpNBR.jpg",
+    "rating": "6.887",
+    "runtime": 107,
+    "seasons": 0,
+    "title": "طائرة",
+    "year": "2023"
   }
 }
