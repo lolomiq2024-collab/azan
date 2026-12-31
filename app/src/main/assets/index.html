@@ -157,6 +157,8 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 .vdc.fc{-webkit-transform:scale(1.07);transform:scale(1.07);border-color:#fff}
 .vdc.vdn{opacity:.35}
 .vdc img,#vdP img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.vdWatched{position:absolute;top:14px;right:14px;z-index:5;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.78);border:2px solid rgba(255,255,255,.9);box-shadow:0 3px 12px rgba(0,0,0,.55)}
+.vdWatched svg{width:29px;height:29px;display:block}
 .vdx{position:absolute;top:110px;left:0;right:0;text-align:center;font-size:80px;opacity:.7}
 .vdt{position:absolute;bottom:0;left:0;right:0;padding:12px 10px;text-align:center;font-size:22px;line-height:1.35;max-height:84px;overflow:hidden;background:rgba(3,8,18,.82)}
 #vdP{position:absolute;top:140px;left:150px;width:520px;height:780px;border-radius:30px;overflow:hidden;background:#173a60;box-shadow:0 20px 60px rgba(0,0,0,.65)}
@@ -825,12 +827,17 @@ window.__vod=function(id,listTxt,metaTxt){
     /* مسلسل بمواسم وحلقات: seasons[].episodes[] وفي كل حلقة page_url */
     if(o.seasons&&o.seasons.length){out.push({id:String(o.tmdb||''),t:t,seasons:o.seasons,m:m||null});continue;}
     if(u.indexOf('http')!==0)continue;
-    out.push({id:String(o.tmdb||''),t:t,u:u,m:m||null});
+    out.push({id:String(o.tmdb||''),t:t,u:u,m:m||null,wk:ty==='movie'?'movie:'+(o.tmdb?String(o.tmdb):u):''});
   }
   var cfg=vodCfgFallback();VD.sectionCfg=cfg;vodCfgGet(VD.kind==='series'?SERIES_SECTION_URL:VOD_SECTION_URL,VD.kind==='series'?'series_sections_remote':'vod_sections_remote',function(remote){
     if(scr!=='vod'||id!==VD.id)return;VD.sectionCfg=remote||cfg;vodCfgApply(VD.sectionCfg,out);
   });
 };
+var VOD_WATCH_KEY='azan_vod_watched_v1';
+function vodWatchedMap(){try{return JSON.parse(localStorage.getItem(VOD_WATCH_KEY)||'{}')||{};}catch(e){return {};}}
+function vodIsWatched(it){return !!(it&&it.wk&&vodWatchedMap()[it.wk]);}
+function vodWatchedBadge(){return '<div class="vdWatched" title="تمت المشاهدة"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="#fff" stroke-width="2"/></svg></div>';}
+window.vodMarkWatched=function(key){if(!key)return;var a=vodWatchedMap();a[key]=1;try{localStorage.setItem(VOD_WATCH_KEY,JSON.stringify(a));}catch(e){}if(scr==='vod')vodRender();};
 function vodEsc(s){return String(s===undefined||s===null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function vodImg(m){
   if(!m||String(m.poster||'').indexOf('https://image.tmdb.org/')!==0)return '';
@@ -860,7 +867,7 @@ function vodRender(){
     if(m.runtime){line.push(m.runtime+' دقيقة');}
     if(m.seasons){line.push('المواسم: '+m.seasons);}
     if(m.genres){line.push(m.genres);}
-    h+='<div id="vdP">'+vodImg(m)+'</div><div id="vdI"><div id="vdT">'+vodEsc(it.t)+'</div>'+
+    h+='<div id="vdP">'+vodImg(m)+(vodIsWatched(it)?vodWatchedBadge():'')+'</div><div id="vdI"><div id="vdT">'+vodEsc(it.t)+'</div>'+
        (m.title&&m.title!==it.t?'<div id="vdN">'+vodEsc(m.title)+'</div>':'')+
        '<div id="vdL">'+vodEsc(line.join('  •  '))+'</div><div id="vdO">'+vodEsc(m.overview||'لا يوجد وصف.')+'</div><div id="vdB">▶ تشغيل</div></div>';
   }else{
@@ -871,7 +878,7 @@ function vodRender(){
       h+='<div id="vdV"><div id="vdG">';
       for(i=0;i<VD.items.length;i++){
         it=VD.items[i];
-        h+='<div class="vdc'+((it.ep&&!it.u)?' vdn':'')+'" id="vd'+i+'"><div class="vdx">'+(it.manual?'✏':(it.section?'▦':((it.seasons||it.eps)?'☰':'▶')))+'</div>'+vodImg(it.m||it.pm)+'<div class="vdt">'+vodEsc(it.t)+'</div></div>';
+        h+='<div class="vdc'+((it.ep&&!it.u)?' vdn':'')+'" id="vd'+i+'"><div class="vdx">'+(it.manual?'✏':(it.section?'▦':((it.seasons||it.eps)?'☰':'▶')))+'</div>'+vodImg(it.m||it.pm)+(vodIsWatched(it)?vodWatchedBadge():'')+'<div class="vdt">'+vodEsc(it.t)+'</div></div>';
       }
       h+='</div></div>';
     }
@@ -897,20 +904,20 @@ function vodPlay(){
   if(!it)return;
   if(it.seasons||it.eps){vodDown(it);return;}
   if(!it.u)return;
-  if(VD.kind==='series'&&window.HomeBridge&&window.HomeBridge.playSeries){window.HomeBridge.playSeries(it.u,it.pt||it.t);}
-  else if(window.HomeBridge&&window.HomeBridge.playExtract){window.HomeBridge.playExtract(it.u,it.pt||it.t);}
+  if(VD.kind==='series'&&window.HomeBridge&&window.HomeBridge.playSeries){window.HomeBridge.playSeries(it.u,it.pt||it.t,it.wk||'');}
+  else if(window.HomeBridge&&window.HomeBridge.playExtract){window.HomeBridge.playExtract(it.u,it.pt||it.t,it.wk||'');}
 }
 /* مسلسل -> مواسمه، وموسم -> حلقاته (الحلقة بلا page_url تظهر باهتة ولا تُشغَّل) */
 function vodDown(it){
-  var i,a,e,pu,items=[];
+  var i,a,e,pu,items=[],sn,epNo;
   VD.stack.push({items:VD.items,sel:VD.sel,top:VD.top,head:VD.head});
   if(it.seasons){
-    for(i=0;i<it.seasons.length;i++){a=it.seasons[i]||{};items.push({t:'الموسم '+(a.season_number||(i+1)),eps:a.episodes||[],ser:it.t,pm:it.m||null});}
+    for(i=0;i<it.seasons.length;i++){a=it.seasons[i]||{};sn=Number(a.season_number)||i+1;items.push({t:'الموسم '+sn,eps:a.episodes||[],ser:it.t,sid:String(it.id||it.t),sn:sn,pm:it.m||null});}
     VD.head=it.t;
   }else{
     for(i=0;i<it.eps.length;i++){
-      e=it.eps[i]||{};pu=String(e.page_url||'').replace(/^\s+|\s+$/g,'');
-      items.push({t:'الحلقة '+(e.episode_number||(i+1)),u:/^https?:\/\//.test(pu)?pu:'',pt:String(e.title||''),ep:1,pm:it.pm||it.m||null});
+      e=it.eps[i]||{};pu=String(e.page_url||'').replace(/^\s+|\s+$/g,'');epNo=Number(e.episode_number)||i+1;
+      items.push({t:'الحلقة '+epNo,u:/^https?:\/\//.test(pu)?pu:'',pt:String(e.title||''),ep:1,wk:'episode:'+String(it.sid||it.ser)+':s'+String(it.sn||1)+':e'+String(epNo),pm:it.pm||it.m||null});
     }
     VD.head=it.ser+' - '+it.t;
   }

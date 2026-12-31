@@ -82,6 +82,9 @@ public class PlayerActivity extends Activity {
     static final String EXTRA_CAN_REEXTRACT = "can_reextract";
     /** نتيجة: انتهت صلاحية الرابط، فليُستخرج من جديد ثم يُتابَع الفيديو. */
     static final int RESULT_REEXTRACT = RESULT_FIRST_USER + 1;
+    /** نتيجة: اكتمل الفيلم أو الحلقة بنجاح. */
+    static final int RESULT_WATCHED = RESULT_FIRST_USER + 2;
+    static final String EXTRA_WATCH_KEY = "watch_key";
     private static final String RESUME_TITLE = "resume_title";
     private static final String RESUME_MS = "resume_ms";
     /** ملف يبقى موجوداً إن انهارت عملية المشغّل أثناء التشغيل، ومحتواه الرابط. */
@@ -463,6 +466,12 @@ public class PlayerActivity extends Activity {
                     if (nativeOnly && !p.isCurrentMediaItemLive()) {
                         videoEnded = true;
                         positionMs = 0;
+                        String watchKey = getIntent().getStringExtra(EXTRA_WATCH_KEY);
+                        if (watchKey != null && !watchKey.isEmpty()) {
+                            Intent result = new Intent();
+                            result.putExtra(EXTRA_WATCH_KEY, watchKey);
+                            setResult(RESULT_WATCHED, result);
+                        }
                         finish();   // انتهى الفيديو
                     } else {
                         next();   // البث المباشر لا ينتهي

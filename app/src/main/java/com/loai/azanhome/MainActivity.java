@@ -74,6 +74,7 @@ public class MainActivity extends Activity {
     private String lastFallbackUrl = null;
     private String lastFallbackTitle = null;
     private int lastFallbackMaxHeight = 0;
+    private String lastFallbackWatchKey = null;
     private boolean usedCachedDirectUrl = false;
 
     /** جسر بين الصفحة والتطبيق: يُعرَّف في الصفحة باسم window.HomeBridge. */
@@ -197,20 +198,20 @@ public class MainActivity extends Activity {
 
         /** يستخرج رابط الفيديو من الصفحة ويشغّله (ويستخدم direct_url من links.json إن وُجد). */
         @JavascriptInterface
-        public void playExtract(final String url, final String title) {
+        public void playExtract(final String url, final String title, final String watchKey) {
             runOnUiThread(() -> {
                 if (extractor != null || playerOpen || adhanActive) return;
-                if (url != null && url.startsWith("http")) playWithDirectFallback(url, title, 0);
+                if (url != null && url.startsWith("http")) playWithDirectFallback(url, title, 0, watchKey);
             });
         }
 
         /** بلاطة series: مثل playExtract لكن بجودة لا تتجاوز SERIES_MAX_HEIGHT (للشاشات القديمة). */
         @JavascriptInterface
-        public void playSeries(final String url, final String title) {
+        public void playSeries(final String url, final String title, final String watchKey) {
             runOnUiThread(() -> {
                 if (extractor != null || playerOpen || adhanActive) return;
                 if (url != null && url.startsWith("http")) {
-                    playWithDirectFallback(url, title, SERIES_MAX_HEIGHT);
+                    playWithDirectFallback(url, title, SERIES_MAX_HEIGHT, watchKey);
                 }
             });
         }
@@ -1010,11 +1011,12 @@ public class MainActivity extends Activity {
      * يحدّث الملفين ثم يجرّب الرابط المحفوظ (مع Referer) لتشغيل فوري.
      * إن غاب الرابط يذهب للاستخراج المباشر، وإن فشل التشغيل فعلياً يستخرج المشغّل من جديد.
      */
-    private void playWithDirectFallback(final String pageUrl, final String title, final int maxHeight) {
+    private void playWithDirectFallback(final String pageUrl, final String title, final int maxHeight, final String watchKey) {
         if (playPreparing) return;
         lastFallbackUrl = pageUrl;
         lastFallbackTitle = title;
         lastFallbackMaxHeight = maxHeight;
+        lastFallbackWatchKey = watchKey;
         usedCachedDirectUrl = false;
         playPreparing = true;
         toast("جارٍ تجهيز الحلقة…");
@@ -1037,7 +1039,7 @@ public class MainActivity extends Activity {
                 if (link == null) {
                     // إذا لم يوجد رابط صالح، لا نوقف مسار الاستخراج التلقائي:
                     // العامل يستخرج رابطاً جديداً وينشره إلى extracted_links.json ثم يسلّمه للمشغّل.
-                    startExtract(pageUrl, title, maxHeight);
+                    startExtract(pageUrl, title, maxHeight, false, false, watchKey);
                     return;
                 }
                 if (!linksRefreshed) {
@@ -1054,8 +1056,10 @@ public class MainActivity extends Activity {
                 JSONArray arr = new JSONArray();
                 arr.put(entry.toString());
                 String host = Uri.parse(pageUrl).getHost();
-                openPlayer(new Playback(title != null ? title : (host == null ? "فيديو" : host),
-                        arr.toString(), true, maxHeight, pageUrl));
+                Playback playback = new Playback(title != null ? title : (host == null ? "فيديو" : host),
+                        arr.toString(), true, maxHeight, pageUrl);
+                playback.watchKey = watchKey;
+                openPlayer(playback);
             });
         }).start();
     }
@@ -1214,6 +1218,11 @@ public class MainActivity extends Activity {
     /** maxHeight > 0: يُفضَّل الرابط الأعلى جودة دون هذا الارتفاع، ويُحدَّد به سقف المشغّل. */
     private void startExtract(final String pageUrl, final String title, final int maxHeight,
             final boolean resume, final boolean bypassCache) {
+        startExtract(pageUrl, title, maxHeight, resume, bypassCache, null);
+    }
+
+    private void startExtract(final String pageUrl, final String title, final int maxHeight,
+            final boolean resume, final boolean bypassCache, final String watchKey) {
         if (web == null) return;
         extractDialog = new AlertDialog.Builder(this)
                 .setTitle("جارٍ استخراج رابط الفيديو")
@@ -1242,6 +1251,7 @@ public class MainActivity extends Activity {
                     new JSONArray(safeEntries).toString(), true, maxHeight, pageUrl);
             p.resume = resume;
             p.fresh = true;
+            p.watchKey = watchKey;
             openPlayer(p);
         });
         extractor.start();
@@ -1282,6 +1292,8 @@ public class MainActivity extends Activity {
         boolean fresh;
         /** ترويسات HTTP (مثل Referer و User-Agent) بصيغة JSON. */
         String headersJson;
+        /** معرّف ثابت للفيلم أو الحلقة ليُعلَّم كمشاهَد عند اكتمال التشغيل. */
+        String watchKey;
 
         Playback(String title, String urls, boolean nativeOnly, int maxHeight, String pageUrl) {
             this.title = title;
@@ -1311,6 +1323,7 @@ public class MainActivity extends Activity {
         }
         Intent i = new Intent(this, PlayerActivity.class);
         i.putExtra(PlayerActivity.EXTRA_TITLE, p.title);
+        if (p.watchKey != null && !p.watchKey.isEmpty()) i.putExtra(PlayerActivity.EXTRA_WATCH_KEY, p.watchKey);
         i.putExtra(PlayerActivity.EXTRA_URLS, p.urls);
         if (p.headersJson != null && !p.headersJson.isEmpty()) {
             i.putExtra(PlayerActivity.EXTRA_HEADERS, p.headersJson);
@@ -1376,10 +1389,15 @@ public class MainActivity extends Activity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQ_PLAYER) {
-            if (resultCode == PlayerActivity.RESULT_USE_WEB) {
+            if (resultCode == PlayerActivity.RESULT_WATCHED) {
+                String watchedKey = data == null ? null : data.getStringExtra(PlayerActivity.EXTRA_WATCH_KEY);
+                if (watchedKey != null && !watchedKey.isEmpty()) {
+                    js("if(window.vodMarkWatched){window.vodMarkWatched(" + jsString(watchedKey) + ");}");
+                }
+            } else if (resultCode == PlayerActivity.RESULT_USE_WEB) {
                 if (usedCachedDirectUrl && lastFallbackUrl != null) {
                     usedCachedDirectUrl = false;
-                    startExtract(lastFallbackUrl, lastFallbackTitle, lastFallbackMaxHeight, false, true);
+                    startExtract(lastFallbackUrl, lastFallbackTitle, lastFallbackMaxHeight, false, true, lastFallbackWatchKey);
                     return;
                 }
                 String error = data == null ? null : data.getStringExtra(PlayerActivity.EXTRA_ERROR);
@@ -1390,7 +1408,7 @@ public class MainActivity extends Activity {
             } else if (resultCode == PlayerActivity.RESULT_REEXTRACT
                     && playingNow != null && playingNow.pageUrl != null) {
                 // انتهت صلاحية الرابط أثناء الأذان: يُستخرج من جديد ويُتابَع الفيلم
-                startExtract(playingNow.pageUrl, playingNow.title, playingNow.maxHeight, playingNow.resume, true);
+                startExtract(playingNow.pageUrl, playingNow.title, playingNow.maxHeight, playingNow.resume, true, playingNow.watchKey);
             }
         } else if (requestCode == REQ_HOME_ROLE) {
             // بعض الأجهزة ترفض الطلب فوراً دون عرض أي نافذة: نفتح الإعدادات
@@ -1500,7 +1518,7 @@ public class MainActivity extends Activity {
             if (new File(getFilesDir(), PlayerActivity.CRASH_MARKER).exists()) {
                 if (usedCachedDirectUrl && lastFallbackUrl != null) {
                     usedCachedDirectUrl = false;
-                    startExtract(lastFallbackUrl, lastFallbackTitle, lastFallbackMaxHeight, false, true);
+                    startExtract(lastFallbackUrl, lastFallbackTitle, lastFallbackMaxHeight, false, true, lastFallbackWatchKey);
                     return;
                 }
                 toast("توقف المشغّل المدمج، جارٍ تجربة WebView");
