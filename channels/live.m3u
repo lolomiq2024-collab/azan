@@ -316,3 +316,11 @@ http://mbcprosports03-live.hls.adaptive.level3.net/hls-live/mbc-mbcprosports03/_
 # [C] رابط قديم HTTP؛ المصدر يشير إلى link_down، غير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",MBC Pro Sports 4
 http://mbcprosports03-live.hls.adaptive.level3.net/hls-live/mbc-mbcprosports04/_definst_/live.m3u8
+
+# ===== AD Sports 5–6 — روابط وسيطة منشورة في قوائم IPTV قديمة؛ HTTP وغير مختبرة، وليست روابط رسمية مباشرة =====
+# [C] رابط عبر وسيط elahmad.com؛ منشور في قوائم عامة قديمة، غير مختبر وقد يتوقف
+#EXTINF:-1 group-title="القنوات الرياضية",AD Sports 5
+http://www.elahmad.com/tv/m3u8/adtv.m3u8?id=abudhabi_sports5
+# [C] رابط عبر وسيط elahmad.com؛ منشور في قوائم عامة قديمة، غير مختبر وقد يتوقف
+#EXTINF:-1 group-title="القنوات الرياضية",AD Sports 6
+http://www.elahmad.com/tv/m3u8/adtv.m3u8?id=abudhabi_sports6
