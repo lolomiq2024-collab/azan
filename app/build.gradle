@@ -1,3 +1,4 @@
+// Trigger APK rebuild for the accounts interface already present in the bundled app assets.
 plugins {
     id 'com.android.application'
 }
