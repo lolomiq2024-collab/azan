@@ -2997,6 +2997,8 @@ function applyMainDefaults(){
     localStorage.setItem('azanS',JSON.stringify(S));
    }
    localStorage.setItem(WATCH_KEY,JSON.stringify(d.watched&&typeof d.watched==='object'?d.watched:{}));
+   dayKey='';
+   try{if(typeof showScene==='function')showScene(S.bg==='auto'?(scenes[curScene]?scenes[curScene].id:'haram'):S.bg);}catch(e){}
    if(typeof save==='function')save();
    if(typeof paintHome==='function')paintHome();
    if(typeof tick==='function')tick();
