@@ -46,7 +46,7 @@ function randomId(bytes = 24) {
   return b64(a).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 function validUsername(value) {
-  return /^[A-Za-z0-9_.-]{3,24}$/.test(value);
+  return /^[\\p{L}\\p{N}_.-]{3,24}$/u.test(value);
 }
 function bearer(request) {
   const h = request.headers.get("authorization") || "";
@@ -92,7 +92,7 @@ async function handle(request, env) {
   if (path === "/register" && request.method === "POST") {
     const body = await readBody(request);
     if (!body) return json({ ok: false, error: "invalid_json" }, 400);
-    const username = String(body.username || "").trim();
+    const username = String(body.username || "").trim().normalize("NFC");
     const password = String(body.password || "");
     const email = String(body.email || "").trim();
     if (!validUsername(username)) return json({ ok: false, error: "username_format", message: "اسم المستخدم يجب أن يكون 3 إلى 24 حرفًا إنجليزيًا أو رقمًا، ويمكن استخدام . _ -" }, 400);
