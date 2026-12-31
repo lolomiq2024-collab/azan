@@ -263,7 +263,7 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 
 
 /* إصلاح ازدواج إطار التركيز في الشاشة الرئيسية: إخفاء تركيز WebView الأصلي عن البلاطات غير المحددة مع إبقاء إطار .focus الأبيض */
-#tiles .tile:focus:not(.focus),#tiles .tile:focus-visible:not(.focus){outline:none!important;border-color:rgba(255,255,255,0)!important;box-shadow:0 10.8px 28.08px rgba(0,0,0,.5)!important;}
+#tiles .tile:focus,#tiles .tile:focus-visible{outline:0!important;outline-color:transparent!important;-webkit-tap-highlight-color:transparent!important;}
 </style>
 </head>
 <body>
