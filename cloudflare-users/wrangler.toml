@@ -1,0 +1,9 @@
+name = "azan-users-auth"
+main = "users-worker.js"
+compatibility_date = "2026-12-31"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "azan-users"
+database_id = "066df202-036a-4ed3-b97b-f31d962257ad"
