@@ -2966,7 +2966,7 @@ function azAccountRemoteKey(e,k){
   /* زر موافق على حقل الإدخال يفتح لوحة مفاتيح Android TV صراحةً؛ لا نتركه يضيع داخل WebView. */
   if(editing&&k==='ok'){
     if(e.preventDefault)e.preventDefault();
-    try{if(window.HomeBridge&&window.HomeBridge.showKeyboard){window.HomeBridge.showKeyboard();}else if(active.click){active.click();}}catch(x){}
+    try{if(window.HomeBridge&&window.HomeBridge.showAccountKeyboard){window.HomeBridge.showAccountKeyboard();}else if(active.click){active.click();}}catch(x){}
     return true;
   }
   /* اترك اليسار واليمين داخل الحقل لتحريك مؤشر الكتابة. */
