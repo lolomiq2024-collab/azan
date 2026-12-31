@@ -2994,6 +2994,19 @@ function azAccountRemoteKey(e,k){
   }
   return false;
 }
+/* على الشاشة الرئيسية نمتلك التنقل بالكامل؛ امنع WebView من تحريك تركيز DOM بالتوازي مع إطار البلاطة الأبيض. */
+document.addEventListener('keydown',function(e){
+  if(scr!=='home'||adhanOn)return;
+  var layer=document.getElementById('azAccountLayer');
+  if(layer&&layer.style.display!=='none')return;
+  if(isTextEntry(e)||chNameKey(e))return;
+  var k=keyName(e);
+  if(k!=='left'&&k!=='right'&&k!=='up'&&k!=='down'&&k!=='ok')return;
+  if(e.preventDefault)e.preventDefault();
+  if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+  else if(e.stopPropagation)e.stopPropagation();
+  route(k);
+},true);
 document.onkeydown=function(e){
   e=e||window.event;
   var accountKey=keyName(e);
