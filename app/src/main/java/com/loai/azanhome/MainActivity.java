@@ -503,15 +503,11 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 String inject = "(function(){"
-                        + "function loadAccounts(){if(window.__azanAccountsLoaded)return;"
-                        + "var a=document.createElement('script');"
-                        + "a.src='file:///android_asset/account.js';"
-                        + "a.async=false;document.body.appendChild(a);}"
-                        + "if(window.__channelsLoaded){loadAccounts();return;}"
+                        + "if(window.__channelsLoaded)return;"
                         + "window.__channelsLoaded=true;"
                         + "var s=document.createElement('script');"
                         + "s.src='file:///android_asset/channels.js';"
-                        + "s.async=false;s.onload=loadAccounts;s.onerror=loadAccounts;"
+                        + "s.async=false;"
                         + "document.body.appendChild(s);"
                         + "})();";
                 view.evaluateJavascript(inject, null);
