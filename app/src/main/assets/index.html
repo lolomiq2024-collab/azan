@@ -54,7 +54,7 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 
 /* الشاشات الفرعية */
 #screen{display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:#050a18;background:linear-gradient(135deg,#070d22 0%,#050a18 60%,#0b1a3a 100%);direction:rtl}
-#screen.show{display:block}
+#screen.show{display:block;z-index:2}
 .sx{position:absolute;top:32.4px;left:57.6px;width:64.8px;height:64.8px;border-radius:50%;background:rgba(255,255,255,.16);font-size:32.4px;line-height:64.8px;text-align:center;direction:ltr;z-index:5}
 .pl{position:absolute;top:50%;left:50%;width:1190.4px;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);padding:64.8px 76.8px;border-radius:32.4px;text-align:center;box-shadow:0 21.6px 64.8px rgba(0,0,0,.6)}
 #plT{font-size:75.6px;font-weight:700}
@@ -83,7 +83,8 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 .tmc .t{direction:ltr;font-family:Roboto,Arial,sans-serif;font-size:79.92px;font-weight:500;margin-top:6.48px}
 .tmc .t small{font-size:28.08px;font-weight:400;margin-left:11.52px;font-family:Tajawal,Arial,sans-serif}
 
-.stw{position:absolute;top:50%;left:50%;width:1190.4px;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
+.stw{position:absolute;top:50%;left:50%;width:1190.4px;z-index:2;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
+#stR{display:block;min-height:600px;visibility:visible;opacity:1}
 #stH{font-size:47.52px;color:#f3d98b;text-align:center;margin-bottom:32.4px}
 .sr{display:flex;justify-content:space-between;align-items:center;font-size:35.64px;padding:13px 42.24px;margin:8px 0;border-radius:17.28px;background:rgba(255,255,255,.09)}
 .sr.focus{background:rgba(255,255,255,.93);color:#111}
@@ -222,7 +223,7 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 #azAccountCard{width:760px;max-width:90%;padding:38px;border-radius:28px;background:#101d36;border:2px solid #d8c17a;box-shadow:0 20px 70px #000;text-align:center}
 #azAccountTitle{font-size:38px;color:#f3d98b;font-weight:700;margin-bottom:12px}
 #azAccountInfo{font-size:21px;line-height:1.6;color:#e5eaf4;min-height:34px;margin-bottom:12px}
-.azAccInput{display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:15px 18px;border-radius:12px;border:2px solid #71809a;background:#fff;color:#111;font:24px Tajawal,Arial;text-align:right;direction:rtl;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:manipulation;pointer-events:auto}
+.azAccInput{display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:15px 18px;border-radius:12px;border:2px solid #71809a;background:#fff;color:#111;font:24px Tajawal,Arial;text-align:left;direction:ltr;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:manipulation;pointer-events:auto;position:relative;z-index:2}
 .azAccBtn{margin:10px 6px;padding:13px 28px;border:0;border-radius:12px;background:#d8c17a;color:#17233a;font:700 23px Tajawal,Arial}
 .azAccAlt{background:#344867;color:#fff}
 #azAccountEmail{display:none}
@@ -273,9 +274,9 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
  <div id="azAccountCard">
   <div id="azAccountTitle">حساب أذان</div>
   <div id="azAccountInfo">سجّل الدخول لمزامنة إعداداتك وسجل مشاهدتك بين أجهزتك.</div>
-  <input id="azAccountUser" class="azAccInput" type="text" maxlength="24" placeholder="اسم المستخدم" autocomplete="username">
-  <input id="azAccountPass" class="azAccInput" type="password" maxlength="128" placeholder="كلمة المرور" autocomplete="current-password">
-  <input id="azAccountEmail" class="azAccInput" type="email" maxlength="254" placeholder="البريد الإلكتروني (اختياري)">
+  <input id="azAccountUser" class="azAccInput" type="text" maxlength="24" placeholder="اسم المستخدم" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()">
+  <input id="azAccountPass" class="azAccInput" type="password" maxlength="128" placeholder="كلمة المرور" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()">
+  <input id="azAccountEmail" class="azAccInput" type="email" maxlength="254" placeholder="البريد الإلكتروني (اختياري)" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()">
   <div id="azAccountActions">
    <button class="azAccBtn" type="button" onclick="azAccountSubmit('login')">تسجيل الدخول</button>
    <button class="azAccBtn azAccAlt" type="button" onclick="azAccountMode('register')">إنشاء حساب</button>
