@@ -1876,7 +1876,7 @@ function ipG(g,x){return (';'+(g||'').toLowerCase().replace(/\s+/g,'')+';').inde
 var IP_BAD=/christ|jesus|church|coptic|bible|sat-?7|miracle|agape|aghapy|logos|noursat|kto|المسيح|مسيحي|قبط|الكرمة|نور ?سات|كنيس|xxx|adult/i;
 /* قنوات محذوفة بطلب المستخدم: ماجد (قناة الأطفال فقط، لا الأسماء المشابهة) والقنوات المسيحية التي لا يلتقطها الفلتر العام */
 var RX_DEL=/(^ (قناه )?(majid|majed|ماجد)( (kids|tv|hd|اطفال|الاطفال|للاطفال))* $|(^| )(sky ?news ?arabia ?vertical|story ?channel( tv)?|sudan tv|takbeer tv|tanasuh( tv)?|tarab|tele liban|tele tchad|thikrayat tv|trt arabi|tv2|u ?news|utv|voice of lebanon|wasat tv|watan tv|watar (radio|tv)|wattan tv|welat tv|yemen today tv|zagros tv|zarin tv)( |$)|تناصح|طرب|(^ (قناه )?(majid|majed|ماجد)( (kids|tv|hd|اطفال|الاطفال|للاطفال))* $|god ?stands|al ?karma|(^| )sat ?7( |$)|nour (al ?koddass|al ?sharq|el ?shabeb|mariam)|^ al hayat tv $|al ?horreya|(^| )al ?fady( |$)|el ?beshara|love ?world))/;
-function ipBlocked(n){return RX_DEL.test(ipN(n));}
+function ipBlocked(n){return IP_BAD.test(n||'')||RX_DEL.test(ipN(n));}
 /* تصنيف القناة: يعيد القسم (c) والتثبيت (pk) والترتيب (r) أو null لتجاهلها */
 function ipClass(n,g,strict){
   var s=ipN(n),i,P,j;
@@ -1986,8 +1986,12 @@ function ownParse(txt){
       cur={n:ipSafe(ln.substr(ln.lastIndexOf(',')+1).replace(/^\s+|\s+$/g,'')),g:g};from=i;
     }else if(cur&&ln&&ln.charAt(0)!=='#'){
       if(cur.n&&!ipBlocked(cur.n)&&/^https?:\/\//i.test(ln)){
-        c=-1;for(j=0;j<IP_ALL.length;j++){if(IP_ALL[j].t===cur.g){c=j;break;}}
-        if(c<0){P=ipClass(cur.n,cur.g,false);c=P?P.c:1;}
+        /* اسم القناة المميز يسبق group-title حتى لا تُسحب الرياضة/الترفيه إلى العربية بسبب تصنيف المصدر. */
+        P=ipClass(cur.n,'',true);
+        if(P){c=P.c;}else{
+          c=-1;for(j=0;j<IP_ALL.length;j++){if(IP_ALL[j].t===cur.g){c=j;break;}}
+          if(c<0){P=ipClass(cur.n,cur.g,false);c=P?P.c:1;}
+        }
         u=ln+ipHdr(L,from,i);k='o_'+ipKey(cur.n);
         if(!map[k]){map[k]={t:cur.n,c:c,u:[]};out.push(map[k]);}
         if(map[k].u.indexOf(u)<0&&map[k].u.length<6){map[k].u.push(u);}
@@ -2071,15 +2075,17 @@ function chStore(){
 }
 function chRec(k){var e=chE(),id='k_'+k;if(!e.ch.hasOwnProperty(id)){e.ch[id]={};}return e.ch[id];}
 function userApply(arrs){
-  var e=chE(),stay=[],moved=[],out=[],c,i,it,k,r,s,list,pos,o,a,b,forceSports;
+  var e=chE(),stay=[],moved=[],out=[],c,i,it,k,r,s,list,pos,o,a,b,forceSports,forceBein,forcedClass;
   for(c=0;c<arrs.length;c++){stay[c]=[];moved[c]=[];}
   for(c=0;c<arrs.length;c++){
     for(i=0;i<arrs[c].length;i++){
-      it=arrs[c][i];k=ipKey(it.t);forceSports=/(^| )(alwan|الوان)( |$)/.test(ipN(it.t));r=e.ch.hasOwnProperty('k_'+k)?e.ch['k_'+k]:null;
-      if(r&&r.d&&!forceSports)continue;
+      it=arrs[c][i];k=ipKey(it.t);forceSports=/(^| )(alwan|الوان)( |$)/.test(ipN(it.t));forceBein=/(^| )(be ?in|bein|بي ?ان)( |$)/.test(ipN(it.t));r=e.ch.hasOwnProperty('k_'+k)?e.ch['k_'+k]:null;
+      /* لا تسمح لتفضيلات الحذف/النقل القديمة بإخفاء قنوات beIN أو ALWAN المختارة في الجرد. */
+      if(r&&r.d&&!forceSports&&!forceBein)continue;
       it={t:it.t,pk:it.pk,u:it.u,k0:k};
       if(r&&r.n){it.t=ipSafe(r.n)+(/⚠$/.test(it.t)?' ⚠':'');}
-      s=forceSports?2:((r&&typeof r.s==='number'&&r.s>=0&&r.s<arrs.length)?r.s:c);
+      forcedClass=forceBein?ipClass(it.t,'',true):null;
+      s=forceSports?2:((forcedClass&&typeof forcedClass.c==='number')?forcedClass.c:((r&&typeof r.s==='number'&&r.s>=0&&r.s<arrs.length)?r.s:c));
       if(s===c){stay[c].push(it);}else{moved[s].push({it:it,m:r.m||0,i:moved[s].length});}
     }
   }
