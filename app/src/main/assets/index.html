@@ -46,7 +46,7 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 
 /* صف البلاطات */
 #tiles{position:absolute;left:0;right:0;bottom:64.8px;padding:25.92px 46.08px;display:flex;align-items:center}
-.tile{width:238.08px;height:178.2px;margin-right:22.08px;border-radius:58px;padding:17.28px 21.12px;direction:rtl;text-align:right;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10.8px 28.08px rgba(0,0,0,.5);border:4.32px solid rgba(255,255,255,.0);-webkit-transition:-webkit-transform .18s;transition:transform .18s}
+.tile{outline:none!important;-webkit-tap-highlight-color:transparent;width:238.08px;height:178.2px;margin-right:22.08px;border-radius:58px;padding:17.28px 21.12px;direction:rtl;text-align:right;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10.8px 28.08px rgba(0,0,0,.5);border:4.32px solid rgba(255,255,255,.0);-webkit-transition:-webkit-transform .18s;transition:transform .18s}
 .tile:last-child{margin-right:0}
 .tile .tt{font-size:29.16px;font-weight:700;line-height:1.3;text-shadow:0 2.16px 6.48px rgba(0,0,0,.35)}
 .tile .ts{font-size:16.74px;opacity:.88;margin-top:8.64px}
@@ -2766,7 +2766,7 @@ function renderTiles(){
   var h='',i,t;
   for(i=0;i<TILES.length;i++){
     t=TILES[i];
-    h+='<div class="tile" id="tile'+i+'" style="background:linear-gradient(135deg,'+rgba(t.c[0],.5)+','+rgba(t.c[1],.5)+')"><div class="tt">'+t.t+'</div><div class="ts" id="ts'+i+'">'+t.s+'</div></div>';
+    h+='<div class="tile" tabindex="-1" id="tile'+i+'" style="background:linear-gradient(135deg,'+rgba(t.c[0],.5)+','+rgba(t.c[1],.5)+')"><div class="tt">'+t.t+'</div><div class="ts" id="ts'+i+'">'+t.s+'</div></div>';
   }
   $('tiles').innerHTML=h;
   for(i=0;i<TILES.length;i++){(function(j){$('tile'+j).onclick=function(){ti=j;zone='tiles';paintHome();openTile(j);};})(i);}
