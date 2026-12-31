@@ -58,15 +58,10 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import { randomBytes } from "node:crypto";
-          import { spawn, execFileSync } from "node:child_process";
-          import { setTimeout as delay } from "node:timers/promises";
+          import { execFileSync } from "node:child_process";
           const username = "aztest" + randomBytes(6).toString("hex");
           const password = randomBytes(18).toString("base64url");
-          let token = "", failure = "", logs = "";
-          const tail = spawn("npx", ["--yes", "wrangler@4", "tail", "azan-users-api", "--format", "json"], { env: process.env });
-          tail.stdout.on("data", chunk => logs += chunk.toString());
-          tail.stderr.on("data", chunk => logs += chunk.toString());
-          await delay(5000);
+          let failure = "";
           try {
             const response = await fetch("https://azan-users-api.salati-little.workers.dev/register", {
               method: "POST", headers: { "content-type": "application/json" },
@@ -76,9 +71,8 @@ jobs:
             if (!response.ok || !body.token) {
               failure = "Registration test failed: HTTP " + response.status + " " + JSON.stringify({ error: body.error, message: body.message });
             } else {
-              token = body.token;
               const me = await fetch("https://azan-users-api.salati-little.workers.dev/me", {
-                headers: { authorization: "Bearer " + token }
+                headers: { authorization: "Bearer " + body.token }
               });
               const meBody = await me.json().catch(() => ({}));
               if (!me.ok || !meBody.ok) failure = "Session test failed: HTTP " + me.status;
@@ -87,12 +81,6 @@ jobs:
           } catch (error) {
             failure = "Registration test request failed: " + String(error);
           }
-          await delay(2500);
-          tail.kill("SIGTERM");
-          await Promise.race([new Promise(resolve => tail.once("exit", resolve)), delay(3000)]);
-          console.log("CLOUDFLARE_WORKER_TAIL_BEGIN");
-          console.log(logs.slice(-12000));
-          console.log("CLOUDFLARE_WORKER_TAIL_END");
           try {
             execFileSync("npx", ["--yes", "wrangler@4", "d1", "execute", "azan-users", "--remote", "--config", "users-worker/wrangler.toml", "--command", "DELETE FROM users WHERE username = '" + username + "';"], { stdio: "inherit", env: process.env });
           } catch (error) {
