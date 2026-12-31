@@ -299,7 +299,7 @@ public class MainActivity extends Activity {
                     }
                 } catch (Throwable error) {
                     Log.e("AzanAccounts", "Native account request failed: " + method + " " + path, error);
-                    response = "{\\"message\\":\\"تعذر الاتصال بخدمة الحسابات من التطبيق.\\",\\"error\\":\\"native_network_error\\"}";
+                    response = "{\"message\":\"تعذر الاتصال بخدمة الحسابات من التطبيق.\",\"error\":\"native_network_error\"}";
                 } finally {
                     if (connection != null) connection.disconnect();
                 }
