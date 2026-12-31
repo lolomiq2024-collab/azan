@@ -84,9 +84,9 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 .tmc .t small{font-size:28.08px;font-weight:400;margin-left:11.52px;font-family:Tajawal,Arial,sans-serif}
 
 .stw{position:absolute;top:50%;left:50%;width:1500px;max-width:92%;z-index:12;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
-#stR{display:block;min-height:600px;visibility:visible;opacity:1}
+#stR{display:flex;flex-direction:column;gap:8px;min-height:0;max-height:78vh;overflow-y:auto;visibility:visible;opacity:1}
 #stH{font-size:47.52px;color:#f3d98b;text-align:center;margin-bottom:32.4px}
-.sr{display:flex;justify-content:space-between;align-items:center;font-size:35.64px;padding:13px 42.24px;margin:8px 0;border-radius:17.28px;background:rgba(255,255,255,.09)}
+.sr{display:flex;flex:0 0 auto;justify-content:space-between;align-items:center;min-height:68px;font-size:35.64px;padding:13px 42.24px;margin:0;border-radius:17.28px;background:rgba(255,255,255,.09)}
 .sr.focus{background:rgba(255,255,255,.93);color:#111}
 .sr .v{direction:rtl;opacity:.95}
 
@@ -220,7 +220,7 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 /* حسابات أذان */
 #azAccountBtn{position:absolute;top:28px;right:54px;z-index:45;padding:15px 28px;border-radius:30px;background:rgba(10,25,48,.88);border:2px solid rgba(255,255,255,.65);color:#fff;font:700 25px Tajawal,Arial;cursor:pointer}
 #azAccountLayer{display:none;position:absolute;top:0;right:0;bottom:0;left:0;z-index:60;background:rgba(0,0,0,.82);direction:rtl;align-items:center;justify-content:center}
-#azAccountCard{width:760px;max-width:90%;padding:38px;border-radius:28px;background:#101d36;border:2px solid #d8c17a;box-shadow:0 20px 70px #000;text-align:center}
+#azAccountCard{width:760px;max-width:90%;max-height:90vh;overflow-y:auto;padding:38px;border-radius:28px;background:#101d36;border:2px solid #d8c17a;box-shadow:0 20px 70px #000;text-align:center}
 #azAccountTitle{font-size:38px;color:#f3d98b;font-weight:700;margin-bottom:12px}
 #azAccountInfo{font-size:21px;line-height:1.6;color:#e5eaf4;min-height:34px;margin-bottom:12px}
 .azAccInput{display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:15px 18px;border-radius:12px;border:2px solid #71809a;background:#fff;color:#111;font:24px Tajawal,Arial;text-align:left;direction:ltr;-webkit-user-select:text!important;user-select:text!important;-webkit-appearance:none;appearance:none;caret-color:#111;-webkit-touch-callout:default;touch-action:auto;pointer-events:auto;position:relative;z-index:2}
@@ -1248,8 +1248,9 @@ function renderSettings(){
   }
   var list=$('stR');
   if(!list){console.error('[Azan settings] settings list container is missing');return;}
-  list.innerHTML=h;
-  for(i=0;i<SROWS.length;i++){(function(j){$('sr'+j).onclick=function(){si=j;SROWS[j].ch(1);save();if(scr==='settings'){renderSettings();}};})(i);}
+  list.style.display='flex';list.style.visibility='visible';list.style.opacity='1';
+  list.innerHTML=h;list.scrollTop=0;
+  for(i=0;i<SROWS.length;i++){(function(j){var row=$('sr'+j);if(row)row.onclick=function(){si=j;SROWS[j].ch(1);save();if(scr==='settings'){renderSettings();}};})(i);}
 }
 
 /* ================= القرآن الكريم — بصوت القراء ================= */
@@ -3100,6 +3101,17 @@ function applyMainDefaults(){
  if(typeof oldSave==='function')window.save=function(){oldSave.apply(this,arguments);schedule();};
  var oldWatched=window.vodMarkWatched;
  if(typeof oldWatched==='function')window.vodMarkWatched=function(){oldWatched.apply(this,arguments);schedule();};
+ function wireAccountInputs(){
+  var ids=['azAccountUser','azAccountPass','azAccountEmail'];
+  for(var i=0;i<ids.length;i++){
+   var el=$(ids[i]);if(!el||el.__azanInputWired)continue;
+   el.__azanInputWired=true;
+   el.addEventListener('keydown',function(e){e.stopPropagation();},false);
+   el.addEventListener('keyup',function(e){e.stopPropagation();},false);
+   el.addEventListener('keypress',function(e){e.stopPropagation();},false);
+  }
+ }
+ wireAccountInputs();
  function boot(){
   if(!token())return;
   req('GET','/me',undefined,function(status,r){
