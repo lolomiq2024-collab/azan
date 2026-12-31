@@ -1,4 +1,4 @@
-/* ===== قنوات try-IPTV: تُقرأ channels/iptv.m3u وتُضاف أول «القنوات العربية» في Live ===== */
+/* ===== قنوات try-IPTV: تُقرأ channels/iptv.m3u وتُصنّف بحسب اسم القناة قبل دمجها في Live ===== */
 (function () {
   "use strict";
   var SRC = "https://raw.githubusercontent.com/lolomiq2024-collab/try-IPTV/main/channels/iptv.m3u";
