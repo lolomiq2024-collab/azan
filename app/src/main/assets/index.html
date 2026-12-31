@@ -2958,6 +2958,7 @@ function applyMainDefaults(){
 /* حسابات أذان السحابية — منفصلة عن استخراج المحتوى */
 (function(){
  'use strict';
+ window.__azanAccountsLoaded=true;
  var API='https://azan-users-api.salati-little.workers.dev';
  var TOKEN_KEY='azan_cloud_auth_v1', GUEST_KEY='azan_guest_backup_v1';
  var WATCH_KEY='azan_vod_watched_v1', busy=false, suppress=false, timer=null, lastRemoteAt=0;
@@ -2991,7 +2992,8 @@ function applyMainDefaults(){
   suppress=true;
   try{
    if(d.settings&&typeof d.settings==='object'){
-    var k;for(k in S){delete S[k];}for(k in d.settings){S[k]=d.settings[k];}
+    var k,defaults={};for(k in S){defaults[k]=S[k];}for(k in S){delete S[k];}
+    for(k in defaults){S[k]=defaults[k];}for(k in d.settings){S[k]=d.settings[k];}
     localStorage.setItem('azanS',JSON.stringify(S));
    }
    localStorage.setItem(WATCH_KEY,JSON.stringify(d.watched&&typeof d.watched==='object'?d.watched:{}));
@@ -3052,7 +3054,6 @@ function applyMainDefaults(){
   var u=$('azAccountUser').value.trim(),p=$('azAccountPass').value,e=$('azAccountEmail').value.trim();
   if(!u||!p){info('أدخل اسم المستخدم وكلمة المرور.');return;}
   if(m==='register'&&p.length<8){info('كلمة المرور يجب ألا تقل عن 8 أحرف.');return;}
-  if(m==='register'&&!/^[\\p{L}\\p{N}_.-]{3,24}$/u.test(u)){info('اسم المستخدم يجب أن يكون من 3 إلى 24 حرفاً أو رقماً.');return;}
   busy=true;info('جارٍ التحقق من البيانات…');
   if(!token())guestBackup();
   req('POST',m==='register'?'/register':'/login',{username:u,password:p,email:e||undefined},function(status,r){
