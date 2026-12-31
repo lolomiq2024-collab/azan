@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T12:14:00Z",
-  "total": 57,
+  "updated_at": "2026-12-31T16:24:31Z",
+  "total": 58,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -897,6 +897,24 @@
       "updated_at": "2026-12-30T21:22:43Z",
       "expires_at": 1798708947,
       "ttl_seconds": 43198
+    },
+    "tv_28258_s1_e1": {
+      "key": "tv_28258_s1_e1",
+      "type": "tv",
+      "tmdb": 28258,
+      "series_id": "28258",
+      "series_title": "مخلص صديق الحيوان",
+      "season": 1,
+      "episode": 1,
+      "title": "مخلص صديق الحيوان - الموسم 1 - الحلقة 1",
+      "page_url": "https://www.dimakids.com/m5le9-1405896968-24467.html#sets",
+      "direct_url": "https://stream.foupix.com:8443/animeios_4/1405896968/m5le9_01.mp4?tkn=7f47a0ae066574688fe06315dacfde01&tms=1798755860&ua=f51bb482c660d0eeadd1f058058a2b35&ips=cb1f9bc531f13689637a4776ffabb884&v=1798734260",
+      "format": "mp4",
+      "referer": "https://www.dimakids.com/",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-31T16:24:31Z",
+      "expires_at": 1798755860,
+      "ttl_seconds": 21598
     }
   }
 }
