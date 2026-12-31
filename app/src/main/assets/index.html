@@ -2295,6 +2295,7 @@ function ipMsg(){
   if(ipStat==='fail'){return 'تعذّر التحميل ('+ipWhy+' • '+wvVer()+') — اضغط للمحاولة';}
   return 'لا توجد قنوات حالياً — اضغط للتحديث';
 }
+/* Live performance trial: merge downloaded playlists once after all sources finish. */
 function ipPush(){
   var all=[],i;
   for(i=0;i<IP_G.length;i++){if(ipRes[i]){all=all.concat(ipRes[i]);}}
