@@ -2099,6 +2099,35 @@ function userApply(arrs){
   }
   return out;
 }
+/* قائمة القنوات المعتمدة من المستخدم: تُطبّق بعد دمج كل المصادر حتى لا تعيد القوائم الخارجية قنوات مستبعدة. */
+var IP_KEEP_META={};
+function ipKeepAdd(c,names){
+  var i,k;for(i=0;i<names.length;i++){k=ipKey(names[i]);if(k)IP_KEEP_META[k]={c:c,t:names[i],id:k};}
+}
+ipKeepAdd(2,["Alkass One","Alkass Two","Alkass Three","Alkass Four","Bahrain Sports 1","Bahrain Sports 2","Abu Dhabi Sports 1","Abu Dhabi Sports 2","Dubai Sports 1","Dubai Sports 2","Dubai Sports 3","Sharjah Sports","Oman Sports TV","KTV Sport","KTV Sport Plus","Jordan Sport","KSA Sports 1","KSA Sports 2","KSA Sports 3","KSA Sports 4","Prime","ALWAN SPORT 2","ALWAN SPORT 3","ALWAN SPORT 4","ALWAN SPORT 5","ALWAN SPORT 6","ALWAN SPORT 7","ALWAN SPORT 8","beIN SPORTS 1","beIN SPORTS 2","beIN SPORTS 3","beIN SPORTS 4","beIN SPORTS 5","beIN SPORTS 6","beIN SPORTS 7","beIN SPORTS 8","beIN SPORTS 9","beIN SPORTS NEWS","beIN SPORTS","beIN 4K","beIN EN 1","beIN EN 2","beIN FR 1","beIN FR 2","beIN XTRA 1","beIN XTRA 2","beIN XTRA 3","beIN XTRA 4","beIN XTRA 5","beIN XTRA 6","beIN XTRA 7","beIN XTRA 8","beIN XTRA 9","beIN MAX 1","beIN MAX 2","beIN MAX 3","beIN MAX 4","beIN MAX 5","beIN MAX 6"]);
+ipKeepAdd(1,["Al Hadath","Al Saudiya","LBC","Amman TV","Jordan TV","Al Mayadeen TV","Al-Manar","MTV Lebanon","Syria TV","Al Maghribia","Medi1TV Arabic","El Watania 1","Palestine Mubasher","Palestine Today","Oman TV","Bahrain TV","Al Araby TV","Al Araby TV 2","Al Jazeera","Al Jazeera Mubasher","Alarabiya","Al Arabiya Programs","Asharq News","BBC Arabic","DW Arabic","France 24 Arabic","Sky News Arabia","RT Arabic","Palestinetv","KTV 1","Qatar Television","Fajer TV 1","Qatar Television 2","Fairuz","Jordan Archive","Jordan Comedy","Jordan Kitchen","Mazzika","Master Chefs Academy TV","Roya TV","ALWAN TV 21","ALWAN TV 24","ALWAN TV 25","Al Mamlaka Live TV"]);
+ipKeepAdd(0,["Al Quran Al Kareem TV","Al Resalah","Al Sunnah Al Nabawiyah TV","Iqraa Arabic","Iqraa Quran","Makkah TV","KTV Al Qurain","Bahrain Quran","Alfath Sonnah TV","Qatar Television The Holy Quran"]);
+ipKeepAdd(3,["Cartoon Network Arabic","MBC 3","Disney Channel EMEA","Nick Jr. Arabia","Nickelodeon Arabia","Spacetoon Arabic","Taha TV","JEEM TV","Baraem","beJunior"]);
+ipKeepAdd(4,["Bab Al Hara","Rotana Cinema KSA","Rotana Classic","Rotana Comedy","Rotana Clip","Rotana Drama","Rotana Khalijia","Rotana Music","Jordan Drama","MBC Masr 2","MBC Masr","MBC Masr Drama","Nile Drama","MBC Persia","MBC Iraq","MBC 5","Aflam","iFilm Arabic","Maraya","MBC 1","MBC 4","MBC 2","MBC Action","MBC Bollywood","MBC Drama","MBC+ Drama","Mix Hollywood","Movies Action","Movies Thriller","Dubai One","Rotana Cinema","MBC Masr 1","Pluto TV Romance","Film Top – Rakuten TV","Film d'azione – Rakuten TV","Film Romantici – Pluto TV","beIN MOVIES 1","beIN MOVIES 2","beIN MOVIES 3","beIN MOVIES 4","beIN DRAMA","beIN SERIES 1","beIN SERIES 2","beIN GOURMET","Fatafeat","Food Network","HGTV","Discovery","Travel Channel","BBC Earth","Nat Geo","Nat Geo Wild"]);
+/* أسماء عربية/بديلة للقنوات المختارة كما تظهر في القوائم الثابتة وملفات M3U. */
+var IP_KEEP_ALIAS=[
+ ["التلفزيون الأردني","Jordan TV"],["عمّان تي في","Amman TV"],["رؤيا","Roya TV"],["الجزيرة","Al Jazeera"],["الجزيرة مباشر","Al Jazeera Mubasher"],["العربية","Alarabiya"],["الحدث","Al Hadath"],["سكاي نيوز عربية","Sky News Arabia"],["فرانس 24 بالعربية","France 24 Arabic"],["DW عربية","DW Arabic"],["الشرق للأخبار","Asharq News"],["تلفزيون سوريا","Syria TV"],["ميدي 1 تي في","Medi1TV Arabic"],["الوطنية التونسية 1","El Watania 1"],["السعودية","Al Saudiya"],["تلفزيون الكويت","KTV 1"],["تلفزيون عُمان","Oman TV"],["تلفزيون قطر","Qatar Television"],["العربية برامج","Al Arabiya Programs"],["قناة القرآن الكريم — السعودية","Al Quran Al Kareem TV"],["قناة السنة النبوية — المسجد النبوي","Al Sunnah Al Nabawiyah TV"],["Rotana Risala","Al Resalah"],["الكأس 1","Alkass One"],["الكأس 2","Alkass Two"],["الكأس 3","Alkass Three"],["الكأس 4","Alkass Four"],["القناة الرياضية الأردنية","Jordan Sport"],["Dubai Sports","Dubai Sports 1"],["سبيستون","Spacetoon Arabic"],["روتانا سينما","Rotana Cinema"],["روتانا كلاسيك","Rotana Classic"],["روتانا كوميدي","Rotana Comedy"],["روتانا كليب","Rotana Clip"],["روتانا دراما","Rotana Drama"],["روتانا خليجية","Rotana Khalijia"],["روتانا موسيقى","Rotana Music"],["MBC دراما","MBC Drama"],["MBC مصر","MBC Masr"],["MBC مصر 2","MBC Masr 2"],["المملكة","Al Mamlaka Live TV"],["Al Mamlaka","Al Mamlaka Live TV"],["قناة القرآن الكريم","Al Quran Al Kareem TV"],["قناة السنة النبوية","Al Sunnah Al Nabawiyah TV"]
+];
+(function(){var i,a,b,m;for(i=0;i<IP_KEEP_ALIAS.length;i++){a=IP_KEEP_ALIAS[i][0];b=IP_KEEP_ALIAS[i][1];m=IP_KEEP_META[ipKey(b)];if(m)IP_KEEP_META[ipKey(a)]={c:m.c,t:m.t,id:m.id};}})();
+function ipKeepApply(arrs){
+  var out=[[],[],[],[],[]],seen={},c,i,it,m,id,cur,j,u,title;
+  for(c=0;c<arrs.length;c++){
+    for(i=0;i<arrs[c].length;i++){
+      it=arrs[c][i];m=IP_KEEP_META[it.k0]||IP_KEEP_META[ipKey(it.t)];
+      if(!m)continue;
+      id=m.id;
+      if(!seen[id]){title=m.t+(/⚠$/.test(it.t)?" ⚠":"");seen[id]={t:title,pk:it.pk||"",u:[]};out[m.c].push(seen[id]);}
+      cur=seen[id];if(!cur.pk&&it.pk)cur.pk=it.pk;
+      for(j=0;j<(it.u||[]).length&&cur.u.length<6;j++){u=it.u[j];if(cur.u.indexOf(u)<0)cur.u.push(u);}
+    }
+  }
+  return out;
+}
 function ipMerge(list){
   var i,j,c,it,P,b,key,arr,pm={},seen={},oth=[[],[],[],[],[]],all=[];
   for(c=0;c<IP_ALL.length;c++){
@@ -2140,7 +2169,7 @@ function ipMerge(list){
   }
   all=ownApply(all);
   for(c=0;c<IP_ALL.length;c++){all[c]=ipDeadSort(all[c]);}
-  all=userApply(all);
+  all=userApply(all);\n  all=ipKeepApply(all);
   for(c=0;c<IP_ALL.length;c++){
     IP_ALL[c].items=all[c].slice(0,IP_CAP[c]);
   }
