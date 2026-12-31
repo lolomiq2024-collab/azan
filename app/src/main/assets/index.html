@@ -215,6 +215,18 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 #dg .qc{width:440px;height:66px;margin:0 8px 14px;font-size:25px}
 #dh{position:absolute;bottom:128px;left:0;right:0;text-align:center;font-size:22px;opacity:.65}
 #wm{position:absolute;left:0;right:0;bottom:8px;text-align:center;direction:ltr;font-family:Roboto,Arial,sans-serif;font-size:20px;letter-spacing:.14em;color:#fff;opacity:.36;z-index:30;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+
+/* حسابات أذان */
+#azAccountBtn{position:absolute;top:28px;right:54px;z-index:45;padding:15px 28px;border-radius:30px;background:rgba(10,25,48,.88);border:2px solid rgba(255,255,255,.65);color:#fff;font:700 25px Tajawal,Arial;cursor:pointer}
+#azAccountLayer{display:none;position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.82);direction:rtl;align-items:center;justify-content:center}
+#azAccountCard{width:760px;max-width:90%;padding:38px;border-radius:28px;background:#101d36;border:2px solid #d8c17a;box-shadow:0 20px 70px #000;text-align:center}
+#azAccountTitle{font-size:38px;color:#f3d98b;font-weight:700;margin-bottom:12px}
+#azAccountInfo{font-size:21px;line-height:1.6;color:#e5eaf4;min-height:34px;margin-bottom:12px}
+.azAccInput{display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:15px 18px;border-radius:12px;border:2px solid #71809a;background:#fff;color:#111;font:24px Tajawal,Arial;text-align:right;direction:rtl}
+.azAccBtn{margin:10px 6px;padding:13px 28px;border:0;border-radius:12px;background:#d8c17a;color:#17233a;font:700 23px Tajawal,Arial}
+.azAccAlt{background:#344867;color:#fff}
+#azAccountEmail{display:none}
+
 </style>
 </head>
 <body>
@@ -254,6 +266,26 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 
 <div id="screen"></div>
 <div id="wm">Loai.miqdadi</div>
+</div>
+
+<button id="azAccountBtn" type="button" onclick="azAccountOpen()">حسابي</button>
+<div id="azAccountLayer">
+ <div id="azAccountCard">
+  <div id="azAccountTitle">حساب أذان</div>
+  <div id="azAccountInfo">سجّل الدخول لمزامنة إعداداتك وسجل مشاهدتك بين أجهزتك.</div>
+  <input id="azAccountUser" class="azAccInput" type="text" maxlength="24" placeholder="اسم المستخدم" autocomplete="username">
+  <input id="azAccountPass" class="azAccInput" type="password" maxlength="128" placeholder="كلمة المرور" autocomplete="current-password">
+  <input id="azAccountEmail" class="azAccInput" type="email" maxlength="254" placeholder="البريد الإلكتروني (اختياري)">
+  <div id="azAccountActions">
+   <button class="azAccBtn" type="button" onclick="azAccountSubmit('login')">تسجيل الدخول</button>
+   <button class="azAccBtn azAccAlt" type="button" onclick="azAccountMode('register')">إنشاء حساب</button>
+  </div>
+  <button id="azAccountBack" class="azAccBtn azAccAlt" type="button" style="display:none" onclick="azAccountMode('login')">عودة</button>
+  <button id="azAccountLogout" class="azAccBtn azAccAlt" type="button" style="display:none" onclick="azAccountLogout()">تسجيل الخروج</button>
+  <button class="azAccBtn azAccAlt" type="button" onclick="azAccountClose()">إغلاق</button>
+ </div>
+</div>
+
 </div>
 
 <div id="adhan">
@@ -2917,5 +2949,99 @@ function applyMainDefaults(){
   if(location.search.indexOf('adhan')>-1){setTimeout(function(){triggerAdhan('العصر');},1500);}
 })();
 </script>
+
+<script>
+/* مزامنة حساب أذان - عنوان الخدمة يضاف بعد نشر عامل الحسابات */
+var AZ_USERS_API='__AZAN_USERS_API_URL__';
+var AZ_TOKEN_KEY='azan_user_token_v1', AZ_SYNC_TIMER=null, AZ_ACCOUNT_MODE='login', AZ_ACCOUNT_USER=null;
+function azToken(){try{return localStorage.getItem(AZ_TOKEN_KEY)||'';}catch(e){return '';}}
+function azSetInfo(t){var n=document.getElementById('azAccountInfo');if(n)n.innerHTML=t;}
+function azReq(method,path,data,cb){
+ if(!AZ_USERS_API||AZ_USERS_API.indexOf('__AZAN_')===0){azSetInfo('خدمة الحسابات لم تُربط بعد. بعد نشر عامل الحسابات سنضيف عنوانه هنا.');return;}
+ var x=new XMLHttpRequest();
+ x.open(method,AZ_USERS_API.replace(/\/$/,'')+path,true);x.timeout=20000;
+ x.setRequestHeader('Content-Type','application/json');
+ if(azToken())x.setRequestHeader('Authorization','Bearer '+azToken());
+ x.onreadystatechange=function(){if(x.readyState===4){var r={};try{r=JSON.parse(x.responseText||'{}');}catch(e){}cb(x.status,r);}};
+ x.onerror=function(){azSetInfo('تعذر الاتصال بالخادم. تحقق من الإنترنت وحاول مجدداً.');};
+ x.ontimeout=function(){azSetInfo('انتهت مهلة الاتصال. حاول مجدداً.');};
+ x.send(data?JSON.stringify(data):null);
+}
+function azLocalData(){var w={};try{w=JSON.parse(localStorage.getItem('azan_vod_watched_v1')||'{}')||{};}catch(e){}return {settings:S,watched:w};}
+function azApplyData(d){
+ var defaults={city:2,sound:1,bg:'sharjah',lang:'ar',hj:1,qr:0,qs:1},k,w;
+ if(d&&d.settings&&typeof d.settings==='object'){for(k in d.settings)defaults[k]=d.settings[k];}
+ for(k in S){delete S[k];}for(k in defaults)S[k]=defaults[k];
+ try{localStorage.setItem('azanS',JSON.stringify(S));}catch(e){}
+ w=d&&d.watched&&typeof d.watched==='object'?d.watched:{};
+ try{localStorage.setItem('azan_vod_watched_v1',JSON.stringify(w));}catch(e){}
+ if(typeof paintHome==='function')try{paintHome();}catch(e){}
+ if(typeof vodRender==='function'&&typeof scr!=='undefined'&&scr==='vod')try{vodRender();}catch(e){}
+}
+function azSyncNow(){
+ if(!azToken())return;
+ var data=azLocalData();
+ azReq('PUT','/data',{data:data},function(status,r){if(status===401){try{localStorage.removeItem(AZ_TOKEN_KEY);}catch(e){}azSetInfo('انتهت الجلسة. سجّل الدخول مجدداً.');}});
+}
+function azScheduleSync(){if(!azToken())return;if(AZ_SYNC_TIMER)clearTimeout(AZ_SYNC_TIMER);AZ_SYNC_TIMER=setTimeout(azSyncNow,1200);}
+function azAccountOpen(){
+ var l=document.getElementById('azAccountLayer');l.style.display='flex';
+ var tok=azToken();document.getElementById('azAccountLogout').style.display=tok?'inline-block':'none';
+ document.getElementById('azAccountActions').style.display=tok?'none':'block';
+ document.getElementById('azAccountUser').style.display=tok?'none':'block';
+ document.getElementById('azAccountPass').style.display=tok?'none':'block';
+ document.getElementById('azAccountEmail').style.display='none';
+ document.getElementById('azAccountBack').style.display='none';
+ if(tok){azSetInfo('الحساب متصل. إعداداتك وسجل مشاهدتك تتم مزامنتهما تلقائياً.');}
+ else{azAccountMode('login');}
+}
+function azAccountClose(){document.getElementById('azAccountLayer').style.display='none';}
+function azAccountMode(mode){
+ AZ_ACCOUNT_MODE=mode;
+ document.getElementById('azAccountTitle').innerHTML=mode==='register'?'إنشاء حساب جديد':'تسجيل الدخول';
+ document.getElementById('azAccountEmail').style.display=mode==='register'?'block':'none';
+ document.getElementById('azAccountActions').innerHTML=mode==='register'
+ ?'<button class="azAccBtn" type="button" onclick="azAccountSubmit(\'register\')">إنشاء الحساب</button><button class="azAccBtn azAccAlt" type="button" onclick="azAccountMode(\'login\')">لدي حساب</button>'
+ :'<button class="azAccBtn" type="button" onclick="azAccountSubmit(\'login\')">تسجيل الدخول</button><button class="azAccBtn azAccAlt" type="button" onclick="azAccountMode(\'register\')">إنشاء حساب</button>';
+ azSetInfo(mode==='register'?'اسم المستخدم من 3 إلى 24 حرفاً. كلمة المرور 8 أحرف على الأقل. البريد الإلكتروني اختياري.':'أدخل اسم المستخدم وكلمة المرور.');
+}
+function azAccountSubmit(mode){
+ var u=document.getElementById('azAccountUser').value,p=document.getElementById('azAccountPass').value,e=document.getElementById('azAccountEmail').value;
+ if(!u||!p){azSetInfo('أدخل اسم المستخدم وكلمة المرور.');return;}
+ azSetInfo('جارٍ التحقق...');
+ azReq('POST',mode==='register'?'/register':'/login',{username:u,password:p,email:e},function(status,r){
+  if(status<200||status>=300){azSetInfo(r.error||'تعذر إتمام العملية.');return;}
+  try{localStorage.setItem(AZ_TOKEN_KEY,r.token);}catch(x){}
+  AZ_ACCOUNT_USER=r.user;
+  if(mode==='register'){
+   azSyncNow();
+   azSetInfo('تم إنشاء الحساب. إعداداتك الحالية وسجل مشاهدتك حُفظا في الحساب.');
+   azAccountOpen();return;
+  }
+  azReq('GET','/data',null,function(st,d){
+   if(st===200&&d.data){azApplyData(d.data);azSetInfo('مرحباً '+r.user.username+'، تمت استعادة إعداداتك وسجل مشاهدتك.');}
+   else{azApplyData(null);azSyncNow();azSetInfo('تم تسجيل الدخول. بدأ حسابك بإعدادات مستقلة.');}
+   azAccountOpen();azSetInfo('مرحباً '+r.user.username+'، المزامنة السحابية مفعّلة.');
+  });
+ });
+}
+function azAccountLogout(){
+ azReq('POST','/logout',{},function(){
+  try{localStorage.removeItem(AZ_TOKEN_KEY);}catch(e){}
+  azApplyData(null);azAccountOpen();azSetInfo('تم تسجيل الخروج. بيانات حسابك محفوظة على السحابة.');
+ });
+}
+(function(){
+ var oldSave=window.save;
+ if(typeof oldSave==='function')window.save=function(){oldSave();azScheduleSync();};
+ var oldWatch=window.vodMarkWatched;
+ if(typeof oldWatch==='function')window.vodMarkWatched=function(k){oldWatch(k);azScheduleSync();};
+ window.addEventListener('load',function(){
+  var b=document.getElementById('azAccountBtn');
+  if(b&&azToken()){b.innerHTML='حسابي ✓';}
+ },false);
+})();
+</script>
+
 </body>
 </html>
