@@ -110,7 +110,7 @@ async function handle(request, env) {
     if (password.length < 8 || password.length > 128) return json({ ok: false, error: "password_length", message: "كلمة المرور يجب ألا تقل عن 8 أحرف" }, 400);
     if (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) return json({ ok: false, error: "email_format", message: "البريد الإلكتروني غير صحيح" }, 400);
     if (!(await rateAllowed(env, request, username, "register"))) return json({ ok: false, error: "rate_limited", message: "محاولات كثيرة، حاول بعد 15 دقيقة" }, 429);
-    const id = randomId(18), salt = randomId(16), hash = await derive(password, salt);
+    const id = randomId(18), salt = b64(crypto.getRandomValues(new Uint8Array(16))), hash = await derive(password, salt);
     try {
       await env.DB.prepare("INSERT INTO users(id,username,email,password_salt,password_hash,created_at) VALUES(?,?,?,?,?,?)")
         .bind(id, username, email || null, salt, hash, Math.floor(Date.now() / 1000)).run();
