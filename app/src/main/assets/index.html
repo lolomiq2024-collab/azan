@@ -2326,7 +2326,7 @@ function ipLoad(){
   ownLoad();
   if(ipLd)return;
   ipLd=1;ipStat='loading';ipDone=0;ipOk=0;
-  ipNxt=0;for(g=0;g<8&&ipNxt<IP_G.length;g++){ipGrp(ipNxt++,0);}
+  ipNxt=0;for(g=0;g<2&&ipNxt<IP_G.length;g++){ipGrp(ipNxt++,0);}
 }
 function ipOpen(){
   openDuroos('menu',0,IPTOP);
