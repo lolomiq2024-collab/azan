@@ -2948,7 +2948,7 @@ function azAccountRemoteKey(e,k){
   var current=document.activeElement;
   var editingNow=current&&(current.tagName==='INPUT'||current.tagName==='TEXTAREA');
   /* زر Backspace من لوحة المفاتيح يجب أن يحذف النص داخل الحقل، لا أن يغلق نافذة الحساب. */
-  if(k==='back'&&editingNow&&(e.key==='Backspace'||e.keyCode===8||e.which===8))return false;
+  if(k==='back'&&editingNow&&(e.key==='Backspace'||e.key==='Delete'||e.keyCode===8||e.which===8||e.keyCode===46||e.keyCode===67))return false;
   if(k==='back'){
     if(e.preventDefault)e.preventDefault();
     if(window.azAccountClose)window.azAccountClose();
