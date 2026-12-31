@@ -43,11 +43,11 @@ jobs:
               const r = await fetch(url, { headers: { "cache-control": "no-store" } });
               const j = await r.json();
               console.log(JSON.stringify({ status: r.status, body: j }));
-              if (r.ok && j.ok === true) {
+              if (r.ok && j.ok === true && j.database === true) {
                 console.log("AZAN_USERS_API_HEALTH=PASS");
                 process.exit(0);
               }
-              last = "HTTP " + r.status;
+              last = "HTTP " + r.status + " " + JSON.stringify(j);
             } catch (e) { last = String(e); }
             await new Promise(resolve => setTimeout(resolve, 5000));
           }
