@@ -265,6 +265,21 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** يفتح لوحة المفاتيح لحقول الحساب دون نقل التركيز من حقل الإدخال داخل WebView. */
+        @JavascriptInterface
+        public void showAccountKeyboard() {
+            runOnUiThread(() -> {
+                if (web == null) return;
+                web.post(() -> {
+                    InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+                    if (imm != null && web != null) {
+                        imm.restartInput(web);
+                        imm.showSoftInput(web, InputMethodManager.SHOW_IMPLICIT);
+                    }
+                });
+            });
+        }
+
         @JavascriptInterface
         public void hideKeyboard() {
             runOnUiThread(() -> {
