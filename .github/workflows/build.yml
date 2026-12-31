@@ -2,7 +2,7 @@ name: Build APK
 
 on:
   push:
-    branches: [ cloudflare-preview ]
+    branches: [ cloudflare-preview, live-performance-test-20261231 ]
     # لا نبني APK لتغييرات الخادم والاستخراج والبيانات؛ البناء عند تعديل كود Android فقط.
     paths:
       - 'app/**'
