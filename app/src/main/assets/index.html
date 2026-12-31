@@ -3196,9 +3196,10 @@ function applyMainDefaults(){
   for(var i=0;i<ids.length;i++){
    var el=$(ids[i]);if(!el||el.__azanInputWired)continue;
    el.__azanInputWired=true;
-   el.addEventListener('keydown',function(e){e.stopPropagation();},false);
-   el.addEventListener('keyup',function(e){e.stopPropagation();},false);
-   el.addEventListener('keypress',function(e){e.stopPropagation();},false);
+   /* لا توقف أحداث الريموت هنا؛ يجب أن تصل إلى معالج التنقل العام للحساب. */
+   el.addEventListener('keydown',function(e){
+    if(e.key==='Escape'||e.keyCode===27)e.stopPropagation();
+   },false);
   }
  }
  wireAccountInputs();
