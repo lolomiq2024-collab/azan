@@ -2,6 +2,8 @@
 const SESSION_SECONDS = 60 * 60 * 24 * 30;
 // Cloudflare Workers WebCrypto supports PBKDF2 iteration counts up to 100,000.
 const PBKDF2_ITERATIONS = 100000;
+// Keep compatibility with accounts created by the previous 310,000-iteration worker.
+const LEGACY_PBKDF2_ITERATIONS = 310000;
 const encoder = new TextEncoder();
 
 function json(data, status = 200, origin = "*") {
@@ -23,15 +25,18 @@ function b64(bytes) {
   return btoa(s);
 }
 function unb64(s) {
+  // Older releases stored salts as base64url; newer ones use standard base64.
+  s = String(s || "").replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4) s += "=";
   return Uint8Array.from(atob(s), c => c.charCodeAt(0));
 }
 async function sha256(value) {
   return b64(await crypto.subtle.digest("SHA-256", encoder.encode(value)));
 }
-async function derive(password, salt) {
+async function derive(password, salt, iterations = PBKDF2_ITERATIONS) {
   const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
   const bits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", salt: unb64(salt), iterations: PBKDF2_ITERATIONS, hash: "SHA-256" },
+    { name: "PBKDF2", salt: unb64(salt), iterations, hash: "SHA-256" },
     key, 256
   );
   return b64(bits);
@@ -131,8 +136,19 @@ async function handle(request, env) {
     const user = await env.DB.prepare("SELECT id,username,email,password_salt,password_hash FROM users WHERE username=? COLLATE NOCASE")
       .bind(username).first();
     if (!user) return json({ ok: false, error: "invalid_credentials", message: "اسم المستخدم أو كلمة المرور غير صحيحة" }, 401);
-    const actual = await derive(password, user.password_salt);
-    if (!equal(actual, user.password_hash)) return json({ ok: false, error: "invalid_credentials", message: "اسم المستخدم أو كلمة المرور غير صحيحة" }, 401);
+    let actual = await derive(password, user.password_salt, PBKDF2_ITERATIONS);
+    if (!equal(actual, user.password_hash)) {
+      // Existing accounts were created with 310k PBKDF2 rounds and base64url salts.
+      actual = await derive(password, user.password_salt, LEGACY_PBKDF2_ITERATIONS);
+      if (!equal(actual, user.password_hash)) {
+        return json({ ok: false, error: "invalid_credentials", message: "اسم المستخدم أو كلمة المرور غير صحيحة" }, 401);
+      }
+      // Upgrade the password hash after a successful legacy login.
+      const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+      const upgraded = await derive(password, salt, PBKDF2_ITERATIONS);
+      await env.DB.prepare("UPDATE users SET password_salt=?, password_hash=? WHERE id=?")
+        .bind(salt, upgraded, user.id).run();
+    }
     const token = await createSession(env, user.id);
     return json({ ok: true, token, user: { id: user.id, username: user.username, email: user.email || null } });
   }
