@@ -97,7 +97,7 @@ async function handle(request, env) {
     const names = (tables.results || []).map(row => row.name);
     const required = ["auth_attempts", "sessions", "user_data", "users"];
     const database = required.every(name => names.includes(name));
-    return json({ ok: database, service: "azan-users-api", database, tables: names }, database ? 200 : 503);
+    return json({ ok: database, service: "azan-users-api", apiVersion: 2, database, tables: names }, database ? 200 : 503);
   }
 
   if (path === "/register" && request.method === "POST") {
