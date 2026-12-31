@@ -46,7 +46,7 @@ function randomId(bytes = 24) {
   return b64(a).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 function validUsername(value) {
-  return /^[\\p{L}\\p{N}_.-]{3,24}$/u.test(value);
+  return /^[\p{L}\p{N}_.-]{3,24}$/u.test(value);
 }
 function bearer(request) {
   const h = request.headers.get("authorization") || "";
@@ -113,7 +113,7 @@ async function handle(request, env) {
   if (path === "/login" && request.method === "POST") {
     const body = await readBody(request);
     if (!body) return json({ ok: false, error: "invalid_json" }, 400);
-    const username = String(body.username || "").trim();
+    const username = String(body.username || "").trim().normalize("NFC");
     const password = String(body.password || "");
     if (!username || !password) return json({ ok: false, error: "missing_credentials", message: "أدخل اسم المستخدم وكلمة المرور" }, 400);
     if (!(await rateAllowed(env, request, username, "login"))) return json({ ok: false, error: "rate_limited", message: "محاولات كثيرة، حاول بعد 15 دقيقة" }, 429);
