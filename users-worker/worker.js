@@ -1,4 +1,4 @@
-const SESSION_SECONDS = 60 * 60 * 24 * 30;
+// Account API with D1-backed registration and session self-checks.\nconst SESSION_SECONDS = 60 * 60 * 24 * 30;
 const PBKDF2_ITERATIONS = 310000;
 const encoder = new TextEncoder();
 
