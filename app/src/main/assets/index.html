@@ -227,6 +227,8 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 .azAccAlt{background:#344867;color:#fff}
 #azAccountEmail{display:none}
 
+/* إخفاء واجهة الحسابات القديمة؛ تستخدم الواجهة المستقلة account.js */
+#azAccountBtn,#azAccountLayer{display:none!important}
 </style>
 </head>
 <body>
@@ -2949,99 +2951,7 @@ function applyMainDefaults(){
 })();
 </script>
 
-<script>
-/* مزامنة حساب أذان - عنوان الخدمة يضاف بعد نشر عامل الحسابات */
-var AZ_USERS_API='https://azan-users-api.salati-little.workers.dev';
-var AZ_TOKEN_KEY='azan_user_token_v1', AZ_SYNC_TIMER=null, AZ_ACCOUNT_MODE='login', AZ_ACCOUNT_USER=null;
-function azToken(){try{return localStorage.getItem(AZ_TOKEN_KEY)||'';}catch(e){return '';}}
-function azSetInfo(t){var n=document.getElementById('azAccountInfo');if(n)n.innerHTML=t;}
-function azReq(method,path,data,cb){
- if(!AZ_USERS_API||AZ_USERS_API.indexOf('__AZAN_')===0){azSetInfo('خدمة الحسابات لم تُربط بعد. بعد نشر عامل الحسابات سنضيف عنوانه هنا.');return;}
- var x=new XMLHttpRequest();
- x.open(method,AZ_USERS_API.replace(/\/$/,'')+path,true);x.timeout=20000;
- x.setRequestHeader('Content-Type','application/json');
- if(azToken())x.setRequestHeader('Authorization','Bearer '+azToken());
- x.onreadystatechange=function(){if(x.readyState===4){var r={};try{r=JSON.parse(x.responseText||'{}');}catch(e){}cb(x.status,r);}};
- x.onerror=function(){azSetInfo('تعذر الاتصال بالخادم. تحقق من الإنترنت وحاول مجدداً.');};
- x.ontimeout=function(){azSetInfo('انتهت مهلة الاتصال. حاول مجدداً.');};
- x.send(data?JSON.stringify(data):null);
-}
-function azLocalData(){var w={};try{w=JSON.parse(localStorage.getItem('azan_vod_watched_v1')||'{}')||{};}catch(e){}return {settings:S,watched:w};}
-function azApplyData(d){
- var defaults={city:2,sound:1,bg:'sharjah',lang:'ar',hj:1,qr:0,qs:1,qrv:2,dv:1},k,w;
- if(d&&d.settings&&typeof d.settings==='object'){for(k in d.settings)defaults[k]=d.settings[k];}
- for(k in S){delete S[k];}for(k in defaults)S[k]=defaults[k];
- try{localStorage.setItem('azanS',JSON.stringify(S));}catch(e){}
- w=d&&d.watched&&typeof d.watched==='object'?d.watched:{};
- try{localStorage.setItem('azan_vod_watched_v1',JSON.stringify(w));}catch(e){}
- if(typeof paintHome==='function')try{paintHome();}catch(e){}
- if(typeof vodRender==='function'&&typeof scr!=='undefined'&&scr==='vod')try{vodRender();}catch(e){}
-}
-function azSyncNow(){
- if(!azToken())return;
- var data=azLocalData();
- azReq('PUT','/sync',{data:data},function(status,r){if(status===401){try{localStorage.removeItem(AZ_TOKEN_KEY);}catch(e){}azSetInfo('انتهت الجلسة. سجّل الدخول مجدداً.');}else if(status<200||status>=300){azSetInfo(r.message||r.error||'تعذرت مزامنة البيانات.');}});
-}
-function azScheduleSync(){if(!azToken())return;if(AZ_SYNC_TIMER)clearTimeout(AZ_SYNC_TIMER);AZ_SYNC_TIMER=setTimeout(azSyncNow,1200);}
-function azRestore(){if(!azToken())return;azReq('GET','/sync',null,function(status,r){if(status===200&&r.data){azApplyData(r.data);}else if(status===200){azSyncNow();}else if(status===401){try{localStorage.removeItem(AZ_TOKEN_KEY);}catch(e){}azApplyData(null);var b=document.getElementById('azAccountBtn');if(b)b.innerHTML='حسابي';}});}
-function azAccountOpen(){
- var l=document.getElementById('azAccountLayer');l.style.display='flex';
- var tok=azToken();document.getElementById('azAccountLogout').style.display=tok?'inline-block':'none';
- document.getElementById('azAccountActions').style.display=tok?'none':'block';
- document.getElementById('azAccountUser').style.display=tok?'none':'block';
- document.getElementById('azAccountPass').style.display=tok?'none':'block';
- document.getElementById('azAccountEmail').style.display='none';
- document.getElementById('azAccountBack').style.display='none';
- if(tok){azSetInfo('الحساب متصل. إعداداتك وسجل مشاهدتك تتم مزامنتهما تلقائياً.');}
- else{azAccountMode('login');}
-}
-function azAccountClose(){document.getElementById('azAccountLayer').style.display='none';}
-function azAccountMode(mode){
- AZ_ACCOUNT_MODE=mode;
- document.getElementById('azAccountTitle').innerHTML=mode==='register'?'إنشاء حساب جديد':'تسجيل الدخول';
- document.getElementById('azAccountEmail').style.display=mode==='register'?'block':'none';
- document.getElementById('azAccountActions').innerHTML=mode==='register'
- ?'<button class="azAccBtn" type="button" onclick="azAccountSubmit(\'register\')">إنشاء الحساب</button><button class="azAccBtn azAccAlt" type="button" onclick="azAccountMode(\'login\')">لدي حساب</button>'
- :'<button class="azAccBtn" type="button" onclick="azAccountSubmit(\'login\')">تسجيل الدخول</button><button class="azAccBtn azAccAlt" type="button" onclick="azAccountMode(\'register\')">إنشاء حساب</button>';
- azSetInfo(mode==='register'?'اسم المستخدم من 3 إلى 24 حرفاً. كلمة المرور 8 أحرف على الأقل. البريد الإلكتروني اختياري.':'أدخل اسم المستخدم وكلمة المرور.');
-}
-function azAccountSubmit(mode){
- var u=document.getElementById('azAccountUser').value,p=document.getElementById('azAccountPass').value,e=document.getElementById('azAccountEmail').value;
- if(!u||!p){azSetInfo('أدخل اسم المستخدم وكلمة المرور.');return;}
- azSetInfo('جارٍ التحقق...');
- azReq('POST',mode==='register'?'/register':'/login',{username:u,password:p,email:e},function(status,r){
-  if(status<200||status>=300){azSetInfo(r.message||r.error||'تعذر إتمام العملية.');return;}
-  try{localStorage.setItem(AZ_TOKEN_KEY,r.token);}catch(x){}
-  AZ_ACCOUNT_USER=r.user;
-  if(mode==='register'){
-   azSyncNow();
-   azSetInfo('تم إنشاء الحساب. إعداداتك الحالية وسجل مشاهدتك حُفظا في الحساب.');
-   azAccountOpen();return;
-  }
-  azReq('GET','/sync',null,function(st,d){
-   if(st===200&&d.data){azApplyData(d.data);azSetInfo('مرحباً '+r.user.username+'، تمت استعادة إعداداتك وسجل مشاهدتك.');}
-   else{azSyncNow();azSetInfo('تم تسجيل الدخول. تم حفظ إعدادات هذا الجهاز في حسابك.');}
-   azAccountOpen();azSetInfo('مرحباً '+r.user.username+'، المزامنة السحابية مفعّلة.');
-  });
- });
-}
-function azAccountLogout(){
- azReq('POST','/logout',{},function(){
-  try{localStorage.removeItem(AZ_TOKEN_KEY);}catch(e){}
-  azApplyData(null);azAccountOpen();azSetInfo('تم تسجيل الخروج. بيانات حسابك محفوظة على السحابة.');
- });
-}
-(function(){
- var oldSave=window.save;
- if(typeof oldSave==='function')window.save=function(){oldSave();azScheduleSync();};
- var oldWatch=window.vodMarkWatched;
- if(typeof oldWatch==='function')window.vodMarkWatched=function(k){oldWatch(k);azScheduleSync();};
- window.addEventListener('load',function(){
-  var b=document.getElementById('azAccountBtn');
-  if(b&&azToken()){b.innerHTML='حسابي ✓';azRestore();}
- },false);
-})();
-</script>
+
 
 </body>
 </html>
