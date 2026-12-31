@@ -267,7 +267,7 @@ public class MainActivity extends Activity {
 
         /** طلبات حسابات أذان عبر طبقة Android الأصلية لتجاوز قيود CORS/Origin في WebView المحمّل من file://. */
         @JavascriptInterface
-        public void accountRequest(final String method, final String path, final String body, final int requestId) {
+        public void accountRequest(final String method, final String path, final String body, final String authToken, final int requestId) {
             new Thread(() -> {
                 int status = 0;
                 String response = "";
@@ -282,6 +282,7 @@ public class MainActivity extends Activity {
                     connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
                     connection.setRequestProperty("Accept", "application/json");
                     connection.setRequestProperty("Cache-Control", "no-store");
+                    if (authToken != null && !authToken.isEmpty()) connection.setRequestProperty("Authorization", "Bearer " + authToken);
                     if (body != null && !body.isEmpty() && !"GET".equals(method)) {
                         connection.setDoOutput(true);
                         byte[] bytes = body.getBytes(java.nio.charset.StandardCharsets.UTF_8);
