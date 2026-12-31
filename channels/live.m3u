@@ -286,3 +286,5 @@ https://stream.camcloud.stream/stream/4daee3f6e9e7/playlist.m3u8
 https://stream.camcloud.stream/stream/c28b01f8c96e/playlist.m3u8
 #EXTINF:-1 group-title="القنوات الرياضية",ALWAN SPORT 8
 https://stream.camcloud.stream/stream/c28b01f8c96e/playlist.m3u8
+#EXTINF:-1 group-title="القنوات العربية",Al Mamlaka Live TV
+https://almamlka-live.ercdn.net/almamlka/almamlka.m3u8
