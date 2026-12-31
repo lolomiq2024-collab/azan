@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T16:24:31Z",
-  "total": 58,
+  "updated_at": "2026-12-31T18:50:49Z",
+  "total": 59,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -915,6 +915,24 @@
       "updated_at": "2026-12-31T16:24:31Z",
       "expires_at": 1798755860,
       "ttl_seconds": 21598
+    },
+    "tv_322280_s1_e14": {
+      "key": "tv_322280_s1_e14",
+      "type": "tv",
+      "tmdb": 322280,
+      "series_id": "78555",
+      "series_title": "مسلسل المعلم أومور",
+      "season": 1,
+      "episode": 14,
+      "title": "مسلسل المعلم أومور - الموسم 1 - الحلقة 14",
+      "page_url": "https://qeseh.net/clarus/omur-usta-episode-14/",
+      "direct_url": "https://trkarb-vip2-lzq.artrk.online/hls2/01/00001/csbai2kyhpub_,l,n,h,.urlset/master.m3u8?t=pCHi4E5YYXej88yphU1NKyUTf9hbEFRo_ShvbkqDFz0&s=1798743025&e=43200&v=66469143&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://arabhd.onl/embed-csbai2kyhpub.html",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-31T18:50:49Z",
+      "expires_at": 1798786225,
+      "ttl_seconds": 43188
     }
   }
 }
