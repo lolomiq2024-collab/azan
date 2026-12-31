@@ -275,10 +275,14 @@ public class MainActivity extends Activity {
                 try {
                     URL endpoint = new URL("https://azan-users-api.salati-little.workers.dev" + path);
                     connection = (java.net.HttpURLConnection) endpoint.openConnection();
+                    // استخدم طبقة TLS نفسها المعتمدة في اتصالات التطبيق الأخرى، خصوصاً للأجهزة القديمة.
+                    Tls.apply(MainActivity.this, connection);
                     connection.setRequestMethod(method);
                     connection.setConnectTimeout(15000);
                     connection.setReadTimeout(20000);
+                    connection.setInstanceFollowRedirects(true);
                     connection.setUseCaches(false);
+                    connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 10) AzanHome");
                     connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
                     connection.setRequestProperty("Accept", "application/json");
                     connection.setRequestProperty("Cache-Control", "no-store");
