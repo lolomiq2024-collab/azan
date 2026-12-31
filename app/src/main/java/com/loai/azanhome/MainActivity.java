@@ -531,6 +531,11 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(Color.TRANSPARENT);
         web.setFocusable(true);
         web.setFocusableInTouchMode(true);
+        // منع إطار التركيز الافتراضي الذي يرسمه Android/WebView حول الصفحة.
+        // يبقى تركيز الريموت داخل WebView وتظل مؤشرات التركيز المرسومة في HTML كما هي.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            web.setDefaultFocusHighlightEnabled(false);
+        }
         root.addView(web, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
