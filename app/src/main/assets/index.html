@@ -222,7 +222,7 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 #azAccountCard{width:760px;max-width:90%;padding:38px;border-radius:28px;background:#101d36;border:2px solid #d8c17a;box-shadow:0 20px 70px #000;text-align:center}
 #azAccountTitle{font-size:38px;color:#f3d98b;font-weight:700;margin-bottom:12px}
 #azAccountInfo{font-size:21px;line-height:1.6;color:#e5eaf4;min-height:34px;margin-bottom:12px}
-.azAccInput{display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:15px 18px;border-radius:12px;border:2px solid #71809a;background:#fff;color:#111;font:24px Tajawal,Arial;text-align:right;direction:rtl}
+.azAccInput{display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:15px 18px;border-radius:12px;border:2px solid #71809a;background:#fff;color:#111;font:24px Tajawal,Arial;text-align:right;direction:rtl;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:manipulation;pointer-events:auto}
 .azAccBtn{margin:10px 6px;padding:13px 28px;border:0;border-radius:12px;background:#d8c17a;color:#17233a;font:700 23px Tajawal,Arial}
 .azAccAlt{background:#344867;color:#fff}
 #azAccountEmail{display:none}
@@ -1220,6 +1220,7 @@ function bgIds(){var a=['auto'],i;for(i=0;i<scenes.length;i++){a.push(scenes[i].
 function bgName(id){if(id==='auto')return 'تلقائي (تتبدل)';var i;for(i=0;i<scenes.length;i++){if(scenes[i].id===id){return scenes[i].name;}}return 'تلقائي (تتبدل)';}
 function exitToLauncher(){try{if(window.HomeBridge){window.HomeBridge.exitToLauncher();}}catch(e){}}
 function hb(m){try{if(window.HomeBridge&&window.HomeBridge[m]){return window.HomeBridge[m]();}}catch(e){}return false;}
+function azToken(){try{return localStorage.getItem('azan_cloud_auth_v1')||'';}catch(e){return '';}}
 var SROWS=[
  {l:'الحساب والمزامنة',v:function(){return azToken()?'متصل ✓':'تسجيل الدخول';},ch:function(){azAccountOpen();},act:1},
  {l:'المدينة',v:function(){return city().n;},ch:function(d){S.city=(S.city+d+CITIES.length)%CITIES.length;dayKey='';wx=null;paintWx();loadWx();}},
@@ -2901,6 +2902,8 @@ function route(k){
 }
 document.onkeydown=function(e){
   e=e||window.event;
+  var target=e.target||e.srcElement;
+  if(target&&(target.tagName==='INPUT'||target.tagName==='TEXTAREA'||target.isContentEditable)){return;}
   if(chNameKey(e))return;
   if(e.keyCode===93){if(e.preventDefault){e.preventDefault();}window.onMenuKey();return;}
   var k=keyName(e);
@@ -2912,6 +2915,8 @@ document.onkeydown=function(e){
 };
 document.onkeyup=function(e){
   e=e||window.event;
+  var target=e.target||e.srcElement;
+  if(target&&(target.tagName==='INPUT'||target.tagName==='TEXTAREA'||target.isContentEditable))return;
   if(keyName(e)==='ok'){chOkUp();}
 };
 $('b0').onclick=function(){zone='top';bi=0;S.sound=S.sound?0:1;save();paintHome();};
