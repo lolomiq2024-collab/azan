@@ -218,7 +218,7 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 
 /* حسابات أذان */
 #azAccountBtn{position:absolute;top:28px;right:54px;z-index:45;padding:15px 28px;border-radius:30px;background:rgba(10,25,48,.88);border:2px solid rgba(255,255,255,.65);color:#fff;font:700 25px Tajawal,Arial;cursor:pointer}
-#azAccountLayer{display:none;position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.82);direction:rtl;align-items:center;justify-content:center}
+#azAccountLayer{display:none;position:absolute;top:0;right:0;bottom:0;left:0;z-index:60;background:rgba(0,0,0,.82);direction:rtl;align-items:center;justify-content:center}
 #azAccountCard{width:760px;max-width:90%;padding:38px;border-radius:28px;background:#101d36;border:2px solid #d8c17a;box-shadow:0 20px 70px #000;text-align:center}
 #azAccountTitle{font-size:38px;color:#f3d98b;font-weight:700;margin-bottom:12px}
 #azAccountInfo{font-size:21px;line-height:1.6;color:#e5eaf4;min-height:34px;margin-bottom:12px}
@@ -2967,7 +2967,7 @@ function azReq(method,path,data,cb){
 }
 function azLocalData(){var w={};try{w=JSON.parse(localStorage.getItem('azan_vod_watched_v1')||'{}')||{};}catch(e){}return {settings:S,watched:w};}
 function azApplyData(d){
- var defaults={city:2,sound:1,bg:'sharjah',lang:'ar',hj:1,qr:0,qs:1},k,w;
+ var defaults={city:2,sound:1,bg:'sharjah',lang:'ar',hj:1,qr:0,qs:1,qrv:2,dv:1},k,w;
  if(d&&d.settings&&typeof d.settings==='object'){for(k in d.settings)defaults[k]=d.settings[k];}
  for(k in S){delete S[k];}for(k in defaults)S[k]=defaults[k];
  try{localStorage.setItem('azanS',JSON.stringify(S));}catch(e){}
