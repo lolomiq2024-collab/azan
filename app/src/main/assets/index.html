@@ -1864,9 +1864,9 @@ var IPPT={};(function(){var i;for(i=0;i<IPPIN.length;i++){IPPT[IPPIN[i].pk]=IPPI
 var RX_KID=/(kids|kidz|اطفال|اولاد|كيدز|toyor|طيور|baraem|براعم|jeem|(^| )جيم|karameesh|كراميش|cartoon|كرتون|nickelodeon|نيكلوديون|pogo|بوجو|mbc ?3|ام بي سي ?3|bamboo|بامبو|boomerang|بومرانج|disney|ديزني|toon|توون|animation|mr ?bean|pocoyo|spongebob|peppa|masha|ماشا|baby ?shark)/;
 var RX_ISL=/(قران|quran|koran|sunnah|sunna|الفجر|fajr|تفسير|tafs|دعوه|dawa|اقرا|iqra|الرساله|risala|المجد|almajd|al majd|(^| )صفا( |$)|(^| )safa( |$)|وصال|wesal|islam|اسلام|مكه|makkah|mecca|haram|الحرم|kaaba|الكعبه|hadith|حديث|azhar|الازهر|الرحمه|rahma|هدايه|hidaya|ايمان)/;
 var RX_TAFS=/(تفسير|tafs|دعوه|dawa|محاضر|دروس|فتاوي|فتوي|fatwa)/;
-var RX_SPT=/(sport|رياض|bein|بي ان|الكاس|alkass|al kass|(^| )ssc|ثمانيه|thmanyah|سبورت|koora|كوره|كاس العالم|nba|ufc|wwe|football|soccer|كره)/;
+var RX_SPT=/(sport|رياض|bein.*(sport|nba|news|xtra|premium|4k)|بي ?ان.*(رياض|سبورت|اكس?ترا|بريميوم)|الكاس|alkass|al kass|(^| )ssc|ثمانيه|thmanyah|سبورت|koora|كوره|كاس العالم|nba|ufc|wwe|football|soccer|كره)/;
 var RX_MBC=/(^| )(mbc|ام بي سي)/;
-var RX_MOV=/(drama|دراما|series|مسلسل|movie|film|فيلم|افلام|aflam|cinema|سينما|osn|shahid|dubai one|zee alwan|زي الوان|nile ?(drama|cinema|comedy)|نايل ?(دراما|سينما|كوميدي)|(^| )cima|سيما)/;
+var RX_MOV=/(drama|دراما|series|مسلسل|movie|film|فيلم|افلام|aflam|cinema|سينما|osn|shahid|dubai one|zee alwan|زي الوان|bein.*(movie|film|drama|series|gourmet)|be ?in.*(movie|film|drama|series|gourmet)|nile ?(drama|cinema|comedy)|نايل ?(دراما|سينما|كوميدي)|(^| )cima|سيما)/;
 var RX_ROT=/(rotana|روتانا).*(cinema|سينما|drama|دراما|classic|كلاسيك|aflam|افلام|movie)/;
 var RX_ROTANA=/(rotana|روتانا)/;
 var RX_EGYD=/((^| )(nile|نايل|nahar|النهار|cbc|dmc|hayah|hayat|الحياه|on|اون|cairo|القاهره|ten|mehwar|المحور|sada|صدي)( |$).*(drama|دراما|cinema|سينما|comedy|كوميدي|aflam|افلام|مسلسلات))/;
@@ -1975,11 +1975,10 @@ function ipDeadSort(arr){
 function ipSafe(s){return String(s==null?'':s).replace(/</g,'\u2039').replace(/>/g,'\u203A');}
 /* ================= قائمتنا الخاصة (channels/live.m3u) =================
    تُقرأ من النسخة المرفقة بالتطبيق، ثم تُحدَّث من GitHub. روابطها تُجرَّب قبل غيرها وقنواتها تظهر أولاً. */
-var OWN_SRC=['https://raw.githubusercontent.com/lolomiq2024-collab/azan/Tg/channels/live.m3u',
-  'https://raw.githubusercontent.com/lolomiq2024-collab/azan/Tg-backup/channels/live.m3u'];
+var OWN_SRC=['https://raw.githubusercontent.com/lolomiq2024-collab/azan/test/live-performance-optimization/channels/live.m3u'];
 var IP_OWN=[],IP_LAST=[],ipOwnBusy=0,ipOwnNet=0;
 function ownParse(txt){
-  var L=txt.split(/\r?\n/),out=[],map={},cur=null,from=0,i,j,ln,m,g,n,u,c,k;
+  var L=txt.split(/\r?\n/),out=[],map={},cur=null,from=0,i,j,ln,m,g,n,u,c,k,P;
   for(i=0;i<L.length;i++){
     ln=L[i].replace(/^\s+|\s+$/g,'');
     if(ln.indexOf('#EXTINF')===0){
@@ -1987,7 +1986,8 @@ function ownParse(txt){
       cur={n:ipSafe(ln.substr(ln.lastIndexOf(',')+1).replace(/^\s+|\s+$/g,'')),g:g};from=i;
     }else if(cur&&ln&&ln.charAt(0)!=='#'){
       if(cur.n&&/^https?:\/\//i.test(ln)){
-        c=1;for(j=0;j<IP_ALL.length;j++){if(IP_ALL[j].t===cur.g){c=j;}}
+        c=-1;for(j=0;j<IP_ALL.length;j++){if(IP_ALL[j].t===cur.g){c=j;break;}}
+        if(c<0){P=ipClass(cur.n,cur.g,false);c=P?P.c:1;}
         u=ln+ipHdr(L,from,i);k='o_'+ipKey(cur.n);
         if(!map[k]){map[k]={t:cur.n,c:c,u:[]};out.push(map[k]);}
         if(map[k].u.indexOf(u)<0&&map[k].u.length<6){map[k].u.push(u);}
