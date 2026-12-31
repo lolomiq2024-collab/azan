@@ -253,8 +253,10 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 #azAccountTitle{font-size:38px;color:#f3d98b;font-weight:700;margin-bottom:12px}
 #azAccountInfo{font-size:21px;line-height:1.6;color:#e5eaf4;min-height:34px;margin-bottom:12px}
 .azAccInput{display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:15px 18px;border-radius:12px;border:2px solid #71809a;background:#fff;color:#111;font:24px Tajawal,Arial;text-align:left;direction:ltr;-webkit-user-select:text!important;user-select:text!important;-webkit-appearance:none;appearance:none;caret-color:#111;-webkit-touch-callout:default;touch-action:auto;pointer-events:auto;position:relative;z-index:2}
-.azAccBtn{margin:10px 6px;padding:13px 28px;border:0;border-radius:12px;background:#d8c17a;color:#17233a;font:700 23px Tajawal,Arial}
+.azAccBtn{margin:10px 6px;padding:13px 28px;border:3px solid transparent;border-radius:12px;background:#d8c17a;color:#17233a;font:700 23px Tajawal,Arial;cursor:pointer;outline:none}
 .azAccAlt{background:#344867;color:#fff}
+.azAccInput:focus,.azAccBtn:focus{outline:4px solid #fff;outline-offset:3px;border-color:#f3d98b;box-shadow:0 0 0 5px rgba(243,217,139,.28)}
+.azAccBtn:active{transform:scale(.97)}
 #azAccountEmail{display:none}
 
 /* إخفاء واجهة الحسابات القديمة؛ تستخدم الواجهة المستقلة account.js */
@@ -2870,13 +2872,14 @@ $('adhan').onclick=hideAdhan;
 
 /* ================= لوحة المفاتيح / الريموت ================= */
 function keyName(e){
-  var k=e.keyCode;
-  if(k===37)return 'left';
-  if(k===39)return 'right';
-  if(k===38)return 'up';
-  if(k===40)return 'down';
-  if(k===13||k===23||k===32||k===66)return 'ok';
-  if(k===27||k===8||k===4||k===461||k===10009)return 'back';
+  var k=e.keyCode||e.which, key=e.key||'';
+  /* Android TV / ريموتات Android تستخدم 19-22، وبعض WebView ترسل 37-40 */
+  if(k===37||k===21||key==='ArrowLeft')return 'left';
+  if(k===39||k===22||key==='ArrowRight')return 'right';
+  if(k===38||k===19||key==='ArrowUp')return 'up';
+  if(k===40||k===20||key==='ArrowDown')return 'down';
+  if(k===13||k===23||k===32||k===66||key==='Enter'||key===' ')return 'ok';
+  if(k===27||k===8||k===4||k===461||k===10009||key==='Escape'||key==='Backspace')return 'back';
   return '';
 }
 function route(k){
