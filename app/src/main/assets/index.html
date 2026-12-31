@@ -262,8 +262,8 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 /* إخفاء واجهة الحسابات القديمة؛ تستخدم الواجهة المستقلة account.js */
 
 
-/* الشاشة الرئيسية: الإطار الأبيض (.focus) وحده؛ نلغي أي إطار يرسمه WebView أو الجهاز */
-html,body,#stage,#home,#home *{outline:0!important;-webkit-tap-highlight-color:transparent!important}
+/* إصلاح ازدواج إطار التركيز في الشاشة الرئيسية: إخفاء تركيز WebView الأصلي عن البلاطات غير المحددة مع إبقاء إطار .focus الأبيض */
+#tiles .tile:focus,#tiles .tile:focus-visible{outline:0!important;outline-color:transparent!important;-webkit-tap-highlight-color:transparent!important;}
 </style>
 </head>
 <body>
@@ -2772,13 +2772,7 @@ function renderTiles(){
     h+='<div class="tile" id="tile'+i+'" style="background:linear-gradient(135deg,'+rgba(t.c[0],.5)+','+rgba(t.c[1],.5)+')"><div class="tt">'+t.t+'</div><div class="ts" id="ts'+i+'">'+t.s+'</div></div>';
   }
   $('tiles').innerHTML=h;
-  /* مستمع واحد على الحاوية: لا onclick على البلاطة نفسها كي لا يعدّها WebView هدف تركيز ويرسم حولها إطاره */
-  $('tiles').onclick=function(e){
-    var n=e.target;
-    while(n&&n!==this&&n.parentNode!==this){n=n.parentNode;}
-    if(!n||n===this){return;}
-    ti=parseInt(n.id.slice(4),10);zone='tiles';paintHome();openTile(ti);
-  };
+  for(i=0;i<TILES.length;i++){(function(j){$('tile'+j).onclick=function(){ti=j;zone='tiles';paintHome();openTile(j);};})(i);}
 }
 function paintTitle(){
   $('ft1').innerHTML=TILES[ti].t;
@@ -2953,7 +2947,7 @@ function isTextEntry(e){
 }
 function azAccountRemoteKey(e,k){
   var layer=document.getElementById('azAccountLayer');
-  if(!layer||layer.style.display==='none')return false;
+  if(!layer||layer.style.display!=='flex')return false;
   var current=document.activeElement;
   var editingNow=current&&(current.tagName==='INPUT'||current.tagName==='TEXTAREA');
   /* زر Backspace من لوحة المفاتيح يجب أن يحذف النص داخل الحقل، لا أن يغلق نافذة الحساب. */
@@ -3004,7 +2998,7 @@ function azAccountRemoteKey(e,k){
 document.addEventListener('keydown',function(e){
   if(scr!=='home'||adhanOn)return;
   var layer=document.getElementById('azAccountLayer');
-  if(layer&&layer.style.display!=='none')return;
+  if(layer&&layer.style.display==='flex')return;
   if(isTextEntry(e)||chNameKey(e))return;
   var k=keyName(e);
   if(k!=='left'&&k!=='right'&&k!=='up'&&k!=='down'&&k!=='ok')return;
@@ -3032,15 +3026,8 @@ document.onkeyup=function(e){
   if(isTextEntry(e))return;
   if(keyName(e)==='ok'){chOkUp();}
 };
-/* مستمع واحد على #tb: لا onclick على الزر نفسه كي لا يرسم WebView حوله إطاره */
-$('tb').onclick=function(e){
-  var n=e.target;
-  while(n&&n!==this&&n.parentNode!==this){n=n.parentNode;}
-  if(!n||n===this){return;}
-  zone='top';
-  if(n.id==='b0'){bi=0;S.sound=S.sound?0:1;save();paintHome();}
-  else if(n.id==='b1'){bi=1;paintHome();openSettings();}
-};
+$('b0').onclick=function(){zone='top';bi=0;S.sound=S.sound?0:1;save();paintHome();};
+$('b1').onclick=function(){zone='top';bi=1;paintHome();openSettings();};
 
 /* ================= البدء ================= */
 /* فيديو مشغّل WebView يغطي الشاشة كلها مهما كان تحجيم الواجهة */
@@ -3213,7 +3200,7 @@ function applyMainDefaults(){
   if(logged){$('azAccountTitle').textContent='حساب أذان';info('الحساب متصل. إعداداتك وسجل مشاهدتك تتم مزامنتهما تلقائياً.');var logout=$('azAccountLogout');if(logout)logout.focus();}
   else mode('login');
  };
- window.azAccountClose=function(){$('azAccountLayer').style.display='none';};
+ window.azAccountClose=function(){if(document.activeElement&&document.activeElement.blur){document.activeElement.blur();}$('azAccountLayer').style.display='none';};
  window.azAccountSubmit=function(m){
   if(busy)return;
   var u=$('azAccountUser').value.trim(),p=$('azAccountPass').value,e=$('azAccountEmail').value.trim();
