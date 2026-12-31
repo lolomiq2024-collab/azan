@@ -223,7 +223,7 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 #azAccountCard{width:760px;max-width:90%;padding:38px;border-radius:28px;background:#101d36;border:2px solid #d8c17a;box-shadow:0 20px 70px #000;text-align:center}
 #azAccountTitle{font-size:38px;color:#f3d98b;font-weight:700;margin-bottom:12px}
 #azAccountInfo{font-size:21px;line-height:1.6;color:#e5eaf4;min-height:34px;margin-bottom:12px}
-.azAccInput{display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:15px 18px;border-radius:12px;border:2px solid #71809a;background:#fff;color:#111;font:24px Tajawal,Arial;text-align:left;direction:ltr;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:manipulation;pointer-events:auto;position:relative;z-index:2}
+.azAccInput{display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:15px 18px;border-radius:12px;border:2px solid #71809a;background:#fff;color:#111;font:24px Tajawal,Arial;text-align:left;direction:ltr;-webkit-user-select:text!important;user-select:text!important;caret-color:#111;-webkit-touch-callout:default;touch-action:manipulation;pointer-events:auto;position:relative;z-index:2}
 .azAccBtn{margin:10px 6px;padding:13px 28px;border:0;border-radius:12px;background:#d8c17a;color:#17233a;font:700 23px Tajawal,Arial}
 .azAccAlt{background:#344867;color:#fff}
 #azAccountEmail{display:none}
@@ -1241,11 +1241,14 @@ function openSettings(){
   renderSettings();
 }
 function renderSettings(){
-  var h='',i;
+  var h='',i,value;
   for(i=0;i<SROWS.length;i++){
-    h+='<div class="sr'+(i===si?' focus':'')+'" id="sr'+i+'"><span>'+SROWS[i].l+'</span><span class="v">'+(SROWS[i].act?SROWS[i].v():'◄ &nbsp;'+SROWS[i].v()+'&nbsp; ►')+'</span></div>';
+    try{value=SROWS[i].v();}catch(err){value='غير متاح';try{console.error('[Azan settings] row '+i,err);}catch(ignore){}}
+    h+='<div class="sr'+(i===si?' focus':'')+'" id="sr'+i+'"><span>'+SROWS[i].l+'</span><span class="v">'+(SROWS[i].act?value:'◄ &nbsp;'+value+'&nbsp; ►')+'</span></div>';
   }
-  $('stR').innerHTML=h;
+  var list=$('stR');
+  if(!list){console.error('[Azan settings] settings list container is missing');return;}
+  list.innerHTML=h;
   for(i=0;i<SROWS.length;i++){(function(j){$('sr'+j).onclick=function(){si=j;SROWS[j].ch(1);save();if(scr==='settings'){renderSettings();}};})(i);}
 }
 
@@ -2901,10 +2904,14 @@ function route(k){
     }
   }
 }
+function isTextEntry(e){
+  var target=e&&(e.target||e.srcElement),active=document.activeElement;
+  function editable(n){var tag=n&&n.tagName?String(n.tagName).toLowerCase():'';return tag==='input'||tag==='textarea'||tag==='select'||!!(n&&n.isContentEditable);}
+  return editable(target)||editable(active);
+}
 document.onkeydown=function(e){
   e=e||window.event;
-  var target=e.target||e.srcElement;
-  if(target&&(target.tagName==='INPUT'||target.tagName==='TEXTAREA'||target.isContentEditable)){return;}
+  if(isTextEntry(e))return;
   if(chNameKey(e))return;
   if(e.keyCode===93){if(e.preventDefault){e.preventDefault();}window.onMenuKey();return;}
   var k=keyName(e);
@@ -2916,8 +2923,7 @@ document.onkeydown=function(e){
 };
 document.onkeyup=function(e){
   e=e||window.event;
-  var target=e.target||e.srcElement;
-  if(target&&(target.tagName==='INPUT'||target.tagName==='TEXTAREA'||target.isContentEditable))return;
+  if(isTextEntry(e))return;
   if(keyName(e)==='ok'){chOkUp();}
 };
 $('b0').onclick=function(){zone='top';bi=0;S.sound=S.sound?0:1;save();paintHome();};
