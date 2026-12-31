@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T18:50:49Z",
-  "total": 59,
+  "updated_at": "2026-12-31T20:52:22Z",
+  "total": 60,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -932,6 +932,24 @@
       "extractor": "http-worker",
       "updated_at": "2026-12-31T18:50:49Z",
       "expires_at": 1798786225,
+      "ttl_seconds": 43188
+    },
+    "tv_309328_s2_e13": {
+      "key": "tv_309328_s2_e13",
+      "type": "tv",
+      "tmdb": 309328,
+      "series_id": "75720",
+      "series_title": "مسلسل في الظل",
+      "season": 2,
+      "episode": 13,
+      "title": "مسلسل في الظل - الموسم 2 - الحلقة 13",
+      "page_url": "https://qeseh.net/clarus/yeralti-episode-29/",
+      "direct_url": "https://trkarb-vip1-lil.artrk.online/hls2/01/00001/aq2twc1ezchg_,l,n,h,.urlset/master.m3u8?t=m4-N67qtX0ZuLNDZfocVSGctjYH9esdiQAr1-ws5bpU&s=1798750317&e=43200&v=69499819&srv=trkarb-enc1&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://arabhd.onl/embed-aq2twc1ezchg.html",
+      "extractor": "http-worker",
+      "updated_at": "2026-12-31T20:52:22Z",
+      "expires_at": 1798793517,
       "ttl_seconds": 43188
     }
   }
