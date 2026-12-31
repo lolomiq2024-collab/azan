@@ -369,3 +369,27 @@ http://149.62.183.198:8000/play/a05n/index.m3u8
 # [C] رابط قديم منشور في قائمة IPTV مجتمعية؛ غير رسمي وغير مختبر وقد يكون متوقفاً
 #EXTINF:-1 group-title="القنوات الرياضية",Al Hilal TV
 http://149.62.183.198:8000/play/a0by/index.m3u8
+
+
+
+# ===== KSA Sports 1–4 — روابط منشورة في قوائم IPTV عامة؛ غير رسمية وغير مختبرة داخل التطبيق =====
+# [C] مصدر LiveTVCollector/قوائم IPTV عامة؛ قد يتغير أو يتوقف
+#EXTINF:-1 group-title="القنوات الرياضية",KSA Sports 1
+https://m3u8-byte.alwaysdata.net/live/9.m3u8
+# [C] مصدر LiveTVCollector/قوائم IPTV عامة؛ قد يتغير أو يتوقف
+#EXTINF:-1 group-title="القنوات الرياضية",KSA Sports 2
+https://m3u8-byte.alwaysdata.net/live/10.m3u8
+# [C] مصدر LiveTVCollector/قوائم IPTV عامة؛ قد يتغير أو يتوقف
+#EXTINF:-1 group-title="القنوات الرياضية",KSA Sports 3
+https://m3u8-byte.alwaysdata.net/live/16.m3u8
+# [C] مصدر LiveTVCollector/قوائم IPTV عامة؛ قد يتغير أو يتوقف
+#EXTINF:-1 group-title="القنوات الرياضية",KSA Sports 4
+https://m3u8-byte.alwaysdata.net/live/17.m3u8
+
+# ===== روابط احتياطية منشورة للقنوات المختارة — غير مختبرة =====
+# [C] Bahrain Sports 2: مسار بديل منشور في قائمة LiveTVCollector؛ يختلف عن المسار الموجود أعلاه
+#EXTINF:-1 group-title="القنوات الرياضية",Bahrain Sports 2 (احتياطي)
+https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8
+# [C] Sharjah Sports: مسار بديل منشور في قائمة LiveTVCollector؛ المصدر نفسه يذكر الحجب الجغرافي
+#EXTINF:-1 group-title="القنوات الرياضية",Sharjah Sports (احتياطي)
+https://svs.itworkscdn.net/smc4sportslive/smc4tv.smil/playlist.m3u8
