@@ -340,3 +340,11 @@ https://shls-masr2-enc.edgenextcdn.net:443/out/v1/f683685242b549f48ea8a5171e3e99
 # [C] رابط منشور خارج القنوات الرسمية؛ لا يوجد تأكيد لاستمراره أو إتاحته للجميع
 #EXTINF:-1 group-title="القنوات الرياضية",الزمالك
 https://shls-masr2-enc.edgenextcdn.net/out/v1/f683685242b549f48ea8a5171e3e993a/index_2.m3u8
+
+# ===== روابط قديمة منشورة لقنوات رياضية — غير رسمية وغير مختبرة =====
+# [C] رابط IP منشور في منتدى IPTV قديم؛ غير رسمي وغير مختبر وقد يكون متوقفاً
+#EXTINF:-1 group-title="القنوات الرياضية",Sudan Sport
+http://149.62.176.140:8080/play/a03v/index.m3u8
+# [C] رابط منشور في منتدى IPTV قديم جداً؛ HTTP وغير رسمي وغير مختبر وقد يكون متوقفاً
+#EXTINF:-1 group-title="القنوات الرياضية",Al Nahar Sport
+http://50.23.65.8/live/al_nahar_sport/index.m3u8
