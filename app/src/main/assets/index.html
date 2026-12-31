@@ -3059,7 +3059,7 @@ function applyMainDefaults(){
   busy=true;info('جارٍ التحقق من البيانات…');
   if(!token())guestBackup();
   req('POST',m==='register'?'/register':'/login',{username:u,password:p,email:e||undefined},function(status,r){
-   if(status<200||status>=300){busy=false;info(r.error||'تعذر إتمام العملية.');return;}
+   if(status<200||status>=300){busy=false;info(r.message||r.error||'تعذر إتمام العملية.');return;}
    localStorage.setItem(TOKEN_KEY,r.token);
    if(m==='register'){
     lastRemoteAt=0;push();busy=false;$('azAccountPass').value='';window.azAccountOpen();
