@@ -3071,17 +3071,25 @@ function applyMainDefaults(){
   /* صورة أفاتار ثابتة؛ اسم المستخدم يعرض أسفلها دون استبدال الأيقونة */
  }
  function req(method,path,data,cb){
-  var x=new XMLHttpRequest();x.open(method,API+path,true);x.timeout=20000;
+  var x=new XMLHttpRequest(),finished=false;
+  x.open(method,API+path,true);x.timeout=20000;
   x.setRequestHeader('Content-Type','application/json');
   if(token())x.setRequestHeader('Authorization','Bearer '+token());
+  function finish(status,r){
+   if(finished)return;finished=true;
+   try{cb(status,r||{});}catch(e){console.error('[Azan accounts] response:',e);}
+  }
   x.onreadystatechange=function(){
    if(x.readyState!==4)return;
    var r={};try{r=JSON.parse(x.responseText||'{}');}catch(e){}
-   cb(x.status,r);
+   if(!r.message&&!r.error&&x.status>=400)r.message='رفض الخادم الطلب (HTTP '+x.status+').';
+   finish(x.status,r);
   };
-  x.onerror=function(){info('تعذر الاتصال بالخادم. تحقق من الإنترنت وحاول مجدداً.');};
-  x.ontimeout=function(){info('انتهت مهلة الاتصال. حاول مجدداً.');};
-  x.send(data===undefined?null:JSON.stringify(data));
+  x.onerror=function(){finish(0,{message:'تعذر الاتصال بخدمة الحسابات. تحقق من اتصال الإنترنت أو من توفر الخدمة ثم أعد المحاولة.'});};
+  x.ontimeout=function(){finish(0,{message:'انتهت مهلة الاتصال بخدمة الحسابات. أعد المحاولة.'});};
+  x.onabort=function(){finish(0,{message:'تم إلغاء طلب الحسابات. أعد المحاولة.'});};
+  try{x.send(data===undefined?null:JSON.stringify(data));}
+  catch(e){finish(0,{message:'تعذر إرسال الطلب إلى خدمة الحسابات.'});}
  }
  function guestBackup(){
   if(localStorage.getItem(GUEST_KEY))return;
