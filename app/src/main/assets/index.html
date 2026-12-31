@@ -2945,6 +2945,10 @@ function isTextEntry(e){
 function azAccountRemoteKey(e,k){
   var layer=document.getElementById('azAccountLayer');
   if(!layer||layer.style.display==='none')return false;
+  var current=document.activeElement;
+  var editingNow=current&&(current.tagName==='INPUT'||current.tagName==='TEXTAREA');
+  /* زر Backspace من لوحة المفاتيح يجب أن يحذف النص داخل الحقل، لا أن يغلق نافذة الحساب. */
+  if(k==='back'&&editingNow&&(e.key==='Backspace'||e.keyCode===8||e.which===8))return false;
   if(k==='back'){
     if(e.preventDefault)e.preventDefault();
     if(window.azAccountClose)window.azAccountClose();
