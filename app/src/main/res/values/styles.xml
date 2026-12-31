@@ -2,5 +2,7 @@
 <resources>
     <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
         <item name="android:windowBackground">@android:color/black</item>
+        <!-- بلا إطار تركيز من النظام (أندرويد 8+) -->
+        <item name="android:defaultFocusHighlightEnabled">false</item>
     </style>
 </resources>

@@ -262,8 +262,8 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 /* إخفاء واجهة الحسابات القديمة؛ تستخدم الواجهة المستقلة account.js */
 
 
-/* إصلاح ازدواج إطار التركيز في الشاشة الرئيسية: إخفاء تركيز WebView الأصلي عن البلاطات غير المحددة مع إبقاء إطار .focus الأبيض */
-#tiles .tile:focus,#tiles .tile:focus-visible{outline:0!important;outline-color:transparent!important;-webkit-tap-highlight-color:transparent!important;}
+/* الشاشة الرئيسية: الإطار الأبيض (.focus) وحده؛ نلغي أي إطار يرسمه WebView أو الجهاز */
+html,body,#stage,#home,#home *{outline:0!important;-webkit-tap-highlight-color:transparent!important}
 </style>
 </head>
 <body>
@@ -2772,7 +2772,13 @@ function renderTiles(){
     h+='<div class="tile" id="tile'+i+'" style="background:linear-gradient(135deg,'+rgba(t.c[0],.5)+','+rgba(t.c[1],.5)+')"><div class="tt">'+t.t+'</div><div class="ts" id="ts'+i+'">'+t.s+'</div></div>';
   }
   $('tiles').innerHTML=h;
-  for(i=0;i<TILES.length;i++){(function(j){$('tile'+j).onclick=function(){ti=j;zone='tiles';paintHome();openTile(j);};})(i);}
+  /* مستمع واحد على الحاوية: لا onclick على البلاطة نفسها كي لا يعدّها WebView هدف تركيز ويرسم حولها إطاره */
+  $('tiles').onclick=function(e){
+    var n=e.target;
+    while(n&&n!==this&&n.parentNode!==this){n=n.parentNode;}
+    if(!n||n===this){return;}
+    ti=parseInt(n.id.slice(4),10);zone='tiles';paintHome();openTile(ti);
+  };
 }
 function paintTitle(){
   $('ft1').innerHTML=TILES[ti].t;
