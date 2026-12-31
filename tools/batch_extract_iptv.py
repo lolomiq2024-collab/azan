@@ -35,7 +35,7 @@ def main():
         print(f"    الروابط المستخرجة: {result.get('total_found', 0)}", flush=True)
 
     OUTPUT.write_text(
-        json.dumps(results, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(results, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     success = sum(1 for item in results if item["total_found"] > 0)
