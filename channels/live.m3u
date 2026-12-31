@@ -434,3 +434,7 @@ https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/arriadia/hls_snrt/index.
 # المصدر: iptv-org/iptv issue #37178؛ اسم القناة في المصدر Thmanyah 3 SD
 #EXTINF:-1 group-title="القنوات الرياضية",Thmanyah 3 (ثمانية 3)
 https://dflive.app.tc/61.m3u8
+# ===== CBC Sport HD — مصدر IPTV-org (موسوم جغرافيًا Geo-blocked، غير مختبر) =====
+# المصدر: iptv-org/iptv streams/az.m3u؛ قد لا يعمل خارج أذربيجان
+#EXTINF:-1 group-title="القنوات الرياضية",CBC Sport HD
+https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/playlist.m3u8
