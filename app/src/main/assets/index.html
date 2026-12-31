@@ -222,9 +222,10 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
 #azAccountLayer{display:none;position:absolute;top:0;right:0;bottom:0;left:0;z-index:60;background:rgba(0,0,0,.82);direction:rtl;align-items:center;justify-content:center}
 #azAccountCard{width:760px;max-width:90%;max-height:90vh;overflow-y:auto;padding:38px;border-radius:28px;background:#101d36;border:2px solid #d8c17a;box-shadow:0 20px 70px #000;text-align:center}
 /* بطاقة المستخدم أعلى أزرار الحساب */
-#azAccountIdentity{display:none;align-items:center;justify-content:center;gap:14px;margin:0 auto 22px;padding:13px 18px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(216,193,122,.35);direction:rtl}
-#azAccountAvatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#d8c17a,#8f7540);color:#17233a;font:700 23px Tajawal,Arial;box-shadow:0 3px 12px rgba(0,0,0,.3)}
-#azAccountName{font:700 25px Tajawal,Arial;color:#fff;max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#azAccountIdentity{display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin:0 auto 22px;padding:18px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(216,193,122,.35);direction:rtl}
+#azAccountAvatar{width:88px;height:88px;flex:0 0 88px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#d8c17a,#8f7540);border:3px solid rgba(255,255,255,.85);box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#azAccountAvatar svg{width:62px;height:62px;display:block;fill:#17233a}
+#azAccountName{font:700 27px Tajawal,Arial;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #azAccountTitle{font-size:38px;color:#f3d98b;font-weight:700;margin-bottom:12px}
 #azAccountInfo{font-size:21px;line-height:1.6;color:#e5eaf4;min-height:34px;margin-bottom:12px}
 .azAccInput{display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:15px 18px;border-radius:12px;border:2px solid #71809a;background:#fff;color:#111;font:24px Tajawal,Arial;text-align:left;direction:ltr;-webkit-user-select:text!important;user-select:text!important;-webkit-appearance:none;appearance:none;caret-color:#111;-webkit-touch-callout:default;touch-action:auto;pointer-events:auto;position:relative;z-index:2}
@@ -278,7 +279,7 @@ body{font-family:Tajawal,Cairo,"Droid Arabic Naskh","Noto Naskh Arabic",Roboto,A
  <div id="azAccountCard">
   <div id="azAccountTitle">حساب أذان</div>
   <div id="azAccountInfo">سجّل الدخول لمزامنة إعداداتك وسجل مشاهدتك بين أجهزتك.</div>
-  <div id="azAccountIdentity"><div id="azAccountAvatar" aria-hidden="true">م</div><div id="azAccountName"></div></div>
+  <div id="azAccountIdentity"><div id="azAccountAvatar" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><path d="M32 32a13 13 0 1 0 0-26 13 13 0 0 0 0 26Zm0 6C17.7 38 7 45.2 7 55v3h50v-3c0-9.8-10.7-17-25-17Z"/></svg></div><div id="azAccountName"></div></div>
   <input id="azAccountUser" class="azAccInput" type="text" maxlength="24" placeholder="اسم المستخدم" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" >
   <input id="azAccountPass" class="azAccInput" type="password" maxlength="128" placeholder="كلمة المرور" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" >
   <input id="azAccountEmail" class="azAccInput" type="email" maxlength="254" placeholder="البريد الإلكتروني (اختياري)" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" >
@@ -2994,7 +2995,7 @@ function applyMainDefaults(){
   var row=$('azAccountIdentity'),label=$('azAccountName'),avatar=$('azAccountAvatar');
   if(row)row.style.display=name?'flex':'none';
   if(label)label.textContent=name;
-  if(avatar)avatar.textContent=name?name.charAt(0).toLocaleUpperCase():'م';
+  /* صورة أفاتار ثابتة؛ اسم المستخدم يعرض أسفلها دون استبدال الأيقونة */
  }
  function req(method,path,data,cb){
   var x=new XMLHttpRequest();x.open(method,API+path,true);x.timeout=20000;
