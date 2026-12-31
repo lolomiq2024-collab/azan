@@ -3074,7 +3074,20 @@ function applyMainDefaults(){
   if(label)label.textContent=name;
   /* صورة أفاتار ثابتة؛ اسم المستخدم يعرض أسفلها دون استبدال الأيقونة */
  }
+ var nativeReqId=0,nativeReqs={};
+ window.__azAccountResponse=function(id,status,responseText){
+  var entry=nativeReqs[id];if(!entry)return;delete nativeReqs[id];
+  var r={};try{r=JSON.parse(responseText||'{}');}catch(e){}
+  if(!r.message&&!r.error&&status>=400)r.message='رد غير متوقع من خدمة الحسابات (HTTP '+status+').';
+  try{entry.cb(status,r);}catch(e){console.error('[Azan accounts] native response:',e);}
+ };
  function req(method,path,data,cb){
+  if(window.HomeBridge&&typeof window.HomeBridge.accountRequest==='function'){
+   var id=++nativeReqId;nativeReqs[id]={cb:cb};
+   try{window.HomeBridge.accountRequest(method,path,data===undefined?'':JSON.stringify(data),id);}
+   catch(e){delete nativeReqs[id];cb(0,{message:'تعذر بدء الاتصال بخدمة الحسابات من التطبيق.',error:'native_request_failed'});}
+   return;
+  }
   var x=new XMLHttpRequest(),finished=false;
   x.open(method,API+path,true);x.timeout=20000;
   x.setRequestHeader('Content-Type','application/json');
