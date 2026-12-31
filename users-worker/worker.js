@@ -87,7 +87,16 @@ async function handle(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (request.method === "OPTIONS") return json({ ok: true });
-  if (path === "/health" && request.method === "GET") return json({ ok: true, service: "azan-users-api" });
+  if (path === "/health" && request.method === "GET") {
+    // تحقق فعلي من اتصال D1 والجداول، وليس من تشغيل Worker فقط.
+    const tables = await env.DB.prepare(
+      "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('users','sessions','user_data','auth_attempts') ORDER BY name"
+    ).all();
+    const names = (tables.results || []).map(row => row.name);
+    const required = ["auth_attempts", "sessions", "user_data", "users"];
+    const database = required.every(name => names.includes(name));
+    return json({ ok: database, service: "azan-users-api", database, tables: names }, database ? 200 : 503);
+  }
 
   if (path === "/register" && request.method === "POST") {
     const body = await readBody(request);
