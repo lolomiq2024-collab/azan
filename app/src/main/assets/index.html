@@ -2305,7 +2305,11 @@ function ipPush(){
 function ipFin(){
   ipDone++;
   if(ipNxt<IP_G.length){ipGrp(ipNxt++,0);}
-  if(ipDone>=IP_G.length){ipLd=0;if(!ipOk){ipStat='fail';}ipRefresh();}
+  if(ipDone>=IP_G.length){
+    ipLd=0;
+    if(ipOk){try{ipPush();}catch(e){ipWhy='خطأ دمج';ipRefresh();}}
+    else{ipStat='fail';ipRefresh();}
+  }
 }
 function ipGrp(gi,mi){
   var G=IP_G[gi];
@@ -2313,7 +2317,7 @@ function ipGrp(gi,mi){
   ipGet(G.m[mi],function(t){
     var l=null;
     if(t){try{l=ipParse(t,G.s);}catch(e){l=null;ipWhy='خطأ قراءة';}}
-    if(l&&l.length){ipRes[gi]=l;ipOk++;try{ipPush();}catch(e){ipWhy='خطأ دمج';}ipFin();}
+    if(l&&l.length){ipRes[gi]=l;ipOk++;ipFin();}
     else{ipGrp(gi,mi+1);}
   },10000);
 }
@@ -2373,27 +2377,41 @@ function chScroll(n){
 function chCard(it,i){
   var cls='chR'+(i===di&&!CH.head?(CH.m==='move'?' mv':' fc'):'');
   return '<div class="'+cls+'" id="chR'+i+'"><div class="chPic"><img src="tv.svg" alt=""></div>'
-    +'<span class="chN">'+(i+1)+'</span><div class="chM'+(it.t.length>26?' lg':'')+'"><span>'+it.t+'</span></div>'+(i===di&&CH.m==='move'?'<span class="chV">&#8596;</span>':'')+'</div>';
+    +'<span class="chN">'+(it.t?i+1:'')+'</span><div class="chM'+(it.t&&it.t.length>26?' lg':'')+'"><span>'+it.t+'</span></div>'
+    +'<span class="chV" style="display:none">&#8596;</span></div>';
 }
-/* تُعاد كتابة البطاقات عند تغيّر الصفحة أو القائمة فقط، فلا تومض مع كل حركة */
+/* تُنشأ بطاقات الشبكة مرة واحدة؛ أثناء التنقل نحدّث النص والتحديد فقط ونحتفظ بعناصر الأيقونات */
 function chPaint(){
   if(!chOn()||!$('chL'))return;
-  var L=chList(),n=L.length,i,j,h='',sig='',end,rows,e;
+  var L=chList(),n=L.length,i,e,it,start,end,rows,grid=$('chL');
   if(di>=n){di=Math.max(0,n-1);}
   var row=Math.floor(di/CH_COLS);
   rows=Math.ceil(n/CH_COLS);
   if(row<CH.top){CH.top=row;}else if(row>=CH.top+CH_ROWS){CH.top=row-CH_ROWS+1;}
-  CH.top=Math.max(0,Math.min(CH.top,rows-CH_ROWS));
-  end=Math.min(n,(CH.top+CH_ROWS)*CH_COLS);
-  for(i=CH.top*CH_COLS;i<end;i++){sig+=i+'|'+L[i].t+'\n';}
-  sig+=CH.m==='move'?'m'+di:'';
-  if(sig!==CH.sig||!$('chR'+(CH.top*CH_COLS))){
-    CH.sig=sig;
-    for(i=CH.top*CH_COLS;i<end;i++){h+=chCard(L[i],i);}
-    $('chL').innerHTML=n?h:'<div class="chE">'+(ipLd?'جارٍ التحميل…':'لا توجد قنوات في هذا القسم')+'</div>';
-    for(j=CH.top*CH_COLS;j<end;j++){chBind(j);}
+  CH.top=Math.max(0,Math.min(CH.top,Math.max(0,rows-CH_ROWS)));
+  start=CH.top*CH_COLS;end=Math.min(n,(CH.top+CH_ROWS)*CH_COLS);
+  if(!n){
+    if(grid.children.length||!grid.firstChild||grid.firstChild.className!=='chE'){
+      grid.innerHTML='<div class="chE">'+(ipLd?'جارٍ التحميل…':'لا توجد قنوات في هذا القسم')+'</div>';
+    }else{grid.firstChild.textContent=ipLd?'جارٍ التحميل…':'لا توجد قنوات في هذا القسم';}
   }else{
-    for(i=CH.top*CH_COLS;i<end;i++){e=$('chR'+i);e.className='chR'+(i===di&&!CH.head?(CH.m==='move'?' mv':' fc'):'');}
+    if(grid.children.length!==CH_ROWS*CH_COLS||!grid.firstChild||grid.firstChild.className.indexOf('chR')!==0){
+      var h='';
+      for(i=0;i<CH_ROWS*CH_COLS;i++){h+=chCard({t:''},i);}
+      grid.innerHTML=h;
+      for(i=0;i<CH_ROWS*CH_COLS;i++){chBind(i);}
+    }
+    for(i=0;i<CH_ROWS*CH_COLS;i++){
+      e=grid.children[i];var idx=start+i;
+      if(idx<end){
+        it=L[idx];e.style.display='';e.setAttribute('data-index',idx);
+        e.className='chR'+(idx===di&&!CH.head?(CH.m==='move'?' mv':' fc'):'');
+        e.querySelector('.chN').textContent=idx+1;
+        var nm=e.querySelector('.chM');nm.className='chM'+(it.t.length>26?' lg':'');
+        nm.firstChild.textContent=it.t;
+        e.querySelector('.chV').style.display=(idx===di&&CH.m==='move')?'':'none';
+      }else{e.style.display='none';e.setAttribute('data-index',-1);}
+    }
   }
   $('chH').className=CH.head?'fc':'';
   $('chT').innerHTML=DS[dsel].t+' <small>('+n+')</small>';
@@ -2403,17 +2421,19 @@ function chPaint(){
     :(CH.head?'◄ ► تغيير القسم &nbsp;•&nbsp; ▼ العودة للقنوات':'موافق: تشغيل &nbsp;•&nbsp; ضغطة مطوّلة أو زر القائمة: خيارات &nbsp;•&nbsp; ▲ من الصف الأول: الأقسام');
   CH.cur=n?L[di].k0:'';
 }
-function chBind(j){
-  var e=$('chR'+j),long_=0,tm=0;
+function chBind(slot){
+  var e=$('chR'+slot),long_=0,tm=0;
   if(!e)return;
+  function index(){var v=parseInt(e.getAttribute('data-index'),10);return isNaN(v)?-1:v;}
   e.onclick=function(){
+    var j=index();if(j<0)return;
     if(long_){long_=0;return;}
     CH.head=0;
     if(CH.m==='move'){if(j===di){chMoveSave();}else{chMoveTo(j);}return;}
     di=j;chPaint();chPlay();
   };
-  e.oncontextmenu=function(ev){if(ev.preventDefault){ev.preventDefault();}clearTimeout(tm);if(CH.m===''){long_=1;di=j;chPaint();chMenu();}};
-  e.ontouchstart=function(){long_=0;chHoldEnd();CH.touch=tm=setTimeout(function(){if(CH.m===''){long_=1;di=j;chPaint();chMenu();}},700);};
+  e.oncontextmenu=function(ev){var j=index();if(ev.preventDefault){ev.preventDefault();}clearTimeout(tm);if(j>=0&&CH.m===''){long_=1;di=j;chPaint();chMenu();}};
+  e.ontouchstart=function(){var j=index();long_=0;chHoldEnd();if(j<0)return;CH.touch=tm=setTimeout(function(){if(CH.m===''&&index()>=0){long_=1;di=index();chPaint();chMenu();}},700);};
   e.ontouchend=chHoldEnd;
 }
 function chHoldEnd(){if(CH.touch){clearTimeout(CH.touch);CH.touch=0;}}
