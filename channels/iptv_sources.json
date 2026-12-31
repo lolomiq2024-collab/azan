@@ -1,0 +1,62 @@
+[
+  {
+    "id": "alwan_sport_1",
+    "name": "ALWAN SPORT 1",
+    "url": "https://alwanlive.stream/?tv=1&server=1"
+  },
+  {
+    "id": "alwan_sport_2",
+    "name": "ALWAN SPORT 2",
+    "url": "https://alwanlive.stream/?tv=2&server=1"
+  },
+  {
+    "id": "alwan_sport_3",
+    "name": "ALWAN SPORT 3",
+    "url": "https://alwanlive.stream/?tv=3&server=1"
+  },
+  {
+    "id": "alwan_sport_4",
+    "name": "ALWAN SPORT 4",
+    "url": "https://alwanlive.stream/?tv=4&server=1"
+  },
+  {
+    "id": "alwan_sport_5",
+    "name": "ALWAN SPORT 5",
+    "url": "https://alwanlive.stream/?tv=5&server=1"
+  },
+  {
+    "id": "alwan_sport_6",
+    "name": "ALWAN SPORT 6",
+    "url": "https://alwanlive.stream/?tv=6&server=1"
+  },
+  {
+    "id": "alwan_sport_7",
+    "name": "ALWAN SPORT 7",
+    "url": "https://alwanlive.stream/?tv=7&server=1"
+  },
+  {
+    "id": "alwan_sport_8",
+    "name": "ALWAN SPORT 8",
+    "url": "https://alwanlive.stream/?tv=8&server=1"
+  },
+  {
+    "id": "alwan_tv_21",
+    "name": "ALWAN TV 21",
+    "url": "https://alwanlive.stream/?tv=21&server=1"
+  },
+  {
+    "id": "alwan_tv_24",
+    "name": "ALWAN TV 24",
+    "url": "https://alwanlive.stream/?tv=24&server=1"
+  },
+  {
+    "id": "alwan_tv_25",
+    "name": "ALWAN TV 25",
+    "url": "https://alwanlive.stream/?tv=25&server=1"
+  },
+  {
+    "id": "almamlaka_live",
+    "name": "Al Mamlaka Live TV",
+    "url": "https://almamlakatv.com/ar/live"
+  }
+]
