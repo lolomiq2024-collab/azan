@@ -1219,6 +1219,7 @@ function bgName(id){if(id==='auto')return 'تلقائي (تتبدل)';var i;for(
 function exitToLauncher(){try{if(window.HomeBridge){window.HomeBridge.exitToLauncher();}}catch(e){}}
 function hb(m){try{if(window.HomeBridge&&window.HomeBridge[m]){return window.HomeBridge[m]();}}catch(e){}return false;}
 var SROWS=[
+ {l:'الحساب والمزامنة',v:function(){return azToken()?'متصل ✓':'تسجيل الدخول';},ch:function(){azAccountOpen();},act:1},
  {l:'المدينة',v:function(){return city().n;},ch:function(d){S.city=(S.city+d+CITIES.length)%CITIES.length;dayKey='';wx=null;paintWx();loadWx();}},
  {l:'صوت الأذان',v:function(){return S.sound?'مفعّل':'متوقف';},ch:function(){S.sound=S.sound?0:1;paintBell();}},
  {l:'الخلفية',v:function(){return bgName(S.bg);},ch:function(d){var a=bgIds(),i=a.indexOf(S.bg);if(i<0)i=0;S.bg=a[(i+d+a.length)%a.length];showScene(S.bg==='auto'?scenes[curScene].id:S.bg);}},
@@ -2950,7 +2951,7 @@ function applyMainDefaults(){
 
 <script>
 /* مزامنة حساب أذان - عنوان الخدمة يضاف بعد نشر عامل الحسابات */
-var AZ_USERS_API='__AZAN_USERS_API_URL__';
+var AZ_USERS_API='https://azan-users-api.salati-little.workers.dev';
 var AZ_TOKEN_KEY='azan_user_token_v1', AZ_SYNC_TIMER=null, AZ_ACCOUNT_MODE='login', AZ_ACCOUNT_USER=null;
 function azToken(){try{return localStorage.getItem(AZ_TOKEN_KEY)||'';}catch(e){return '';}}
 function azSetInfo(t){var n=document.getElementById('azAccountInfo');if(n)n.innerHTML=t;}
@@ -2979,9 +2980,10 @@ function azApplyData(d){
 function azSyncNow(){
  if(!azToken())return;
  var data=azLocalData();
- azReq('PUT','/data',{data:data},function(status,r){if(status===401){try{localStorage.removeItem(AZ_TOKEN_KEY);}catch(e){}azSetInfo('انتهت الجلسة. سجّل الدخول مجدداً.');}});
+ azReq('PUT','/sync',{data:data},function(status,r){if(status===401){try{localStorage.removeItem(AZ_TOKEN_KEY);}catch(e){}azSetInfo('انتهت الجلسة. سجّل الدخول مجدداً.');}else if(status<200||status>=300){azSetInfo(r.message||r.error||'تعذرت مزامنة البيانات.');}});
 }
 function azScheduleSync(){if(!azToken())return;if(AZ_SYNC_TIMER)clearTimeout(AZ_SYNC_TIMER);AZ_SYNC_TIMER=setTimeout(azSyncNow,1200);}
+function azRestore(){if(!azToken())return;azReq('GET','/sync',null,function(status,r){if(status===200&&r.data){azApplyData(r.data);}else if(status===200){azSyncNow();}else if(status===401){try{localStorage.removeItem(AZ_TOKEN_KEY);}catch(e){}azApplyData(null);var b=document.getElementById('azAccountBtn');if(b)b.innerHTML='حسابي';}});}
 function azAccountOpen(){
  var l=document.getElementById('azAccountLayer');l.style.display='flex';
  var tok=azToken();document.getElementById('azAccountLogout').style.display=tok?'inline-block':'none';
@@ -3008,7 +3010,7 @@ function azAccountSubmit(mode){
  if(!u||!p){azSetInfo('أدخل اسم المستخدم وكلمة المرور.');return;}
  azSetInfo('جارٍ التحقق...');
  azReq('POST',mode==='register'?'/register':'/login',{username:u,password:p,email:e},function(status,r){
-  if(status<200||status>=300){azSetInfo(r.error||'تعذر إتمام العملية.');return;}
+  if(status<200||status>=300){azSetInfo(r.message||r.error||'تعذر إتمام العملية.');return;}
   try{localStorage.setItem(AZ_TOKEN_KEY,r.token);}catch(x){}
   AZ_ACCOUNT_USER=r.user;
   if(mode==='register'){
@@ -3016,9 +3018,9 @@ function azAccountSubmit(mode){
    azSetInfo('تم إنشاء الحساب. إعداداتك الحالية وسجل مشاهدتك حُفظا في الحساب.');
    azAccountOpen();return;
   }
-  azReq('GET','/data',null,function(st,d){
+  azReq('GET','/sync',null,function(st,d){
    if(st===200&&d.data){azApplyData(d.data);azSetInfo('مرحباً '+r.user.username+'، تمت استعادة إعداداتك وسجل مشاهدتك.');}
-   else{azApplyData(null);azSyncNow();azSetInfo('تم تسجيل الدخول. بدأ حسابك بإعدادات مستقلة.');}
+   else{azSyncNow();azSetInfo('تم تسجيل الدخول. تم حفظ إعدادات هذا الجهاز في حسابك.');}
    azAccountOpen();azSetInfo('مرحباً '+r.user.username+'، المزامنة السحابية مفعّلة.');
   });
  });
@@ -3036,7 +3038,7 @@ function azAccountLogout(){
  if(typeof oldWatch==='function')window.vodMarkWatched=function(k){oldWatch(k);azScheduleSync();};
  window.addEventListener('load',function(){
   var b=document.getElementById('azAccountBtn');
-  if(b&&azToken()){b.innerHTML='حسابي ✓';}
+  if(b&&azToken()){b.innerHTML='حسابي ✓';azRestore();}
  },false);
 })();
 </script>
