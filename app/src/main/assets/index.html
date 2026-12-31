@@ -2298,14 +2298,22 @@ function ipMsg(){
 function ipPush(){
   var all=[],i;
   for(i=0;i<IP_G.length;i++){if(ipRes[i]){all=all.concat(ipRes[i]);}}
-  IP_LAST=all;ipMerge(all.concat(IP_SEED));ipStat='ok';
+  /* اجمع النتائج واحفظها فقط؛ لا تنفذ الدمج الثقيل مع كل مصدر أثناء تنقل المستخدم. */
+  IP_LAST=all;ipStat='ok';
   try{localStorage.setItem('iptv_cache8',JSON.stringify(all.slice(0,2500)));}catch(e){}
-  ipRefresh();
 }
 function ipFin(){
   ipDone++;
   if(ipNxt<IP_G.length){ipGrp(ipNxt++,0);}
-  if(ipDone>=IP_G.length){ipLd=0;if(!ipOk){ipStat='fail';}ipRefresh();}
+  if(ipDone>=IP_G.length){
+    ipLd=0;
+    if(!ipOk){ipStat='fail';}
+    else{
+      /* دمج وفرز القوائم مرة واحدة بعد اكتمال جميع المصادر. */
+      try{ipMerge(IP_LAST.concat(IP_SEED));}catch(e){ipWhy='خطأ دمج';}
+    }
+    ipRefresh();
+  }
 }
 function ipGrp(gi,mi){
   var G=IP_G[gi];
