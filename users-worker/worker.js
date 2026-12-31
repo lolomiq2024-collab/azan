@@ -173,6 +173,7 @@ export default {
   async fetch(request, env) {
     try { return await handle(request, env); }
     catch (error) {
+      console.error("[Azan users API] request failed:", error && error.stack ? error.stack : String(error));
       return json({ ok: false, error: "server_error", message: "حدث خطأ في الخادم" }, 500);
     }
   }
