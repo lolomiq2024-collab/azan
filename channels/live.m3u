@@ -413,3 +413,11 @@ http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_4_hd/index.m3u8
 http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_5_hd/index.m3u8
 #EXTINF:-1 group-title="القنوات الرياضية",beIN SPORTS XTRA 6
 http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_6_hd/index.m3u8
+
+# ===== قنوات رياضية إضافية — روابط من قائمة IPTV عامة (غير رسمية وغير مختبرة) =====
+# المصدر: LiveTVCollector/LiveTV/Arabic/LiveTV.m3u — يلزم اختبار التشغيل والتوفر
+#EXTINF:-1 group-title="القنوات الرياضية",beIN SPORTS 1
+http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fhd/index.m3u8
+# رابط عام من قائمة IPTV؛ HTTP وغير مختبر وقد يتوقف أو يكون مقيداً
+#EXTINF:-1 group-title="القنوات الرياضية",Bahrain Sports 1
+https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
