@@ -297,3 +297,8 @@ https://mumbai-edge.smartplaytv.in/TraceSport/index.m3u8
 #EXTINF:-1 group-title="القنوات الرياضية",Trace Sport Stars
 #EXTVLCOPT:http-referrer=https://trace.plus
 https://channels.trace.plus/Traceprod/TRACE_SPORT_STARS_hd/index.m3u8
+
+# ===== قناة رياضية إضافية — رابط منشور في قائمة IPTV عامة، HTTP غير مشفر وغير مختبر =====
+# [B] اسم المصدر: SA-24 Sports؛ الرابط منشور في قائمة IPTV عامة، وقد يكون قديماً
+#EXTINF:-1 group-title="القنوات الرياضية",Saudi 24 Sport
+http://streamer12.elementssys.com:8080/SAUDI-Channels/MASDAR_TV/index.m3u8
