@@ -3084,7 +3084,7 @@ function applyMainDefaults(){
  function req(method,path,data,cb){
   if(window.HomeBridge&&typeof window.HomeBridge.accountRequest==='function'){
    var id=++nativeReqId;nativeReqs[id]={cb:cb};
-   try{window.HomeBridge.accountRequest(method,path,data===undefined?'':JSON.stringify(data),id);}
+   try{window.HomeBridge.accountRequest(method,path,data===undefined?'':JSON.stringify(data),token(),id);}
    catch(e){delete nativeReqs[id];cb(0,{message:'تعذر بدء الاتصال بخدمة الحسابات من التطبيق.',error:'native_request_failed'});}
    return;
   }
