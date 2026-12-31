@@ -302,3 +302,17 @@ https://channels.trace.plus/Traceprod/TRACE_SPORT_STARS_hd/index.m3u8
 # [B] اسم المصدر: SA-24 Sports؛ الرابط منشور في قائمة IPTV عامة، وقد يكون قديماً
 #EXTINF:-1 group-title="القنوات الرياضية",Saudi 24 Sport
 http://streamer12.elementssys.com:8080/SAUDI-Channels/MASDAR_TV/index.m3u8
+
+# ===== MBC Pro Sports 1–4 — روابط قديمة منشورة في قوائم IPTV، وموسومة بأنها متوقفة في أحد المصادر؛ للإبقاء حسب طلب المستخدم =====
+# [C] رابط قديم HTTP؛ المصدر يشير إلى link_down، غير مختبر
+#EXTINF:-1 group-title="القنوات الرياضية",MBC Pro Sports 1
+http://mbcprosports03-live.hls.adaptive.level3.net/hls-live/mbc-mbcprosports01/_definst_/live.m3u8
+# [C] رابط قديم HTTP؛ المصدر يشير إلى link_down، غير مختبر
+#EXTINF:-1 group-title="القنوات الرياضية",MBC Pro Sports 2
+http://mbcprosports03-live.hls.adaptive.level3.net/hls-live/mbc-mbcprosports02/_definst_/live.m3u8
+# [C] رابط قديم HTTP؛ المصدر يشير إلى link_down، غير مختبر
+#EXTINF:-1 group-title="القنوات الرياضية",MBC Pro Sports 3
+http://mbcprosports03-live.hls.adaptive.level3.net/hls-live/mbc-mbcprosports03/_definst_/live.m3u8
+# [C] رابط قديم HTTP؛ المصدر يشير إلى link_down، غير مختبر
+#EXTINF:-1 group-title="القنوات الرياضية",MBC Pro Sports 4
+http://mbcprosports03-live.hls.adaptive.level3.net/hls-live/mbc-mbcprosports04/_definst_/live.m3u8
