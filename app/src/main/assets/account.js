@@ -65,7 +65,7 @@
     try { if (window.scr === 'vod' && typeof window.vodRender === 'function') window.vodRender(); } catch (_) {}
   };
   const pushNow = async () => {
-    if (!auth || suppressSync || busy) return;
+    if (!auth || suppressSync) return;
     const body = await api('/sync', { method: 'PUT', body: JSON.stringify({ data: localData() }) });
     lastRemoteAt = Number(body.updated_at || Math.floor(Date.now() / 1000));
   };
@@ -183,7 +183,7 @@
     if (mode === 'register' && p.length < 8) { showMessage('كلمة المرور يجب ألا تقل عن 8 أحرف.'); return; }
     busy = true; submit.disabled = true; showMessage('جارٍ الاتصال…');
     try {
-      if (mode === 'register') guestBackup();
+      guestBackup();
       const result = await api(mode === 'register' ? '/register' : '/login', {
         method: 'POST', headers: {}, body: JSON.stringify({ username: u, password: p, ...(mode === 'register' && em ? { email: em } : {}) })
       });
