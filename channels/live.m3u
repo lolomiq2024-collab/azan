@@ -253,3 +253,20 @@ https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel1/HLS/in
 # [B]
 #EXTINF:-1 group-title="القنوات الرياضية",Abu Dhabi Sports 2
 https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel2/HLS/index.m3u8
+
+# ===== قنوات رياضية إضافية — مصادر قوائم IPTV عامة (تحتاج اختبار تشغيل) =====
+# [B]
+#EXTINF:-1 group-title="القنوات الرياضية",القناة الرياضية الأردنية 2
+https://jrtv-live.ercdn.net/learning2/learning2.m3u8
+# [B]
+#EXTINF:-1 group-title="القنوات الرياضية",الكويت الرياضية بلس
+https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8
+# [B]
+#EXTINF:-1 group-title="القنوات الرياضية",عُمان الرياضية
+https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8
+# [B]
+#EXTINF:-1 group-title="القنوات الرياضية",البحرين الرياضية 1
+https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
+# [B]
+#EXTINF:-1 group-title="القنوات الرياضية",البحرين الرياضية 2
+https://5c7b683162943.streamlock.net/live/ngrp:sportstwo_all/playlist.m3u8
