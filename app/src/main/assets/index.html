@@ -2939,8 +2939,48 @@ function isTextEntry(e){
   function editable(n){var tag=n&&n.tagName?String(n.tagName).toLowerCase():'';return tag==='input'||tag==='textarea'||tag==='select'||!!(n&&n.isContentEditable);}
   return editable(target)||editable(active);
 }
+function azAccountRemoteKey(e,k){
+  var layer=document.getElementById('azAccountLayer');
+  if(!layer||layer.style.display==='none')return false;
+  if(k==='back'){
+    if(e.preventDefault)e.preventDefault();
+    if(window.azAccountClose)window.azAccountClose();
+    return true;
+  }
+  var card=document.getElementById('azAccountCard');
+  if(!card)return false;
+  var items=card.querySelectorAll('input:not([type=hidden]),button');
+  var list=[];
+  for(var i=0;i<items.length;i++){
+    var el=items[i],cs=window.getComputedStyle?getComputedStyle(el):null;
+    if(el.disabled||el.offsetWidth===0||el.offsetHeight===0||(cs&&(cs.display==='none'||cs.visibility==='hidden')))continue;
+    list.push(el);
+  }
+  if(!list.length)return true;
+  var active=document.activeElement,idx=-1;
+  for(var j=0;j<list.length;j++){if(list[j]===active){idx=j;break;}}
+  var editing=active&&(active.tagName==='INPUT'||active.tagName==='TEXTAREA');
+  if(editing&&(k==='left'||k==='right'||k==='ok'))return false;
+  if(k==='up'||k==='down'||k==='left'||k==='right'){
+    if(e.preventDefault)e.preventDefault();
+    var step=(k==='up'||k==='left')?-1:1;
+    var next=idx<0?0:(idx+step+list.length)%list.length;
+    list[next].focus();
+    if(list[next].select&&list[next].tagName==='INPUT')list[next].select();
+    return true;
+  }
+  if(k==='ok'){
+    if(e.preventDefault)e.preventDefault();
+    if(idx<0){list[0].focus();return true;}
+    if(list[idx].tagName==='BUTTON')list[idx].click();
+    return true;
+  }
+  return false;
+}
 document.onkeydown=function(e){
   e=e||window.event;
+  var accountKey=keyName(e);
+  if(azAccountRemoteKey(e,accountKey))return;
   if(isTextEntry(e))return;
   if(chNameKey(e))return;
   if(e.keyCode===93){if(e.preventDefault){e.preventDefault();}window.onMenuKey();return;}
@@ -3089,6 +3129,8 @@ function applyMainDefaults(){
    :'<button class="azAccBtn" type="button" onclick="azAccountSubmit(\'login\')">تسجيل الدخول</button><button class="azAccBtn azAccAlt" type="button" onclick="azAccountMode(\'register\')">إنشاء حساب</button>';
   $('azAccountBack').style.display='none';
   info(m==='register'?'اسم المستخدم من 3 إلى 24 حرفاً أو رقماً. كلمة المرور 8 أحرف على الأقل. البريد الإلكتروني اختياري.':'أدخل اسم المستخدم وكلمة المرور.');
+  var first=$('azAccountUser');
+  if(first&&first.style.display!=='none'){first.focus();}
  }
  window.azAccountMode=mode;
  window.azAccountOpen=function(){
@@ -3104,7 +3146,7 @@ function applyMainDefaults(){
   setAccountUser(logged?(localStorage.getItem(USER_KEY)||''):'');
   $('azAccountTitle').style.display=logged?'none':'block';
   $('azAccountInfo').style.display=logged?'none':'block';
-  if(logged){$('azAccountTitle').textContent='حساب أذان';info('الحساب متصل. إعداداتك وسجل مشاهدتك تتم مزامنتهما تلقائياً.');}
+  if(logged){$('azAccountTitle').textContent='حساب أذان';info('الحساب متصل. إعداداتك وسجل مشاهدتك تتم مزامنتهما تلقائياً.');var logout=$('azAccountLogout');if(logout)logout.focus();}
   else mode('login');
  };
  window.azAccountClose=function(){$('azAccountLayer').style.display='none';};
