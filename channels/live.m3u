@@ -430,3 +430,7 @@ https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8
 #EXTINF:-1 group-title="القنوات الرياضية",Arryadia
 #EXTVLCOPT:http-referrer=https://snrtlive.ma/
 https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/arriadia/hls_snrt/index.m3u8
+# ===== قناة ثمانية الرياضية — رابط منشور ومعتمد في طلب iptv-org (غير مختبر حاليًا) =====
+# المصدر: iptv-org/iptv issue #37178؛ اسم القناة في المصدر Thmanyah 3 SD
+#EXTINF:-1 group-title="القنوات الرياضية",Thmanyah 3 (ثمانية 3)
+https://dflive.app.tc/61.m3u8
