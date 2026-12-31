@@ -159,24 +159,28 @@ https://samarra.tv/proxy.php/hls/main3/playlist.m3u8
 
 # ===== القنوات الرياضية =====
 # [B]
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",القناة الرياضية الأردنية
 https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8
 # [A]
 #EXTINF:-1 group-title="القنوات الرياضية",الكأس 1
 https://liveeu-gcp.alkassdigital.net/alkass1-p/main.m3u8
 # [A]
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",الكأس 2
 https://liveeu-gcp.alkassdigital.net/alkass2-p/main.m3u8
 # [A]
 #EXTINF:-1 group-title="القنوات الرياضية",الكأس 3
 https://liveeu-gcp.alkassdigital.net/alkass3-p/main.m3u8
 # [A]
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",الكأس 4
 https://liveeu-gcp.alkassdigital.net/alkass4-p/main.m3u8
 # [B]
 #EXTINF:-1 group-title="القنوات الرياضية",Dubai Sports
 https://dmitnthfr.cdn.mgmlcdn.com/dubaisports/smil:dubaisports.stream.smil/chunklist.m3u8
 # [B]
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",KTV Sport
 https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8
 # [B]
@@ -233,18 +237,21 @@ https://rotana.hibridcdn.net/rotananet/khaleejiya_net-7Y83PP5adWixDF93/playlist.
 
 # ===== قنوات رياضية إضافية — روابط من قائمة Free-TV/IPTV (غير مختبرة تشغيلياً) =====
 # [B]
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",Dubai Sports 2
 https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd/smil:dubaisportshd.smil/index.m3u8
 # [B]
 #EXTINF:-1 group-title="القنوات الرياضية",Dubai Sports 3
 https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd5/smil:dubaisportshd5.smil/index.m3u8
 # [B]
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",Dubai Racing 1
 https://dmisvthvll.cdn.mgmlcdn.com/events/smil:events.stream.smil/playlist.m3u8
 # [B]
 #EXTINF:-1 group-title="القنوات الرياضية",Dubai Racing 2
 https://dmithrvll.cdn.mangomolo.com/dubairacing/smil:dubairacing.smil/playlist.m3u8
 # [B]
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",Dubai Racing 3
 https://dmithrvll.cdn.mangomolo.com/dubaimubasher/smil:dubaimubasher.smil/playlist.m3u8
 # [B]
@@ -258,34 +265,41 @@ https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel2/HLS/in
 
 # ===== قنوات رياضية إضافية — مصادر قوائم IPTV عامة (تحتاج اختبار تشغيل) =====
 # [B]
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",القناة الرياضية الأردنية 2
 https://jrtv-live.ercdn.net/learning2/learning2.m3u8
 # [B]
 #EXTINF:-1 group-title="القنوات الرياضية",الكويت الرياضية بلس
 https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8
 # [B]
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",عُمان الرياضية
 https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8
 # [B]
 #EXTINF:-1 group-title="القنوات الرياضية",البحرين الرياضية 1
 https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
 # [B]
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",البحرين الرياضية 2
 https://5c7b683162943.streamlock.net/live/ngrp:sportstwo_all/playlist.m3u8
 #EXTINF:-1 group-title="القنوات الرياضية",ALWAN SPORT 1
 https://super-tv.vercel.app/api/play.m3u8?id=24
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",ALWAN SPORT 2
 https://super-tv.vercel.app/api/play.m3u8?id=25
 #EXTINF:-1 group-title="القنوات الرياضية",ALWAN SPORT 3
 https://stream.camcloud.stream/stream/456de69d002b/playlist.m3u8
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",ALWAN SPORT 4
 https://stream.camcloud.stream/stream/fd1979023964/playlist.m3u8
 #EXTINF:-1 group-title="القنوات الرياضية",ALWAN SPORT 5
 https://stream.camcloud.stream/stream/6478d42a682b/playlist.m3u8
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",ALWAN SPORT 6
 https://stream.camcloud.stream/stream/4daee3f6e9e7/playlist.m3u8
 #EXTINF:-1 group-title="القنوات الرياضية",ALWAN SPORT 7
 https://stream.camcloud.stream/stream/c28b01f8c96e/playlist.m3u8
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",ALWAN SPORT 8
 https://stream.camcloud.stream/stream/c28b01f8c96e/playlist.m3u8
 #EXTINF:-1 group-title="القنوات العربية",Al Mamlaka Live TV
@@ -293,6 +307,7 @@ https://almamlka-live.ercdn.net/almamlka/almamlka.m3u8
 
 # ===== قناة رياضية إضافية — مصدر IPTV عام، دقة 576p (لم تُختبر داخل التطبيق) =====
 # [B] مصدر منشور في قوائم IPTV العامة؛ تحقق خارجي من manifest ووسائط البث
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",Trace Sport Stars
 https://mumbai-edge.smartplaytv.in/TraceSport/index.m3u8
 # رابط احتياطي عالي الدقة منشور ضمن قائمة iptv-org، ويتطلب ترويسة Referer
@@ -302,17 +317,20 @@ https://channels.trace.plus/Traceprod/TRACE_SPORT_STARS_hd/index.m3u8
 
 # ===== قناة رياضية إضافية — رابط منشور في قائمة IPTV عامة، HTTP غير مشفر وغير مختبر =====
 # [B] اسم المصدر: SA-24 Sports؛ الرابط منشور في قائمة IPTV عامة، وقد يكون قديماً
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",Saudi 24 Sport
 http://streamer12.elementssys.com:8080/SAUDI-Channels/MASDAR_TV/index.m3u8
 
 # ===== MBC Pro Sports 1–4 — روابط قديمة منشورة في قوائم IPTV، وموسومة بأنها متوقفة في أحد المصادر؛ للإبقاء حسب طلب المستخدم =====
 # [C] رابط قديم HTTP؛ المصدر يشير إلى link_down، غير مختبر
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",MBC Pro Sports 1
 http://mbcprosports03-live.hls.adaptive.level3.net/hls-live/mbc-mbcprosports01/_definst_/live.m3u8
 # [C] رابط قديم HTTP؛ المصدر يشير إلى link_down، غير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",MBC Pro Sports 2
 http://mbcprosports03-live.hls.adaptive.level3.net/hls-live/mbc-mbcprosports02/_definst_/live.m3u8
 # [C] رابط قديم HTTP؛ المصدر يشير إلى link_down، غير مختبر
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",MBC Pro Sports 3
 http://mbcprosports03-live.hls.adaptive.level3.net/hls-live/mbc-mbcprosports03/_definst_/live.m3u8
 # [C] رابط قديم HTTP؛ المصدر يشير إلى link_down، غير مختبر
@@ -321,6 +339,7 @@ http://mbcprosports03-live.hls.adaptive.level3.net/hls-live/mbc-mbcprosports04/_
 
 # ===== AD Sports 5–6 — روابط وسيطة منشورة في قوائم IPTV قديمة؛ HTTP وغير مختبرة، وليست روابط رسمية مباشرة =====
 # [C] رابط عبر وسيط elahmad.com؛ منشور في قوائم عامة قديمة، غير مختبر وقد يتوقف
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",AD Sports 5
 http://www.elahmad.com/tv/m3u8/adtv.m3u8?id=abudhabi_sports5
 # [C] رابط عبر وسيط elahmad.com؛ منشور في قوائم عامة قديمة، غير مختبر وقد يتوقف
@@ -329,6 +348,7 @@ http://www.elahmad.com/tv/m3u8/adtv.m3u8?id=abudhabi_sports6
 
 # ===== روابط رياضية إضافية من قوائم IPTV عامة قديمة/مجتمعية؛ غير رسمية وغير مختبرة داخل التطبيق =====
 # [C] RMC Sport 1: طلب إضافة اجتاز فحص iptv-org في ديسمبر 2026؛ HTTP، ليس بثاً رسمياً من القناة
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",RMC Sport 1
 http://edge02.cdn.omxx.net/live/fr/fr/unit/rmc_sport_1/index.m3u8
 # [C] Libya Sport 2 HD: رابط IP قديم منشور في قائمة IPTV عامة؛ غير مختبر وقد يكون متوقفاً
@@ -352,6 +372,7 @@ https://shls-masr2-enc.edgenextcdn.net/out/v1/f683685242b549f48ea8a5171e3e993a/i
 #EXTINF:-1 group-title="القنوات الرياضية",Sudan Sport
 http://149.62.176.140:8080/play/a03v/index.m3u8
 # [C] رابط منشور في منتدى IPTV قديم جداً؛ HTTP وغير رسمي وغير مختبر وقد يكون متوقفاً
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",Al Nahar Sport
 http://50.23.65.8/live/al_nahar_sport/index.m3u8
 
@@ -367,11 +388,13 @@ https://freechannelsonly.xyz:2083/live/u7JewhWwuWkS/BRBRyWDNUEr6/20.m3u8
 #EXTINF:-1 group-title="القنوات الرياضية",Libya Sport Channel
 http://149.62.183.198:8000/play/a06f/index.m3u8
 # [C] رابط احتياطي مختلف منشور في منتدى IPTV عام قديم؛ غير رسمي وغير مختبر
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",Libya Sport 2 HD
 http://149.62.177.135:8000/play/a0mb/index.m3u8
 
 # ===== روابط إضافية مستخرجة من قوائم IPTV مجتمعية قديمة؛ غير رسمية وغير مختبرة =====
 # [C] رابط احتياطي قديم منشور في قوائم IPTV مجتمعية؛ غير رسمي وغير مختبر
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",Al Nahar Sport (احتياطي قديم)
 http://149.62.183.198:8000/play/a05n/index.m3u8
 # [C] رابط قديم منشور في قائمة IPTV مجتمعية؛ غير رسمي وغير مختبر وقد يكون متوقفاً
@@ -401,6 +424,7 @@ https://m3u8-byte.alwaysdata.net/live/17.m3u8
 
 # ===== روابط احتياطية منشورة للقنوات المختارة — غير مختبرة =====
 # [C] Bahrain Sports 2: مسار بديل منشور في قائمة LiveTVCollector؛ يختلف عن المسار الموجود أعلاه
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",Bahrain Sports 2 (احتياطي)
 https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8
 # [C] Sharjah Sports: مسار بديل منشور في قائمة LiveTVCollector؛ المصدر نفسه يذكر الحجب الجغرافي
@@ -410,18 +434,22 @@ https://svs.itworkscdn.net/smc4sportslive/smc4tv.smil/playlist.m3u8
 
 # ===== beIN SPORTS 8–9 وXTRA 1–6 — روابط منشورة في قائمة IPTV عامة (غير رسمية، HTTP، غير مختبرة وقد تتوقف أو تكون مقيدة) =====
 # [C] مصدر مجتمعي: IPTV-Free Arabic channel list؛ لا تمثل روابط رسمية من beIN
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",beIN SPORTS 8
 http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_8_fhd/index.m3u8
 #EXTINF:-1 group-title="القنوات الرياضية",beIN SPORTS 9
 http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_9_fhd/index.m3u8
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",beIN SPORTS XTRA 1
 http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_1_hd/index.m3u8
 #EXTINF:-1 group-title="القنوات الرياضية",beIN SPORTS XTRA 2
 http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_2_hd/index.m3u8
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",beIN SPORTS XTRA 3
 http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_3_hd/index.m3u8
 #EXTINF:-1 group-title="القنوات الرياضية",beIN SPORTS XTRA 4
 http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_4_hd/index.m3u8
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",beIN SPORTS XTRA 5
 http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_5_hd/index.m3u8
 #EXTINF:-1 group-title="القنوات الرياضية",beIN SPORTS XTRA 6
@@ -429,6 +457,7 @@ http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_6_hd/index.m3u8
 
 # ===== قنوات رياضية إضافية — روابط من قائمة IPTV عامة (غير رسمية وغير مختبرة) =====
 # المصدر: LiveTVCollector/LiveTV/Arabic/LiveTV.m3u — يلزم اختبار التشغيل والتوفر
+# رابط قديم من القائمة الأصلية – لم نعثر على بديل جديد موثوق؛ أُبقي الرابط كما هو وغير مختبر
 #EXTINF:-1 group-title="القنوات الرياضية",beIN SPORTS 1
 http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fhd/index.m3u8
 # رابط عام من قائمة IPTV؛ HTTP وغير مختبر وقد يتوقف أو يكون مقيداً
