@@ -1,7 +1,13 @@
 name: Extract IPTV Test Sources
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - try-IPTV
+    paths:
+      - '.github/workflows/extract-iptv.yml'
+      - 'channels/iptv_sources.json'
+      - 'tools/batch_extract_iptv.py'
 
 permissions:
   contents: read
