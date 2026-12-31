@@ -293,3 +293,7 @@ https://almamlka-live.ercdn.net/almamlka/almamlka.m3u8
 # [B] مصدر منشور في قوائم IPTV العامة؛ تحقق خارجي من manifest ووسائط البث
 #EXTINF:-1 group-title="القنوات الرياضية",Trace Sport Stars
 https://mumbai-edge.smartplaytv.in/TraceSport/index.m3u8
+# رابط احتياطي عالي الدقة منشور ضمن قائمة iptv-org، ويتطلب ترويسة Referer
+#EXTINF:-1 group-title="القنوات الرياضية",Trace Sport Stars
+#EXTVLCOPT:http-referrer=https://trace.plus
+https://channels.trace.plus/Traceprod/TRACE_SPORT_STARS_hd/index.m3u8
