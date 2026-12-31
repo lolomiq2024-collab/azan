@@ -71,12 +71,21 @@ jobs:
             if (!response.ok || !body.token) {
               failure = "Registration test failed: HTTP " + response.status + " " + JSON.stringify({ error: body.error, message: body.message });
             } else {
-              const me = await fetch("https://azan-users-api.salati-little.workers.dev/me", {
-                headers: { authorization: "Bearer " + body.token }
+              const loginResponse = await fetch("https://azan-users-api.salati-little.workers.dev/login", {
+                method: "POST", headers: { "content-type": "application/json" },
+                body: JSON.stringify({ username, password })
               });
-              const meBody = await me.json().catch(() => ({}));
-              if (!me.ok || !meBody.ok) failure = "Session test failed: HTTP " + me.status;
-              else console.log("AZAN_ACCOUNT_REGISTER_TEST=PASS");
+              const loginBody = await loginResponse.json().catch(() => ({}));
+              if (!loginResponse.ok || !loginBody.token) {
+                failure = "Login test failed: HTTP " + loginResponse.status + " " + JSON.stringify({ error: loginBody.error, message: loginBody.message });
+              } else {
+                const me = await fetch("https://azan-users-api.salati-little.workers.dev/me", {
+                  headers: { authorization: "Bearer " + loginBody.token }
+                });
+                const meBody = await me.json().catch(() => ({}));
+                if (!me.ok || !meBody.ok) failure = "Login session test failed: HTTP " + me.status;
+                else console.log("AZAN_ACCOUNT_REGISTER_AND_LOGIN_TEST=PASS");
+              }
             }
           } catch (error) {
             failure = "Registration test request failed: " + String(error);
