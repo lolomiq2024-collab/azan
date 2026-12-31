@@ -3032,8 +3032,15 @@ document.onkeyup=function(e){
   if(isTextEntry(e))return;
   if(keyName(e)==='ok'){chOkUp();}
 };
-$('b0').onclick=function(){zone='top';bi=0;S.sound=S.sound?0:1;save();paintHome();};
-$('b1').onclick=function(){zone='top';bi=1;paintHome();openSettings();};
+/* مستمع واحد على #tb: لا onclick على الزر نفسه كي لا يرسم WebView حوله إطاره */
+$('tb').onclick=function(e){
+  var n=e.target;
+  while(n&&n!==this&&n.parentNode!==this){n=n.parentNode;}
+  if(!n||n===this){return;}
+  zone='top';
+  if(n.id==='b0'){bi=0;S.sound=S.sound?0:1;save();paintHome();}
+  else if(n.id==='b1'){bi=1;paintHome();openSettings();}
+};
 
 /* ================= البدء ================= */
 /* فيديو مشغّل WebView يغطي الشاشة كلها مهما كان تحجيم الواجهة */
