@@ -54,3 +54,48 @@ jobs:
           console.error("AZAN_USERS_API_HEALTH=FAIL", last);
           process.exit(1);
           NODE
+      - name: Test account registration and session
+        run: |
+          node --input-type=module <<'NODE'
+          import { randomBytes } from "node:crypto";
+          import { execFileSync } from "node:child_process";
+          const username = "aztest" + randomBytes(6).toString("hex");
+          const password = randomBytes(18).toString("base64url");
+          let token = "";
+          let failure = "";
+          try {
+            const response = await fetch("https://azan-users-api.salati-little.workers.dev/register", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ username, password })
+            });
+            const body = await response.json().catch(() => ({}));
+            if (!response.ok || !body.token) {
+              failure = "Registration test failed: HTTP " + response.status + " " + JSON.stringify({ error: body.error, message: body.message });
+            } else {
+              token = body.token;
+              const me = await fetch("https://azan-users-api.salati-little.workers.dev/me", {
+                headers: { authorization: "Bearer " + token }
+              });
+              const meBody = await me.json().catch(() => ({}));
+              if (!me.ok || !meBody.ok) failure = "Session test failed: HTTP " + me.status;
+              else console.log("AZAN_ACCOUNT_REGISTER_TEST=PASS");
+            }
+          } catch (error) {
+            failure = "Registration test request failed: " + String(error);
+          } finally {
+            try {
+              execFileSync("npx", ["--yes", "wrangler@4", "d1", "execute", "azan-users", "--remote", "--config", "users-worker/wrangler.toml", "--command", "DELETE FROM users WHERE username = '" + username + "';"], { stdio: "inherit", env: process.env });
+            } catch (error) {
+              console.error("WARNING: temporary test account cleanup failed");
+              failure ||= "Could not clean up temporary test account";
+            }
+          }
+          if (failure) {
+            console.error("AZAN_ACCOUNT_REGISTER_TEST=FAIL", failure);
+            process.exit(1);
+          }
+          NODE
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.AZAN_USERS_CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
