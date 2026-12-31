@@ -2302,10 +2302,24 @@ function ipPush(){
   try{localStorage.setItem('iptv_cache8',JSON.stringify(all.slice(0,2500)));}catch(e){}
   ipRefresh();
 }
+/* اجمع نتائج مصادر Live المتقاربة زمنياً قبل إعادة دمج القوائم ورسم البلاطة. */
+var ipPushTimer=0;
+function ipQueuePush(){
+  if(ipPushTimer){clearTimeout(ipPushTimer);}
+  ipPushTimer=setTimeout(function(){
+    ipPushTimer=0;
+    try{ipPush();}catch(e){ipWhy='خطأ دمج';}
+  },1200);
+}
+function ipFlushPush(){
+  if(!ipPushTimer)return;
+  clearTimeout(ipPushTimer);ipPushTimer=0;
+  try{ipPush();}catch(e){ipWhy='خطأ دمج';}
+}
 function ipFin(){
   ipDone++;
   if(ipNxt<IP_G.length){ipGrp(ipNxt++,0);}
-  if(ipDone>=IP_G.length){ipLd=0;if(!ipOk){ipStat='fail';}ipRefresh();}
+  if(ipDone>=IP_G.length){ipFlushPush();ipLd=0;if(!ipOk){ipStat='fail';}ipRefresh();}
 }
 function ipGrp(gi,mi){
   var G=IP_G[gi];
@@ -2313,7 +2327,7 @@ function ipGrp(gi,mi){
   ipGet(G.m[mi],function(t){
     var l=null;
     if(t){try{l=ipParse(t,G.s);}catch(e){l=null;ipWhy='خطأ قراءة';}}
-    if(l&&l.length){ipRes[gi]=l;ipOk++;try{ipPush();}catch(e){ipWhy='خطأ دمج';}ipFin();}
+    if(l&&l.length){ipRes[gi]=l;ipOk++;ipQueuePush();ipFin();}
     else{ipGrp(gi,mi+1);}
   },10000);
 }
