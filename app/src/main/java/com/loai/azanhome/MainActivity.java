@@ -265,6 +265,55 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** طلبات حسابات أذان عبر طبقة Android الأصلية لتجاوز قيود CORS/Origin في WebView المحمّل من file://. */
+        @JavascriptInterface
+        public void accountRequest(final String method, final String path, final String body, final int requestId) {
+            new Thread(() -> {
+                int status = 0;
+                String response = "";
+                java.net.HttpURLConnection connection = null;
+                try {
+                    URL endpoint = new URL("https://azan-users-api.salati-little.workers.dev" + path);
+                    connection = (java.net.HttpURLConnection) endpoint.openConnection();
+                    connection.setRequestMethod(method);
+                    connection.setConnectTimeout(15000);
+                    connection.setReadTimeout(20000);
+                    connection.setUseCaches(false);
+                    connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                    connection.setRequestProperty("Accept", "application/json");
+                    connection.setRequestProperty("Cache-Control", "no-store");
+                    if (body != null && !body.isEmpty() && !"GET".equals(method)) {
+                        connection.setDoOutput(true);
+                        byte[] bytes = body.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                        try (java.io.OutputStream out = connection.getOutputStream()) { out.write(bytes); }
+                    }
+                    status = connection.getResponseCode();
+                    java.io.InputStream stream = status >= 400 ? connection.getErrorStream() : connection.getInputStream();
+                    if (stream != null) {
+                        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+                        byte[] chunk = new byte[4096]; int count;
+                        while ((count = stream.read(chunk)) > 0 && buffer.size() < 1024 * 1024) buffer.write(chunk, 0, count);
+                        stream.close();
+                        response = buffer.toString("UTF-8");
+                    }
+                } catch (Throwable error) {
+                    Log.e("AzanAccounts", "Native account request failed: " + method + " " + path, error);
+                    response = "{\\"message\\":\\"تعذر الاتصال بخدمة الحسابات من التطبيق.\\",\\"error\\":\\"native_network_error\\"}";
+                } finally {
+                    if (connection != null) connection.disconnect();
+                }
+                final int resultStatus = status;
+                final String resultBody = response;
+                runOnUiThread(() -> {
+                    if (web != null) {
+                        String script = "window.__azAccountResponse && window.__azAccountResponse("
+                                + requestId + "," + resultStatus + "," + org.json.JSONObject.quote(resultBody) + ");";
+                        web.evaluateJavascript(script, null);
+                    }
+                });
+            }).start();
+        }
+
         /** يفتح لوحة المفاتيح لحقول الحساب دون نقل التركيز من حقل الإدخال داخل WebView. */
         @JavascriptInterface
         public void showAccountKeyboard() {
