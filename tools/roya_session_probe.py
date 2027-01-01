@@ -8,7 +8,6 @@ from playwright.sync_api import sync_playwright
 TARGET = "https://roya.tv/live-stream?lang=ar"
 PLAYLIST_CANDIDATES = {
     "current_kwikmotion": "https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8",
-    "community_daioncdn_candidate": "https://royatv-live.daioncdn.net/royatv/royatv.m3u8",
 }
 UA = ("Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36")
@@ -76,7 +75,7 @@ def main():
               body_text:(document.body?.innerText||'').slice(0,500)
             })""")
             results=[]
-            # Test the exact playlist already configured for Roya in channels/live.m3u.
+            # Test only the existing project-configured Roya playlist; never use third-party candidates.
             for candidate, playlist_url in PLAYLIST_CANDIDATES.items():
                 for mode, headers in [("minimal", {"User-Agent": UA, "Accept": "*/*"}),
                                       ("referer_origin", {"User-Agent": UA, "Accept": "*/*", "Referer": "https://roya.tv/live-stream", "Origin": "https://roya.tv"})]:
