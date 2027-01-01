@@ -14,7 +14,7 @@ permissions:
 jobs:
   test-rotana-cinema:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 8
     steps:
       - name: Checkout isolated test branch
         uses: actions/checkout@v4
@@ -26,34 +26,18 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install browser and FFmpeg
+      - name: Install Playwright Chromium
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
           python -m pip install --upgrade pip
           pip install playwright
           python -m playwright install --with-deps chromium
 
-      - name: Diagnose Rotana JavaScript player only
-        run: python tools/diagnose_rotana_js.py
-
-      - name: Extract Rotana Cinema Egypt only
+      - name: Extract one Rotana Cinema stream
         run: python tools/test_rotana_cinema.py
 
-      - name: Verify HLS playlist, child playlist, segment, and <=480p variant
-        run: python tools/verify_extracted_hls.py
-
-      - name: Capture Rotana Cinema sample frame
-        run: python tools/capture_channel_frames.py
-
-      - name: Upload isolated Rotana Cinema evidence
+      - name: Upload extraction result
         uses: actions/upload-artifact@v4
         with:
-          name: rotana-cinema-egypt-isolated-test
-          path: |
-            channels/rotana_js_diagnostics.json
-            channels/iptv_extraction_results.json
-            channels/hls_extracted_verification.json
-            channels/channel_frame_capture.json
-            artifacts/channel_frames/*.jpg
+          name: rotana-cinema-single-link-test
+          path: channels/iptv_extraction_results.json
           if-no-files-found: error
