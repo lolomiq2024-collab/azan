@@ -6,7 +6,10 @@ from urllib.parse import urlsplit, parse_qsl
 from playwright.sync_api import sync_playwright
 
 TARGET = "https://roya.tv/live-stream?lang=ar"
-EXISTING_PLAYLIST = "https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8"
+PLAYLIST_CANDIDATES = {
+    "current_kwikmotion": "https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8",
+    "community_daioncdn_candidate": "https://royatv-live.daioncdn.net/royatv/royatv.m3u8",
+}
 UA = ("Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36")
 MEDIA = re.compile(r"\.(m3u8|mpd|mp4|m4v|ts|aac)(?:$|[?#])", re.I)
@@ -74,17 +77,19 @@ def main():
             })""")
             results=[]
             # Test the exact playlist already configured for Roya in channels/live.m3u.
-            for name, headers in [("existing_playlist_minimal", {"User-Agent": UA, "Accept": "*/*"}),
-                                  ("existing_playlist_referer", {"User-Agent": UA, "Accept": "*/*", "Referer": "https://roya.tv/live-stream", "Origin": "https://roya.tv"})]:
-                try:
-                    r=context.request.get(EXISTING_PLAYLIST, headers=headers, timeout=20000)
-                    body=r.body()[:65536].decode("utf-8","replace")
-                    results.append({"case":name,"status":r.status,"content_type":r.headers.get("content-type",""),
-                      "bytes_read":len(body),"looks_like_hls":"#EXTM3U" in body,
-                      "has_variant":"#EXT-X-STREAM-INF" in body,"has_segments":"#EXTINF" in body,
-                      "server":r.headers.get("server",""),
-                      "body_preview":re.sub(r"(?i)(token|key|auth|signature)=([^&\\s\\\"]+)",r"\\1=[redacted]",re.sub(r"\\s+"," ",body[:320]))})
-                except Exception as e: results.append({"case":name,"error":type(e).__name__+": "+str(e)[:180]})
+            for candidate, playlist_url in PLAYLIST_CANDIDATES.items():
+                for mode, headers in [("minimal", {"User-Agent": UA, "Accept": "*/*"}),
+                                      ("referer_origin", {"User-Agent": UA, "Accept": "*/*", "Referer": "https://roya.tv/live-stream", "Origin": "https://roya.tv"})]:
+                    name = candidate + "_" + mode
+                    try:
+                        r=context.request.get(playlist_url, headers=headers, timeout=20000)
+                        body=r.body()[:65536].decode("utf-8","replace")
+                        results.append({"case":name,"url":safe_url(playlist_url),"status":r.status,"content_type":r.headers.get("content-type",""),
+                          "bytes_read":len(body),"looks_like_hls":"#EXTM3U" in body,
+                          "has_variant":"#EXT-X-STREAM-INF" in body,"has_segments":"#EXTINF" in body,
+                          "server":r.headers.get("server",""),
+                          "body_preview":re.sub(r"(?i)(token|key|auth|signature)=([^&\\s\\\"]+)",r"\\1=[redacted]",re.sub(r"\\s+"," ",body[:320]))})
+                    except Exception as e: results.append({"case":name,"url":safe_url(playlist_url),"error":type(e).__name__+": "+str(e)[:180]})
             if captured.get("url"):
                 h=captured["headers"]
                 base={"User-Agent":h.get("user-agent",UA),"Accept":h.get("accept","*/*")}
@@ -106,7 +111,7 @@ def main():
                           "has_segments":"#EXTINF" in body,
                           "server":r.headers.get("server","")})
                     except Exception as e: results.append({"case":name,"error":type(e).__name__+": "+str(e)[:180]})
-            print(json.dumps({"target":TARGET,"existing_playlist":safe_url(EXISTING_PLAYLIST),
+            print(json.dumps({"target":TARGET,"playlist_candidates":{k:safe_url(v) for k,v in PLAYLIST_CANDIDATES.items()},
               "captured_hls_request":bool(captured.get("url")),
               "request":({**safe_url(captured["url"]),"resource_type":captured.get("resource_type"),
                          "has_referer":bool(captured["headers"].get("referer")),
