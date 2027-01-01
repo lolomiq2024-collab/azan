@@ -51,7 +51,7 @@ def main():
             summary.append({"id": channel.get("id"), "name": channel.get("name"),
                             "url_tested": url, "captured": False,
                             "identity_confirmed": False, "error": "FFmpeg capture timed out"})
-    OUT_REPORT.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUT_REPORT.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for row in summary:
         print(f"{row['name']}: {'frame captured' if row['captured'] else 'no frame'}; "
               "identity pending visual review")
