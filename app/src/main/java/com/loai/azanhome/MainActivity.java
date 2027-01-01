@@ -258,6 +258,18 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> openPlayer(title, urlsJson));
         }
 
+        /** يفتح صفحة روتانا سينما مصر الرسمية داخل WebView مستقل، دون تمريرها لمشغّل الفيديو. */
+        @JavascriptInterface
+        public void openRotanaCinemaEgypt() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(MainActivity.this, WebPageActivity.class));
+                } catch (Exception e) {
+                    toast("تعذّر فتح صفحة روتانا");
+                }
+            });
+        }
+
         /** يغلق المشغّل (مثلاً عند الأذان). */
         @JavascriptInterface
         public void stopVideo() {
