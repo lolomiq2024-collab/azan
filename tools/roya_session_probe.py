@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Isolated diagnostic for Roya TV live page; does not edit app/channel data."""
+# Diagnostic-only: triggered separately from the Rotana workflow.
 import json, re
 from urllib.parse import urlsplit, parse_qsl
 from playwright.sync_api import sync_playwright
