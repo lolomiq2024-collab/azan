@@ -1,0 +1,35 @@
+name: Verify Extracted HLS Links
+
+on:
+  push:
+    branches:
+      - try-IPTV
+    paths:
+      - 'channels/links_to_verify.json'
+      - 'tools/verify_hls_links.py'
+      - '.github/workflows/verify-hls-links.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout test branch
+        uses: actions/checkout@v4
+        with:
+          ref: try-IPTV
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test HLS manifests and first stream resource
+        run: python tools/verify_hls_links.py
+      - name: Upload verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: hls-link-verification
+          path: channels/hls_link_verification.json
+          if-no-files-found: error
