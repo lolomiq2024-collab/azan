@@ -32,6 +32,7 @@ def inspect_response(response, case):
         "has_variant": "#EXT-X-STREAM-INF" in text,
         "has_segments": "#EXTINF" in text,
         "server": headers.get("server", ""),
+        "error_page_excerpt": " ".join(text.split())[:900] if response.status >= 400 else "",
     }
 
 def main():
