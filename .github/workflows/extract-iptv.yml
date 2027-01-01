@@ -1,5 +1,5 @@
 name: Extract IPTV Test Sources
-# Re-run verification after fixing the HLS resolution parser.
+# Re-run verification and capture sample frames for visual identity review.
 
 on:
   push:
@@ -10,6 +10,7 @@ on:
       - 'channels/iptv_sources.json'
       - 'tools/batch_extract_iptv.py'
       - 'tools/verify_extracted_hls.py'
+      - 'tools/capture_channel_frames.py'
 
 permissions:
   contents: read
@@ -17,7 +18,7 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 40
     steps:
       - name: Checkout test branch
         uses: actions/checkout@v4
@@ -43,11 +44,16 @@ jobs:
       - name: Verify extracted M3U8 playlists and low-resolution variants
         run: python tools/verify_extracted_hls.py
 
-      - name: Upload extraction and second-stage verification reports
+      - name: Capture sample frames for channel identity review
+        run: python tools/capture_channel_frames.py
+
+      - name: Upload extraction, HLS verification, and frame captures
         uses: actions/upload-artifact@v4
         with:
-          name: iptv-extraction-and-hls-verification
+          name: iptv-extraction-hls-and-channel-frames
           path: |
             channels/iptv_extraction_results.json
             channels/hls_extracted_verification.json
+            channels/channel_frame_capture.json
+            artifacts/channel_frames/*.jpg
           if-no-files-found: error
