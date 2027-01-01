@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T01:48:42Z",
+  "updated_at": "2027-01-01T09:23:21Z",
   "total": 23,
   "items": {
     "movie_527774": {
@@ -8,11 +8,11 @@
       "tmdb": 527774,
       "title": "فيلم رايا والتنين الاخير",
       "page_url": "https://www.dimakids.com/fylm-raya-waltnyn-alakhyr-37389-movies-streaming.html",
-      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/raya_and_the_last_dragon.mp4?tkn=bfa150eae8b875099676d1263338585d&tms=1798442025&ua=9c1ce27f08b16479d2e17743062b28ed&ips=fbe26751195f257679de8bddfc4eb873&v=1798420425",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/raya_and_the_last_dragon.mp4?tkn=b09563a55ff2bca7d7edcc182ca9ba32&tms=1798816903&ua=9c1ce27f08b16479d2e17743062b28ed&ips=75966fe5bcb3504eaed618a7c647bd5d&v=1798795303&_=1798795303718",
       "format": "mp4",
-      "referer": "https://www.dimakids.com/fylm-raya-waltnyn-alakhyr-37389-movies-streaming.html",
+      "referer": "https://www.dimakids.com/",
       "extractor": "browser",
-      "updated_at": "2026-12-28T01:14:00Z"
+      "updated_at": "2027-01-01T09:21:59Z"
     },
     "movie_332718": {
       "key": "movie_332718",
@@ -20,11 +20,11 @@
       "tmdb": 332718,
       "title": "فيلم بلال: سلالة جديدة من البطل",
       "page_url": "https://www.dimakids.com/fylm-blal-slal-jdyd-mn-albtl-37368-movies-streaming.html",
-      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/bilal.mp4?tkn=3556103188b87d2fa7108554863dc710&tms=1798442044&ua=9c1ce27f08b16479d2e17743062b28ed&ips=fbe26751195f257679de8bddfc4eb873&v=1798420444",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/bilal.mp4?tkn=e90cf1b2f89d22c4acf453399e19ea73&tms=1798816923&ua=9c1ce27f08b16479d2e17743062b28ed&ips=75966fe5bcb3504eaed618a7c647bd5d&v=1798795323",
       "format": "mp4",
       "referer": "https://www.dimakids.com/fylm-blal-slal-jdyd-mn-albtl-37368-movies-streaming.html",
       "extractor": "browser",
-      "updated_at": "2026-12-28T01:14:19Z"
+      "updated_at": "2027-01-01T09:22:19Z"
     },
     "movie_641951": {
       "key": "movie_641951",
@@ -32,11 +32,11 @@
       "tmdb": 641951,
       "title": "فيلم الرحلة",
       "page_url": "https://akwam.ss/watch/73542/4902/%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A9",
-      "direct_url": "https://s302d6.dl365s.com/download/1798838333/6b36c6bd9b08f/The.Journey.2021.1080P.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d4.dl365s.com/download/1798881452/6b376f2c52e51/The.Journey.2021.480P.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/73542/4902/%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A9",
       "extractor": "http",
-      "updated_at": "2026-12-31T21:19:02Z"
+      "updated_at": "2027-01-01T09:17:39Z"
     },
     "movie_47166": {
       "key": "movie_47166",
@@ -44,11 +44,11 @@
       "tmdb": 47166,
       "title": "فيلم فرديناند",
       "page_url": "https://www.dimakids.com/fylm-frdynand-36742-movies-streaming.html",
-      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/ferdinand.mp4?tkn=21ba9f7330d6f659242c02e70bb10ec3&tms=1798442063&ua=9c1ce27f08b16479d2e17743062b28ed&ips=fbe26751195f257679de8bddfc4eb873&v=1798420463",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/ferdinand.mp4?tkn=785cd30398ef7e73f874fb127ae3cd34&tms=1798816944&ua=9c1ce27f08b16479d2e17743062b28ed&ips=75966fe5bcb3504eaed618a7c647bd5d&v=1798795344&_=1798795344391",
       "format": "mp4",
-      "referer": "https://www.dimakids.com/fylm-frdynand-36742-movies-streaming.html",
+      "referer": "https://www.dimakids.com/",
       "extractor": "browser",
-      "updated_at": "2026-12-28T01:14:38Z"
+      "updated_at": "2027-01-01T09:22:40Z"
     },
     "movie_508439": {
       "key": "movie_508439",
@@ -56,11 +56,11 @@
       "tmdb": 508439,
       "title": "فيلم الشقيقان رحلة خيالية",
       "page_url": "https://akwam.ss/watch/14490/1158/%D8%A7%D9%84%D8%B4%D9%82%D9%8A%D9%82%D8%A7%D9%86-%D8%B1%D8%AD%D9%84%D8%A9-%D8%AE%D9%8A%D8%A7%D9%84%D9%8A%D8%A9",
-      "direct_url": "https://s302d6.dl365s.com/download/1798838346/6b36c6cac152a/Onward.2020.1080p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d6.dl365s.com/download/1798881461/6b376f356de56/Onward.2020.1080p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/14490/1158/%D8%A7%D9%84%D8%B4%D9%82%D9%8A%D9%82%D8%A7%D9%86-%D8%B1%D8%AD%D9%84%D8%A9-%D8%AE%D9%8A%D8%A7%D9%84%D9%8A%D8%A9",
       "extractor": "http",
-      "updated_at": "2026-12-31T21:19:18Z"
+      "updated_at": "2027-01-01T09:17:46Z"
     },
     "movie_46195": {
       "key": "movie_46195",
@@ -68,11 +68,11 @@
       "tmdb": 46195,
       "title": "فيلم ريو الجزء 1",
       "page_url": "https://www.dimakids.com/rio-31148-movies-streaming.html",
-      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/rio_s1.mp4?tkn=3b8bcd782bf22910bfb9cbce27612851&tms=1798442082&ua=9c1ce27f08b16479d2e17743062b28ed&ips=fbe26751195f257679de8bddfc4eb873&v=1798420482&_=1798420482513",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/rio_s1.mp4?tkn=7fee44854ad5b9b0533f7655377ac4dc&tms=1798816964&ua=9c1ce27f08b16479d2e17743062b28ed&ips=75966fe5bcb3504eaed618a7c647bd5d&v=1798795364&_=1798795364652",
       "format": "mp4",
       "referer": "https://www.dimakids.com/",
       "extractor": "browser",
-      "updated_at": "2026-12-28T01:14:57Z"
+      "updated_at": "2027-01-01T09:23:01Z"
     },
     "movie_172385": {
       "key": "movie_172385",
@@ -80,11 +80,11 @@
       "tmdb": 172385,
       "title": "ريو الجزء 2",
       "page_url": "https://www.dimakids.com/rio-s2-24747-movies-streaming.html",
-      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/rio_s2.mp4?tkn=950dd0990ea02027a922724f8a2abf0c&tms=1798442101&ua=9c1ce27f08b16479d2e17743062b28ed&ips=fbe26751195f257679de8bddfc4eb873&v=1798420501",
+      "direct_url": "https://stream.foupix.com:8443/arabictoonsmoviesios_4/rio_s2.mp4?tkn=09a7b8bc766ed30befdfa1c5337e32f5&tms=1798816985&ua=9c1ce27f08b16479d2e17743062b28ed&ips=75966fe5bcb3504eaed618a7c647bd5d&v=1798795385",
       "format": "mp4",
       "referer": "https://www.dimakids.com/rio-s2-24747-movies-streaming.html",
       "extractor": "browser",
-      "updated_at": "2026-12-28T01:15:16Z"
+      "updated_at": "2027-01-01T09:23:21Z"
     },
     "movie_1187326": {
       "key": "movie_1187326",
@@ -92,11 +92,11 @@
       "tmdb": 1187326,
       "title": "تاد والمصباح السحري 2026 مدبلج",
       "page_url": "https://akwam.ss/watch/182931/11542/%D8%AA%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D9%85%D8%B5%D8%A8%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D8%AD%D8%B1%D9%8A-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
-      "direct_url": "https://s204d1.dl365s.com/download/1798838398/6b36c6fe7c550/Tad.and.The.Magic.Lamp.Tadeo.Jones.y.La.Lampara.Maravillosa.2026.Arabic.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1798881488/6b376f5065e18/Tad.and.The.Magic.Lamp.Tadeo.Jones.y.La.Lampara.Maravillosa.2026.Arabic.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/182931/11542/%D8%AA%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D9%85%D8%B5%D8%A8%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D8%AD%D8%B1%D9%8A-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
       "extractor": "http",
-      "updated_at": "2026-12-31T21:19:59Z"
+      "updated_at": "2027-01-01T09:18:09Z"
     },
     "movie_1084244": {
       "key": "movie_1084244",
@@ -104,11 +104,11 @@
       "tmdb": 1084244,
       "title": "حكاية لعبة ٥",
       "page_url": "https://akwam.ss/watch/180595/11321/%D8%AD%D9%83%D8%A7%D9%8A%D8%A9-%D9%84%D8%B9%D8%A8%D8%A9-toy-story-5-7",
-      "direct_url": "https://s203d1.dl365s.com/download/1798838394/6b36c6fa0628f/Toy.Story.5.Arabic.2026.1080p.mkv",
+      "direct_url": "https://s203d1.dl365s.com/download/1798881484/6b376f4cb2b08/Toy.Story.5.Arabic.2026.1080p.mkv",
       "format": "mkv",
       "referer": "https://akwam.ss/watch/180595/11321/%D8%AD%D9%83%D8%A7%D9%8A%D8%A9-%D9%84%D8%B9%D8%A8%D8%A9-toy-story-5-7",
       "extractor": "http",
-      "updated_at": "2026-12-31T21:19:54Z"
+      "updated_at": "2027-01-01T09:18:05Z"
     },
     "movie_195053": {
       "key": "movie_195053",
@@ -149,11 +149,11 @@
       "tmdb": 585511,
       "title": "حظ",
       "page_url": "https://akwam.ss/watch/117466/6895/%D8%AD%D8%B8",
-      "direct_url": "https://s302d3.dl365s.com/download/1798838273/6b36c68129354/Luck.2022.AR.480p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d3.dl365s.com/download/1798881424/6b376f10dfcd6/Luck.2022.AR.480p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/117466/6895/%D8%AD%D8%B8",
       "extractor": "http",
-      "updated_at": "2026-12-31T21:18:08Z"
+      "updated_at": "2027-01-01T09:17:10Z"
     },
     "movie_1022796": {
       "key": "movie_1022796",
@@ -161,11 +161,11 @@
       "tmdb": 1022796,
       "title": "أمنية مدبلج للعامية المصرية",
       "page_url": "https://akwam.ss/watch/161165/9622/%D8%A3%D9%85%D9%86%D9%8A%D8%A9-%D9%85%D8%AF%D8%A8%D9%84%D8%AC-%D9%84%D9%84%D8%B9%D8%A7%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9",
-      "direct_url": "https://s302d4.dl365s.com/download/1798838292/6b36c6941a7db/Wish.2023.EG.1080p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d4.dl365s.com/download/1798881435/6b376f1bac932/Wish.2023.EG.1080p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/161165/9622/%D8%A3%D9%85%D9%86%D9%8A%D8%A9-%D9%85%D8%AF%D8%A8%D9%84%D8%AC-%D9%84%D9%84%D8%B9%D8%A7%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9",
       "extractor": "http",
-      "updated_at": "2026-12-31T21:18:27Z"
+      "updated_at": "2027-01-01T09:17:22Z"
     },
     "movie_1075794": {
       "key": "movie_1075794",
@@ -173,11 +173,11 @@
       "tmdb": 1075794,
       "title": "leo مدبلج",
       "page_url": "https://akwam.ss/watch/152555/9314/leo-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
-      "direct_url": "https://s301d4.dl365s.com/download/1798838309/6b36c6a5d8240/Leo.2023.ar.1080p.NF.WEB-DL.akwam.us.mp4",
+      "direct_url": "https://s301d4.dl365s.com/download/1798881443/6b376f23bed90/Leo.2023.ar.720p.NF.WEB-DL.akwam.us.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/152555/9314/leo-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
       "extractor": "http",
-      "updated_at": "2026-12-31T21:18:47Z"
+      "updated_at": "2027-01-01T09:17:30Z"
     },
     "movie_400155": {
       "key": "movie_400155",
@@ -185,11 +185,11 @@
       "tmdb": 400155,
       "title": "فندق ترانسلفانيا 3 إجازة صيفية مدبلج",
       "page_url": "https://akwam.ss/watch/178786/11061/%D9%81%D9%86%D8%AF%D9%82-%D8%AA%D8%B1%D8%A7%D9%86%D8%B3%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A7-3-%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%B5%D9%8A%D9%81%D9%8A%D8%A9-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
-      "direct_url": "https://s303d1.dl365s.com/download/1798838392/6b36c6f8c7dcb/Hotel.Transylvania.3.Summer.Vacation.2018WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1798881481/6b376f4967d3b/Hotel.Transylvania.3.Summer.Vacation.2018WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/178786/11061/%D9%81%D9%86%D8%AF%D9%82-%D8%AA%D8%B1%D8%A7%D9%86%D8%B3%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A7-3-%D8%A5%D8%AC%D8%A7%D8%B2%D8%A9-%D8%B5%D9%8A%D9%81%D9%8A%D8%A9-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
       "extractor": "http",
-      "updated_at": "2026-12-31T21:19:53Z"
+      "updated_at": "2027-01-01T09:18:01Z"
     },
     "movie_585083": {
       "key": "movie_585083",
@@ -197,11 +197,11 @@
       "tmdb": 585083,
       "title": "فندق ترانسلفانيا 4 ترانسفورمينيا مدبلج",
       "page_url": "https://akwam.ss/watch/178787/11062/%D9%81%D9%86%D8%AF%D9%82-%D8%AA%D8%B1%D8%A7%D9%86%D8%B3%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A7-4-%D8%AA%D8%B1%D8%A7%D9%86%D8%B3%D9%81%D9%88%D8%B1%D9%85%D9%8A%D9%86%D9%8A%D8%A7-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
-      "direct_url": "https://s203d1.dl365s.com/download/1798838396/6b36c6fc396e3/Hotel.Transylvania.4.Transformania.2022.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1798881486/6b376f4ece2e9/Hotel.Transylvania.4.Transformania.2022.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/178787/11062/%D9%81%D9%86%D8%AF%D9%82-%D8%AA%D8%B1%D8%A7%D9%86%D8%B3%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A7-4-%D8%AA%D8%B1%D8%A7%D9%86%D8%B3%D9%81%D9%88%D8%B1%D9%85%D9%8A%D9%86%D9%8A%D8%A7-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
       "extractor": "http",
-      "updated_at": "2026-12-31T21:19:57Z"
+      "updated_at": "2027-01-01T09:18:07Z"
     },
     "movie_1084242": {
       "key": "movie_1084242",
@@ -209,11 +209,11 @@
       "tmdb": 1084242,
       "title": "زوتروبوليس مدبلج",
       "page_url": "https://akwam.ss/watch/170717/10772/%D8%B2%D9%88%D8%AA%D8%B1%D9%88%D8%A8%D9%88%D9%84%D9%8A%D8%B3-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
-      "direct_url": "https://s303d1.dl365s.com/download/1798838251/6b36c66b0a44e/Zootopia.2.2025.Dubbed.1080.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1798881400/6b376ef81e23e/Zootopia.2.2025.Dubbed.1080.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/170717/10772/%D8%B2%D9%88%D8%AA%D8%B1%D9%88%D8%A8%D9%88%D9%84%D9%8A%D8%B3-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
       "extractor": "http",
-      "updated_at": "2026-12-31T21:17:31Z"
+      "updated_at": "2027-01-01T09:16:40Z"
     },
     "movie_177572": {
       "key": "movie_177572",
@@ -221,11 +221,11 @@
       "tmdb": 177572,
       "title": "الأبطال الستة مدبلج مصري",
       "page_url": "https://akwam.ss/watch/113580/6607/%D8%A7%D9%84%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%AA%D8%A9-%D9%85%D8%AF%D8%A8%D9%84%D8%AC-%D9%85%D8%B5%D8%B1%D9%8A",
-      "direct_url": "https://s301d1.dl365s.com/download/1798838360/6b36c6d88c913/Big.Hero.6.2014.EG.480P.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d3.dl365s.com/download/1798881467/6b376f3be2672/Big.Hero.6.2014.EG.1080P.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/113580/6607/%D8%A7%D9%84%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%AA%D8%A9-%D9%85%D8%AF%D8%A8%D9%84%D8%AC-%D9%85%D8%B5%D8%B1%D9%8A",
       "extractor": "http",
-      "updated_at": "2026-12-31T21:19:34Z"
+      "updated_at": "2027-01-01T09:17:53Z"
     },
     "movie_269149": {
       "key": "movie_269149",
@@ -233,11 +233,11 @@
       "tmdb": 269149,
       "title": "Zootopia",
       "page_url": "https://akwam.ss/watch/73738/4900/zootopia-4",
-      "direct_url": "https://s302d3.dl365s.com/download/1798838378/6b36c6ea1ae8b/Zootopia.2016.720p.BluRay.AKWAM.mp4",
+      "direct_url": "https://s302d3.dl365s.com/download/1798881475/6b376f43241ca/Zootopia.2016.720p.BluRay.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/73738/4900/zootopia-4",
       "extractor": "http",
-      "updated_at": "2026-12-31T21:19:50Z"
+      "updated_at": "2027-01-01T09:17:59Z"
     },
     "movie_153518": {
       "key": "movie_153518",
@@ -245,11 +245,11 @@
       "tmdb": 153518,
       "title": "الطيور الغاضبة",
       "page_url": "https://akwam.ss/watch/71294/4653/الطيور-الغاضبة",
-      "direct_url": "https://s301d2.dl365s.com/download/1798838253/6b36c66d4bc03/The.Angry.Birds.Movie.2016.480p.BluRay.AKWAM.mp4",
+      "direct_url": "https://s302d6.dl365s.com/download/1798881403/6b376efb5e966/The.Angry.Birds.Movie.2016.1080p.BluRay.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/71294/4653/%D8%A7%D9%84%D8%B7%D9%8A%D9%88%D8%B1-%D8%A7%D9%84%D8%BA%D8%A7%D8%B6%D8%A8%D8%A9",
       "extractor": "http",
-      "updated_at": "2026-12-31T21:17:39Z"
+      "updated_at": "2027-01-01T09:16:51Z"
     },
     "movie_454640": {
       "key": "movie_454640",
@@ -257,11 +257,11 @@
       "tmdb": 454640,
       "title": "الطيور الغاضبة 2",
       "page_url": "https://akwam.ss/watch/71297/4654/الطيور-الغاضبة-2",
-      "direct_url": "https://s301d2.dl365s.com/download/1798838262/6b36c67642234/The.Angry.Birds.Movie.2.2019.720p.BluRay.AKWAM.mp4",
+      "direct_url": "https://s301d4.dl365s.com/download/1798881414/6b376f06c30b7/The.Angry.Birds.Movie.2.2019.1080p.BluRay.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/71297/4654/%D8%A7%D9%84%D8%B7%D9%8A%D9%88%D8%B1-%D8%A7%D9%84%D8%BA%D8%A7%D8%B6%D8%A8%D8%A9-2",
       "extractor": "http",
-      "updated_at": "2026-12-31T21:17:49Z"
+      "updated_at": "2027-01-01T09:17:02Z"
     },
     "movie_10191": {
       "key": "movie_10191",
