@@ -14,6 +14,19 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
 INTERESTING = re.compile(r"(m3u8|mpd|manifest|stream|playback|live|graphql|/api/|\.mp4)", re.I)
 SECRET = re.compile(r"(token|auth|key|sig|signature|session|cookie|password|jwt|expires)", re.I)
 
+def safe_data(value, key=""):
+    if SECRET.search(key):
+        return "[REDACTED]"
+    if isinstance(value, dict):
+        return {str(k): safe_data(v, str(k)) for k, v in value.items()}
+    if isinstance(value, list):
+        return [safe_data(v, key) for v in value[:80]]
+    if isinstance(value, str):
+        if value.startswith(("http://", "https://")):
+            return safe_url(value)
+        return value[:1200]
+    return value
+
 def safe_url(value):
     try:
         p = urlsplit(value)
@@ -49,7 +62,7 @@ with sync_playwright() as p:
             try:
                 payload = res.json()
                 events.append({"kind": "json-response", "url": safe_url(res.url),
-                               "status": res.status, "data": payload})
+                               "status": res.status, "data": safe_data(payload)})
             except Exception:
                 pass
     page.on("response", on_response)
