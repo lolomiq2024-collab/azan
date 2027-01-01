@@ -1,0 +1,31 @@
+name: Diagnose Rotana CinemaMasr player
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout isolated test branch
+        uses: actions/checkout@v4
+        with:
+          ref: test/live-performance-optimization
+      - name: Install browser tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r tools/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Inspect Rotana player in its own browser session
+        run: python tools/rotana_probe.py | tee rotana-diagnostic.json
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rotana-cinemamasr-diagnostic
+          path: rotana-diagnostic.json
+          if-no-files-found: warn
