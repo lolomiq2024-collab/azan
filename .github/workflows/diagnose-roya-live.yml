@@ -1,4 +1,5 @@
 name: Diagnose Roya live stream
+# Re-run after expanding JavaScript and player network inspection.
 
 on:
   workflow_dispatch:
