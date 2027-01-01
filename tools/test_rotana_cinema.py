@@ -27,6 +27,6 @@ row = {
     "embeds_checked": result.get("embeds_checked", []),
 }
 output = ROOT / "channels" / "iptv_extraction_results.json"
-output.write_text(json.dumps([row], ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+output.write_text(json.dumps([row], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"الروابط المكتشفة: {row['total_found']}", flush=True)
 print(f"نتيجة القناة: {output}", flush=True)
