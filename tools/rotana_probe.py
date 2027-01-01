@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 TARGET = "https://rotana.net/ar/channels?tz=-180/channels#/live/rotana-cinemamasr"
-MEDIA = re.compile(r"\.(m3u8|mpd|mp4|m4v|ts|aac|mp3)(?:$|[?#])", re.I)
+MEDIA = re.compile(r"\\.(m3u8|mpd|mp4|m4v|ts|aac|mp3)(?:$|[?#])", re.I)
 events = []
 
 def safe_url(value):
@@ -41,7 +41,7 @@ def main():
                 })
 
         def on_response(resp):
-            if MEDIA.search(resp.url) or "mpegurl" in (resp.headers.get("content-type", "").lower()):
+            if MEDIA.search(resp.url) or "mpegurl" in resp.headers.get("content-type", "").lower():
                 events.append({
                     "event": "response",
                     "url": safe_url(resp.url),
@@ -49,13 +49,24 @@ def main():
                     "content_type": resp.headers.get("content-type", ""),
                 })
 
+        def on_failed(req):
+            if MEDIA.search(req.url):
+                events.append({
+                    "event": "request_failed",
+                    "url": safe_url(req.url),
+                    "failure": req.failure,
+                })
+
         context.on("request", on_request)
         context.on("response", on_response)
+        context.on("requestfailed", on_failed)
 
-        errors = []
+        errors, console_errors = [], []
         page.on("pageerror", lambda exc: errors.append(str(exc)[:300]))
+        page.on("console", lambda msg: console_errors.append(msg.text[:250]) if msg.type == "error" else None)
         try:
             page.goto(TARGET, wait_until="domcontentloaded", timeout=45000)
+            initial_hash = page.evaluate("location.hash")
             page.wait_for_timeout(12000)
             for frame in list(page.frames):
                 for selector in [
@@ -78,16 +89,20 @@ def main():
             frames = [{"url": safe_url(f.url), "name": f.name} for f in page.frames]
             videos = page.evaluate("""() => [...document.querySelectorAll('video')].map(v => ({
                 currentSrc: v.currentSrc ? (() => { const u = new URL(v.currentSrc); return u.origin + u.pathname; })() : "",
-                readyState: v.readyState, paused: v.paused, currentTime: v.currentTime
+                readyState: v.readyState, paused: v.paused, currentTime: v.currentTime,
+                networkState: v.networkState, errorCode: v.error ? v.error.code : null
             }))""")
             result = {
-                "target": TARGET.split("#")[0] + "#/live/rotana-cinemamasr",
+                "target": TARGET,
+                "initial_hash": initial_hash,
+                "final_hash": page.evaluate("location.hash"),
                 "title": page.title(),
                 "final_url": safe_url(page.url),
                 "frames": frames,
                 "videos": videos,
                 "network": events,
                 "page_errors": errors[:10],
+                "console_errors": console_errors[:10],
             }
             print(json.dumps(result, ensure_ascii=False, indent=2))
         finally:
