@@ -60,7 +60,7 @@ def choose_variant(lines):
             if uri.startswith("#"):
                 continue
             resolution = attrs.get("RESOLUTION", "")
-            height = int(resolution.split("x")[-1]) if re.search(r"x\\d+", resolution) else None
+            height = int(resolution.split("x")[-1]) if re.search(r"x\d+, resolution) else None
             bandwidth = int(attrs.get("AVERAGE-BANDWIDTH", attrs.get("BANDWIDTH", "0")) or 0)
             variants.append({"uri": uri, "height": height, "bandwidth": bandwidth})
     if not variants:
