@@ -70,7 +70,8 @@ def main():
                     results.append({"case":name,"status":r.status,"content_type":r.headers.get("content-type",""),
                       "bytes_read":len(body),"looks_like_hls":"#EXTM3U" in body,
                       "has_variant":"#EXT-X-STREAM-INF" in body,"has_segments":"#EXTINF" in body,
-                      "server":r.headers.get("server","")})
+                      "server":r.headers.get("server",""),
+                      "body_preview":re.sub(r"(?i)(token|key|auth|signature)=([^&\\s\\\"]+)",r"\\1=[redacted]",re.sub(r"\\s+"," ",body[:320]))})
                 except Exception as e: results.append({"case":name,"error":type(e).__name__+": "+str(e)[:180]})
             if captured.get("url"):
                 h=captured["headers"]
