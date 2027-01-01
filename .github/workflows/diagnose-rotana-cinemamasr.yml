@@ -7,6 +7,7 @@ on:
       - test/live-performance-optimization
     paths:
       - tools/rotana_http_probe.py
+      - tools/rotana_session_probe.py
       - .github/workflows/diagnose-rotana-cinemamasr.yml
 
 permissions:
@@ -15,7 +16,7 @@ permissions:
 jobs:
   diagnose:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - name: Checkout isolated test branch
         uses: actions/checkout@v4
@@ -30,7 +31,9 @@ jobs:
         run: python tools/rotana_probe.py | tee rotana-diagnostic.json
       - name: Test Rotana HLS endpoint with HTTP headers
         run: python tools/rotana_http_probe.py | tee rotana-http-diagnostic.json
-      - name: Probe exact HLS URL from Rotana session\n        run: python tools/rotana_session_probe.py | tee rotana-session-diagnostic.json\n      - name: Upload diagnostic reports
+      - name: Probe exact HLS URL from Rotana session
+        run: python tools/rotana_session_probe.py | tee rotana-session-diagnostic.json
+      - name: Upload diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -38,4 +41,5 @@ jobs:
           path: |
             rotana-diagnostic.json
             rotana-http-diagnostic.json
+            rotana-session-diagnostic.json
           if-no-files-found: warn
