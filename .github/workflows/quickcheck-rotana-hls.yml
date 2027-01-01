@@ -1,0 +1,29 @@
+name: Quickcheck Rotana Cinema HLS
+
+on:
+  push:
+    branches: [try-IPTV]
+    paths:
+      - 'tools/quickcheck_rotana_hls.py'
+      - '.github/workflows/quickcheck-rotana-hls.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  quickcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: try-IPTV
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test one discovered Rotana HLS URL
+        run: python tools/quickcheck_rotana_hls.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rotana-hls-quickcheck
+          path: rotana_hls_quickcheck.json
