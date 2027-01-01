@@ -1673,7 +1673,8 @@ var IP_ALL=[
  [1,"الوطنية التونسية 1",["https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/chunklist.m3u8", "https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/playlist.m3u8?DVR", "https://sw1.tanitweb.net/TunisiaTV/_definst_/watania2/chunklist.m3u8"]],
  [3,"أطفال ومواهب",["https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8", "https://5d658d7e9f562.streamlock.net/atfal1.com/atfal2/playlist.m3u8"]],
  [4,"MBC مصر",["https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8", "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/mbc_masr/live.livx/playlist.m3u8"]],
- [4,"MBC Mood",["https://shd-gcp-live.edgenextcdn.net/live/bitmovin-wanasah/13e82ea6232fa647c43b26e8a41f173d/index.m3u8", "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-mood/78367bf48ccdba501d0d014a10c21031/index.m3u8"]]
+ [4,"MBC Mood",["https://shd-gcp-live.edgenextcdn.net/live/bitmovin-wanasah/13e82ea6232fa647c43b26e8a41f173d/index.m3u8", "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-mood/78367bf48ccdba501d0d014a10c21031/index.m3u8"]],
+ [4,"روتانا سينما مصر",["https://rotana.net/ar/channels?tz=-180#/live/rotana-cinemamasr"]]
 ],i;
 for(i=0;i<X.length;i++){IP_ALL[X[i][0]].items.push({t:X[i][1],u:X[i][2]});}})();
 /* القنوات المدمجة في الكود تُحفظ في base، ثم يُعاد بناء القوائم من base + قائمة الإنترنت */
@@ -2519,6 +2520,11 @@ function updDBar(){
 }
 function dPlayItem(si,i){
   var d=DS[si],it=d.items[i],id='d_'+d.id+'_'+i,t;
+  /* روتانا سينما مصر صفحة تفاعلية رسمية، وليست رابط فيديو مباشراً. */
+  if(d.k==='video'&&((it.k0||ipKey(it.t))===ipKey('روتانا سينما مصر'))){
+    if(window.HomeBridge&&window.HomeBridge.openRotanaCinemaEgypt){window.HomeBridge.openRotanaCinemaEgypt();}
+    return;
+  }
   if(d.k==='video'){
     dsel=si;di=i;vRet=1;
     var us=(it.u instanceof Array)?it.u:[it.u];openVideo({t:it.t,file:us[0],alt:us.slice(1),live:d.live,dk:it.k0});
