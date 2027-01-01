@@ -1164,7 +1164,7 @@ function vSavePos(){
 /* مشغّلان للبث المباشر: المدمج (ExoPlayer) و WebView. web: true يفرض WebView و false يفرض المدمج، وبدونها حسب الإعدادات */
 var nvTile=null;
 function openNative(t,web){
-  var rotanaMasr=!!(t&&t.live&&/^(?:روتانا سينما مصر|Rotana CinemaMasr)$/i.test(String(t.t||'').replace(/^\\s+|\\s+$/g,'')));
+  var rotanaMasr=!!(t&&t.live&&/^(?:روتانا سينما مصر|Rotana CinemaMasr)$/i.test(String(t.t||'').replace(/^\s+|\s+$/g,'')));
   if(web===true||(!rotanaMasr&&web!==false&&(S.player==='web'||(S.player!=='mx'&&S.player!=='vlc'&&webChs().indexOf(t.t)>-1))))return false;
   if(!t.live||!window.HomeBridge||!window.HomeBridge.playLive||!/^https?:/i.test(t.file))return false;
   /* مشغّل خارجي (MX أو VLC). web===false يعني طلب المدمج صراحةً. وإن لم يكن مثبتاً تعمل بالمدمج */
