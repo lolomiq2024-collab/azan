@@ -1,0 +1,28 @@
+name: Inspect Rotana Player Metadata
+
+on:
+  push:
+    branches: [try-IPTV]
+    paths:
+      - 'tools/inspect_rotana_metadata.py'
+      - '.github/workflows/inspect-rotana-metadata.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: try-IPTV
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python tools/inspect_rotana_metadata.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rotana-player-metadata
+          path: rotana_metadata_inspection.json
