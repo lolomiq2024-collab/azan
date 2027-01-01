@@ -44,3 +44,4 @@ jobs:
           name: iptv-extraction-results
           path: channels/iptv_extraction_results.json
           if-no-files-found: error
+          # اختبار تشغيل جديد
