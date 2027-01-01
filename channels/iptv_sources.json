@@ -7,7 +7,7 @@
   {
     "id": "roya_tv",
     "name": "رؤيا",
-    "url": "https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8"
+    "url": "https://roya.tv/live-stream?lang=ar"
   },
   {
     "id": "aljazeera",
@@ -37,16 +37,16 @@
   {
     "id": "alkass_1",
     "name": "الكأس 1",
-    "url": "https://liveeu-gcp.alkassdigital.net/alkass1-p/main.m3u8"
+    "url": "https://www.alkass.net/index?ch=oneHi"
   },
   {
     "id": "mbc_1",
     "name": "MBC 1",
-    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8"
+    "url": "https://shahid.mbc.net/en/livestream/MBC1/livechannel-816764"
   },
   {
     "id": "rotana_cinema",
     "name": "روتانا سينما",
-    "url": "https://rotana.hibridcdn.net/rotananet/cinema_net-7Y83PP5adWixDF93/playlist.m3u8"
+    "url": "https://rotana.net/ar?tv=live-cinema"
   }
 ]
