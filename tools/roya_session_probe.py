@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Isolated diagnostic for Roya TV live page; does not edit app/channel data."""
+import json, re
+from urllib.parse import urlsplit, parse_qsl
+from playwright.sync_api import sync_playwright
+
+TARGET = "https://roya.tv/live-stream?lang=ar"
+UA = ("Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36")
+MEDIA = re.compile(r"\.(m3u8|mpd|mp4|m4v|ts|aac)(?:$|[?#])", re.I)
+captured, events, errors = {}, [], []
+
+def safe_url(url):
+    p = urlsplit(url)
+    return {"origin_path": f"{p.scheme}://{p.netloc}{p.path}",
+            "query_parameter_count": len(parse_qsl(p.query, keep_blank_values=True))}
+
+def main():
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(user_agent=UA, service_workers="allow",
+                                      viewport={"width": 1365, "height": 900})
+        page = context.new_page()
+        def on_request(req):
+            if MEDIA.search(req.url):
+                try: h = req.all_headers()
+                except Exception: h = {}
+                events.append({"event":"request","url":safe_url(req.url),
+                               "resource_type":req.resource_type,
+                               "has_referer":bool(h.get("referer")),
+                               "has_origin":bool(h.get("origin")),
+                               "has_cookie":bool(h.get("cookie"))})
+                if ".m3u8" in urlsplit(req.url).path.lower() and "url" not in captured:
+                    captured.update(url=req.url, headers=h, resource_type=req.resource_type)
+        def on_response(resp):
+            if MEDIA.search(resp.url) or "mpegurl" in resp.headers.get("content-type","").lower():
+                events.append({"event":"response","url":safe_url(resp.url),
+                               "status":resp.status,
+                               "content_type":resp.headers.get("content-type","")})
+        context.on("request",on_request); context.on("response",on_response)
+        page.on("pageerror",lambda e: errors.append(str(e)[:240]))
+        try:
+            page.goto(TARGET,wait_until="domcontentloaded",timeout=45000)
+            page.wait_for_timeout(12000)
+            for frame in list(page.frames):
+                for selector in [".jw-icon-display",".vjs-big-play-button",
+                                 ".plyr__control--overlaid",'button[aria-label*="play" i]']:
+                    try: frame.locator(selector).first.click(timeout=1000,force=True); break
+                    except Exception: pass
+                try:
+                    frame.evaluate("""() => document.querySelectorAll('video').forEach(v => {
+                      v.muted=true; const p=v.play(); if(p) p.catch(()=>{});
+                    })""")
+                except Exception: pass
+            page.wait_for_timeout(18000)
+            videos=page.evaluate("""() => [...document.querySelectorAll('video')].map(v=>({
+              has_current_src:!!v.currentSrc, readyState:v.readyState, paused:v.paused,
+              currentTime:v.currentTime, networkState:v.networkState,
+              errorCode:v.error?v.error.code:null
+            }))""")
+            results=[]
+            if captured.get("url"):
+                h=captured["headers"]
+                base={"User-Agent":h.get("user-agent",UA),"Accept":h.get("accept","*/*")}
+                ref=h.get("referer","https://roya.tv/live-stream")
+                org=h.get("origin","https://roya.tv")
+                copied={k:v for k,v in h.items() if k.lower() in
+                        ("referer","origin","user-agent","accept","accept-language",
+                         "sec-fetch-dest","sec-fetch-mode","sec-fetch-site")}
+                for name,headers in [
+                    ("minimal",base),("referer_origin",{**base,"Referer":ref,"Origin":org}),
+                    ("captured_browser_headers",copied)]:
+                    try:
+                        r=context.request.get(captured["url"],headers=headers,timeout=20000)
+                        body=r.body()[:65536].decode("utf-8","replace")
+                        results.append({"case":name,"status":r.status,
+                          "content_type":r.headers.get("content-type",""),
+                          "bytes_read":len(body),"looks_like_hls":"#EXTM3U" in body,
+                          "has_variant":"#EXT-X-STREAM-INF" in body,
+                          "has_segments":"#EXTINF" in body,
+                          "server":r.headers.get("server","")})
+                    except Exception as e: results.append({"case":name,"error":type(e).__name__+": "+str(e)[:180]})
+            print(json.dumps({"target":TARGET,"captured_hls_request":bool(captured.get("url")),
+              "request":({**safe_url(captured["url"]),"resource_type":captured.get("resource_type"),
+                         "has_referer":bool(captured["headers"].get("referer")),
+                         "has_origin":bool(captured["headers"].get("origin")),
+                         "has_cookie":bool(captured["headers"].get("cookie"))}
+                         if captured.get("url") else None),
+              "network_events":events[:100],"http_checks":results,"videos":videos,
+              "page_errors":errors[:8],
+              "note":"Query values and cookies are never included."},
+              ensure_ascii=False,indent=2))
+        finally:
+            context.close(); browser.close()
+if __name__=="__main__": main()
