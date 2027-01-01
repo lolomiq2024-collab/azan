@@ -61,6 +61,13 @@
             android:screenOrientation="landscape"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density" />
 
+        <!-- صفحة ويب مستقلة لقناة روتانا سينما مصر الرسمية -->
+        <activity
+            android:name=".WebPageActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density" />
+
         <receiver
             android:name=".BootReceiver"
             android:exported="true">
