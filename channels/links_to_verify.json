@@ -6,8 +6,8 @@
   },
   {
     "name": "رؤيا",
-    "url": "https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8",
-    "referer": "https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8"
+    "url": "https://roya.tv/live-stream?lang=ar",
+    "referer": "https://roya.tv/live-stream?lang=ar"
   },
   {
     "name": "الجزيرة",
@@ -36,17 +36,17 @@
   },
   {
     "name": "الكأس 1",
-    "url": "https://liveeu-gcp.alkassdigital.net/alkass1-p/main.m3u8",
-    "referer": "https://www.alkass.net/"
+    "url": "https://www.alkass.net/index?ch=oneHi",
+    "referer": "https://www.alkass.net/index?ch=oneHi"
   },
   {
     "name": "MBC 1",
-    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8",
-    "referer": "https://shahid.mbc.net/"
+    "url": "https://shahid.mbc.net/en/livestream/MBC1/livechannel-816764",
+    "referer": "https://shahid.mbc.net/en/livestream/MBC1/livechannel-816764"
   },
   {
     "name": "روتانا سينما",
-    "url": "https://rotana.hibridcdn.net/rotananet/cinema_net-7Y83PP5adWixDF93/playlist.m3u8",
-    "referer": "https://rotana.net/"
+    "url": "https://rotana.net/ar?tv=live-cinema",
+    "referer": "https://rotana.net/ar?tv=live-cinema"
   }
 ]
