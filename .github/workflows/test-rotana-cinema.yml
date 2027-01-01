@@ -34,6 +34,9 @@ jobs:
           pip install playwright
           python -m playwright install --with-deps chromium
 
+      - name: Diagnose Rotana JavaScript player only
+        run: python tools/diagnose_rotana_js.py
+
       - name: Extract Rotana Cinema Egypt only
         run: python tools/test_rotana_cinema.py
 
@@ -48,6 +51,7 @@ jobs:
         with:
           name: rotana-cinema-egypt-isolated-test
           path: |
+            channels/rotana_js_diagnostics.json
             channels/iptv_extraction_results.json
             channels/hls_extracted_verification.json
             channels/channel_frame_capture.json
