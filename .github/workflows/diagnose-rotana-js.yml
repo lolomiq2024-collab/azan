@@ -1,0 +1,43 @@
+name: Diagnose Rotana Cinema JavaScript Player
+
+on:
+  push:
+    branches:
+      - try-IPTV
+    paths:
+      - '.github/workflows/diagnose-rotana-js.yml'
+      - 'tools/diagnose_rotana_js.py'
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose-rotana-js:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout isolated test branch
+        uses: actions/checkout@v4
+        with:
+          ref: try-IPTV
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright Chromium
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Trace Rotana JavaScript player only
+        run: python tools/diagnose_rotana_js.py
+
+      - name: Upload sanitized diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: rotana-cinema-js-diagnostics
+          path: channels/rotana_js_diagnostics.json
+          if-no-files-found: error
