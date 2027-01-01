@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Goodgame",
+    "url": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
+    "referer": "https://alwanlive.stream/"
+  },
+  {
+    "name": "AmediTV proxy",
+    "url": "https://ameditv.ai.studio/api/proxy?url=https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8",
+    "referer": "https://alwanlive.stream/"
+  }
+]
