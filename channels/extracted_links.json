@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T20:52:22Z",
-  "total": 60,
+  "updated_at": "2027-01-01T18:54:55Z",
+  "total": 61,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -951,6 +951,24 @@
       "updated_at": "2026-12-31T20:52:22Z",
       "expires_at": 1798793517,
       "ttl_seconds": 43188
+    },
+    "tv_340693_s1_e3": {
+      "key": "tv_340693_s1_e3",
+      "type": "tv",
+      "tmdb": 340693,
+      "series_id": "340693",
+      "series_title": "البئر المظلم",
+      "season": 1,
+      "episode": 3,
+      "title": "البئر المظلم - الموسم 1 - الحلقة 3",
+      "page_url": "https://kirmizi.cam/episode/karakuyu-3/",
+      "direct_url": "https://cdn1-cmg.brqz.online/hls2/02/00010/02ku8bmt6cbb_,l,n,h,x,.urlset/master.m3u8?t=aqKn3YbeKCcVj-0-sY_W8RWcIuLTwmSEb3jIlYc1YOI&s=1798829670&e=43200&v=12527623&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://cdnplus.sbs/embed-02ku8bmt6cbb.html",
+      "extractor": "http-worker",
+      "updated_at": "2027-01-01T18:54:55Z",
+      "expires_at": 1798872870,
+      "ttl_seconds": 43199
     }
   }
 }
