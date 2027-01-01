@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/diagnose-rotana-js.yml'
       - 'tools/diagnose_rotana_js.py'
+      - 'channels/iptv_sources.json'
 
 permissions:
   contents: read
