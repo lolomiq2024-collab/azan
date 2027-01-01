@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T21:18:57Z",
-  "total": 61,
+  "updated_at": "2027-01-01T21:22:28Z",
+  "total": 62,
   "items": {
     "tv_336153_s1_e25": {
       "key": "tv_336153_s1_e25",
@@ -969,6 +969,24 @@
       "updated_at": "2027-01-01T21:18:57Z",
       "expires_at": 1798881525,
       "ttl_seconds": 43199
+    },
+    "tv_340591_s1_e1": {
+      "key": "tv_340591_s1_e1",
+      "type": "tv",
+      "tmdb": 340591,
+      "series_id": "340591",
+      "series_title": "صيف جاف",
+      "season": 1,
+      "episode": 1,
+      "title": "صيف جاف - الموسم 1 - الحلقة 1",
+      "page_url": "https://v2.kirmizi.cyou/episode/susuz-yaz-1/",
+      "direct_url": "https://store1-mvn.brqz.online/hls2/06/00009/6izbpcyilks4_,l,n,h,x,.urlset/master.m3u8?t=CriXS9QdUwvj02NB7g7aeOx9APj5Ulu-7Vis8if69XE&s=1798838538&e=43200&v=7486006&i=0.0&sp=0",
+      "format": "m3u8",
+      "referer": "https://cdnplus.sbs/embed-6izbpcyilks4.html",
+      "extractor": "http-worker",
+      "updated_at": "2027-01-01T21:22:28Z",
+      "expires_at": 1798881738,
+      "ttl_seconds": 43200
     }
   }
 }
