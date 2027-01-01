@@ -2,6 +2,12 @@ name: Diagnose Rotana CinemaMasr player
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - test/live-performance-optimization
+    paths:
+      - tools/rotana_http_probe.py
+      - .github/workflows/diagnose-rotana-cinemamasr.yml
 
 permissions:
   contents: read
@@ -22,10 +28,14 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Inspect Rotana player in its own browser session
         run: python tools/rotana_probe.py | tee rotana-diagnostic.json
-      - name: Upload diagnostic report
+      - name: Test Rotana HLS endpoint with HTTP headers
+        run: python tools/rotana_http_probe.py | tee rotana-http-diagnostic.json
+      - name: Upload diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: rotana-cinemamasr-diagnostic
-          path: rotana-diagnostic.json
+          path: |
+            rotana-diagnostic.json
+            rotana-http-diagnostic.json
           if-no-files-found: warn
