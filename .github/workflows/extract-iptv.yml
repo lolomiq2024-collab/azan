@@ -8,6 +8,7 @@ on:
       - '.github/workflows/extract-iptv.yml'
       - 'channels/iptv_sources.json'
       - 'tools/batch_extract_iptv.py'
+      - 'tools/verify_extracted_hls.py'
 
 permissions:
   contents: read
@@ -15,7 +16,7 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - name: Checkout test branch
         uses: actions/checkout@v4
@@ -38,10 +39,14 @@ jobs:
           PYTHONPATH: .
         run: python tools/batch_extract_iptv.py
 
-      - name: Upload extraction results
+      - name: Verify extracted M3U8 playlists and low-resolution variants
+        run: python tools/verify_extracted_hls.py
+
+      - name: Upload extraction and second-stage verification reports
         uses: actions/upload-artifact@v4
         with:
-          name: iptv-extraction-results
-          path: channels/iptv_extraction_results.json
+          name: iptv-extraction-and-hls-verification
+          path: |
+            channels/iptv_extraction_results.json
+            channels/hls_extracted_verification.json
           if-no-files-found: error
-          # اختبار تشغيل جديد
