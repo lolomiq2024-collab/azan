@@ -1,0 +1,37 @@
+name: Diagnose Roya live stream
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - test/live-performance-optimization
+    paths:
+      - tools/roya_session_probe.py
+      - .github/workflows/diagnose-roya-live.yml
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Checkout isolated test branch
+        uses: actions/checkout@v4
+        with:
+          ref: test/live-performance-optimization
+      - name: Install browser tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r tools/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Probe Roya live page and exact HLS request
+        run: python tools/roya_session_probe.py | tee roya-live-diagnostic.json
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roya-live-diagnostic
+          path: roya-live-diagnostic.json
+          if-no-files-found: warn
