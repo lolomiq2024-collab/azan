@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 TARGET = "https://rotana.net/ar/channels?tz=-180/channels#/live/rotana-cinemamasr"
-MEDIA = re.compile(r"\\.(m3u8|mpd|mp4|m4v|ts|aac|mp3)(?:$|[?#])", re.I)
+MEDIA = re.compile(r"\.(m3u8|mpd|mp4|m4v|ts|aac|mp3)(?:$|[?#])", re.I)
 events = []
 
 def safe_url(value):
