@@ -24,21 +24,24 @@ def main():
                                       viewport={"width": 1365, "height": 900})
         page = context.new_page()
         def on_request(req):
-            if MEDIA.search(req.url):
+            if MEDIA.search(req.url) or req.resource_type in ("xhr", "fetch", "document"):
                 try: h = req.all_headers()
                 except Exception: h = {}
-                events.append({"event":"request","url":safe_url(req.url),
-                               "resource_type":req.resource_type,
-                               "has_referer":bool(h.get("referer")),
-                               "has_origin":bool(h.get("origin")),
-                               "has_cookie":bool(h.get("cookie"))})
+                if len(events) < 160:
+                    events.append({"event":"request","url":safe_url(req.url),
+                                   "resource_type":req.resource_type,
+                                   "has_referer":bool(h.get("referer")),
+                                   "has_origin":bool(h.get("origin")),
+                                   "has_cookie":bool(h.get("cookie"))})
                 if ".m3u8" in urlsplit(req.url).path.lower() and "url" not in captured:
                     captured.update(url=req.url, headers=h, resource_type=req.resource_type)
         def on_response(resp):
-            if MEDIA.search(resp.url) or "mpegurl" in resp.headers.get("content-type","").lower():
-                events.append({"event":"response","url":safe_url(resp.url),
-                               "status":resp.status,
-                               "content_type":resp.headers.get("content-type","")})
+            if MEDIA.search(resp.url) or "mpegurl" in resp.headers.get("content-type","").lower() or resp.request.resource_type in ("xhr", "fetch"):
+                if len(events) < 160:
+                    events.append({"event":"response","url":safe_url(resp.url),
+                                   "resource_type":resp.request.resource_type,
+                                   "status":resp.status,
+                                   "content_type":resp.headers.get("content-type","")})
         context.on("request",on_request); context.on("response",on_response)
         page.on("pageerror",lambda e: errors.append(str(e)[:240]))
         try:
@@ -60,6 +63,15 @@ def main():
               currentTime:v.currentTime, networkState:v.networkState,
               errorCode:v.error?v.error.code:null
             }))""")
+            page_state=page.evaluate("""() => ({
+              title:document.title,
+              readyState:document.readyState,
+              iframe_count:document.querySelectorAll('iframe').length,
+              iframe_hosts:[...document.querySelectorAll('iframe')].map(x=>{try{return new URL(x.src).host}catch(e){return 'inline'}}),
+              video_count:document.querySelectorAll('video').length,
+              script_hosts:[...new Set([...document.scripts].map(x=>{try{return new URL(x.src).host}catch(e){return ''}}).filter(Boolean))].slice(0,30),
+              body_text:(document.body?.innerText||'').slice(0,500)
+            })""")
             results=[]
             # Test the exact playlist already configured for Roya in channels/live.m3u.
             for name, headers in [("existing_playlist_minimal", {"User-Agent": UA, "Accept": "*/*"}),
@@ -101,8 +113,8 @@ def main():
                          "has_origin":bool(captured["headers"].get("origin")),
                          "has_cookie":bool(captured["headers"].get("cookie"))}
                          if captured.get("url") else None),
-              "network_events":events[:100],"http_checks":results,"videos":videos,
-              "page_errors":errors[:8],
+              "network_events":events[:160],"http_checks":results,"videos":videos,
+              "page_state":page_state,"page_errors":errors[:8],
               "note":"Query values and cookies are never included."},
               ensure_ascii=False,indent=2))
         finally:
