@@ -12,9 +12,9 @@ channel = next(item for item in sources if item["id"] == "rotana_cinema")
 print(f"اختبار القناة وحدها: {channel['name']}", flush=True)
 result = extract_live_links(
     channel["url"],
-    wait_seconds=20,
+    wait_seconds=8,
     headless=True,
-    max_embeds=12,
+    max_embeds=3,
 )
 row = {
     "id": channel["id"],
