@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T21:17:26Z",
+  "updated_at": "2027-01-01T01:42:54Z",
   "total": 41,
   "items": {
     "movie_10378": {
@@ -150,7 +150,7 @@
       "direct_url": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
       "format": "mp4",
       "referer": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
-      "updated_at": "2026-12-31T21:02:33Z"
+      "updated_at": "2027-01-01T01:42:50Z"
     },
     "movie_1228834": {
       "key": "movie_1228834",
@@ -161,7 +161,7 @@
       "direct_url": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
       "format": "mp4",
       "referer": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
-      "updated_at": "2026-12-31T21:02:33Z"
+      "updated_at": "2027-01-01T01:42:50Z"
     },
     "movie_1695360": {
       "key": "movie_1695360",
@@ -228,11 +228,11 @@
       "tmdb": 1368337,
       "title": "The Odyssey",
       "page_url": "https://akwam.ss/watch/184231/11638/the-odyssey",
-      "direct_url": "https://s203d1.dl365s.com/download/1798811317/6b365d35ce88b/The.Odyssey.2026.WEB-DL.720p.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1798854173/6b37049d6c8f7/The.Odyssey.2026.WEB-DL.720p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/184231/11638/the-odyssey",
       "extractor": "http",
-      "updated_at": "2026-12-31T13:48:39Z"
+      "updated_at": "2027-01-01T01:42:54Z"
     },
     "movie_1003596": {
       "key": "movie_1003596",
