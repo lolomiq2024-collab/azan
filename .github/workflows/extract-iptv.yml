@@ -1,4 +1,5 @@
 name: Extract IPTV Test Sources
+# Re-run verification after fixing the HLS resolution parser.
 
 on:
   push:
