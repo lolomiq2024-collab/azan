@@ -17,7 +17,7 @@ SECRET = re.compile(r"(token|auth|key|sig|signature|session|cookie|password|jwt|
 def safe_url(value):
     try:
         p = urlsplit(value)
-        query = [(k, "[REDACTED]" if SECRET.search(k) else v) for k, v in parse_qsl(p.query, keep_blank_values=True)]
+        query = [(k, "[REDACTED]") for k, v in parse_qsl(p.query, keep_blank_values=True)]
         return urlunsplit((p.scheme, p.netloc, p.path, urlencode(query), ""))
     except Exception:
         return "[unavailable]"
@@ -42,8 +42,17 @@ with sync_playwright() as p:
     page = context.new_page()
     page.on("request", lambda req: record("request", req.url, resource_type=req.resource_type))
     page.on("requestfailed", lambda req: record("failed", req.url, resource_type=req.resource_type, note=req.failure))
-    page.on("response", lambda res: record("response", res.url, status=res.status,
-        content_type=res.headers.get("content-type"), resource_type=res.request.resource_type))
+    def on_response(res):
+        record("response", res.url, status=res.status,
+               content_type=res.headers.get("content-type"), resource_type=res.request.resource_type)
+        if "/api/channel/" in res.url or "embed.hibridstreaming.com/" in res.url:
+            try:
+                payload = res.json()
+                events.append({"kind": "json-response", "url": safe_url(res.url),
+                               "status": res.status, "data": payload})
+            except Exception:
+                pass
+    page.on("response", on_response)
     page.on("console", lambda msg: record("console-error", page.url, note=msg.text) if msg.type == "error" else None)
     page.on("pageerror", lambda exc: record("page-error", page.url, note=exc))
     page.add_init_script("""() => {
@@ -60,7 +69,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(8000)
         for selector in ["button[aria-label*='play' i]", "button[title*='play' i]",
                          ".jw-icon-display", ".vjs-big-play-button",
-                         ".plyr__control--overlaid", "[class*='play' i]"]:
+                         ".plyr__control--overlaid"]:
             try:
                 locator = page.locator(selector).first
                 if locator.is_visible(timeout=700):
