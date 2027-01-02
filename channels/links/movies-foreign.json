@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T03:27:28Z",
+  "updated_at": "2027-01-02T10:52:14Z",
   "total": 41,
   "items": {
     "movie_10378": {
@@ -42,11 +42,11 @@
       "tmdb": 414906,
       "title": "The Batman",
       "page_url": "https://akwam.ss/watch/109982/6094/the-batman-2",
-      "direct_url": "https://s302d3.dl365s.com/download/1798946732/6b386e2cdfd09/The.Batman.2022.480p.Bluray.AKWAM.mp4",
+      "direct_url": "https://s302d3.dl365s.com/download/1798973344/6b38d6206382a/The.Batman.2022.720p.Bluray.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/109982/6094/the-batman-2",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:25:38Z"
+      "updated_at": "2027-01-02T10:49:12Z"
     },
     "movie_693134": {
       "key": "movie_693134",
@@ -54,11 +54,11 @@
       "tmdb": 693134,
       "title": "Dune: Part Two",
       "page_url": "https://akwam.ss/watch/160898/9576/dune-part-two-2",
-      "direct_url": "https://s302d4.dl365s.com/download/1798946742/6b386e36ada14/Dune.Part.Two.2024.1080p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d6.dl365s.com/download/1798973355/6b38d62b5f342/Dune.Part.Two.2024.720p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/160898/9576/dune-part-two-2",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:25:47Z"
+      "updated_at": "2027-01-02T10:49:21Z"
     },
     "movie_1233413": {
       "key": "movie_1233413",
@@ -66,11 +66,11 @@
       "tmdb": 1233413,
       "title": "Sinners",
       "page_url": "https://akwam.ss/watch/163699/9836/sinners-1",
-      "direct_url": "https://s302d3.dl365s.com/download/1798946751/6b386e3f4c2be/Sinners.2025.1080p.BluRay.AKWAM.mp4",
+      "direct_url": "https://s302d3.dl365s.com/download/1798973363/6b38d6334d277/Sinners.2025.720p.BluRay.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/163699/9836/sinners-1",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:25:54Z"
+      "updated_at": "2027-01-02T10:49:28Z"
     },
     "movie_994441": {
       "key": "movie_994441",
@@ -78,11 +78,11 @@
       "tmdb": 994441,
       "title": "Summit Fever",
       "page_url": "https://akwam.ss/watch/123170/7328/summit-fever",
-      "direct_url": "https://s302d1.dl365s.com/download/1798946762/6b386e4a1ebd1/Summit.Fever.2022.1080p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.dl365s.com/download/1798973377/6b38d641c2020/Summit.Fever.2022.1080p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/123170/7328/summit-fever",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:26:06Z"
+      "updated_at": "2027-01-02T10:49:42Z"
     },
     "movie_766507": {
       "key": "movie_766507",
@@ -90,11 +90,11 @@
       "tmdb": 766507,
       "title": "Prey",
       "page_url": "https://akwam.ss/watch/117377/6882/prey",
-      "direct_url": "https://s302d3.dl365s.com/download/1798946771/6b386e53de284/Prey.2022.720p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d3.dl365s.com/download/1798973384/6b38d648de1d1/Prey.2022.1080p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/117377/6882/prey",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:26:17Z"
+      "updated_at": "2027-01-02T10:49:49Z"
     },
     "movie_653346": {
       "key": "movie_653346",
@@ -102,11 +102,11 @@
       "tmdb": 653346,
       "title": "Kingdom of the Planet of the Apes",
       "page_url": "https://akwam.ss/watch/165224/10105/planet-single-greek-adventure",
-      "direct_url": "https://s302d1.dl365s.com/download/1798946670/6b386deea84b4/Planet.Single.Greek.Adventure.2025.1080p.NF.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s302d1.dl365s.com/download/1798973255/6b38d5c7c578b/Planet.Single.Greek.Adventure.2025.720p.NF.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/165224/10105/planet-single-greek-adventure",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:24:33Z"
+      "updated_at": "2027-01-02T10:47:40Z"
     },
     "movie_521265": {
       "key": "movie_521265",
@@ -150,7 +150,7 @@
       "direct_url": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
       "format": "mp4",
       "referer": "https://s204d1.dl365s.com/download/1796540432/6b13b69026d07/dead-howling.720p.mp4",
-      "updated_at": "2027-01-02T03:24:24Z"
+      "updated_at": "2027-01-02T10:47:25Z"
     },
     "movie_1228834": {
       "key": "movie_1228834",
@@ -161,7 +161,7 @@
       "direct_url": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
       "format": "mp4",
       "referer": "https://s203d1.dl365s.com/download/1796541141/6b13b955012fb/the-fix.mp4",
-      "updated_at": "2027-01-02T03:24:24Z"
+      "updated_at": "2027-01-02T10:47:25Z"
     },
     "movie_1695360": {
       "key": "movie_1695360",
@@ -180,11 +180,11 @@
       "tmdb": 1263337,
       "title": "heart-of-the-beast",
       "page_url": "https://akwam.ss/watch/184142/11451/heart-of-the-beast-2",
-      "direct_url": "https://s203d1.dl365s.com/download/1798946790/6b386e66d86cb/Heart.Of.The.Beast.2026.720p.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1798973400/6b38d65816c3c/Heart.Of.The.Beast.2026.720p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/184142/11451/heart-of-the-beast-2",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:26:32Z"
+      "updated_at": "2027-01-02T10:50:02Z"
     },
     "movie_1288445": {
       "key": "movie_1288445",
@@ -192,11 +192,11 @@
       "tmdb": 1288445,
       "title": "mutiny",
       "page_url": "https://akwam.ss/watch/180567/11303/mutiny-8",
-      "direct_url": "https://s203d1.dl365s.com/download/1798946837/6b386e9513555/Mutiny.2026.1080p.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1798973456/6b38d690cd2c1/Mutiny.2026.1080p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/180567/11303/mutiny-8",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:27:19Z"
+      "updated_at": "2027-01-02T10:51:00Z"
     },
     "movie_1156989": {
       "key": "movie_1156989",
@@ -204,11 +204,11 @@
       "tmdb": 1156989,
       "title": "valentines-lake",
       "page_url": "https://akwam.ss/watch/185468/11732/valentines-lake",
-      "direct_url": "https://s204d1.dl365s.com/download/1798946823/6b386e874cdca/Valentines.Lake.2026.720p.AMZN.WEB.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1798973440/6b38d680942a5/Valentines.Lake.2026.720p.AMZN.WEB.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/185468/11732/valentines-lake",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:27:05Z"
+      "updated_at": "2027-01-02T10:50:42Z"
     },
     "movie_969681": {
       "key": "movie_969681",
@@ -216,11 +216,11 @@
       "tmdb": 969681,
       "title": "spider-man-brand-new-day",
       "page_url": "https://akwam.ss/watch/182247/11495/spider-man-brand-new-day-6",
-      "direct_url": "https://s204d1.dl365s.com/download/1798946724/6b386e24f30ec/Spider-Man%20Brand%20New%20Day%202026%201080p.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1798973337/6b38d6191554b/Spider-Man%20Brand%20New%20Day%202026%201080p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/182247/11495/spider-man-brand-new-day-6",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:25:29Z"
+      "updated_at": "2027-01-02T10:48:59Z"
     },
     "movie_1368337": {
       "key": "movie_1368337",
@@ -228,11 +228,11 @@
       "tmdb": 1368337,
       "title": "The Odyssey",
       "page_url": "https://akwam.ss/watch/184231/11638/the-odyssey",
-      "direct_url": "https://s203d1.dl365s.com/download/1798946847/6b386e9f43678/The.Odyssey.2026.WEB-DL.720p.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1798973477/6b38d6a521852/The.Odyssey.2026.WEB-DL.720p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/184231/11638/the-odyssey",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:27:28Z"
+      "updated_at": "2027-01-02T10:51:21Z"
     },
     "movie_1003596": {
       "key": "movie_1003596",
@@ -240,11 +240,11 @@
       "tmdb": 1003596,
       "title": "Avengers: Doomsday",
       "page_url": "https://akwam.ss/watch/184753/11679/avengers-endgame-encore",
-      "direct_url": "https://s204d1.dl365s.com/download/1798946718/6b386e1e995b7/Avengers.Endgame.Encore.2026.720p.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1798973327/6b38d60f99056/Avengers.Endgame.Encore.2026.720p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/184753/11679/avengers-endgame-encore",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:25:19Z"
+      "updated_at": "2027-01-02T10:48:50Z"
     },
     "movie_687163": {
       "key": "movie_687163",
@@ -252,11 +252,11 @@
       "tmdb": 687163,
       "title": "Project Hail Mary",
       "page_url": "https://akwam.ss/watch/180928/11067/project-hail-mary",
-      "direct_url": "https://s203d1.dl365s.com/download/1798946843/6b386e9b80fd1/Project.Hail.Mary.2026.1080p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1798973467/6b38d69bcbf83/Project.Hail.Mary.2026.1080p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/180928/11067/project-hail-mary",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:27:24Z"
+      "updated_at": "2027-01-02T10:51:09Z"
     },
     "movie_454639": {
       "key": "movie_454639",
@@ -264,11 +264,11 @@
       "tmdb": 454639,
       "title": "اسياد الكون",
       "page_url": "https://akwam.ss/watch/180543/11288/masters-of-the-universe",
-      "direct_url": "https://s204d1.dl365s.com/download/1798946757/6b386e4569c69/Masters.of.the.Universe.2026.HD-720p.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1798973371/6b38d63b9c327/Masters.of.the.Universe.2026.HD-720p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/180543/11288/masters-of-the-universe",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:25:58Z"
+      "updated_at": "2027-01-02T10:49:32Z"
     },
     "movie_1101412": {
       "key": "movie_1101412",
@@ -276,11 +276,11 @@
       "tmdb": 1101412,
       "title": "Fall 2: Deadpoint",
       "page_url": "https://akwam.ss/watch/182253/11392/fall-2-deadpoint",
-      "direct_url": "https://s202d1.dl365s.com/download/1798946688/6b386e005b4c0/Fall.2.Deadpoint.2026.720.mp4",
+      "direct_url": "https://s202d1.dl365s.com/download/1798973281/6b38d5e17e36e/Fall.2.Deadpoint.2026.720.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/182253/11392/fall-2-deadpoint",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:24:49Z"
+      "updated_at": "2027-01-02T10:48:08Z"
     },
     "movie_1400940": {
       "key": "movie_1400940",
@@ -288,11 +288,11 @@
       "tmdb": 1400940,
       "title": "Clayface",
       "page_url": "https://akwam.ss/watch/185946/11758/clayface",
-      "direct_url": "https://s204d1.dl365s.com/download/1798946798/6b386e6ea5127/Clayface.2026.WEB-DL.720p.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1798973488/6b38d6b0c43b1/Clayface.2026.WEB-DL.720p.mp4",
       "format": "mp4",
-      "referer": "https://akwam.ss/watch/185946/11758/clayface",
-      "extractor": "http",
-      "updated_at": "2027-01-02T03:26:41Z"
+      "referer": "https://akwam.ss/",
+      "extractor": "browser",
+      "updated_at": "2027-01-02T10:52:14Z"
     },
     "movie_1318447": {
       "key": "movie_1318447",
@@ -300,11 +300,11 @@
       "tmdb": 1318447,
       "title": "Apex",
       "page_url": "https://akwam.ss/watch/178201/11031/apex",
-      "direct_url": "https://s203d1.dl365s.com/download/1798946808/6b386e7808f17/Apex.2026.1080p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1798973419/6b38d66bb436c/Apex.2026.1080p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/178201/11031/apex",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:26:49Z"
+      "updated_at": "2027-01-02T10:50:21Z"
     },
     "movie_906126": {
       "key": "movie_906126",
@@ -312,11 +312,11 @@
       "tmdb": 906126,
       "title": "Society of the Snow",
       "page_url": "https://akwam.ss/watch/185437/11727/clashing-through-the-snow-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
-      "direct_url": "https://s203d1.dl365s.com/download/1798946682/6b386dfadae89/Clashing.Through.the.Snow.2026.1080.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1798973273/6b38d5d90810e/Clashing.Through.the.Snow.2026.1080.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/185437/11727/clashing-through-the-snow-%D9%85%D8%AF%D8%A8%D9%84%D8%AC",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:24:43Z"
+      "updated_at": "2027-01-02T10:47:54Z"
     },
     "movie_1493123": {
       "key": "movie_1493123",
@@ -324,11 +324,11 @@
       "tmdb": 1493123,
       "title": "Killhouse",
       "page_url": "https://akwam.ss/watch/180690/11346/killhouse",
-      "direct_url": "https://s204d1.dl365s.com/download/1798946782/6b386e5e35f83/Killhouse.2026.1080p.WEB.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1798973393/6b38d651b7459/Killhouse.2026.1080p.WEB.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/180690/11346/killhouse",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:26:22Z"
+      "updated_at": "2027-01-02T10:49:54Z"
     },
     "movie_1596275": {
       "key": "movie_1596275",
@@ -336,11 +336,11 @@
       "tmdb": 1596275,
       "title": "Drive the Pretenders",
       "page_url": "https://akwam.ss/watch/183669/11594/drive-the-pretenders",
-      "direct_url": "https://s202d1.dl365s.com/download/1798946830/6b386e8e2cb9b/Drive.The.Pretenders.2026.1080p.WEB.mp4",
+      "direct_url": "https://s202d1.dl365s.com/download/1798973448/6b38d68843f57/Drive.The.Pretenders.2026.1080p.WEB.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/183669/11594/drive-the-pretenders",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:27:11Z"
+      "updated_at": "2027-01-02T10:50:50Z"
     },
     "movie_1244523": {
       "key": "movie_1244523",
@@ -348,11 +348,11 @@
       "tmdb": 1244523,
       "title": "Beware Boiuna",
       "page_url": "https://akwam.ss/watch/184033/11619/beware-boina",
-      "direct_url": "https://s202d1.dl365s.com/download/1798946676/6b386df48d5ed/Boiuna.Legend.Of.The.Amazon.2026.720p.mp4",
+      "direct_url": "https://s202d1.dl365s.com/download/1798973263/6b38d5cf0cb7a/Boiuna.Legend.Of.The.Amazon.2026.720p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/184033/11619/beware-boina",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:24:37Z"
+      "updated_at": "2027-01-02T10:47:44Z"
     },
     "movie_1376400": {
       "key": "movie_1376400",
@@ -360,11 +360,11 @@
       "tmdb": 1376400,
       "title": "Crawlers",
       "page_url": "https://akwam.ss/watch/182950/11545/crawlers",
-      "direct_url": "https://s203d1.dl365s.com/download/1798946812/6b386e7ce253f/Crawlers.2026.WEB-DL.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1798973428/6b38d674041d3/Crawlers.2026.WEB-DL.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/182950/11545/crawlers",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:26:53Z"
+      "updated_at": "2027-01-02T10:50:28Z"
     },
     "movie_1473878": {
       "key": "movie_1473878",
@@ -372,11 +372,11 @@
       "tmdb": 1473878,
       "title": "Speed Demon",
       "page_url": "https://akwam.ss/watch/180128/11214/speed-demon",
-      "direct_url": "https://s204d1.dl365s.com/download/1798946785/6b386e61a640d/Speed.Demon.2026.1080p.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s204d1.dl365s.com/download/1798973397/6b38d6550b660/Speed.Demon.2026.1080p.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/180128/11214/speed-demon",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:26:26Z"
+      "updated_at": "2027-01-02T10:49:57Z"
     },
     "movie_1255833": {
       "key": "movie_1255833",
@@ -384,11 +384,11 @@
       "tmdb": 1255833,
       "title": "Whalefall",
       "page_url": "https://akwam.ss/watch/186268/11773/whalefall",
-      "direct_url": "https://s203d1.dl365s.com/download/1798946818/6b386e82322aa/Whalefall.2026.WEB-DL.720p.mp4",
+      "direct_url": "https://s203d1.dl365s.com/download/1798973433/6b38d6798bc2d/Whalefall.2026.WEB-DL.720p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/186268/11773/whalefall",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:26:59Z"
+      "updated_at": "2027-01-02T10:50:35Z"
     },
     "movie_1659441": {
       "key": "movie_1659441",
@@ -396,11 +396,11 @@
       "tmdb": 1659441,
       "title": "Savage Prey",
       "page_url": "https://akwam.ss/watch/184236/11640/savage-prey",
-      "direct_url": "https://s202d1.dl365s.com/download/1798946679/6b386df782f64/Savage.Prey.2026.WEB-DL.720p.mp4",
+      "direct_url": "https://s202d1.dl365s.com/download/1798973269/6b38d5d57b4ea/Savage.Prey.2026.WEB-DL.720p.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/184236/11640/savage-prey",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:24:40Z"
+      "updated_at": "2027-01-02T10:47:50Z"
     },
     "movie_1780005": {
       "key": "movie_1780005",
@@ -419,11 +419,11 @@
       "tmdb": 1595325,
       "title": "The Anacondas",
       "page_url": "https://akwam.ss/watch/177315/10960/the-anacondas",
-      "direct_url": "https://s303d1.dl365s.com/download/1798946666/6b386deaabd70/The.Anacondas.2025.WEB-DL.AKWAM.mp4",
+      "direct_url": "https://s303d1.dl365s.com/download/1798973249/6b38d5c139b3d/The.Anacondas.2025.WEB-DL.AKWAM.mp4",
       "format": "mp4",
       "referer": "https://akwam.ss/watch/177315/10960/the-anacondas",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:24:27Z"
+      "updated_at": "2027-01-02T10:47:29Z"
     },
     "movie_443463": {
       "key": "movie_443463",
@@ -431,11 +431,11 @@
       "tmdb": 443463,
       "title": "Leave No Trace",
       "page_url": "https://as.akwam.tube/ar/video/watch-leave-no-trace-2018-translated-online-akoam-42024/?see=watch",
-      "direct_url": "https://afast-trk2-y7l.cdnz.quest/yh5cd7qfpxikjnl75zpkri3qwlsi5a2sqwaiwyvnsvzbe5ptaipbxjddzaya/v.mp4",
+      "direct_url": "https://afast-trk2-y7l.cdnz.quest/yh5cd7qfpxikjnl75zpkri3qwlsi5a2sqwaiwyvnsvzbe5paxd6zpeevw62a/v.mp4",
       "format": "mp4",
       "referer": "https://mp4plus.cyou/embed-88ledob5qwb0.html",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:25:07Z"
+      "updated_at": "2027-01-02T10:48:30Z"
     },
     "movie_19995": {
       "key": "movie_19995",
@@ -443,11 +443,11 @@
       "tmdb": 19995,
       "title": "Avatar",
       "page_url": "https://as.akwam.tube/ar/video/watch-avatar-2009-translated-online-akoam-27920/?see=watch",
-      "direct_url": "https://aflm-tmp1-lfa.cdnz.quest/yh5ccbrppxikjnl75zqkr7b4wmhq4hxr6zkg36asfnfvmwpviiv45cwrzo6q/v.mp4",
+      "direct_url": "https://aflm-tmp1-lfa.cdnz.quest/yh5ccbrppxikjnl75zqkr7b4wmhq4hxr6zkg36asfnfvmwpg7demi3rihapq/v.mp4",
       "format": "mp4",
       "referer": "https://mp4plus.cyou/embed-gtmoocxbrpz0.html",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:25:11Z"
+      "updated_at": "2027-01-02T10:48:35Z"
     },
     "movie_1381071": {
       "key": "movie_1381071",
@@ -455,11 +455,11 @@
       "tmdb": 1381071,
       "title": "Godzilla Minus One/Minus Color",
       "page_url": "https://as.akwam.tube/ar/video/watch-godzilla-minus-one-minus-color-2024-translated-online-akoam-116764/?see=watch",
-      "direct_url": "https://afast-trk2-y7l.cdnz.quest/yh5co6f4pxikjnl75znkrlj35vlddygebkakhuryuhgux5zwp2tmdmdwouaq/v.mp4",
+      "direct_url": "https://afast-trk2-y7l.cdnz.quest/yh5co6f4pxikjnl75znkrlj35vlddygebkakhuryuhgux5zfyrcqkkh62p5a/v.mp4",
       "format": "mp4",
       "referer": "https://mp4plus.cyou/embed-6s3h0h1yzabk.html",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:25:15Z"
+      "updated_at": "2027-01-02T10:48:40Z"
     },
     "movie_1796104": {
       "key": "movie_1796104",
@@ -467,11 +467,11 @@
       "tmdb": 1796104,
       "title": "Omega",
       "page_url": "https://laroza1.monster/play.php?vid=9ecc601e5",
-      "direct_url": "https://aflm-s7-qzy.cdnz.quest/yh5cg7ygmhikjnl75yvkr6bk5bpsa7fedql7gzbornlyyd7vmmyu4nm6tvsq/v.mp4",
+      "direct_url": "https://aflm-s7-qzy.cdnz.quest/yh5cg7ygmhikjnl75yvkr6bk5bpsa7fedql7gzbornlyyd7g3hje2wnz44vq/v.mp4",
       "format": "mp4",
       "referer": "https://mp4plus.org/embed-cb6ppifo4h2x.html",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:24:57Z"
+      "updated_at": "2027-01-02T10:48:16Z"
     },
     "movie_1459276": {
       "key": "movie_1459276",
@@ -479,11 +479,11 @@
       "tmdb": 1459276,
       "title": "Relentless",
       "page_url": "https://laroza1.monster/play.php?vid=88db7cefb",
-      "direct_url": "https://aflm-srv1-lkf.cdnz.quest/yh5cax3smhikjnl75yv2rllrxpgi4q23iwvbqrnfpd3xk3kq6n3r25oc4bha/v.mp4",
+      "direct_url": "https://aflm-srv1-lkf.cdnz.quest/yh5cax3smhikjnl75yv2rllrxpgi4q23iwvbqrnfpd3xk3kdjgkd4ll4ccjq/v.mp4",
       "format": "mp4",
       "referer": "https://mp4plus.org/embed-69eot82suto2.html",
       "extractor": "http",
-      "updated_at": "2027-01-02T03:25:03Z"
+      "updated_at": "2027-01-02T10:48:24Z"
     }
   }
 }
